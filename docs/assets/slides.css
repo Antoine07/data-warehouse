@@ -275,3 +275,46 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
 }
 
 .restaurant-pairs-svg{max-width:440px}.restaurant-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.restaurant-readouts div{display:grid;gap:6px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}.restaurant-readouts span{font-size:.78rem;color:var(--muted)}.restaurant-readouts strong{font-size:1.5rem;color:var(--green,#245c46);font-variant-numeric:tabular-nums}.restaurant-opt-svg{max-width:860px}.restaurant-cost-demo input,.restaurant-opt-demo input{width:100%}@media(max-width:640px){.restaurant-readouts{grid-template-columns:1fr}.restaurant-opt-svg{min-width:680px}}
+
+/* Accueil du cours : environnement de travail et exercices préparatoires. */
+.atelier-intro { max-width: 76ch; }
+.atelier-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.atelier-grille article {
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.atelier-grille h3 { margin-bottom: .6rem; font-size: 1.1rem; }
+.atelier-grille p { margin: 0; font-size: .92rem; }
+.atelier-demarrage { padding: 1rem 1.35rem; }
+.atelier-demarrage summary, .preparation summary { cursor: pointer; font-weight: 650; }
+.atelier-demarrage[open] > summary, .preparation-donnees[open] > summary { margin-bottom: 1rem; }
+.preparation {
+  padding: clamp(1.15rem, 3.5vw, 2.5rem);
+  border: 1px solid #d5c7e1;
+  border-radius: var(--radius);
+  background: #f2ecf6;
+  color: #382944;
+}
+.preparation h3 { margin: 2rem 0 .7rem; font-size: 1.18rem; }
+.preparation code { background-color: #e8dfef; color: #443050; }
+.preparation pre code { background: transparent; color: inherit; }
+.preparation-donnees {
+  padding: .8rem 1rem;
+  background: #fff;
+  border: 1px solid #d5c7e1;
+  border-radius: 12px;
+}
+.preparation-liste { margin: 0; padding-left: 2.2rem; }
+.preparation-liste li { padding: .55rem 0 .55rem .35rem; border-bottom: 1px solid #d5c7e1; }
+.preparation-liste li::marker { color: #644a79; font-weight: 650; }
+.preparation-liste p { margin: .5rem 0; max-width: 78ch; }
+@media print {
+  .preparation details::details-content { content-visibility: visible; }
+}

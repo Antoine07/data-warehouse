@@ -15,6 +15,7 @@
     <nav class="header-actions" aria-label="Navigation principale">
       <a class="back-link" href="#parcours">Le cours</a>
       <a class="back-link" href="#atelier">Bac à sable</a>
+      <a class="back-link" href="#exercices">Exercices pratiques</a>
     </nav>
   </header>
   <main class="home" id="contenu">
@@ -69,6 +70,91 @@
       </nav>
     </section>
 
+    <section class="home-path-section" id="atelier" aria-labelledby="titre-atelier">
+      <div class="section-heading"><h2 id="titre-atelier">La sandbox du cours</h2></div>
+      <p class="atelier-intro">Docker Compose démarre deux services sur votre ordinateur. PostgreSQL conserve les données du transporteur. Dans JupyterLab, vous ouvrez un notebook pour explorer le CSV, écrire du SQL avec DuckDB et tester vos calculs.</p>
+      <div class="atelier-grille">
+        <article>
+          <h3>La base PostgreSQL</h3>
+          <p>La base <code>formation</code> contient les référentiels des chauffeurs, véhicules et zones ainsi que les distances GPS dans le schéma <code>sources</code>. Le schéma <code>staging</code> accueille les livraisons préparées et les lignes rejetées. Un volume Docker conserve ces tables entre deux séances.</p>
+        </article>
+        <article>
+          <h3>Le poste de travail JupyterLab</h3>
+          <p>Dans le service <code>atelier</code>, Python et pandas permettent de lire les livraisons et de normaliser les dates, les codes et les coûts. SQLAlchemy et le pilote Psycopg relient les notebooks à PostgreSQL. Le dossier <code>data/</code> donne accès au CSV en lecture seule.</p>
+        </article>
+        <article>
+          <h3>Le SQL sur fichiers</h3>
+          <p>DuckDB interroge un CSV ou un fichier Parquet depuis Python. PyArrow permet de lire et d’écrire le format Parquet et de vérifier les types conservés après un export, par exemple les décimales d’un coût en CHF.</p>
+        </article>
+        <article>
+          <h3>Les contrôles et les tests</h3>
+          <p>Pandera vérifie qu’un tableau pandas respecte les règles attendues pour ses colonnes. Avec pytest, vous écrivez des cas indépendants pour vérifier une règle métier, comme une livraison arrivée exactement à l’heure promise. Prefect est une option pour le TP d’orchestration.</p>
+        </article>
+      </div>
+      <details class="question-card prose atelier-demarrage" id="demarrage">
+        <summary id="installation">Démarrer la sandbox et ouvrir JupyterLab</summary>
+        <p>Récupérez le <a href="https://github.com/Antoine07/data-warehouse">dépôt du cours</a>. Démarrez Docker, puis exécutez ces commandes dans un terminal à la racine du dépôt.</p>
+        <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml up --build --wait
+docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></pre>
+        <p>Ouvrez <code>http://127.0.0.1:8888</code> dans votre navigateur et saisissez le jeton affiché. Pour ouvrir la console SQL de la base <code>formation</code>, utilisez cette commande depuis le même terminal.</p>
+        <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation</code></pre>
+        <details><summary>Activer Prefect pour le TP d’orchestration</summary>
+          <p>Enregistrez vos notebooks, puis reconstruisez le service d’atelier avec Prefect.</p>
+          <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml -f sandbox/compose.prefect.yaml up --build --wait</code></pre>
+        </details>
+      </details>
+    </section>
+
+    <section class="home-path-section preparation" id="exercices" aria-labelledby="titre-exercices">
+      <div class="section-heading"><h2 id="titre-exercices">Exercices pratiques préparatoires</h2></div>
+      <p class="atelier-intro">Douze exercices sur les livraisons du transporteur. Pour les neuf premiers, écrivez une requête SQL et notez votre prédiction avant de l’exécuter. Pour les trois derniers, écrivez vos propres tests avec pytest.</p>
+      <details class="preparation-donnees prose">
+        <summary>Préparer les données dans JupyterLab</summary>
+        <p>Créez un notebook Python à la racine de l’atelier, à côté du dossier <code>data/</code>. La cellule suivante ouvre une connexion DuckDB en mémoire et fournit les trois tables de départ. Conservez cette connexion pendant les exercices et exécutez vos requêtes dans d’autres cellules avec <code>db.sql("…").show()</code>.</p>
+        <pre tabindex="0"><code>import duckdb
+
+db = duckdb.connect()
+db.read_csv("data/livraisons.csv", all_varchar=True).create_view("brut")
+db.execute("""
+    CREATE TABLE registre (
+        id VARCHAR PRIMARY KEY, tournee VARCHAR, statut VARCHAR,
+        promise TIME, reelle TIME, cout DECIMAL(9,2)
+    );
+    INSERT INTO registre VALUES
+        ('L001', 'T-A', 'LIVREE',  '09:00', '08:55', 12.40),
+        ('L002', 'T-A', 'LIVREE',  '09:30', '09:40', 15.10),
+        ('L003', 'T-B', 'LIVREE',  '10:00', '10:00',  9.50),
+        ('L004', 'T-B', 'ANNULEE', '11:00', NULL,     0.00);
+    CREATE TABLE traces (id VARCHAR PRIMARY KEY, distance_m INTEGER);
+    INSERT INTO traces VALUES ('L001', 3200), ('L002', 4700);
+""")</code></pre>
+        <p>Les heures de <code>registre</code> sont locales et concernent une même journée. Les coûts sont en CHF. La table <code>traces</code> est un échantillon GPS volontairement incomplet. La vue <code>brut</code> conserve les champs du CSV sous forme de texte.</p>
+      </details>
+
+      <h3>Calculer les indicateurs en SQL</h3>
+      <ol class="preparation-liste">
+        <li><details><summary>Compter les livraisons et les heures renseignées</summary><p>Dans <code>registre</code>, renvoyez sur une ligne le nombre de livraisons prévues et le nombre d’heures réelles renseignées. Repérez la ligne qui explique l’écart entre les deux compteurs.</p></details></li>
+        <li><details><summary>Définir la ponctualité d’une livraison</summary><p>Pour chaque livraison, affichez son identifiant et un booléen indiquant si elle est arrivée au plus tard à l’heure promise. Conservez une valeur inconnue lorsqu’une heure manque. Prédisez à la main le résultat pour L003 et L004.</p></details></li>
+        <li><details><summary>Comparer les tournées</summary><p>Pour chaque tournée de <code>registre</code>, gardez les livraisons effectuées. Affichez le nombre de livraisons dont les deux heures sont connues, le nombre de ponctuelles et le coût total en CHF. Vérifiez la ligne de T-A à la main.</p></details></li>
+        <li><details><summary>Reconstituer la ponctualité globale</summary><p>Calculez le pourcentage global de livraisons ponctuelles parmi les livraisons effectuées évaluables. Arrondissez à une décimale et prévoyez le cas où aucune livraison n’est évaluable. Comparez au résultat obtenu en faisant la moyenne des deux taux de tournée. Expliquez l’écart.</p></details></li>
+      </ol>
+      <h3>Contrôler les données avec DuckDB</h3>
+      <ol start="5" class="preparation-liste">
+        <li><details><summary>Retrouver les doublons masqués</summary><p>Dans <code>brut</code>, comptez les occurrences de chaque <code>livraison_id</code>. Recommencez en ignorant les espaces extérieurs et les différences de casse. Affichez les identifiants normalisés présents plusieurs fois et leur nombre d’occurrences. Quel doublon échappait au premier essai&nbsp;?</p></details></li>
+        <li><details><summary>Distinguer un coût illisible d’un coût de zéro franc</summary><p>Convertissez <code>cout_chf</code> en décimal à deux chiffres après la virgule. Acceptez les deux séparateurs décimaux du fichier et gardez une valeur inconnue en cas d’échec. Comptez les montants lisibles, illisibles et exactement égaux à zéro. Expliquez l’effet d’un remplacement des valeurs illisibles par zéro.</p></details></li>
+        <li><details><summary>Départager plusieurs versions d’une livraison</summary><p>Pour L002 et L011, normalisez les identifiants et retrouvez toutes les lignes à l’instant d’export le plus récent. Affichez l’identifiant, le nombre de candidates et, uniquement si la candidate est unique, son heure de remise en UTC. Comment signaler une égalité à la date d’export&nbsp;?</p></details></li>
+        <li><details><summary>Joindre des traces GPS incomplètes</summary><p>Associez chaque livraison effectuée de <code>registre</code> à sa distance en mètres dans <code>traces</code>. Comparez une jointure interne et une jointure qui conserve toutes les livraisons effectuées. Identifiez la livraison qui disparaît dans le premier cas.</p></details></li>
+        <li><details><summary>Mesurer la couverture GPS</summary><p>Pour chaque tournée, calculez le nombre de livraisons effectuées, le nombre de distances mesurées, le pourcentage de couverture et la distance moyenne observée. Expliquez comment interpréter ces deux derniers indicateurs lorsqu’aucune distance n’a été mesurée.</p></details></li>
+      </ol>
+      <h3>Écrire des tests avec pytest</h3>
+      <p>Dans JupyterLab, créez un fichier <code>test_livraisons.py</code>. Faites exécuter vos propres requêtes par les tests sur une base DuckDB en mémoire neuve à chaque test. Depuis un terminal JupyterLab ouvert dans le même dossier, lancez <code>python -m pytest -q test_livraisons.py</code>.</p>
+      <ol start="10" class="preparation-liste">
+        <li><details><summary>Tester la frontière entre ponctualité et retard</summary><p>Paramétrez un test de votre requête de l’exercice 2. Pour une promesse à 09:00, essayez 08:59, 09:00, 09:01 et une heure réelle absente. Fixez la valeur attendue de chaque cas. Introduisez provisoirement une erreur sur l’égalité, observez quel cas échoue, puis rétablissez la règle.</p></details></li>
+        <li><details><summary>Tester un taux quand les effectifs changent</summary><p>Écrivez deux tests indépendants de votre requête de l’exercice 4. Dans le premier, gardez uniquement l’annulation. Dans le second, repartez du registre initial et ajoutez deux livraisons ponctuelles à T-B. Calculez sur papier ce que chaque test doit vérifier.</p></details></li>
+        <li><details><summary>Tester un aller-retour Parquet</summary><p>Dans le dossier temporaire fourni par <code>tmp_path</code>, exportez <code>registre</code> en Parquet avec DuckDB et relisez-le avec PyArrow. Vérifiez les heures absentes, les décimales des coûts, les effectifs, l’unicité des identifiants et le coût total. Répétez l’export vers le même chemin et contrôlez de nouveau chaque propriété.</p></details></li>
+      </ol>
+    </section>
+
     <aside class="project-banner" aria-labelledby="projet">
       <div>
         <p class="eyebrow">Projet fil rouge</p>
@@ -77,24 +163,6 @@
       </div>
       <div class="project-actions"><a class="button" href="01_besoin_metier.html">Lire la situation de départ →</a></div>
     </aside>
-
-    <section class="home-path-section" id="atelier" aria-labelledby="installation">
-      <div class="section-heading"><h2 id="installation">Démarrer le bac à sable</h2></div>
-      <div class="question-card prose">
-        <p>Depuis la racine du dépôt, avec Docker démarré, lancer les services puis récupérer l’URL et le jeton de JupyterLab.</p>
-        <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml up --build --wait
-docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></pre>
-        <p>Ouvrir JupyterLab sur <code>127.0.0.1:8888</code> avec le jeton affiché. Le dossier <code>data/</code> contient le CSV de l’atelier.</p>
-        <p>DuckDB, PyArrow, Pandera et pytest sont inclus dès le premier TP.</p>
-        <details><summary>Activer Prefect pour le TP d’orchestration</summary>
-          <p>Enregistrer les notebooks ouverts, puis reconstruire l’atelier depuis la racine du dépôt.</p>
-          <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml -f sandbox/compose.prefect.yaml up --build --wait</code></pre>
-        </details>
-        <p>Pour accéder à PostgreSQL avec <code>psql</code>, utiliser la commande suivante.</p>
-        <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation</code></pre>
-        <div class="actions"><a class="button" href="https://github.com/Antoine07/data-warehouse">Ouvrir le dépôt GitHub ↗</a></div>
-      </div>
-    </section>
   </main>
   <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
 </body>
