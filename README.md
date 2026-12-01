@@ -21,7 +21,7 @@ Ouvrir JupyterLab à `http://127.0.0.1:8888` avec le jeton affiché par `jupyter
 
 ```sh
 docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation
-docker compose -f sandbox/compose.yaml exec atelier python preparer_livraisons.py
+docker compose -f sandbox/compose.yaml exec atelier python prepare_deliveries.py
 docker compose -f sandbox/compose.yaml down
 ```
 
@@ -41,6 +41,18 @@ docker compose -f sandbox/compose.yaml exec atelier prefect version
 ```
 
 La commande reconstruit l’atelier avec Prefect et conserve les données PostgreSQL. Pour revenir au socle, relancez la commande de démarrage standard.
+
+### Noms des fichiers du code
+
+Les scripts et les fichiers de données portent des noms anglais. Les anciens chemins cités dans les supports renvoient aux mêmes fichiers. Dans l’exercice de répartition, la fonction à compléter s’appelle désormais `allocate_cost` dans `cost_allocation.py`. Les en-têtes des CSV restent ceux des sources étudiées en cours.
+
+### Travailler sur 250 livraisons
+
+Le fichier synthétique `sandbox/data/deliveries_250.csv` reprend les lignes du petit lot et ajoute des livraisons sur plusieurs journées. Il contient **250 identifiants distincts** après normalisation et **252 lignes** avec les versions de L002 et L011. Dans JupyterLab, ouvrez `data/deliveries_250.csv`. Pour vérifier ce lot avec le script de préparation, lancez depuis la racine du dépôt :
+
+```sh
+docker compose -f sandbox/compose.yaml exec atelier python prepare_deliveries.py --csv data/deliveries_250.csv
+```
 
 ## Modifier les supports
 

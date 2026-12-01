@@ -1,4 +1,1 @@
--- Écrivez un SELECT sur les tables exploitation et comptabilite.
--- Une ligne par livraison, avec les colonnes suivantes dans cet ordre :
--- livraison_id, tournee_id, cout_valide_ct, piece_id.
--- La clé (livraison_id, revision) est unique dans le journal fourni.
+reconcile_costs.sql

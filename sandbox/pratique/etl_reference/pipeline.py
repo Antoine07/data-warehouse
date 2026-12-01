@@ -1,0 +1,88 @@
+"""Compare the sources, load the batch and display the two reports."""
+import argparse
+from pathlib import Path
+
+import duckdb
+
+
+DATA_DIR = Path(__file__).resolve().parent
+DB_PATH = DATA_DIR / "reference.duckdb"
+
+
+def open_sources(db):
+    for view, filename in (("exploitation", "delivery_manifest.csv"), ("comptabilite", "accounting_entries.csv")):
+        db.read_csv(str(DATA_DIR / filename)).create_view(view)
+
+
+def compare_sources(db):
+    print("Exploitation · estimation de la journée (centimes)")
+    db.sql("SELECT sum(estimation_ct) AS estimation_ct FROM exploitation").show()
+    print("Comptabilité · somme des écritures validées, toutes révisions confondues (centimes)")
+    db.sql("""
+        SELECT sum(montant_ct) AS ecritures_ct
+        FROM comptabilite WHERE statut = 'VALIDEE'
+    """).show()
+
+
+def load_reference_table(db):
+    sql = (DATA_DIR / "reconcile_costs.sql").read_text(encoding="utf-8")
+    if not any(line.strip() and not line.lstrip().startswith("--") for line in sql.splitlines()):
+        raise SystemExit("Complétez reconcile_costs.sql avant le chargement.")
+    db.begin()
+    try:
+        db.execute("""
+            CREATE OR REPLACE TABLE couts_reference (
+                livraison_id VARCHAR PRIMARY KEY, tournee_id VARCHAR NOT NULL,
+                cout_valide_ct INTEGER, piece_id VARCHAR,
+                CHECK ((cout_valide_ct IS NULL) = (piece_id IS NULL))
+            )
+        """)
+        db.execute("INSERT INTO couts_reference " + sql)
+        missing = db.sql("""
+            SELECT livraison_id, tournee_id FROM exploitation
+            EXCEPT SELECT livraison_id, tournee_id FROM couts_reference
+        """).fetchall()
+        extra = db.sql("""
+            SELECT livraison_id, tournee_id FROM couts_reference
+            EXCEPT SELECT livraison_id, tournee_id FROM exploitation
+        """).fetchall()
+        if missing or extra:
+            raise ValueError(f"Vérifiez les livraisons et les tournées : manquantes {missing}, en trop {extra}")
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    db.sql("SELECT * FROM couts_reference ORDER BY livraison_id").show()
+
+
+def show_reports(db):
+    print("Direction · journée")
+    db.sql("""
+        SELECT sum(cout_valide_ct) AS total_valide_ct,
+               count(*) - count(cout_valide_ct) AS en_attente
+        FROM couts_reference
+    """).show()
+    print("Exploitation · par tournée")
+    db.sql("""
+        SELECT tournee_id, sum(cout_valide_ct) AS total_valide_ct,
+               count(*) - count(cout_valide_ct) AS en_attente
+        FROM couts_reference GROUP BY tournee_id ORDER BY tournee_id
+    """).show()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("sources", "load", "reports", "charger", "rapports"))
+    action = parser.parse_args().action
+    if action in ("reports", "rapports") and not DB_PATH.exists():
+        parser.exit(1, "Exécutez d’abord python pipeline.py charger.\n")
+    with duckdb.connect(":memory:" if action == "sources" else str(DB_PATH),
+                        read_only=action in ("reports", "rapports")) as connection:
+        if action in ("reports", "rapports"):
+            show_reports(connection)
+        else:
+            open_sources(connection)
+            if action == "sources":
+                compare_sources(connection)
+            else:
+                load_reference_table(connection)
