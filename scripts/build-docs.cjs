@@ -9,7 +9,7 @@ const chapitres = [
     id: '01_besoin_metier',
     titre: 'Le besoin métier',
     repere: 'Jour 1 · Transport et logistique',
-    objectif: 'Cadrer la décision, comprendre l’entrepôt et prendre en main l’atelier SQL.',
+    objectif: 'Comparer quatre livraisons à la main, puis retrouver les coûts et la ponctualité en SQL.',
   },
   {
     id: '02_modeliser',

@@ -3,38 +3,164 @@ marp: true
 html: true
 ---
 
-# Le problème d’exploitation
+# Quelle tournée examiner en premier ?
 
-À Genève, un transporteur livre des colis en ville et dans les communes voisines. Chaque lundi, son responsable d’exploitation décide quelles tournées examiner. Une tournée regroupe les livraisons prévues pour un chauffeur et un véhicule.
+Vous êtes responsable d’exploitation à Genève. Voici un extrait du registre du 1er décembre. Chaque ligne représente une livraison prévue. Les heures sont locales et la ligne L002 reprend le dernier export.
 
-<figure class="course-diagram diagram-problem" aria-labelledby="probleme-legende">
-  <div class="diagram-branches">
-    <div class="diagram-node"><strong>Retards signalés</strong><span>Des colis arrivent après l’heure promise.</span></div>
-    <div class="diagram-node"><strong>Coûts différents</strong><span>Les tournées ont des volumes de livraison différents.</span></div>
-    <div class="diagram-node"><strong>Distances incomplètes</strong><span>Certaines livraisons n’ont pas de trace GPS.</span></div>
-  </div>
-  <div class="diagram-junction" aria-hidden="true"></div>
-  <div class="diagram-node diagram-focus diagram-center"><strong>Quelles tournées examiner en priorité ?</strong></div>
-  <figcaption id="probleme-legende">Pour justifier son choix, l’exploitation doit décider quelles livraisons comparer et sur quelles informations s’appuyer.</figcaption>
-</figure>
+| Livraison | Tournée | Heure promise | Heure réelle | Coût en CHF |
+| --- | --- | --- | --- | ---: |
+| L001 | T-A | 09 h 00 | 08 h 55 | 12,40 |
+| L002 | T-A | 09 h 30 | 09 h 40 | 15,10 |
+| L003 | T-B | 10 h 00 | 10 h 00 | 9,50 |
+| L004 | T-B | 11 h 00 | Annulée | 0,00 |
+
+**5 min · Individuellement.** Recopiez le tableau. Combien de livraisons sont prévues ? Effectuées ? Pour combien pouvez-vous comparer les deux heures ? Gardez vos trois effectifs pour la suite.
+
+<details><summary>Vérifier les effectifs</summary>
+
+**4 prévues, 3 effectuées, 3 évaluables.** L004 compte dans le suivi des annulations. Seules L001, L002 et L003 ont une heure réelle à comparer à l’heure promise.
+
+</details>
 
 ---
 
-## Objectif de la journée
+## Calculer l’écart et le retard en minutes
 
-Le fil rouge consiste à réunir les livraisons et les trajets dans un entrepôt pour comparer l’activité par tournée et par zone.
+**5 min · Une ligne ensemble, puis en binômes.** Pour L001, le colis arrive à 08 h 55, cinq minutes avant 09 h 00. Son **écart** vaut −5 min, son **retard** vaut 0 min et la promesse est tenue.
 
-Aujourd’hui, vous cadrez la décision, reconnaissez la structure des données et lisez une première table avec SQL. Vous calculez ensuite à la main un résultat que l’entrepôt devra reproduire.
+Ajoutez trois colonnes à votre feuille. Calculez l’écart signé (heure réelle moins heure promise), ramenez le retard à zéro en cas d’avance, puis indiquez si la promesse est tenue. Faites-le pour L002, L003 et L004. Comment représentez-vous une heure réelle absente ?
 
-| Horaire | Activité |
+<details><summary>Vérifier les trois lignes</summary>
+
+| Livraison | Écart en min | Retard en min | À l’heure ? |
+| --- | ---: | ---: | --- |
+| L002 | +10 | 10 | Non |
+| L003 | 0 | 0 | Oui |
+| L004 | — | — | Sans observation |
+
+L003 arrive exactement à l’heure promise. Pour L004, écrire « 0 min » donnerait à une annulation la même valeur mesurée qu’à L003.
+
+</details>
+
+---
+
+## Comparer T-A et T-B
+
+**10 min · En binômes.** Pour chaque tournée, comptez les livraisons évaluables et celles à l’heure. Écrivez la fraction avant de la convertir en pourcentage. Additionnez ensuite les coûts des livraisons effectuées et calculez le coût moyen en CHF par livraison effectuée.
+
+**Décision à rendre.** Quelle tournée examineriez-vous en premier ? Donnez deux chiffres et indiquez sur combien de livraisons repose votre comparaison.
+
+<details><summary>Comparer vos résultats et votre décision</summary>
+
+| Tournée | Ponctualité | Coût total | Coût moyen par livraison effectuée |
+| --- | --- | ---: | --- |
+| T-A | 1 sur 2 = 50 % | 27,50 CHF | (12,40 + 15,10) / 2 = 13,75 CHF |
+| T-B | 1 sur 1 = 100 % | 9,50 CHF | 9,50 / 1 = 9,50 CHF |
+
+Sur cet extrait, T-A concentre l’unique retard et présente le coût moyen le plus élevé. On peut commencer l’enquête par cette tournée. Pour savoir si l’écart se répète, il faut d’autres journées : le 100 % de T-B repose sur une seule livraison évaluable.
+
+</details>
+
+---
+
+## Reconstituer les indicateurs du transporteur
+
+**10 min · Individuellement, puis mise en commun.** Regroupez les deux tournées. Quelle proportion des livraisons évaluables est arrivée à l’heure ? Combien a coûté en moyenne une livraison effectuée ? Écrivez le numérateur et le dénominateur de chaque calcul.
+
+Un collègue trouve 75 % de ponctualité en faisant la moyenne des deux taux. À quelle question son calcul répond-il ?
+
+<details><summary>Vérifier les deux calculs</summary>
+
+- **Ponctualité des livraisons** = (1 + 1) / (2 + 1) = 2/3, soit **66,7 %**.
+- **Coût moyen par livraison effectuée** = (27,50 + 9,50) / (2 + 1) = 37,00 / 3, soit **12,33 CHF**.
+- **Moyenne des taux des deux tournées** = (50 % + 100 %) / 2 = **75 %**. Chaque tournée pèse autant dans cette moyenne. Pour mesurer la ponctualité des livraisons, chaque livraison évaluable doit peser autant.
+
+</details>
+
+---
+
+## Qu’est-ce qu’un Data Warehouse ?
+
+Vous devez refaire ces calculs chaque lundi, par tournée, par zone et par mois. Quels champs conserver pour pouvoir changer de regroupement ?
+
+- **Grain** — Une ligne représente une livraison.
+- **Mesures** — Le coût et le retard en minutes décrivent chaque livraison.
+- **Dimensions** — La date, la tournée et la zone permettent de regrouper les livraisons.
+
+Un **Data Warehouse**, ou **entrepôt de données**, réunit des données de plusieurs sources et conserve leur historique pour l’analyse. On y harmonise les identifiants, les dates et les unités pour pouvoir comparer des périodes, des zones ou des tournées.
+
+| Usage | Exemple en logistique |
 | --- | --- |
-| 8 h 30 – 9 h 15 | Situation de départ et activité de cadrage |
-| 9 h 15 – 10 h 30 | Mise en commun, repères sur l’entrepôt et les données, prise en main des outils |
-| 10 h 30 – 12 h | Sources, conventions de calcul et premier exemple guidé |
-| 13 h – 14 h 30 | Dates locales, distances et comparaison entre tournées |
-| 14 h 30 – 16 h 30 | Exercices chiffrés et restitution de la fiche métier |
+| **Transactionnel (OLTP)** — Enregistrer les opérations au fil de la journée | Le dispatch saisit une livraison ou corrige son statut. |
+| **Analytique (OLAP)** — Regrouper et comparer des données historiques | L’exploitation calcule le taux de ponctualité par semaine et par zone sur plusieurs mois. |
 
-**Prérequis** — Lire un tableau et calculer une moyenne ou un pourcentage.
+Dans l’atelier, PostgreSQL héberge les tables sources, les données préparées et le modèle analytique. Extraire les données, les transformer et les charger constitue un **ETL**. [Présentation d’un entrepôt de données](https://aws.amazon.com/fr/what-is/data-warehouse/)
+
+---
+
+## Passer du registre à une table SQL
+
+Ouvrez le [bac à sable](../index.html#atelier), puis lancez le client depuis la racine du dépôt.
+
+```sh
+docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation
+```
+
+Dans `psql`, créez cette vue temporaire des quatre livraisons. Elle dure le temps de votre connexion. Les heures sont locales et les quatre lignes concernent le même jour.
+
+```sql
+CREATE OR REPLACE TEMP VIEW registre_atelier
+    (livraison, tournee, statut, promise, reelle, cout_chf) AS
+VALUES
+    ('L001', 'T-A', 'LIVREE',  TIME '09:00', TIME '08:55', 12.40),
+    ('L002', 'T-A', 'LIVREE',  TIME '09:30', TIME '09:40', 15.10),
+    ('L003', 'T-B', 'LIVREE',  TIME '10:00', TIME '10:00',  9.50),
+    ('L004', 'T-B', 'ANNULEE', TIME '11:00', NULL,          0.00);
+```
+
+---
+
+## Retrouver la feuille de calcul avec GROUP BY
+
+Dans la même session, exécutez d’abord cette requête. Comparez chaque ligne à votre feuille, y compris le cas de L004.
+
+```sql
+SELECT livraison, tournee, reelle <= promise AS a_l_heure, cout_chf
+FROM registre_atelier
+ORDER BY livraison;
+```
+
+Regroupez ensuite les livraisons effectuées par tournée. Comptez les évaluables, comptez les ponctuelles et calculez les deux indicateurs. Comparez chaque résultat à celui de votre binôme.
+
+<details><summary>Premier indice</summary>
+
+`WHERE` sélectionne les livraisons effectuées. `GROUP BY tournee` crée un groupe par tournée. Parmi les lignes de chaque groupe, `COUNT(reelle <= promise)` compte les comparaisons dont le résultat est connu, même quand il vaut faux.
+
+</details>
+
+<details><summary>Requête corrigée et résultats attendus</summary>
+
+```sql
+SELECT tournee,
+       COUNT(reelle <= promise) AS evaluables,
+       COUNT(*) FILTER (WHERE reelle <= promise) AS ponctuelles,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE reelle <= promise)
+             / NULLIF(COUNT(reelle <= promise), 0), 1) AS ponctualite_pct,
+       ROUND(AVG(cout_chf), 2) AS cout_moyen_chf
+FROM registre_atelier
+WHERE statut = 'LIVREE'
+GROUP BY tournee
+ORDER BY tournee;
+```
+
+| Tournée | Évaluables | Ponctuelles | Ponctualité | Coût moyen |
+| --- | ---: | ---: | ---: | ---: |
+| T-A | 2 | 1 | 50,0 % | 13,75 CHF |
+| T-B | 1 | 1 | 100,0 % | 9,50 CHF |
+
+L’égalité inclut L003 parmi les ponctuelles. Pour comparer le résultat global à votre feuille, retirez `tournee,` du SELECT et les clauses `GROUP BY` et `ORDER BY`, puis terminez la requête après le filtre sur le statut.
+
+</details>
 
 ---
 
@@ -49,20 +175,130 @@ En quinze minutes, préparez une fiche pour le responsable d’exploitation.
 3. Proposez des chiffres pour justifier le choix et indiquez de quelles sources ils viendraient.
 4. Expliquez comment votre comparaison traiterait une livraison annulée et une distance manquante.
 
-**Livrable** — Une fiche courte qui permet à une autre équipe de comprendre le périmètre et la raison de votre choix. Présentez-la avant d’appliquer en commun les conventions de calcul au premier extrait.
+**Livrable** — Une fiche courte qui permet à une autre équipe de comprendre le périmètre et la raison de votre choix. Illustrez votre choix avec les effectifs et les coûts calculés sur l’extrait.
 
 ---
 
-## Qu’est-ce qu’un Data Warehouse ?
+## Les décisions à outiller
 
-Un **Data Warehouse**, ou **entrepôt de données**, réunit des données de plusieurs sources et conserve leur historique pour l’analyse. On y harmonise les identifiants, les dates et les unités pour pouvoir comparer des périodes, des zones ou des tournées.
+- **Planification** — Dans quelles zones les retards se répètent-ils à une même heure ? Où tester un créneau différent ?
+- **Flotte** — Sur quelles tournées le coût par livraison est-il le plus élevé ? Quel type de véhicule comparer sur des tournées comparables ?
+- **Trajets** — Où observe-t-on à la fois un kilométrage élevé et des retards ? Quelles tournées faut-il examiner avant de modifier leurs étapes ?
 
-| Usage | Exemple en logistique |
-| --- | --- |
-| **Transactionnel (OLTP)** — Enregistrer les opérations au fil de la journée | Le dispatch saisit une livraison ou corrige son statut. |
-| **Analytique (OLAP)** — Regrouper et comparer des données historiques | L’exploitation calcule le taux de ponctualité par semaine et par zone sur plusieurs mois. |
+Chaque comparaison indique sa période, le volume de livraisons et la couverture des distances. Un écart observé sert à orienter l’enquête.
 
-Dans l’atelier, PostgreSQL héberge les tables sources, les données préparées et le modèle analytique. Extraire les données, les transformer et les charger constitue un **ETL**. [Présentation d’un entrepôt de données](https://aws.amazon.com/fr/what-is/data-warehouse/)
+---
+
+## Recenser les sources
+
+| Source | Champs utiles | Questions à vérifier |
+| --- | --- | --- |
+| Export du dispatch `data/livraisons.csv` | Identifiant, tournée, statut, heures, coût, date d’export | Comment reconnaître une nouvelle version ? Quelle horloge fait foi ? |
+| PostgreSQL `sources.trajets` | Identifiant de livraison et distance observée en mètres | Toutes les livraisons ont-elles une trace ? Que mesure la distance ? |
+| PostgreSQL `sources.chauffeurs`, `sources.vehicules`, `sources.zones` | Codes, agence, type de véhicule et coordonnées de zone | Quels codes sont valides ? Quelle est la précision des coordonnées ? |
+
+**Clé de rapprochement** — L’identifiant de livraison relie le dispatch au trajet. Les codes chauffeur, véhicule et zone relient le dispatch aux référentiels correspondants.
+
+---
+
+## Écrire la règle de chaque indicateur
+
+| Indicateur | Calcul dans ce cours | Périmètre |
+| --- | --- | --- |
+| Coût par livraison | Somme des coûts ÷ nombre de livraisons | Livraisons effectuées, coûts connus en CHF |
+| Ponctualité | Livraisons effectuées à l’heure ÷ livraisons évaluables | Une livraison est à l’heure si son horodatage réel est inférieur ou égal à l’heure promise |
+| Retard | Écart entre l’heure réelle et l’heure promise, ramené à zéro en cas d’avance | Minutes, pour une livraison évaluable |
+| Couverture des distances | Livraisons avec une distance renseignée et valide ÷ livraisons effectuées | Le kilométrage affiché porte sur les trajets couverts |
+
+Pour une comparaison par jour, la période se lit sur la **date promise à Genève**. Si le dénominateur vaut zéro, on affiche « sans observation ».
+
+---
+
+## Lire le temps et la géographie
+
+La livraison `L005` est enregistrée le 30 novembre à `23:20 UTC`. À Genève, il est alors `00:20` le 1er décembre. Un regroupement journalier utilise la date locale annoncée dans la définition de l’indicateur.
+
+Les points de latitude et de longitude représentent des **zones** du cas. Une distance observée de `3 200 m` correspond à `3,2 km`. Pour comparer des tournées, on distingue la distance attribuée à chaque livraison, le coût associé et le nombre de trajets effectivement mesurés.
+
+Pour tester une nouvelle tournée, le transporteur tient aussi compte des créneaux, de la capacité des véhicules et du temps de service aux arrêts.
+
+---
+
+## Jalon 1 — Construire le tableau de référence à la main
+
+Reprenez votre tableau d’ouverture. Le GPS fournit **3 200 m pour L001, 4 700 m pour L002 et 8 900 m pour L003**. L004 est annulée.
+
+1. Convertissez chaque distance en kilomètres, puis calculez la distance totale observée par tournée.
+2. Pour chaque tournée, divisez le nombre de livraisons ayant une distance valide par le nombre de livraisons effectuées.
+3. Ajoutez la distance et la couverture au tableau des coûts et des effectifs. Conservez-le pour vérifier le schéma en étoile.
+
+<details><summary>Valeurs de contrôle</summary>
+
+| Tournée | Effectuées | À l’heure | Coût total | Distance observée | Couverture |
+| --- | --- | --- | --- | --- | --- |
+| T-A | 2 | 1 | 27,50 CHF | 7,9 km | 2 sur 2 |
+| T-B | 1 | 1 | 9,50 CHF | 8,9 km | 1 sur 1 |
+| Total | 3 | 2 | 37,00 CHF | 16,8 km | 3 sur 3 |
+
+Les écarts sont **−5, +10 et 0 minutes**. La ponctualité de l’extrait est **66,7 %** et le coût moyen est **12,33 CHF**. `L004` reste dans le décompte des annulations.
+
+</details>
+
+---
+
+## Exercice 1 — Définir une comparaison entre zones
+
+**Objectif** — Formuler un besoin vérifiable. **Prérequis** — Les règles de ponctualité et l’inventaire des sources.
+
+L’exploitation veut comparer Genève Centre et Genève Ouest sur une semaine. Rédiger la définition de l’indicateur à calculer et indiquer les colonnes et la clé nécessaires. Préciser la date utilisée pour choisir la semaine et le traitement des annulations.
+
+**Livrable et réussite** — Une fiche qui permet à une autre personne de reproduire le même chiffre et de retrouver le volume sur lequel il repose.
+
+<details><summary>Indices gradués</summary>
+
+1. Identifier la date métier et la population observée.
+2. Vérifier le rôle de `zone_id` et celui des deux horaires.
+
+</details>
+
+<details><summary>Correction expliquée</summary>
+
+Filtrer sur la semaine de **date promise en `Europe/Zurich`**. Regrouper par `zone_id`, puis joindre `sources.zones` pour afficher les libellés. Pour chaque zone, calculer le rapport des livraisons à l’heure aux livraisons effectuées évaluables. Afficher aussi les effectifs. Présenter les annulations avec leur propre compteur.
+
+</details>
+
+---
+
+## Exercice 2 — Examiner une alerte de tournée
+
+**Objectif** — Détecter une comparaison trompeuse. **Prérequis** — Distance, couverture et choix du dénominateur.
+
+Sur une journée, `T-A` totalise 48 km observés pour 8 livraisons, toutes couvertes. `T-B` totalise 30 km observés pour 10 livraisons, dont 5 seulement ont une trace. Un tableau conseille de revoir `T-A` car `48 / 8 > 30 / 10`.
+
+**Livrable et réussite** — Donner les couvertures, recalculer les deux distances moyennes parmi les livraisons observées et proposer une vérification avant décision.
+
+<details><summary>Indices gradués</summary>
+
+1. Repérer le nombre de distances effectivement mesurées.
+2. Utiliser ce nombre dans une moyenne des distances observées.
+
+</details>
+
+<details><summary>Correction expliquée</summary>
+
+Les couvertures sont **100 %** et **50 %**. Les moyennes observées sont `48 / 8 = 6 km` et `30 / 5 = 6 km`. Il faut d’abord enquêter sur les cinq traces manquantes de `T-B`, puis comparer des tournées semblables en volume, créneaux et type de véhicule.
+
+</details>
+
+---
+
+## Projet fil rouge — Le cadrage attendu
+
+**Utilisateur** — Le responsable d’exploitation du transporteur.
+
+**Livrable** — Reprendre la fiche de cadrage. Y préciser les indicateurs retenus, leurs unités et leurs périmètres. Ajouter la source de chaque champ, la couverture des mesures et un calcul de référence vérifiable à la main.
+
+**Validation** — Une autre équipe retrouve le même dénominateur et les mêmes valeurs sur l’extrait. Elle sait aussi quelles données demander avant d’évaluer une optimisation de tournée.
 
 ---
 
@@ -107,11 +343,7 @@ Le TP propose SQLAlchemy comme option. On peut aussi ouvrir une connexion direct
 
 ## Prise en main — Lire les zones en SQL
 
-Démarrer le [bac à sable](../index.html#atelier), puis ouvrir le client `psql` depuis la racine du dépôt.
-
-```sh
-docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation
-```
+Gardez la session SQL ouverte et consultez maintenant le référentiel des zones.
 
 ```sql
 SELECT zone_id, libelle
@@ -137,87 +369,6 @@ Pour quitter `psql`, taper `\q`. [Lire une table avec SQL](https://www.postgresq
 
 ---
 
-## Les décisions à outiller
-
-- **Planification** — Dans quelles zones les retards se répètent-ils à une même heure ? Où tester un créneau différent ?
-- **Flotte** — Sur quelles tournées le coût par livraison est-il le plus élevé ? Quel type de véhicule comparer sur des tournées comparables ?
-- **Trajets** — Où observe-t-on à la fois un kilométrage élevé et des retards ? Quelles tournées faut-il examiner avant de modifier leurs étapes ?
-
-Chaque comparaison indique sa période, le volume de livraisons et la couverture des distances. Un écart observé sert à orienter l’enquête.
-
----
-
-## Recenser les sources
-
-| Source | Champs utiles | Questions à vérifier |
-| --- | --- | --- |
-| Export du dispatch `data/livraisons.csv` | Identifiant, tournée, statut, heures, coût, date d’export | Comment reconnaître une nouvelle version ? Quelle horloge fait foi ? |
-| PostgreSQL `sources.trajets` | Identifiant de livraison et distance observée en mètres | Toutes les livraisons ont-elles une trace ? Que mesure la distance ? |
-| PostgreSQL `sources.chauffeurs`, `sources.vehicules`, `sources.zones` | Codes, agence, type de véhicule et coordonnées de zone | Quels codes sont valides ? Quelle est la précision des coordonnées ? |
-
-**Clé de rapprochement** — L’identifiant de livraison relie le dispatch au trajet. Les codes chauffeur, véhicule et zone relient le dispatch aux référentiels correspondants.
-
----
-
-## Écrire la règle de chaque indicateur
-
-| Indicateur | Calcul dans ce cours | Périmètre |
-| --- | --- | --- |
-| Coût par livraison | Somme des coûts ÷ nombre de livraisons | Livraisons effectuées, coûts connus en CHF |
-| Ponctualité | Livraisons effectuées à l’heure ÷ livraisons évaluables | Une livraison est à l’heure si son horodatage réel est inférieur ou égal à l’heure promise |
-| Retard | Écart entre l’heure réelle et l’heure promise, ramené à zéro en cas d’avance | Minutes, pour une livraison évaluable |
-| Couverture des distances | Livraisons avec une distance renseignée et valide ÷ livraisons effectuées | Le kilométrage affiché porte sur les trajets couverts |
-
-Pour une comparaison par jour, la période se lit sur la **date promise à Genève**. Si le dénominateur vaut zéro, on affiche « sans observation ».
-
----
-
-## De l’heure promise à l’heure réelle
-
-Le 1er décembre, le registre de la livraison `L002` donne deux horaires. Les voici ramenés à l’heure locale de Genève.
-
-<figure class="course-diagram" aria-labelledby="retard-legende">
-  <div class="diagram-timeline">
-    <div class="diagram-node">
-      <span>Heure promise</span>
-      <time datetime="2026-12-01T09:30:00+01:00">9 h 30</time>
-    </div>
-    <div class="diagram-duration"><strong>10 min</strong><span aria-hidden="true"></span></div>
-    <div class="diagram-node diagram-review">
-      <span>Heure réelle</span>
-      <time datetime="2026-12-01T09:40:00+01:00">9 h 40</time>
-    </div>
-  </div>
-  <figcaption id="retard-legende">Les deux heures sont connues. Cette livraison compte parmi les livraisons évaluables et parmi celles en retard.</figcaption>
-</figure>
-
----
-
-## Un extrait du registre des livraisons
-
-Le tableau présente quatre livraisons de la journée du 1er décembre, avec les heures converties à Genève. La version de `L002` est celle retenue en fin de matinée.
-
-| Livraison | Tournée | Heure promise | Heure réelle | Coût | Distance observée |
-| --- | --- | --- | --- | --- | --- |
-| L001 | T-A | 9 h 00 | 8 h 55 | 12,40 CHF | 3 200 m |
-| L002 | T-A | 9 h 30 | 9 h 40 | 15,10 CHF | 4 700 m |
-| L003 | T-B | 10 h 00 | 10 h 00 | 9,50 CHF | 8 900 m |
-| L004 | T-B | 11 h 00 | Annulée | 0,00 CHF | — |
-
-Le coût moyen vaut `(12,40 + 15,10 + 9,50) / 3`, soit **12,33 CHF**. Deux des trois livraisons évaluables sont à l’heure, soit **66,7 %**.
-
----
-
-## Lire le temps et la géographie
-
-La livraison `L005` est enregistrée le 30 novembre à `23:20 UTC`. À Genève, il est alors `00:20` le 1er décembre. Un regroupement journalier utilise la date locale annoncée dans la définition de l’indicateur.
-
-Les points de latitude et de longitude représentent des **zones** du cas. Une distance observée de `3 200 m` correspond à `3,2 km`. Pour comparer des tournées, on distingue la distance attribuée à chaque livraison, le coût associé et le nombre de trajets effectivement mesurés.
-
-Pour tester une nouvelle tournée, le transporteur tient aussi compte des créneaux, de la capacité des véhicules et du temps de service aux arrêts.
-
----
-
 ## Erreurs fréquentes
 
 - Compter les annulations dans le dénominateur de la ponctualité.
@@ -225,108 +376,6 @@ Pour tester une nouvelle tournée, le transporteur tient aussi compte des créne
 - Attribuer une distance nulle à une trace GPS manquante.
 - Comparer des jours UTC à des jours d’exploitation à Genève.
 - Tirer une conclusion sur un véhicule à partir d’une seule tournée.
-
----
-
-## Exercice 1 — Recalculer le taux de la tournée T-A
-
-**Objectif** — Appliquer une règle d’indicateur à un sous-ensemble. **Prérequis** — Le tableau des quatre livraisons et la définition de ponctualité.
-
-Sur le tableau d’exemple, calculer le taux de ponctualité et le coût moyen de `T-A`. Donner le nombre de livraisons au dénominateur et expliquer le cas d’une livraison effectuée exactement à l’heure promise.
-
-**Livrable et réussite** — Deux résultats chiffrés avec le calcul et les unités.
-
-<details><summary>Indices gradués</summary>
-
-1. Filtrer les lignes sur `T-A`.
-2. Compter les livraisons à l’heure parmi les livraisons évaluables.
-
-</details>
-
-<details><summary>Correction expliquée</summary>
-
-`L001` est à l’heure et `L002` en retard. La ponctualité vaut `1 / 2`, soit **50 %**. Le coût vaut `(12,40 + 15,10) / 2`, soit **13,75 CHF**. Une livraison effectuée exactement à l’heure promise respecte la promesse.
-
-</details>
-
----
-
-## Exercice 2 — Définir une comparaison entre zones
-
-**Objectif** — Formuler un besoin vérifiable. **Prérequis** — Les règles de ponctualité et l’inventaire des sources.
-
-L’exploitation veut comparer Genève Centre et Genève Ouest sur une semaine. Rédiger la définition de l’indicateur à calculer et indiquer les colonnes et la clé nécessaires. Préciser la date utilisée pour choisir la semaine et le traitement des annulations.
-
-**Livrable et réussite** — Une fiche qui permet à une autre personne de reproduire le même chiffre et de retrouver le volume sur lequel il repose.
-
-<details><summary>Indices gradués</summary>
-
-1. Identifier la date métier et la population observée.
-2. Vérifier le rôle de `zone_id` et celui des deux horaires.
-
-</details>
-
-<details><summary>Correction expliquée</summary>
-
-Filtrer sur la semaine de **date promise en `Europe/Zurich`**. Regrouper par `zone_id`, puis joindre `sources.zones` pour afficher les libellés. Pour chaque zone, calculer le rapport des livraisons à l’heure aux livraisons effectuées évaluables. Afficher aussi les effectifs. Présenter les annulations avec leur propre compteur.
-
-</details>
-
----
-
-## Exercice 3 — Examiner une alerte de tournée
-
-**Objectif** — Détecter une comparaison trompeuse. **Prérequis** — Distance, couverture et choix du dénominateur.
-
-Sur une journée, `T-A` totalise 48 km observés pour 8 livraisons, toutes couvertes. `T-B` totalise 30 km observés pour 10 livraisons, dont 5 seulement ont une trace. Un tableau conseille de revoir `T-A` car `48 / 8 > 30 / 10`.
-
-**Livrable et réussite** — Donner les couvertures, recalculer les deux distances moyennes parmi les livraisons observées et proposer une vérification avant décision.
-
-<details><summary>Indices gradués</summary>
-
-1. Repérer le nombre de distances effectivement mesurées.
-2. Utiliser ce nombre dans une moyenne des distances observées.
-
-</details>
-
-<details><summary>Correction expliquée</summary>
-
-Les couvertures sont **100 %** et **50 %**. Les moyennes observées sont `48 / 8 = 6 km` et `30 / 5 = 6 km`. Il faut d’abord enquêter sur les cinq traces manquantes de `T-B`, puis comparer des tournées semblables en volume, créneaux et type de véhicule.
-
-</details>
-
----
-
-## Projet fil rouge — Le cadrage attendu
-
-**Utilisateur** — Le responsable d’exploitation du transporteur.
-
-**Livrable** — Reprendre la fiche de cadrage. Y préciser les indicateurs retenus, leurs unités et leurs périmètres. Ajouter la source de chaque champ, la couverture des mesures et un calcul de référence vérifiable à la main.
-
-**Validation** — Une autre équipe retrouve le même dénominateur et les mêmes valeurs sur l’extrait. Elle sait aussi quelles données demander avant d’évaluer une optimisation de tournée.
-
----
-
-## Jalon 1 — Construire le tableau de référence à la main
-
-Reprendre les quatre livraisons de l’extrait. Ce tableau servira ensuite à vérifier le schéma en étoile.
-
-1. Pour chaque livraison effectuée, calculer l’écart entre heure réelle et heure promise, puis le retard et le statut de ponctualité.
-2. Pour chaque tournée, compter les livraisons effectuées et ponctuelles, puis calculer le coût total et le coût moyen.
-3. Convertir les distances en kilomètres. Calculer la couverture et la distance totale observée pour chaque tournée.
-4. Reconstituer les totaux puis les taux de l’extrait entier à partir des effectifs et des sommes.
-
-<details><summary>Valeurs de contrôle</summary>
-
-| Tournée | Effectuées | À l’heure | Coût total | Distance observée | Couverture |
-| --- | --- | --- | --- | --- | --- |
-| T-A | 2 | 1 | 27,50 CHF | 7,9 km | 2 sur 2 |
-| T-B | 1 | 1 | 9,50 CHF | 8,9 km | 1 sur 1 |
-| Total | 3 | 2 | 37,00 CHF | 16,8 km | 3 sur 3 |
-
-Les écarts sont **−5, +10 et 0 minutes**. La ponctualité de l’extrait est **66,7 %** et le coût moyen est **12,33 CHF**. `L004` reste dans le décompte des annulations.
-
-</details>
 
 ---
 

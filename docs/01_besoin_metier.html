@@ -24,8 +24,8 @@
   </header>
   <main class="learning-main" id="contenu">
     <div class="page-heading">
-      <div><p class="eyebrow">Jour 1 · Transport et logistique</p><h1>Le besoin métier</h1><p>Cadrer la décision, comprendre l’entrepôt et prendre en main l’atelier SQL.</p></div>
-      <span class="chapter-count">26 slides</span>
+      <div><p class="eyebrow">Jour 1 · Transport et logistique</p><h1>Le besoin métier</h1><p>Comparer quatre livraisons à la main, puis retrouver les coûts et la ponctualité en SQL.</p></div>
+      <span class="chapter-count">27 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,118 +38,197 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 26</span><span id="progress-label">4 %</span></div>
-    <progress id="progress" max="26" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 27</span><span id="progress-label">4 %</span></div>
+    <progress id="progress" max="27" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Le problème d’exploitation</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Objectif de la journée</span></a>
-              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Activité — Cadrer la décision</span></a>
-              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Qu’est-ce qu’un Data Warehouse ?</span></a>
-              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Les architectures autour de l’entrepôt</span></a>
-              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Reconnaître la structure des données</span></a>
-              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Les outils et les gestes à maîtriser</span></a>
-              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Prise en main — Lire les zones en SQL</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Quelle tournée examiner en premier ?</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Calculer l’écart et le retard en minutes</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Comparer T-A et T-B</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Reconstituer les indicateurs du transporteur</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Qu’est-ce qu’un Data Warehouse ?</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Passer du registre à une table SQL</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Retrouver la feuille de calcul avec GROUP BY</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Activité — Cadrer la décision</span></a>
               <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Les décisions à outiller</span></a>
               <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Recenser les sources</span></a>
               <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>Écrire la règle de chaque indicateur</span></a>
-              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>De l’heure promise à l’heure réelle</span></a>
-              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Un extrait du registre des livraisons</span></a>
-              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Lire le temps et la géographie</span></a>
-              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Erreurs fréquentes</span></a>
-              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>Exercice 1 — Recalculer le taux de la tournée T-A</span></a>
-              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>Exercice 2 — Définir une comparaison entre zones</span></a>
-              <a class="slide-link" href="#slide-18" data-slide-link="18"><small>18</small><span>Exercice 3 — Examiner une alerte de tournée</span></a>
-              <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>Projet fil rouge — Le cadrage attendu</span></a>
-              <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>Jalon 1 — Construire le tableau de référence à la main</span></a>
-              <a class="slide-link" href="#slide-21" data-slide-link="21"><small>21</small><span>Fiche de révision</span></a>
-              <a class="slide-link" href="#slide-22" data-slide-link="22"><small>22</small><span>Questions de révision</span></a>
-              <a class="slide-link" href="#slide-23" data-slide-link="23"><small>23</small><span>QCM — Questions 1 à 3</span></a>
-              <a class="slide-link" href="#slide-24" data-slide-link="24"><small>24</small><span>QCM — Questions 4 et 5</span></a>
-              <a class="slide-link" href="#slide-25" data-slide-link="25"><small>25</small><span>QCM — Repères sur les données et les outils</span></a>
-              <a class="slide-link" href="#slide-26" data-slide-link="26"><small>26</small><span>À retenir avant de modéliser</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>Lire le temps et la géographie</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Jalon 1 — Construire le tableau de référence à la main</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Exercice 1 — Définir une comparaison entre zones</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Exercice 2 — Examiner une alerte de tournée</span></a>
+              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>Projet fil rouge — Le cadrage attendu</span></a>
+              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>Les architectures autour de l’entrepôt</span></a>
+              <a class="slide-link" href="#slide-18" data-slide-link="18"><small>18</small><span>Reconnaître la structure des données</span></a>
+              <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>Les outils et les gestes à maîtriser</span></a>
+              <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>Prise en main — Lire les zones en SQL</span></a>
+              <a class="slide-link" href="#slide-21" data-slide-link="21"><small>21</small><span>Erreurs fréquentes</span></a>
+              <a class="slide-link" href="#slide-22" data-slide-link="22"><small>22</small><span>Fiche de révision</span></a>
+              <a class="slide-link" href="#slide-23" data-slide-link="23"><small>23</small><span>Questions de révision</span></a>
+              <a class="slide-link" href="#slide-24" data-slide-link="24"><small>24</small><span>QCM — Questions 1 à 3</span></a>
+              <a class="slide-link" href="#slide-25" data-slide-link="25"><small>25</small><span>QCM — Questions 4 et 5</span></a>
+              <a class="slide-link" href="#slide-26" data-slide-link="26"><small>26</small><span>QCM — Repères sur les données et les outils</span></a>
+              <a class="slide-link" href="#slide-27" data-slide-link="27"><small>27</small><span>À retenir avant de modéliser</span></a>
         </nav>
         <a class="source-link" href="supports/01_besoin_metier.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Jour 1 · Transport et logistique <span class="pill">1 / 26</span></p>
+            <p class="question-kicker" id="slide-label-1">Jour 1 · Transport et logistique <span class="pill">1 / 27</span></p>
             <div class="prose">
-<h1 id="le-probl%C3%A8me-dexploitation">Le problème d’exploitation</h1>
-<p>À Genève, un transporteur livre des colis en ville et dans les communes voisines. Chaque lundi, son responsable d’exploitation décide quelles tournées examiner. Une tournée regroupe les livraisons prévues pour un chauffeur et un véhicule.</p>
-<figure class="course-diagram diagram-problem" aria-labelledby="probleme-legende">
-  <div class="diagram-branches">
-    <div class="diagram-node"><strong>Retards signalés</strong><span>Des colis arrivent après l’heure promise.</span></div>
-    <div class="diagram-node"><strong>Coûts différents</strong><span>Les tournées ont des volumes de livraison différents.</span></div>
-    <div class="diagram-node"><strong>Distances incomplètes</strong><span>Certaines livraisons n’ont pas de trace GPS.</span></div>
-  </div>
-  <div class="diagram-junction" aria-hidden="true"></div>
-  <div class="diagram-node diagram-focus diagram-center"><strong>Quelles tournées examiner en priorité ?</strong></div>
-  <figcaption id="probleme-legende">Pour justifier son choix, l’exploitation doit décider quelles livraisons comparer et sur quelles informations s’appuyer.</figcaption>
-</figure>
-            </div>
-          </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Jour 1 · Transport et logistique <span class="pill">2 / 26</span></p>
-            <div class="prose">
-<h2 id="objectif-de-la-journ%C3%A9e">Objectif de la journée</h2>
-<p>Le fil rouge consiste à réunir les livraisons et les trajets dans un entrepôt pour comparer l’activité par tournée et par zone.</p>
-<p>Aujourd’hui, vous cadrez la décision, reconnaissez la structure des données et lisez une première table avec SQL. Vous calculez ensuite à la main un résultat que l’entrepôt devra reproduire.</p>
+<h1 id="quelle-tourn%C3%A9e-examiner-en-premier">Quelle tournée examiner en premier ?</h1>
+<p>Vous êtes responsable d’exploitation à Genève. Voici un extrait du registre du 1er décembre. Chaque ligne représente une livraison prévue. Les heures sont locales et la ligne L002 reprend le dernier export.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Horaire</th>
-<th>Activité</th>
+<th>Livraison</th>
+<th>Tournée</th>
+<th>Heure promise</th>
+<th>Heure réelle</th>
+<th style="text-align:right">Coût en CHF</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>8 h 30 – 9 h 15</td>
-<td>Situation de départ et activité de cadrage</td>
+<td>L001</td>
+<td>T-A</td>
+<td>09 h 00</td>
+<td>08 h 55</td>
+<td style="text-align:right">12,40</td>
 </tr>
 <tr>
-<td>9 h 15 – 10 h 30</td>
-<td>Mise en commun, repères sur l’entrepôt et les données, prise en main des outils</td>
+<td>L002</td>
+<td>T-A</td>
+<td>09 h 30</td>
+<td>09 h 40</td>
+<td style="text-align:right">15,10</td>
 </tr>
 <tr>
-<td>10 h 30 – 12 h</td>
-<td>Sources, conventions de calcul et premier exemple guidé</td>
+<td>L003</td>
+<td>T-B</td>
+<td>10 h 00</td>
+<td>10 h 00</td>
+<td style="text-align:right">9,50</td>
 </tr>
 <tr>
-<td>13 h – 14 h 30</td>
-<td>Dates locales, distances et comparaison entre tournées</td>
-</tr>
-<tr>
-<td>14 h 30 – 16 h 30</td>
-<td>Exercices chiffrés et restitution de la fiche métier</td>
+<td>L004</td>
+<td>T-B</td>
+<td>11 h 00</td>
+<td>Annulée</td>
+<td style="text-align:right">0,00</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Prérequis</strong> — Lire un tableau et calculer une moyenne ou un pourcentage.</p>
+<p><strong>5 min · Individuellement.</strong> Recopiez le tableau. Combien de livraisons sont prévues ? Effectuées ? Pour combien pouvez-vous comparer les deux heures ? Gardez vos trois effectifs pour la suite.</p>
+<details><summary>Vérifier les effectifs</summary>
+<p><strong>4 prévues, 3 effectuées, 3 évaluables.</strong> L004 compte dans le suivi des annulations. Seules L001, L002 et L003 ont une heure réelle à comparer à l’heure promise.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Jour 1 · Transport et logistique <span class="pill">2 / 27</span></p>
+            <div class="prose">
+<h2 id="calculer-l%C3%A9cart-et-le-retard-en-minutes">Calculer l’écart et le retard en minutes</h2>
+<p><strong>5 min · Une ligne ensemble, puis en binômes.</strong> Pour L001, le colis arrive à 08 h 55, cinq minutes avant 09 h 00. Son <strong>écart</strong> vaut −5 min, son <strong>retard</strong> vaut 0 min et la promesse est tenue.</p>
+<p>Ajoutez trois colonnes à votre feuille. Calculez l’écart signé (heure réelle moins heure promise), ramenez le retard à zéro en cas d’avance, puis indiquez si la promesse est tenue. Faites-le pour L002, L003 et L004. Comment représentez-vous une heure réelle absente ?</p>
+<details><summary>Vérifier les trois lignes</summary>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Livraison</th>
+<th style="text-align:right">Écart en min</th>
+<th style="text-align:right">Retard en min</th>
+<th>À l’heure ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L002</td>
+<td style="text-align:right">+10</td>
+<td style="text-align:right">10</td>
+<td>Non</td>
+</tr>
+<tr>
+<td>L003</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>L004</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td>Sans observation</td>
+</tr>
+</tbody>
+</table></div>
+<p>L003 arrive exactement à l’heure promise. Pour L004, écrire « 0 min » donnerait à une annulation la même valeur mesurée qu’à L003.</p>
+</details>
             </div>
           </article>
           <article class="slide-card" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Jour 1 · Transport et logistique <span class="pill">3 / 26</span></p>
+            <p class="question-kicker" id="slide-label-3">Jour 1 · Transport et logistique <span class="pill">3 / 27</span></p>
             <div class="prose">
-<h2 id="activit%C3%A9--cadrer-la-d%C3%A9cision">Activité — Cadrer la décision</h2>
-<p>Vous disposez d’un <strong>registre des livraisons</strong> qui indique les statuts, les heures et les coûts, de <strong>traces GPS</strong> pour les distances et de <strong>référentiels</strong> pour les chauffeurs, les véhicules et les zones.</p>
-<p>En quinze minutes, préparez une fiche pour le responsable d’exploitation.</p>
-<ol>
-<li>Reformulez la décision à prendre et proposez une période de comparaison.</li>
-<li>Indiquez quelles tournées ou livraisons vous compareriez. Comment tiendriez-vous compte de leurs volumes différents ?</li>
-<li>Proposez des chiffres pour justifier le choix et indiquez de quelles sources ils viendraient.</li>
-<li>Expliquez comment votre comparaison traiterait une livraison annulée et une distance manquante.</li>
-</ol>
-<p><strong>Livrable</strong> — Une fiche courte qui permet à une autre équipe de comprendre le périmètre et la raison de votre choix. Présentez-la avant d’appliquer en commun les conventions de calcul au premier extrait.</p>
+<h2 id="comparer-t-a-et-t-b">Comparer T-A et T-B</h2>
+<p><strong>10 min · En binômes.</strong> Pour chaque tournée, comptez les livraisons évaluables et celles à l’heure. Écrivez la fraction avant de la convertir en pourcentage. Additionnez ensuite les coûts des livraisons effectuées et calculez le coût moyen en CHF par livraison effectuée.</p>
+<p><strong>Décision à rendre.</strong> Quelle tournée examineriez-vous en premier ? Donnez deux chiffres et indiquez sur combien de livraisons repose votre comparaison.</p>
+<details><summary>Comparer vos résultats et votre décision</summary>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tournée</th>
+<th>Ponctualité</th>
+<th style="text-align:right">Coût total</th>
+<th>Coût moyen par livraison effectuée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-A</td>
+<td>1 sur 2 = 50 %</td>
+<td style="text-align:right">27,50 CHF</td>
+<td>(12,40 + 15,10) / 2 = 13,75 CHF</td>
+</tr>
+<tr>
+<td>T-B</td>
+<td>1 sur 1 = 100 %</td>
+<td style="text-align:right">9,50 CHF</td>
+<td>9,50 / 1 = 9,50 CHF</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sur cet extrait, T-A concentre l’unique retard et présente le coût moyen le plus élevé. On peut commencer l’enquête par cette tournée. Pour savoir si l’écart se répète, il faut d’autres journées : le 100 % de T-B repose sur une seule livraison évaluable.</p>
+</details>
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Jour 1 · Transport et logistique <span class="pill">4 / 26</span></p>
+            <p class="question-kicker" id="slide-label-4">Jour 1 · Transport et logistique <span class="pill">4 / 27</span></p>
+            <div class="prose">
+<h2 id="reconstituer-les-indicateurs-du-transporteur">Reconstituer les indicateurs du transporteur</h2>
+<p><strong>10 min · Individuellement, puis mise en commun.</strong> Regroupez les deux tournées. Quelle proportion des livraisons évaluables est arrivée à l’heure ? Combien a coûté en moyenne une livraison effectuée ? Écrivez le numérateur et le dénominateur de chaque calcul.</p>
+<p>Un collègue trouve 75 % de ponctualité en faisant la moyenne des deux taux. À quelle question son calcul répond-il ?</p>
+<details><summary>Vérifier les deux calculs</summary>
+<ul>
+<li><strong>Ponctualité des livraisons</strong> = (1 + 1) / (2 + 1) = 2/3, soit <strong>66,7 %</strong>.</li>
+<li><strong>Coût moyen par livraison effectuée</strong> = (27,50 + 9,50) / (2 + 1) = 37,00 / 3, soit <strong>12,33 CHF</strong>.</li>
+<li><strong>Moyenne des taux des deux tournées</strong> = (50 % + 100 %) / 2 = <strong>75 %</strong>. Chaque tournée pèse autant dans cette moyenne. Pour mesurer la ponctualité des livraisons, chaque livraison évaluable doit peser autant.</li>
+</ul>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Jour 1 · Transport et logistique <span class="pill">5 / 27</span></p>
             <div class="prose">
 <h2 id="quest-ce-quun-data-warehouse">Qu’est-ce qu’un Data Warehouse ?</h2>
+<p>Vous devez refaire ces calculs chaque lundi, par tournée, par zone et par mois. Quels champs conserver pour pouvoir changer de regroupement ?</p>
+<ul>
+<li><strong>Grain</strong> — Une ligne représente une livraison.</li>
+<li><strong>Mesures</strong> — Le coût et le retard en minutes décrivent chaque livraison.</li>
+<li><strong>Dimensions</strong> — La date, la tournée et la zone permettent de regrouper les livraisons.</li>
+</ul>
 <p>Un <strong>Data Warehouse</strong>, ou <strong>entrepôt de données</strong>, réunit des données de plusieurs sources et conserve leur historique pour l’analyse. On y harmonise les identifiants, les dates et les unités pour pouvoir comparer des périodes, des zones ou des tournées.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -172,137 +251,97 @@
 <p>Dans l’atelier, PostgreSQL héberge les tables sources, les données préparées et le modèle analytique. Extraire les données, les transformer et les charger constitue un <strong>ETL</strong>. <a href="https://aws.amazon.com/fr/what-is/data-warehouse/">Présentation d’un entrepôt de données</a></p>
             </div>
           </article>
-          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Jour 1 · Transport et logistique <span class="pill">5 / 26</span></p>
-            <div class="prose">
-<h2 id="les-architectures-autour-de-lentrep%C3%B4t">Les architectures autour de l’entrepôt</h2>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Architecture</th>
-<th>À quoi elle sert</th>
-<th>Exemple en logistique</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Data mart</strong></td>
-<td>Servir les analyses d’un métier ou d’une équipe, souvent à partir d’un entrepôt commun</td>
-<td>Mettre à disposition de l’exploitation les seules données utiles au suivi des tournées.</td>
-</tr>
-<tr>
-<td><strong>Data lake</strong> ou lac de données</td>
-<td>Stocker des données variées, y compris dans leur format d’origine, pour plusieurs usages</td>
-<td>Conserver des exports de livraison, des événements GPS et des photos de remise.</td>
-</tr>
-<tr>
-<td><strong>Lakehouse</strong></td>
-<td>Organiser des tables sur le stockage d’un lac pour effectuer des analyses SQL et gérer leurs mises à jour</td>
-<td>Interroger l’historique des trajets et des livraisons dans des tables construites sur le lac.</td>
-</tr>
-</tbody>
-</table></div>
-<p>Notre projet construit un <strong>entrepôt relationnel</strong> pour suivre les livraisons. <a href="https://aws.amazon.com/fr/what-is/data-mart/">Data mart</a> · <a href="https://aws.amazon.com/fr/what-is/data-lake/">Lac de données</a> · <a href="https://docs.databricks.com/aws/en/lakehouse/">Lakehouse</a></p>
-            </div>
-          </article>
           <article class="slide-card" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Jour 1 · Transport et logistique <span class="pill">6 / 26</span></p>
+            <p class="question-kicker" id="slide-label-6">Jour 1 · Transport et logistique <span class="pill">6 / 27</span></p>
             <div class="prose">
-<h2 id="reconna%C3%AEtre-la-structure-des-donn%C3%A9es">Reconnaître la structure des données</h2>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Famille</th>
-<th>Comment la reconnaître</th>
-<th>Exemple en logistique</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Structurées</strong></td>
-<td>Des lignes et des champs réguliers, dont on connaît le sens et le type</td>
-<td>Le registre CSV des livraisons et la table PostgreSQL des véhicules.</td>
-</tr>
-<tr>
-<td><strong>Semi-structurées</strong></td>
-<td>Des champs nommés, parfois imbriqués ou facultatifs</td>
-<td>Un événement GPS en JSON avec une heure et une position.</td>
-</tr>
-<tr>
-<td><strong>Non structurées</strong></td>
-<td>Le contenu demande une interprétation avant d’en tirer des champs exploitables</td>
-<td>Une photo de remise du colis.</td>
-</tr>
-</tbody>
-</table></div>
-<p>Dans le registre de l’atelier, le coût est <strong>numérique</strong>, l’heure promise est <strong>temporelle</strong> et le statut est <strong>catégoriel</strong>. Le référentiel des zones ajoute des coordonnées <strong>géographiques</strong>. Ces distinctions déterminent les contrôles utiles, comme vérifier une unité ou conserver le fuseau d’un horaire. <a href="https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/">Structure des données</a></p>
+<h2 id="passer-du-registre-%C3%A0-une-table-sql">Passer du registre à une table SQL</h2>
+<p>Ouvrez le <a href="index.html#atelier">bac à sable</a>, puis lancez le client depuis la racine du dépôt.</p>
+<pre tabindex="0"><code class="language-sh">docker compose -f sandbox/compose.yaml <span class="hljs-built_in">exec</span> postgres psql -U student -d formation
+</code></pre>
+<p>Dans <code>psql</code>, créez cette vue temporaire des quatre livraisons. Elle dure le temps de votre connexion. Les heures sont locales et les quatre lignes concernent le même jour.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">OR</span> REPLACE TEMP <span class="hljs-keyword">VIEW</span> registre_atelier
+    (livraison, tournee, statut, promise, reelle, cout_chf) <span class="hljs-keyword">AS</span>
+<span class="hljs-keyword">VALUES</span>
+    (<span class="hljs-string">&#x27;L001&#x27;</span>, <span class="hljs-string">&#x27;T-A&#x27;</span>, <span class="hljs-string">&#x27;LIVREE&#x27;</span>,  <span class="hljs-type">TIME</span> <span class="hljs-string">&#x27;09:00&#x27;</span>, <span class="hljs-type">TIME</span> <span class="hljs-string">&#x27;08:55&#x27;</span>, <span class="hljs-number">12.40</span>),
+    (<span class="hljs-string">&#x27;L002&#x27;</span>, <span class="hljs-string">&#x27;T-A&#x27;</span>, <span class="hljs-string">&#x27;LIVREE&#x27;</span>,  <span class="hljs-type">TIME</span> <span class="hljs-string">&#x27;09:30&#x27;</span>, <span class="hljs-type">TIME</span> <span class="hljs-string">&#x27;09:40&#x27;</span>, <span class="hljs-number">15.10</span>),
+    (<span class="hljs-string">&#x27;L003&#x27;</span>, <span class="hljs-string">&#x27;T-B&#x27;</span>, <span class="hljs-string">&#x27;LIVREE&#x27;</span>,  <span class="hljs-type">TIME</span> <span class="hljs-string">&#x27;10:00&#x27;</span>, <span class="hljs-type">TIME</span> <span class="hljs-string">&#x27;10:00&#x27;</span>,  <span class="hljs-number">9.50</span>),
+    (<span class="hljs-string">&#x27;L004&#x27;</span>, <span class="hljs-string">&#x27;T-B&#x27;</span>, <span class="hljs-string">&#x27;ANNULEE&#x27;</span>, <span class="hljs-type">TIME</span> <span class="hljs-string">&#x27;11:00&#x27;</span>, <span class="hljs-keyword">NULL</span>,          <span class="hljs-number">0.00</span>);
+</code></pre>
             </div>
           </article>
           <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Jour 1 · Transport et logistique <span class="pill">7 / 26</span></p>
+            <p class="question-kicker" id="slide-label-7">Jour 1 · Transport et logistique <span class="pill">7 / 27</span></p>
             <div class="prose">
-<h2 id="les-outils-et-les-gestes-%C3%A0-ma%C3%AEtriser">Les outils et les gestes à maîtriser</h2>
+<h2 id="retrouver-la-feuille-de-calcul-avec-group-by">Retrouver la feuille de calcul avec GROUP BY</h2>
+<p>Dans la même session, exécutez d’abord cette requête. Comparez chaque ligne à votre feuille, y compris le cas de L004.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> livraison, tournee, reelle <span class="hljs-operator">&lt;=</span> promise <span class="hljs-keyword">AS</span> a_l_heure, cout_chf
+<span class="hljs-keyword">FROM</span> registre_atelier
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> livraison;
+</code></pre>
+<p>Regroupez ensuite les livraisons effectuées par tournée. Comptez les évaluables, comptez les ponctuelles et calculez les deux indicateurs. Comparez chaque résultat à celui de votre binôme.</p>
+<details><summary>Premier indice</summary>
+<p><code>WHERE</code> sélectionne les livraisons effectuées. <code>GROUP BY tournee</code> crée un groupe par tournée. Parmi les lignes de chaque groupe, <code>COUNT(reelle &lt;= promise)</code> compte les comparaisons dont le résultat est connu, même quand il vaut faux.</p>
+</details>
+<details><summary>Requête corrigée et résultats attendus</summary>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> tournee,
+       <span class="hljs-built_in">COUNT</span>(reelle <span class="hljs-operator">&lt;=</span> promise) <span class="hljs-keyword">AS</span> evaluables,
+       <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> reelle <span class="hljs-operator">&lt;=</span> promise) <span class="hljs-keyword">AS</span> ponctuelles,
+       ROUND(<span class="hljs-number">100.0</span> <span class="hljs-operator">*</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> reelle <span class="hljs-operator">&lt;=</span> promise)
+             <span class="hljs-operator">/</span> <span class="hljs-built_in">NULLIF</span>(<span class="hljs-built_in">COUNT</span>(reelle <span class="hljs-operator">&lt;=</span> promise), <span class="hljs-number">0</span>), <span class="hljs-number">1</span>) <span class="hljs-keyword">AS</span> ponctualite_pct,
+       ROUND(<span class="hljs-built_in">AVG</span>(cout_chf), <span class="hljs-number">2</span>) <span class="hljs-keyword">AS</span> cout_moyen_chf
+<span class="hljs-keyword">FROM</span> registre_atelier
+<span class="hljs-keyword">WHERE</span> statut <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;LIVREE&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> tournee
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tournee;
+</code></pre>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Outil</th>
-<th>Ce que vous ferez pendant les TP</th>
+<th>Tournée</th>
+<th style="text-align:right">Évaluables</th>
+<th style="text-align:right">Ponctuelles</th>
+<th style="text-align:right">Ponctualité</th>
+<th style="text-align:right">Coût moyen</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Docker Compose</strong></td>
-<td>Lancer les deux services de l’atelier, vérifier leur état et les arrêter à la fin du travail.</td>
+<td>T-A</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">50,0 %</td>
+<td style="text-align:right">13,75 CHF</td>
 </tr>
 <tr>
-<td><strong>PostgreSQL et <code>psql</code></strong></td>
-<td>Consulter la base et ses tables, puis créer le modèle avec ses clés et ses contraintes. <code>psql</code> est le client en ligne de commande.</td>
-</tr>
-<tr>
-<td><strong>SQL</strong></td>
-<td>Sélectionner des champs, joindre des tables et calculer des indicateurs par tournée ou par zone.</td>
-</tr>
-<tr>
-<td><strong>Python et pandas</strong></td>
-<td>Lire les sources, convertir les horaires, traiter les doublons et justifier les rejets.</td>
-</tr>
-<tr>
-<td><strong>Psycopg et SQLAlchemy</strong></td>
-<td>Relier Python à PostgreSQL. Psycopg est le pilote. SQLAlchemy peut s’appuyer sur lui pour faciliter les lectures et les écritures avec pandas.</td>
-</tr>
-<tr>
-<td><strong>JupyterLab</strong></td>
-<td>Exécuter des cellules Python et inspecter les résultats intermédiaires dans un notebook.</td>
+<td>T-B</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">100,0 %</td>
+<td style="text-align:right">9,50 CHF</td>
 </tr>
 </tbody>
 </table></div>
-<p>Le TP propose SQLAlchemy comme option. On peut aussi ouvrir une connexion directement avec Psycopg. <a href="https://docs.docker.com/compose/">Documentation Docker Compose</a> · <a href="https://jupyterlab.readthedocs.io/en/stable/getting_started/overview.html">Prise en main de JupyterLab</a></p>
+<p>L’égalité inclut L003 parmi les ponctuelles. Pour comparer le résultat global à votre feuille, retirez <code>tournee,</code> du SELECT et les clauses <code>GROUP BY</code> et <code>ORDER BY</code>, puis terminez la requête après le filtre sur le statut.</p>
+</details>
             </div>
           </article>
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Jour 1 · Transport et logistique <span class="pill">8 / 26</span></p>
+            <p class="question-kicker" id="slide-label-8">Jour 1 · Transport et logistique <span class="pill">8 / 27</span></p>
             <div class="prose">
-<h2 id="prise-en-main--lire-les-zones-en-sql">Prise en main — Lire les zones en SQL</h2>
-<p>Démarrer le <a href="index.html#atelier">bac à sable</a>, puis ouvrir le client <code>psql</code> depuis la racine du dépôt.</p>
-<pre tabindex="0"><code class="language-sh">docker compose -f sandbox/compose.yaml <span class="hljs-built_in">exec</span> postgres psql -U student -d formation
-</code></pre>
-<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> zone_id, libelle
-<span class="hljs-keyword">FROM</span> sources.zones
-<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> zone_id;
-</code></pre>
-<p>Avant d’exécuter la requête, repérer les deux colonnes choisies par <code>SELECT</code>, la table lue par <code>FROM</code> et la colonne utilisée pour le tri. Vérifier le résultat, puis essayer de n’afficher que la zone de Nyon avec <code>WHERE</code>.</p>
-<details><summary>Résultat attendu et filtre corrigé</summary>
-<p>La première requête affiche <code>Z-GE-C</code> (Genève Centre), <code>Z-GE-O</code> (Genève Ouest) et <code>Z-VD</code> (Nyon), dans cet ordre. Le filtre <code>WHERE</code> sélectionne la ligne dont le code est <code>Z-VD</code>.</p>
-<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> zone_id, libelle
-<span class="hljs-keyword">FROM</span> sources.zones
-<span class="hljs-keyword">WHERE</span> zone_id <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Z-VD&#x27;</span>;
-</code></pre>
-</details>
-<p>Pour quitter <code>psql</code>, taper <code>\q</code>. <a href="https://www.postgresql.org/docs/17/tutorial-select.html">Lire une table avec SQL</a></p>
+<h2 id="activit%C3%A9--cadrer-la-d%C3%A9cision">Activité — Cadrer la décision</h2>
+<p>Vous disposez d’un <strong>registre des livraisons</strong> qui indique les statuts, les heures et les coûts, de <strong>traces GPS</strong> pour les distances et de <strong>référentiels</strong> pour les chauffeurs, les véhicules et les zones.</p>
+<p>En quinze minutes, préparez une fiche pour le responsable d’exploitation.</p>
+<ol>
+<li>Reformulez la décision à prendre et proposez une période de comparaison.</li>
+<li>Indiquez quelles tournées ou livraisons vous compareriez. Comment tiendriez-vous compte de leurs volumes différents ?</li>
+<li>Proposez des chiffres pour justifier le choix et indiquez de quelles sources ils viendraient.</li>
+<li>Expliquez comment votre comparaison traiterait une livraison annulée et une distance manquante.</li>
+</ol>
+<p><strong>Livrable</strong> — Une fiche courte qui permet à une autre équipe de comprendre le périmètre et la raison de votre choix. Illustrez votre choix avec les effectifs et les coûts calculés sur l’extrait.</p>
             </div>
           </article>
           <article class="slide-card" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Jour 1 · Transport et logistique <span class="pill">9 / 26</span></p>
+            <p class="question-kicker" id="slide-label-9">Jour 1 · Transport et logistique <span class="pill">9 / 27</span></p>
             <div class="prose">
 <h2 id="les-d%C3%A9cisions-%C3%A0-outiller">Les décisions à outiller</h2>
 <ul>
@@ -314,7 +353,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Jour 1 · Transport et logistique <span class="pill">10 / 26</span></p>
+            <p class="question-kicker" id="slide-label-10">Jour 1 · Transport et logistique <span class="pill">10 / 27</span></p>
             <div class="prose">
 <h2 id="recenser-les-sources">Recenser les sources</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -347,7 +386,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Jour 1 · Transport et logistique <span class="pill">11 / 26</span></p>
+            <p class="question-kicker" id="slide-label-11">Jour 1 · Transport et logistique <span class="pill">11 / 27</span></p>
             <div class="prose">
 <h2 id="%C3%A9crire-la-r%C3%A8gle-de-chaque-indicateur">Écrire la règle de chaque indicateur</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -385,82 +424,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Jour 1 · Transport et logistique <span class="pill">12 / 26</span></p>
-            <div class="prose">
-<h2 id="de-lheure-promise-%C3%A0-lheure-r%C3%A9elle">De l’heure promise à l’heure réelle</h2>
-<p>Le 1er décembre, le registre de la livraison <code>L002</code> donne deux horaires. Les voici ramenés à l’heure locale de Genève.</p>
-<figure class="course-diagram" aria-labelledby="retard-legende">
-  <div class="diagram-timeline">
-    <div class="diagram-node">
-      <span>Heure promise</span>
-      <time datetime="2026-12-01T09:30:00+01:00">9 h 30</time>
-    </div>
-    <div class="diagram-duration"><strong>10 min</strong><span aria-hidden="true"></span></div>
-    <div class="diagram-node diagram-review">
-      <span>Heure réelle</span>
-      <time datetime="2026-12-01T09:40:00+01:00">9 h 40</time>
-    </div>
-  </div>
-  <figcaption id="retard-legende">Les deux heures sont connues. Cette livraison compte parmi les livraisons évaluables et parmi celles en retard.</figcaption>
-</figure>
-            </div>
-          </article>
-          <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Jour 1 · Transport et logistique <span class="pill">13 / 26</span></p>
-            <div class="prose">
-<h2 id="un-extrait-du-registre-des-livraisons">Un extrait du registre des livraisons</h2>
-<p>Le tableau présente quatre livraisons de la journée du 1er décembre, avec les heures converties à Genève. La version de <code>L002</code> est celle retenue en fin de matinée.</p>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Livraison</th>
-<th>Tournée</th>
-<th>Heure promise</th>
-<th>Heure réelle</th>
-<th>Coût</th>
-<th>Distance observée</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>L001</td>
-<td>T-A</td>
-<td>9 h 00</td>
-<td>8 h 55</td>
-<td>12,40 CHF</td>
-<td>3 200 m</td>
-</tr>
-<tr>
-<td>L002</td>
-<td>T-A</td>
-<td>9 h 30</td>
-<td>9 h 40</td>
-<td>15,10 CHF</td>
-<td>4 700 m</td>
-</tr>
-<tr>
-<td>L003</td>
-<td>T-B</td>
-<td>10 h 00</td>
-<td>10 h 00</td>
-<td>9,50 CHF</td>
-<td>8 900 m</td>
-</tr>
-<tr>
-<td>L004</td>
-<td>T-B</td>
-<td>11 h 00</td>
-<td>Annulée</td>
-<td>0,00 CHF</td>
-<td>—</td>
-</tr>
-</tbody>
-</table></div>
-<p>Le coût moyen vaut <code>(12,40 + 15,10 + 9,50) / 3</code>, soit <strong>12,33 CHF</strong>. Deux des trois livraisons évaluables sont à l’heure, soit <strong>66,7 %</strong>.</p>
-            </div>
-          </article>
-          <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Jour 1 · Transport et logistique <span class="pill">14 / 26</span></p>
+            <p class="question-kicker" id="slide-label-12">Jour 1 · Transport et logistique <span class="pill">12 / 27</span></p>
             <div class="prose">
 <h2 id="lire-le-temps-et-la-g%C3%A9ographie">Lire le temps et la géographie</h2>
 <p>La livraison <code>L005</code> est enregistrée le 30 novembre à <code>23:20 UTC</code>. À Genève, il est alors <code>00:20</code> le 1er décembre. Un regroupement journalier utilise la date locale annoncée dans la définition de l’indicateur.</p>
@@ -468,92 +432,15 @@
 <p>Pour tester une nouvelle tournée, le transporteur tient aussi compte des créneaux, de la capacité des véhicules et du temps de service aux arrêts.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Jour 1 · Transport et logistique <span class="pill">15 / 26</span></p>
-            <div class="prose">
-<h2 id="erreurs-fr%C3%A9quentes">Erreurs fréquentes</h2>
-<ul>
-<li>Compter les annulations dans le dénominateur de la ponctualité.</li>
-<li>Présenter un taux sans le nombre de livraisons évaluables.</li>
-<li>Attribuer une distance nulle à une trace GPS manquante.</li>
-<li>Comparer des jours UTC à des jours d’exploitation à Genève.</li>
-<li>Tirer une conclusion sur un véhicule à partir d’une seule tournée.</li>
-</ul>
-            </div>
-          </article>
-          <article class="slide-card exercise" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Jour 1 · Transport et logistique <span class="pill">16 / 26</span></p>
-            <div class="prose">
-<h2 id="exercice-1--recalculer-le-taux-de-la-tourn%C3%A9e-t-a">Exercice 1 — Recalculer le taux de la tournée T-A</h2>
-<p><strong>Objectif</strong> — Appliquer une règle d’indicateur à un sous-ensemble. <strong>Prérequis</strong> — Le tableau des quatre livraisons et la définition de ponctualité.</p>
-<p>Sur le tableau d’exemple, calculer le taux de ponctualité et le coût moyen de <code>T-A</code>. Donner le nombre de livraisons au dénominateur et expliquer le cas d’une livraison effectuée exactement à l’heure promise.</p>
-<p><strong>Livrable et réussite</strong> — Deux résultats chiffrés avec le calcul et les unités.</p>
-<details><summary>Indices gradués</summary>
-<ol>
-<li>Filtrer les lignes sur <code>T-A</code>.</li>
-<li>Compter les livraisons à l’heure parmi les livraisons évaluables.</li>
-</ol>
-</details>
-<details><summary>Correction expliquée</summary>
-<p><code>L001</code> est à l’heure et <code>L002</code> en retard. La ponctualité vaut <code>1 / 2</code>, soit <strong>50 %</strong>. Le coût vaut <code>(12,40 + 15,10) / 2</code>, soit <strong>13,75 CHF</strong>. Une livraison effectuée exactement à l’heure promise respecte la promesse.</p>
-</details>
-            </div>
-          </article>
-          <article class="slide-card exercise" id="slide-17" aria-labelledby="slide-label-17" hidden>
-            <p class="question-kicker" id="slide-label-17">Jour 1 · Transport et logistique <span class="pill">17 / 26</span></p>
-            <div class="prose">
-<h2 id="exercice-2--d%C3%A9finir-une-comparaison-entre-zones">Exercice 2 — Définir une comparaison entre zones</h2>
-<p><strong>Objectif</strong> — Formuler un besoin vérifiable. <strong>Prérequis</strong> — Les règles de ponctualité et l’inventaire des sources.</p>
-<p>L’exploitation veut comparer Genève Centre et Genève Ouest sur une semaine. Rédiger la définition de l’indicateur à calculer et indiquer les colonnes et la clé nécessaires. Préciser la date utilisée pour choisir la semaine et le traitement des annulations.</p>
-<p><strong>Livrable et réussite</strong> — Une fiche qui permet à une autre personne de reproduire le même chiffre et de retrouver le volume sur lequel il repose.</p>
-<details><summary>Indices gradués</summary>
-<ol>
-<li>Identifier la date métier et la population observée.</li>
-<li>Vérifier le rôle de <code>zone_id</code> et celui des deux horaires.</li>
-</ol>
-</details>
-<details><summary>Correction expliquée</summary>
-<p>Filtrer sur la semaine de <strong>date promise en <code>Europe/Zurich</code></strong>. Regrouper par <code>zone_id</code>, puis joindre <code>sources.zones</code> pour afficher les libellés. Pour chaque zone, calculer le rapport des livraisons à l’heure aux livraisons effectuées évaluables. Afficher aussi les effectifs. Présenter les annulations avec leur propre compteur.</p>
-</details>
-            </div>
-          </article>
-          <article class="slide-card exercise" id="slide-18" aria-labelledby="slide-label-18" hidden>
-            <p class="question-kicker" id="slide-label-18">Jour 1 · Transport et logistique <span class="pill">18 / 26</span></p>
-            <div class="prose">
-<h2 id="exercice-3--examiner-une-alerte-de-tourn%C3%A9e">Exercice 3 — Examiner une alerte de tournée</h2>
-<p><strong>Objectif</strong> — Détecter une comparaison trompeuse. <strong>Prérequis</strong> — Distance, couverture et choix du dénominateur.</p>
-<p>Sur une journée, <code>T-A</code> totalise 48 km observés pour 8 livraisons, toutes couvertes. <code>T-B</code> totalise 30 km observés pour 10 livraisons, dont 5 seulement ont une trace. Un tableau conseille de revoir <code>T-A</code> car <code>48 / 8 &gt; 30 / 10</code>.</p>
-<p><strong>Livrable et réussite</strong> — Donner les couvertures, recalculer les deux distances moyennes parmi les livraisons observées et proposer une vérification avant décision.</p>
-<details><summary>Indices gradués</summary>
-<ol>
-<li>Repérer le nombre de distances effectivement mesurées.</li>
-<li>Utiliser ce nombre dans une moyenne des distances observées.</li>
-</ol>
-</details>
-<details><summary>Correction expliquée</summary>
-<p>Les couvertures sont <strong>100 %</strong> et <strong>50 %</strong>. Les moyennes observées sont <code>48 / 8 = 6 km</code> et <code>30 / 5 = 6 km</code>. Il faut d’abord enquêter sur les cinq traces manquantes de <code>T-B</code>, puis comparer des tournées semblables en volume, créneaux et type de véhicule.</p>
-</details>
-            </div>
-          </article>
-          <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
-            <p class="question-kicker" id="slide-label-19">Jour 1 · Transport et logistique <span class="pill">19 / 26</span></p>
-            <div class="prose">
-<h2 id="projet-fil-rouge--le-cadrage-attendu">Projet fil rouge — Le cadrage attendu</h2>
-<p><strong>Utilisateur</strong> — Le responsable d’exploitation du transporteur.</p>
-<p><strong>Livrable</strong> — Reprendre la fiche de cadrage. Y préciser les indicateurs retenus, leurs unités et leurs périmètres. Ajouter la source de chaque champ, la couverture des mesures et un calcul de référence vérifiable à la main.</p>
-<p><strong>Validation</strong> — Une autre équipe retrouve le même dénominateur et les mêmes valeurs sur l’extrait. Elle sait aussi quelles données demander avant d’évaluer une optimisation de tournée.</p>
-            </div>
-          </article>
-          <article class="slide-card" id="slide-20" aria-labelledby="slide-label-20" hidden>
-            <p class="question-kicker" id="slide-label-20">Jour 1 · Transport et logistique <span class="pill">20 / 26</span></p>
+          <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">Jour 1 · Transport et logistique <span class="pill">13 / 27</span></p>
             <div class="prose">
 <h2 id="jalon-1--construire-le-tableau-de-r%C3%A9f%C3%A9rence-%C3%A0-la-main">Jalon 1 — Construire le tableau de référence à la main</h2>
-<p>Reprendre les quatre livraisons de l’extrait. Ce tableau servira ensuite à vérifier le schéma en étoile.</p>
+<p>Reprenez votre tableau d’ouverture. Le GPS fournit <strong>3 200 m pour L001, 4 700 m pour L002 et 8 900 m pour L003</strong>. L004 est annulée.</p>
 <ol>
-<li>Pour chaque livraison effectuée, calculer l’écart entre heure réelle et heure promise, puis le retard et le statut de ponctualité.</li>
-<li>Pour chaque tournée, compter les livraisons effectuées et ponctuelles, puis calculer le coût total et le coût moyen.</li>
-<li>Convertir les distances en kilomètres. Calculer la couverture et la distance totale observée pour chaque tournée.</li>
-<li>Reconstituer les totaux puis les taux de l’extrait entier à partir des effectifs et des sommes.</li>
+<li>Convertissez chaque distance en kilomètres, puis calculez la distance totale observée par tournée.</li>
+<li>Pour chaque tournée, divisez le nombre de livraisons ayant une distance valide par le nombre de livraisons effectuées.</li>
+<li>Ajoutez la distance et la couverture au tableau des coûts et des effectifs. Conservez-le pour vérifier le schéma en étoile.</li>
 </ol>
 <details><summary>Valeurs de contrôle</summary>
 <div class="table-wrap" tabindex="0"><table>
@@ -598,8 +485,193 @@
 </details>
             </div>
           </article>
+          <article class="slide-card exercise" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">Jour 1 · Transport et logistique <span class="pill">14 / 27</span></p>
+            <div class="prose">
+<h2 id="exercice-1--d%C3%A9finir-une-comparaison-entre-zones">Exercice 1 — Définir une comparaison entre zones</h2>
+<p><strong>Objectif</strong> — Formuler un besoin vérifiable. <strong>Prérequis</strong> — Les règles de ponctualité et l’inventaire des sources.</p>
+<p>L’exploitation veut comparer Genève Centre et Genève Ouest sur une semaine. Rédiger la définition de l’indicateur à calculer et indiquer les colonnes et la clé nécessaires. Préciser la date utilisée pour choisir la semaine et le traitement des annulations.</p>
+<p><strong>Livrable et réussite</strong> — Une fiche qui permet à une autre personne de reproduire le même chiffre et de retrouver le volume sur lequel il repose.</p>
+<details><summary>Indices gradués</summary>
+<ol>
+<li>Identifier la date métier et la population observée.</li>
+<li>Vérifier le rôle de <code>zone_id</code> et celui des deux horaires.</li>
+</ol>
+</details>
+<details><summary>Correction expliquée</summary>
+<p>Filtrer sur la semaine de <strong>date promise en <code>Europe/Zurich</code></strong>. Regrouper par <code>zone_id</code>, puis joindre <code>sources.zones</code> pour afficher les libellés. Pour chaque zone, calculer le rapport des livraisons à l’heure aux livraisons effectuées évaluables. Afficher aussi les effectifs. Présenter les annulations avec leur propre compteur.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">Jour 1 · Transport et logistique <span class="pill">15 / 27</span></p>
+            <div class="prose">
+<h2 id="exercice-2--examiner-une-alerte-de-tourn%C3%A9e">Exercice 2 — Examiner une alerte de tournée</h2>
+<p><strong>Objectif</strong> — Détecter une comparaison trompeuse. <strong>Prérequis</strong> — Distance, couverture et choix du dénominateur.</p>
+<p>Sur une journée, <code>T-A</code> totalise 48 km observés pour 8 livraisons, toutes couvertes. <code>T-B</code> totalise 30 km observés pour 10 livraisons, dont 5 seulement ont une trace. Un tableau conseille de revoir <code>T-A</code> car <code>48 / 8 &gt; 30 / 10</code>.</p>
+<p><strong>Livrable et réussite</strong> — Donner les couvertures, recalculer les deux distances moyennes parmi les livraisons observées et proposer une vérification avant décision.</p>
+<details><summary>Indices gradués</summary>
+<ol>
+<li>Repérer le nombre de distances effectivement mesurées.</li>
+<li>Utiliser ce nombre dans une moyenne des distances observées.</li>
+</ol>
+</details>
+<details><summary>Correction expliquée</summary>
+<p>Les couvertures sont <strong>100 %</strong> et <strong>50 %</strong>. Les moyennes observées sont <code>48 / 8 = 6 km</code> et <code>30 / 5 = 6 km</code>. Il faut d’abord enquêter sur les cinq traces manquantes de <code>T-B</code>, puis comparer des tournées semblables en volume, créneaux et type de véhicule.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">Jour 1 · Transport et logistique <span class="pill">16 / 27</span></p>
+            <div class="prose">
+<h2 id="projet-fil-rouge--le-cadrage-attendu">Projet fil rouge — Le cadrage attendu</h2>
+<p><strong>Utilisateur</strong> — Le responsable d’exploitation du transporteur.</p>
+<p><strong>Livrable</strong> — Reprendre la fiche de cadrage. Y préciser les indicateurs retenus, leurs unités et leurs périmètres. Ajouter la source de chaque champ, la couverture des mesures et un calcul de référence vérifiable à la main.</p>
+<p><strong>Validation</strong> — Une autre équipe retrouve le même dénominateur et les mêmes valeurs sur l’extrait. Elle sait aussi quelles données demander avant d’évaluer une optimisation de tournée.</p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-17" aria-labelledby="slide-label-17" hidden>
+            <p class="question-kicker" id="slide-label-17">Jour 1 · Transport et logistique <span class="pill">17 / 27</span></p>
+            <div class="prose">
+<h2 id="les-architectures-autour-de-lentrep%C3%B4t">Les architectures autour de l’entrepôt</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>À quoi elle sert</th>
+<th>Exemple en logistique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data mart</strong></td>
+<td>Servir les analyses d’un métier ou d’une équipe, souvent à partir d’un entrepôt commun</td>
+<td>Mettre à disposition de l’exploitation les seules données utiles au suivi des tournées.</td>
+</tr>
+<tr>
+<td><strong>Data lake</strong> ou lac de données</td>
+<td>Stocker des données variées, y compris dans leur format d’origine, pour plusieurs usages</td>
+<td>Conserver des exports de livraison, des événements GPS et des photos de remise.</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong></td>
+<td>Organiser des tables sur le stockage d’un lac pour effectuer des analyses SQL et gérer leurs mises à jour</td>
+<td>Interroger l’historique des trajets et des livraisons dans des tables construites sur le lac.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notre projet construit un <strong>entrepôt relationnel</strong> pour suivre les livraisons. <a href="https://aws.amazon.com/fr/what-is/data-mart/">Data mart</a> · <a href="https://aws.amazon.com/fr/what-is/data-lake/">Lac de données</a> · <a href="https://docs.databricks.com/aws/en/lakehouse/">Lakehouse</a></p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-18" aria-labelledby="slide-label-18" hidden>
+            <p class="question-kicker" id="slide-label-18">Jour 1 · Transport et logistique <span class="pill">18 / 27</span></p>
+            <div class="prose">
+<h2 id="reconna%C3%AEtre-la-structure-des-donn%C3%A9es">Reconnaître la structure des données</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Comment la reconnaître</th>
+<th>Exemple en logistique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structurées</strong></td>
+<td>Des lignes et des champs réguliers, dont on connaît le sens et le type</td>
+<td>Le registre CSV des livraisons et la table PostgreSQL des véhicules.</td>
+</tr>
+<tr>
+<td><strong>Semi-structurées</strong></td>
+<td>Des champs nommés, parfois imbriqués ou facultatifs</td>
+<td>Un événement GPS en JSON avec une heure et une position.</td>
+</tr>
+<tr>
+<td><strong>Non structurées</strong></td>
+<td>Le contenu demande une interprétation avant d’en tirer des champs exploitables</td>
+<td>Une photo de remise du colis.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dans le registre de l’atelier, le coût est <strong>numérique</strong>, l’heure promise est <strong>temporelle</strong> et le statut est <strong>catégoriel</strong>. Le référentiel des zones ajoute des coordonnées <strong>géographiques</strong>. Ces distinctions déterminent les contrôles utiles, comme vérifier une unité ou conserver le fuseau d’un horaire. <a href="https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/">Structure des données</a></p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
+            <p class="question-kicker" id="slide-label-19">Jour 1 · Transport et logistique <span class="pill">19 / 27</span></p>
+            <div class="prose">
+<h2 id="les-outils-et-les-gestes-%C3%A0-ma%C3%AEtriser">Les outils et les gestes à maîtriser</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Ce que vous ferez pendant les TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Docker Compose</strong></td>
+<td>Lancer les deux services de l’atelier, vérifier leur état et les arrêter à la fin du travail.</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL et <code>psql</code></strong></td>
+<td>Consulter la base et ses tables, puis créer le modèle avec ses clés et ses contraintes. <code>psql</code> est le client en ligne de commande.</td>
+</tr>
+<tr>
+<td><strong>SQL</strong></td>
+<td>Sélectionner des champs, joindre des tables et calculer des indicateurs par tournée ou par zone.</td>
+</tr>
+<tr>
+<td><strong>Python et pandas</strong></td>
+<td>Lire les sources, convertir les horaires, traiter les doublons et justifier les rejets.</td>
+</tr>
+<tr>
+<td><strong>Psycopg et SQLAlchemy</strong></td>
+<td>Relier Python à PostgreSQL. Psycopg est le pilote. SQLAlchemy peut s’appuyer sur lui pour faciliter les lectures et les écritures avec pandas.</td>
+</tr>
+<tr>
+<td><strong>JupyterLab</strong></td>
+<td>Exécuter des cellules Python et inspecter les résultats intermédiaires dans un notebook.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le TP propose SQLAlchemy comme option. On peut aussi ouvrir une connexion directement avec Psycopg. <a href="https://docs.docker.com/compose/">Documentation Docker Compose</a> · <a href="https://jupyterlab.readthedocs.io/en/stable/getting_started/overview.html">Prise en main de JupyterLab</a></p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-20" aria-labelledby="slide-label-20" hidden>
+            <p class="question-kicker" id="slide-label-20">Jour 1 · Transport et logistique <span class="pill">20 / 27</span></p>
+            <div class="prose">
+<h2 id="prise-en-main--lire-les-zones-en-sql">Prise en main — Lire les zones en SQL</h2>
+<p>Gardez la session SQL ouverte et consultez maintenant le référentiel des zones.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> zone_id, libelle
+<span class="hljs-keyword">FROM</span> sources.zones
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> zone_id;
+</code></pre>
+<p>Avant d’exécuter la requête, repérer les deux colonnes choisies par <code>SELECT</code>, la table lue par <code>FROM</code> et la colonne utilisée pour le tri. Vérifier le résultat, puis essayer de n’afficher que la zone de Nyon avec <code>WHERE</code>.</p>
+<details><summary>Résultat attendu et filtre corrigé</summary>
+<p>La première requête affiche <code>Z-GE-C</code> (Genève Centre), <code>Z-GE-O</code> (Genève Ouest) et <code>Z-VD</code> (Nyon), dans cet ordre. Le filtre <code>WHERE</code> sélectionne la ligne dont le code est <code>Z-VD</code>.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> zone_id, libelle
+<span class="hljs-keyword">FROM</span> sources.zones
+<span class="hljs-keyword">WHERE</span> zone_id <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Z-VD&#x27;</span>;
+</code></pre>
+</details>
+<p>Pour quitter <code>psql</code>, taper <code>\q</code>. <a href="https://www.postgresql.org/docs/17/tutorial-select.html">Lire une table avec SQL</a></p>
+            </div>
+          </article>
           <article class="slide-card" id="slide-21" aria-labelledby="slide-label-21" hidden>
-            <p class="question-kicker" id="slide-label-21">Jour 1 · Transport et logistique <span class="pill">21 / 26</span></p>
+            <p class="question-kicker" id="slide-label-21">Jour 1 · Transport et logistique <span class="pill">21 / 27</span></p>
+            <div class="prose">
+<h2 id="erreurs-fr%C3%A9quentes">Erreurs fréquentes</h2>
+<ul>
+<li>Compter les annulations dans le dénominateur de la ponctualité.</li>
+<li>Présenter un taux sans le nombre de livraisons évaluables.</li>
+<li>Attribuer une distance nulle à une trace GPS manquante.</li>
+<li>Comparer des jours UTC à des jours d’exploitation à Genève.</li>
+<li>Tirer une conclusion sur un véhicule à partir d’une seule tournée.</li>
+</ul>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-22" aria-labelledby="slide-label-22" hidden>
+            <p class="question-kicker" id="slide-label-22">Jour 1 · Transport et logistique <span class="pill">22 / 27</span></p>
             <div class="prose">
 <h2 id="fiche-de-r%C3%A9vision">Fiche de révision</h2>
 <ul>
@@ -612,8 +684,8 @@
 </ul>
             </div>
           </article>
-          <article class="slide-card" id="slide-22" aria-labelledby="slide-label-22" hidden>
-            <p class="question-kicker" id="slide-label-22">Jour 1 · Transport et logistique <span class="pill">22 / 26</span></p>
+          <article class="slide-card" id="slide-23" aria-labelledby="slide-label-23" hidden>
+            <p class="question-kicker" id="slide-label-23">Jour 1 · Transport et logistique <span class="pill">23 / 27</span></p>
             <div class="prose">
 <h2 id="questions-de-r%C3%A9vision">Questions de révision</h2>
 <ol>
@@ -627,8 +699,8 @@
 </ol>
             </div>
           </article>
-          <article class="slide-card" id="slide-23" aria-labelledby="slide-label-23" hidden>
-            <p class="question-kicker" id="slide-label-23">Jour 1 · Transport et logistique <span class="pill">23 / 26</span></p>
+          <article class="slide-card" id="slide-24" aria-labelledby="slide-label-24" hidden>
+            <p class="question-kicker" id="slide-label-24">Jour 1 · Transport et logistique <span class="pill">24 / 27</span></p>
             <div class="prose">
 <h2 id="qcm--questions-1-%C3%A0-3">QCM — Questions 1 à 3</h2>
 <ol>
@@ -645,8 +717,8 @@
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-24" aria-labelledby="slide-label-24" hidden>
-            <p class="question-kicker" id="slide-label-24">Jour 1 · Transport et logistique <span class="pill">24 / 26</span></p>
+          <article class="slide-card" id="slide-25" aria-labelledby="slide-label-25" hidden>
+            <p class="question-kicker" id="slide-label-25">Jour 1 · Transport et logistique <span class="pill">25 / 27</span></p>
             <div class="prose">
 <h2 id="qcm--questions-4-et-5">QCM — Questions 4 et 5</h2>
 <ol start="4">
@@ -661,8 +733,8 @@
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-25" aria-labelledby="slide-label-25" hidden>
-            <p class="question-kicker" id="slide-label-25">Jour 1 · Transport et logistique <span class="pill">25 / 26</span></p>
+          <article class="slide-card" id="slide-26" aria-labelledby="slide-label-26" hidden>
+            <p class="question-kicker" id="slide-label-26">Jour 1 · Transport et logistique <span class="pill">26 / 27</span></p>
             <div class="prose">
 <h2 id="qcm--rep%C3%A8res-sur-les-donn%C3%A9es-et-les-outils">QCM — Repères sur les données et les outils</h2>
 <ol start="6">
@@ -679,8 +751,8 @@
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-26" aria-labelledby="slide-label-26" hidden>
-            <p class="question-kicker" id="slide-label-26">Jour 1 · Transport et logistique <span class="pill">26 / 26</span></p>
+          <article class="slide-card" id="slide-27" aria-labelledby="slide-label-27" hidden>
+            <p class="question-kicker" id="slide-label-27">Jour 1 · Transport et logistique <span class="pill">27 / 27</span></p>
             <div class="prose">
 <h2 id="%C3%A0-retenir-avant-de-mod%C3%A9liser">À retenir avant de modéliser</h2>
 <p>Les décisions d’exploitation déterminent les indicateurs. Leurs règles de calcul déterminent les champs, le grain et les clés nécessaires. Le modèle du prochain chapitre s’appuie sur cette fiche.</p>
@@ -690,7 +762,7 @@
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 26</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 27</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>
