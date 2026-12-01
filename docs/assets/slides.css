@@ -315,6 +315,8 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
 .preparation-liste li { padding: .55rem 0 .55rem .35rem; border-bottom: 1px solid #d5c7e1; }
 .preparation-liste li::marker { color: #644a79; font-weight: 650; }
 .preparation-liste p { margin: .5rem 0; max-width: 78ch; }
+.indice-exercice { margin: .5rem 0 .5rem .3rem; padding-left: .8rem; border-left: 2px solid #d5c7e1; }
+.preparation .indice-exercice > summary { color: #644a79; font-size: .9rem; font-weight: 500; }
 @media print {
   .preparation details::details-content { content-visibility: visible; }
 }
