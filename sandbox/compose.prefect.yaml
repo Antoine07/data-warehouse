@@ -1,0 +1,4 @@
+services:
+  atelier:
+    build:
+      target: orchestration

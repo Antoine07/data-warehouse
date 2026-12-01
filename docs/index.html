@@ -85,6 +85,11 @@
         <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml up --build --wait
 docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></pre>
         <p>Ouvrir JupyterLab sur <code>127.0.0.1:8888</code> avec le jeton affiché. Le dossier <code>data/</code> contient le CSV de l’atelier.</p>
+        <p>DuckDB, PyArrow, Pandera et pytest sont inclus dès le premier TP.</p>
+        <details><summary>Activer Prefect pour le TP d’orchestration</summary>
+          <p>Enregistrer les notebooks ouverts, puis reconstruire l’atelier depuis la racine du dépôt.</p>
+          <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml -f sandbox/compose.prefect.yaml up --build --wait</code></pre>
+        </details>
         <p>Pour accéder à PostgreSQL avec <code>psql</code>, utiliser la commande suivante.</p>
         <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation</code></pre>
         <div class="actions"><a class="button" href="https://github.com/Antoine07/data-warehouse">Ouvrir le dépôt GitHub ↗</a></div>

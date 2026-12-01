@@ -29,6 +29,19 @@ Depuis `atelier`, PostgreSQL écoute à `postgres:5432`. Depuis un client sur l�
 
 Le script affiche **15 lignes lues, 7 lignes préparées et 8 rejets** sur le lot fourni. L’option `--charger` remplace le lot dans les deux tables de `staging` au sein d’une transaction. Les entrées du TP se trouvent dans `sandbox/data/` et le schéma `sources` de PostgreSQL. Le volume PostgreSQL est conservé après `docker compose down`.
 
+### Outils pour les TP
+
+L’image de départ inclut DuckDB pour interroger les données en SQL, PyArrow pour lire et écrire du Parquet, Pandera pour valider les tables pandas et pytest pour tester les calculs.
+
+Pour le TP d’orchestration, enregistrez les notebooks ouverts, puis lancez la variante avec Prefect depuis la racine du dépôt.
+
+```sh
+docker compose -f sandbox/compose.yaml -f sandbox/compose.prefect.yaml up --build --wait
+docker compose -f sandbox/compose.yaml exec atelier prefect version
+```
+
+La commande reconstruit l’atelier avec Prefect et conserve les données PostgreSQL. Pour revenir au socle, relancez la commande de démarrage standard.
+
 ## Modifier les supports
 
 Les fichiers sous `docs/supports/` font référence. Chaque séparateur Markdown `---`, après l’en-tête Marp, commence une slide. Avec Node.js 18 ou supérieur, les deux commandes suivantes régénèrent les présentations :
