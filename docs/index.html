@@ -107,6 +107,40 @@ docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></
 
     <section class="home-path-section preparation" id="exercices" aria-labelledby="titre-exercices">
       <div class="section-heading"><h2 id="titre-exercices">Exercices pratiques préparatoires</h2></div>
+      <div class="prose" id="outils-preparatoires">
+        <h3>Du DataFrame à DuckDB</h3>
+        <p>Cette prise en main suppose que vous connaissez déjà Python, NumPy, pandas et les bases de PostgreSQL. <strong>DuckDB est un moteur SQL analytique embarqué</strong> : il s’exécute dans votre processus Python. Utilisez-le pour explorer un export, regrouper ses lignes ou croiser plusieurs fichiers directement depuis un notebook.</p>
+        <p><strong>Combien de lignes le transporteur a-t-il exportées pour chaque tournée&nbsp;?</strong> Dans JupyterLab, ouvrez un notebook à côté du dossier <code>data/</code>. Chargez le CSV avec pandas, puis utilisez le nom du DataFrame dans la clause <code>FROM</code>.</p>
+        <pre tabindex="0"><code>import pandas as pd
+import duckdb
+
+livraisons = pd.read_csv("data/livraisons.csv")
+depuis_pandas = duckdb.sql("""
+    SELECT tournee_id, COUNT(*) AS lignes_exportees
+    FROM livraisons
+    GROUP BY tournee_id
+    ORDER BY tournee_id
+""")
+depuis_pandas.show()</code></pre>
+        <p>Si le CSV est votre point de départ, DuckDB peut aussi le lire directement. Exécutez cette seconde cellule et comparez les résultats. Le tri rend les deux sorties comparables ligne à ligne.</p>
+        <pre tabindex="0"><code>depuis_csv = duckdb.sql("""
+    SELECT tournee_id, COUNT(*) AS lignes_exportees
+    FROM read_csv('data/livraisons.csv')
+    GROUP BY tournee_id
+    ORDER BY tournee_id
+""")
+depuis_csv.show()</code></pre>
+        <p>Le nom <code>lignes_exportees</code> précise ce qui a été compté. Si le transporteur exporte deux versions d’une livraison, les deux lignes entrent dans le calcul.</p>
+
+        <h3>Quand utiliser les autres outils de la stack&nbsp;?</h3>
+        <ul>
+          <li><strong>Parquet et PyArrow — transmettre un tableau typé.</strong> Parquet est un format de fichier en colonnes. PyArrow permet de le lire et de l’écrire. Après un export, vous pouvez inspecter le schéma avec <code>pyarrow.parquet.read_schema(...)</code> pour vérifier qu’un coût en CHF conserve ses deux décimales.</li>
+          <li><strong>Pandera — contrôler chaque lot reçu.</strong> Cette bibliothèque valide un DataFrame selon un schéma. Pour un relevé GPS, vous pouvez autoriser une distance manquante et exiger que chaque distance renseignée soit positive ou nulle. Une mesure de −250&nbsp;m déclenche alors une erreur de validation.</li>
+          <li><strong>pytest — vérifier le comportement du code.</strong> Ce lanceur de tests exécute vos assertions. Par exemple, après une modification de votre fonction de calcul des coûts, testez-la sur une petite tournée dont vous avez calculé le total à la main. Le test signale si la fonction renvoie un montant différent.</li>
+          <li><strong>Prefect — orchestrer un traitement récurrent.</strong> Quand la lecture, la validation et le chargement fonctionnent séparément, Prefect permet de les enchaîner et de suivre chaque exécution. Si le chargement du lundi échoue, son état et ses journaux aident à repérer l’étape à reprendre. Cette variante de la sandbox sert au TP d’orchestration.</li>
+        </ul>
+      </div>
+      <h3>Passer aux 12 exercices</h3>
       <p class="atelier-intro">Douze exercices sur les livraisons du transporteur. Pour les neuf premiers, écrivez une requête SQL et notez votre prédiction avant de l’exécuter. Pour les trois derniers, écrivez vos propres tests avec pytest.</p>
       <details class="preparation-donnees prose">
         <summary>Préparer les données dans JupyterLab</summary>
