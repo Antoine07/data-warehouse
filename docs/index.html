@@ -107,6 +107,26 @@ docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></
 
     <section class="home-path-section preparation" id="exercices" aria-labelledby="titre-exercices">
       <div class="section-heading"><h2 id="titre-exercices">Exercices pratiques préparatoires</h2></div>
+      <article class="prose" id="etl-couts" aria-labelledby="titre-etl-couts">
+        <h3 id="titre-etl-couts">Premier ETL · Répartir 48 CHF entre trois livraisons</h3>
+        <p>La comptabilité connaît le coût de la tournée T-A. L’équipe d’exploitation veut un coût par livraison. Votre mission est de passer d’une ligne comptable à trois lignes dans la table <code>fait_livraison</code>, puis de prouver que chaque livraison reçoit la bonne part.</p>
+        <p><strong>1. Extraire les données.</strong> Dans JupyterLab, ouvrez le dossier <code>etl_couts/</code>. Le fichier <code>comptabilite.csv</code> indique 4 800 centimes pour la tournée, dont 1 200 centimes de frais fixes. Le fichier <code>colis.csv</code> fournit les poids suivants.</p>
+        <div class="table-wrap" tabindex="0">
+          <table>
+            <caption>Colis de la tournée T-A</caption>
+            <thead><tr><th scope="col">Livraison</th><th scope="col">Poids déclaré</th></tr></thead>
+            <tbody><tr><td>L001</td><td>2 kg</td></tr><tr><td>L002</td><td>3 000 g</td></tr><tr><td>L003</td><td>5 kg</td></tr></tbody>
+          </table>
+        </div>
+        <p><strong>2. Transformer, d’abord sur papier.</strong> Répartissez les 12 CHF de frais fixes à parts égales. Distribuez les 36 CHF restants au prorata du poids. Commencez par mettre tous les poids dans la même unité.</p>
+        <p>Faisons L001 ensemble. Sa part fixe vaut 12 ÷ 3 = 4 CHF. Sa part variable vaut 36 × (2 ÷ 10) = 7,20 CHF. On lui attribue donc <strong>11,20 CHF</strong>. À vous de calculer les parts fixe et variable de L002 et de L003. Gardez ces résultats pour le test.</p>
+        <p><strong>3. Tester la transformation en Python.</strong> Dans <code>test_repartition.py</code>, ajoutez les deux assertions correspondant à vos résultats, exprimés en centimes. Ouvrez un terminal JupyterLab et lancez le test. Le premier échec est prévu&nbsp;: la fonction est à écrire. Complétez <code>repartir_cout</code> dans <code>repartition.py</code>, puis relancez le test. Les montants de ce lot tombent au centime exact.</p>
+        <pre tabindex="0"><code>cd /atelier/etl_couts
+python -m pytest -q</code></pre>
+        <p><strong>4. Charger et contrôler.</strong> Quand le test passe, lancez le chargeur fourni. Il lit les deux CSV, appelle votre fonction et écrit le résultat dans la base DuckDB <code>couts.duckdb</code>. Vérifiez le nombre de lignes affichées et le coût de chaque livraison. Relancez la commande&nbsp;: que devient le nombre de lignes&nbsp;?</p>
+        <pre tabindex="0"><code>python charger.py</code></pre>
+        <details class="indice-exercice"><summary>Question pour finir</summary><p>Supposez que votre programme traite les 3 000 g de L002 comme 3 000 kg. Cette livraison reçoit-elle encore la bonne part&nbsp;? Un test qui vérifie uniquement que la somme vaut 48 CHF peut-il détecter l’erreur à coup sûr&nbsp;?</p></details>
+      </article>
       <div class="prose" id="outils-preparatoires">
         <h3>Du DataFrame à DuckDB</h3>
         <p>Cette prise en main suppose que vous connaissez déjà Python, NumPy, pandas et les bases de PostgreSQL. <strong>DuckDB est un moteur SQL analytique embarqué</strong> : il s’exécute dans votre processus Python. Utilisez-le pour explorer un export, regrouper ses lignes ou croiser plusieurs fichiers directement depuis un notebook.</p>
