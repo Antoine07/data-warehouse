@@ -127,6 +127,20 @@ python -m pytest -q</code></pre>
         <pre tabindex="0"><code>python charger.py</code></pre>
         <details class="indice-exercice"><summary>Question pour finir</summary><p>Supposez que votre programme traite les 3 000 g de L002 comme 3 000 kg. Cette livraison reçoit-elle encore la bonne part&nbsp;? Un test qui vérifie uniquement que la somme vaut 48 CHF peut-il détecter l’erreur à coup sûr&nbsp;?</p></details>
       </article>
+      <article class="prose" id="etl-reference" aria-labelledby="titre-etl-reference">
+        <h3 id="titre-etl-reference">Deuxième ETL · Quel coût fait foi&nbsp;?</h3>
+        <p>La direction et l’exploitation comparent les coûts d’une même journée. L’exploitation additionne les estimations de quatre livraisons. La comptabilité additionne les écritures validées de son journal, qui conserve les révisions successives. Les deux rapports annoncent des totaux différents. Quel chiffre afficher sous le libellé <strong>« coût validé des livraisons »</strong>&nbsp;?</p>
+        <p><strong>1. Reproduire le désaccord.</strong> Dans JupyterLab, ouvrez <code>etl_reference/exploitation.csv</code> et <code>etl_reference/comptabilite.csv</code>. Les montants sont en centimes. Calculez les deux totaux sur papier, puis comparez-les aux sorties de la commande suivante. Repérez la livraison révisée et celle qui attend encore une validation.</p>
+        <pre tabindex="0"><code>cd /atelier/etl_reference
+python atelier.py sources</code></pre>
+        <p><strong>2. Établir la règle commune.</strong> Dans ce cas métier, l’exploitation fait foi pour la liste des livraisons et leur tournée. La comptabilité fait foi pour le coût validé. Pour chaque livraison, retenez la pièce <code>VALIDEE</code> de révision la plus élevée. Son montant remplace intégralement le précédent. Sans pièce validée, conservez la livraison avec un coût et un numéro de pièce à <code>NULL</code>. Un brouillon ou une estimation ne vaut pas validation.</p>
+        <p><strong>3. Construire la référence.</strong> Préparez sur papier une ligne par livraison, avec son identifiant, sa tournée, son coût validé et la pièce qui le justifie. Écrivez le <code>SELECT</code> correspondant dans <code>transformer.sql</code>. Le chargeur fournit les tables sources <code>exploitation</code> et <code>comptabilite</code>, puis enregistre votre résultat dans <code>couts_reference</code>. Comparez chaque ligne chargée à votre feuille.</p>
+        <pre tabindex="0"><code>python atelier.py charger
+python atelier.py rapports</code></pre>
+        <p><strong>4. Prouver que les rapports se réconcilient.</strong> Additionnez les sous-totaux des tournées et comparez-les au total de la direction. Comptez à part les livraisons en attente. Prenez la livraison révisée et retrouvez dans le journal la pièce qui justifie son coût. Relancez le chargement du même lot et vérifiez les effectifs et les montants.</p>
+        <p><strong>5. Faire évoluer la vérité métier.</strong> Dans votre copie de <code>comptabilite.csv</code>, passez la pièce P105 de <code>BROUILLON</code> à <code>VALIDEE</code>. Prédisez de combien doivent varier la journée, chaque tournée et le nombre de livraisons en attente. Affichez les rapports avant le rechargement, puis rechargez et affichez-les à nouveau. À quel moment la validation devient-elle visible dans les deux rapports&nbsp;?</p>
+        <details class="indice-exercice"><summary>Indice sur les révisions</summary><p>Quelles pièces ont le droit de participer au choix de la dernière révision&nbsp;? Posez cette question avant de chercher un maximum.</p></details>
+      </article>
       <div class="prose" id="outils-preparatoires">
         <h3>Du DataFrame à DuckDB</h3>
         <p>Cette prise en main suppose que vous connaissez déjà Python, NumPy, pandas et les bases de PostgreSQL. <strong>DuckDB est un moteur SQL analytique embarqué</strong> : il s’exécute dans votre processus Python. Utilisez-le pour explorer un export, regrouper ses lignes ou croiser plusieurs fichiers directement depuis un notebook.</p>
