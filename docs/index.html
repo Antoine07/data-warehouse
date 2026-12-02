@@ -15,7 +15,7 @@
     <nav class="header-actions" aria-label="Navigation principale">
       <a class="back-link" href="#parcours">Le cours</a>
       <a class="back-link" href="#atelier">Bac à sable</a>
-      <a class="back-link" href="#exercices">Exercices pratiques</a>
+      <a class="back-link" href="#exercices">Mise en route</a>
     </nav>
   </header>
   <main class="home" id="contenu">
@@ -25,7 +25,7 @@
         <h1 id="titre">Data Warehouse.<br><span>Transport et logistique.</span></h1>
         <p class="hero-description">À partir de données de livraison, concevoir un entrepôt qui permette de suivre les coûts, les retards et les tournées à examiner.</p>
         <div class="actions">
-          <a class="button primary" href="01_besoin_metier.html">Commencer le parcours →</a>
+          <a class="button primary" href="#exercices">Commencer la mise en route →</a>
           <a class="button" href="#atelier">Préparer l’atelier</a>
         </div>
         <p class="hero-note">Genève · 7 au 11 décembre 2026</p>
@@ -106,11 +106,39 @@ docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></
     </section>
 
     <section class="home-path-section preparation" id="exercices" aria-labelledby="titre-exercices">
-      <div class="section-heading"><h2 id="titre-exercices">Exercices pratiques préparatoires</h2></div>
+      <div class="section-heading"><h2 id="titre-exercices">Mise en route · Du compteur d’eau au débit moyen</h2></div>
+      <article class="prose" aria-label="Énoncé du mini-ETL">
+        <p>À 8&nbsp;h, le compteur d’une serre affiche déjà 1&nbsp;000 litres. On le relève deux fois pendant l’arrosage. <strong>Quel a été le débit moyen entre 8&nbsp;h et 8&nbsp;h&nbsp;40&nbsp;?</strong></p>
+        <div class="table-wrap">
+          <table><caption>Index du compteur au fil du temps</caption>
+            <thead><tr><th scope="col">Minutes depuis 8&nbsp;h</th><th scope="col">Litres cumulés</th></tr></thead>
+            <tbody><tr><td>0</td><td>1&nbsp;000</td></tr><tr><td>10</td><td>1&nbsp;060</td></tr><tr><td>40</td><td>1&nbsp;150</td></tr></tbody>
+          </table>
+        </div>
+        <p><strong>Sur papier.</strong> Pour chaque intervalle, calculez le volume consommé et le débit en litres par minute. Comparez la moyenne de ces deux débits avec le débit calculé sur les 40 minutes. Expliquez l’écart.</p>
+        <p><strong>Dans JupyterLab.</strong> Ouvrez <code>etl_exercises/00_water_meter/</code>. <a href="https://github.com/Antoine07/data-warehouse/tree/main/sandbox/pratique/etl_exercises/00_water_meter">Consultez les trois fichiers de l’exercice</a>&nbsp;: les relevés dans <code>readings.csv</code>, le traitement dans <code>pipeline.py</code> et le test dans <code>test_pipeline.py</code>.</p>
+        <ol>
+          <li><strong>Extraire et transformer.</strong> Exécutez le script dans le terminal de JupyterLab. Retrouvez dans le tableau vos deux intervalles. Pourquoi trois relevés donnent-ils deux lignes&nbsp;?</li>
+          <li><strong>Charger et interroger.</strong> Le script charge le DataFrame dans la table DuckDB <code>water_intervals</code>, en mémoire le temps de l’exécution. À la fin du bloc <code>with</code>, ajoutez une requête <code>db.sql("SELECT … FROM water_intervals").show()</code> qui retrouve le débit global à partir de <code>liters</code> et <code>minutes</code>. Relancez le script.</li>
+          <li><strong>Tester.</strong> Lisez le test fourni et lancez pytest. Ajoutez un deuxième test avec un compteur qui affiche deux fois le même index à cinq minutes d’intervalle. Quel volume et quel débit attendez-vous&nbsp;?</li>
+        </ol>
+        <pre tabindex="0"><code>cd /atelier/etl_exercises/00_water_meter
+python pipeline.py
+python -m pytest -q</code></pre>
+        <p>Dans le cours, vous réutiliserez ces deux questions&nbsp;: que représente une ligne et sur quel total faut-il calculer un indicateur&nbsp;?</p>
+        <p><a class="button" href="01_besoin_metier.html">Chapitre 1 · Étudier les livraisons du transporteur →</a></p>
+      </article>
+    </section>
+
+    <section class="home-path-section preparation" id="exercices-transport" aria-labelledby="titre-transport">
+      <div class="section-heading"><h2 id="titre-transport">Pour la suite du cours · Ateliers sur le transport</h2></div>
+      <details class="question-card prose">
+        <summary>Ouvrir les ateliers ETL, SQL et tests du cas transport</summary>
       <article class="prose" id="etl-couts" aria-labelledby="titre-etl-couts">
         <h3 id="titre-etl-couts">Premier ETL · Répartir 48 CHF entre trois livraisons</h3>
-        <p>La comptabilité connaît le coût de la tournée T-A. L’équipe d’exploitation veut un coût par livraison. Votre mission est de passer d’une ligne comptable à trois lignes dans la table <code>fait_livraison</code>, puis de prouver que chaque livraison reçoit la bonne part.</p>
-        <p><strong>1. Extraire les données.</strong> Dans JupyterLab, ouvrez le dossier <code>etl_couts/</code>. Le fichier <code>comptabilite.csv</code> indique 4 800 centimes pour la tournée, dont 1 200 centimes de frais fixes. Le fichier <code>colis.csv</code> fournit les poids suivants.</p>
+        <p>Le camion a livré trois colis pendant la tournée T-A. Cette tournée a coûté 48 CHF. <strong>Quelle part de ces 48 CHF attribuer à chaque livraison&nbsp;?</strong></p>
+        <p>La comptabilité connaît le coût de la <strong>tournée entière</strong>. L’équipe d’exploitation a besoin d’un coût <strong>par livraison</strong>. Vous allez répartir les 48 CHF entre les trois livraisons, enregistrer une ligne par livraison dans la table <code>fait_livraison</code>, puis vérifier que chacune reçoit la bonne part.</p>
+        <p><strong>1. Extraire avec pandas.</strong> Dans JupyterLab, ouvrez <code>etl_exercises/01_cost_allocation/delivery_costs.ipynb</code>. Exécutez la cellule d’extraction. Elle lit <code>accounting_entries.csv</code> et <code>parcels.csv</code> avec pandas. Un fichier peut contenir plusieurs tournées. Ici, sélectionnez T-A dans les deux sources pour répartir ses 48 CHF entre ses seuls colis. Repérez les unités des poids.</p>
         <div class="table-wrap" tabindex="0">
           <table>
             <caption>Colis de la tournée T-A</caption>
@@ -118,27 +146,20 @@ docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></
             <tbody><tr><td>L001</td><td>2 kg</td></tr><tr><td>L002</td><td>3 000 g</td></tr><tr><td>L003</td><td>5 kg</td></tr></tbody>
           </table>
         </div>
-        <p><strong>2. Transformer, d’abord sur papier.</strong> Répartissez les 12 CHF de frais fixes à parts égales. Distribuez les 36 CHF restants au prorata du poids. Commencez par mettre tous les poids dans la même unité.</p>
-        <p>Faisons L001 ensemble. Sa part fixe vaut 12 ÷ 3 = 4 CHF. Sa part variable vaut 36 × (2 ÷ 10) = 7,20 CHF. On lui attribue donc <strong>11,20 CHF</strong>. À vous de calculer les parts fixe et variable de L002 et de L003. Gardez ces résultats pour le test.</p>
-        <p><strong>3. Tester la transformation en Python.</strong> Dans <code>test_repartition.py</code>, ajoutez les deux assertions correspondant à vos résultats, exprimés en centimes. Ouvrez un terminal JupyterLab et lancez le test. Le premier échec est prévu&nbsp;: la fonction est à écrire. Complétez <code>repartir_cout</code> dans <code>repartition.py</code>, puis relancez le test. Les montants de ce lot tombent au centime exact.</p>
-        <pre tabindex="0"><code>cd /atelier/etl_couts
-python -m pytest -q</code></pre>
-        <p><strong>4. Charger et contrôler.</strong> Quand le test passe, lancez le chargeur fourni. Il lit les deux CSV, appelle votre fonction et écrit le résultat dans la base DuckDB <code>couts.duckdb</code>. Vérifiez le nombre de lignes affichées et le coût de chaque livraison. Relancez la commande&nbsp;: que devient le nombre de lignes&nbsp;?</p>
-        <pre tabindex="0"><code>python charger.py</code></pre>
+        <p><strong>2. Transformer, d’abord sur papier.</strong> Les frais fixes sont partagés à parts égales entre les trois livraisons. Le reste du coût de la tournée est réparti au prorata du poids. Quel coût attribuez-vous à L001, L002 et L003&nbsp;? Justifiez votre répartition en précisant l’unité de poids choisie.</p>
+        <p><strong>3. Transformer et tester avec pandas.</strong> Complétez la fonction <code>allocate_cost</code> dans <code>cost_allocation.py</code> à partir de vos calculs, puis appelez-la sur le DataFrame des colis depuis le notebook. Comparez la colonne <code>total_cents</code> de la répartition à vos calculs. Dans <code>test_cost_allocation.py</code>, ajoutez une assertion par livraison avec le montant attendu en centimes. Lancez la cellule de test. Si vous modifiez la fonction dans <code>cost_allocation.py</code>, redémarrez le noyau et réexécutez les cellules dans l’ordre.</p>
+        <p><strong>4. Charger et contrôler avec DuckDB.</strong> Exécutez la dernière cellule. <code>load_costs(allocation, entry)</code> enregistre le DataFrame que vous venez de vérifier dans la table <code>fait_livraison</code> de <code>costs.duckdb</code>, puis relit les lignes de la tournée. Comparez les coûts et le total avec vos calculs. Rejouez cette cellule. Que devient le nombre de lignes&nbsp;?</p>
         <details class="indice-exercice"><summary>Question pour finir</summary><p>Supposez que votre programme traite les 3 000 g de L002 comme 3 000 kg. Cette livraison reçoit-elle encore la bonne part&nbsp;? Un test qui vérifie uniquement que la somme vaut 48 CHF peut-il détecter l’erreur à coup sûr&nbsp;?</p></details>
       </article>
       <article class="prose" id="etl-reference" aria-labelledby="titre-etl-reference">
         <h3 id="titre-etl-reference">Deuxième ETL · Quel coût fait foi&nbsp;?</h3>
         <p>La direction et l’exploitation comparent les coûts d’une même journée. L’exploitation additionne les estimations de quatre livraisons. La comptabilité additionne les écritures validées de son journal, qui conserve les révisions successives. Les deux rapports annoncent des totaux différents. Quel chiffre afficher sous le libellé <strong>« coût validé des livraisons »</strong>&nbsp;?</p>
-        <p><strong>1. Reproduire le désaccord.</strong> Dans JupyterLab, ouvrez <code>etl_reference/exploitation.csv</code> et <code>etl_reference/comptabilite.csv</code>. Les montants sont en centimes. Calculez les deux totaux sur papier, puis comparez-les aux sorties de la commande suivante. Repérez la livraison révisée et celle qui attend encore une validation.</p>
-        <pre tabindex="0"><code>cd /atelier/etl_reference
-python atelier.py sources</code></pre>
+        <p><strong>1. Reproduire le désaccord.</strong> Dans JupyterLab, ouvrez <code>etl_exercises/02_reference_costs/reference_costs.ipynb</code>. Les fichiers <code>delivery_manifest.csv</code> et <code>accounting_entries.csv</code> sont dans le même dossier. Les montants sont en centimes. Calculez les deux totaux sur papier, puis comparez-les aux sorties de la première cellule. Repérez la livraison révisée et celle qui attend encore une validation.</p>
         <p><strong>2. Établir la règle commune.</strong> Dans ce cas métier, l’exploitation fait foi pour la liste des livraisons et leur tournée. La comptabilité fait foi pour le coût validé. Pour chaque livraison, retenez la pièce <code>VALIDEE</code> de révision la plus élevée. Son montant remplace intégralement le précédent. Sans pièce validée, conservez la livraison avec un coût et un numéro de pièce à <code>NULL</code>. Un brouillon ou une estimation ne vaut pas validation.</p>
-        <p><strong>3. Construire la référence.</strong> Préparez sur papier une ligne par livraison, avec son identifiant, sa tournée, son coût validé et la pièce qui le justifie. Écrivez le <code>SELECT</code> correspondant dans <code>transformer.sql</code>. Le chargeur fournit les tables sources <code>exploitation</code> et <code>comptabilite</code>, puis enregistre votre résultat dans <code>couts_reference</code>. Comparez chaque ligne chargée à votre feuille.</p>
-        <pre tabindex="0"><code>python atelier.py charger
-python atelier.py rapports</code></pre>
+        <p><strong>3. Construire la référence.</strong> Préparez sur papier une ligne par livraison, avec son identifiant, sa tournée, son coût validé et la pièce qui le justifie. Écrivez le <code>SELECT</code> correspondant dans <code>reconcile_costs.sql</code>. Le chargeur fournit les tables sources <code>exploitation</code> et <code>comptabilite</code>, puis enregistre votre résultat dans <code>couts_reference</code>. Comparez chaque ligne chargée à votre feuille.</p>
+        <p>Exécutez les cellules <code>run("load")</code> et <code>run("reports")</code> dans le notebook.</p>
         <p><strong>4. Prouver que les rapports se réconcilient.</strong> Additionnez les sous-totaux des tournées et comparez-les au total de la direction. Comptez à part les livraisons en attente. Prenez la livraison révisée et retrouvez dans le journal la pièce qui justifie son coût. Relancez le chargement du même lot et vérifiez les effectifs et les montants.</p>
-        <p><strong>5. Faire évoluer la vérité métier.</strong> Dans votre copie de <code>comptabilite.csv</code>, passez la pièce P105 de <code>BROUILLON</code> à <code>VALIDEE</code>. Prédisez de combien doivent varier la journée, chaque tournée et le nombre de livraisons en attente. Affichez les rapports avant le rechargement, puis rechargez et affichez-les à nouveau. À quel moment la validation devient-elle visible dans les deux rapports&nbsp;?</p>
+        <p><strong>5. Faire évoluer la vérité métier.</strong> Dans votre copie de <code>accounting_entries.csv</code>, passez la pièce P105 de <code>BROUILLON</code> à <code>VALIDEE</code>. Prédisez de combien doivent varier la journée, chaque tournée et le nombre de livraisons en attente. Affichez les rapports avant le rechargement, puis rechargez et affichez-les à nouveau. À quel moment la validation devient-elle visible dans les deux rapports&nbsp;?</p>
         <details class="indice-exercice"><summary>Indice sur les révisions</summary><p>Quelles pièces ont le droit de participer au choix de la dernière révision&nbsp;? Posez cette question avant de chercher un maximum.</p></details>
       </article>
       <div class="prose" id="outils-preparatoires">
@@ -232,6 +253,7 @@ db.execute("""
         <li><details><summary>Tester un taux quand les effectifs changent</summary><p>Écrivez deux tests indépendants de votre requête de l’exercice 4. Dans le premier, gardez uniquement l’annulation. Dans le second, repartez du registre initial et ajoutez deux livraisons ponctuelles à T-B. Calculez sur papier ce que chaque test doit vérifier.</p></details></li>
         <li><details><summary>Tester un aller-retour Parquet</summary><p>Dans le dossier temporaire fourni par <code>tmp_path</code>, exportez <code>registre</code> en Parquet avec DuckDB et relisez-le avec PyArrow. Vérifiez les heures absentes, les décimales des coûts, les effectifs, l’unicité des identifiants et le coût total. Répétez l’export vers le même chemin et contrôlez de nouveau chaque propriété.</p></details></li>
       </ol>
+      </details>
     </section>
 
     <aside class="project-banner" aria-labelledby="projet">

@@ -4,7 +4,7 @@ Support de formation Satom IT & Learning Solutions. Le cas fil rouge suit l’ac
 
 ## Consulter le cours
 
-Ouvrir [docs/index.html](docs/index.html) dans un navigateur. Le parcours commence par [le besoin métier](docs/01_besoin_metier.html), se poursuit avec [la modélisation dimensionnelle](docs/02_modeliser.html), puis aborde [le nettoyage et la préparation des données](docs/03_preparer_donnees.html).
+Ouvrir [docs/index.html](docs/index.html) dans un navigateur. La [mise en route](docs/index.html#exercices) part de trois relevés d’un compteur d’eau. Les trois fichiers se trouvent dans `etl_exercises/00_water_meter/` dans JupyterLab. Le cours sur le transport commence ensuite par [le besoin métier](docs/01_besoin_metier.html), se poursuit avec [la modélisation dimensionnelle](docs/02_modeliser.html), puis aborde [le nettoyage et la préparation des données](docs/03_preparer_donnees.html).
 
 Les supports HTML s’ouvrent hors ligne. Ils reprennent les styles et la navigation du dépôt [maths-data](https://github.com/Antoine07/maths-data/tree/e7eb42f/docs). Sur GitHub Pages, le dossier `docs/` se publie directement.
 
@@ -44,7 +44,7 @@ La commande reconstruit l’atelier avec Prefect et conserve les données Postgr
 
 ### Noms des fichiers du code
 
-Les scripts et les fichiers de données portent des noms anglais. Les anciens chemins cités dans les supports renvoient aux mêmes fichiers. Dans l’exercice de répartition, la fonction à compléter s’appelle désormais `allocate_cost` dans `cost_allocation.py`. Les en-têtes des CSV restent ceux des sources étudiées en cours.
+Les scripts et les fichiers de données portent des noms anglais. Les anciens chemins cités dans les supports renvoient aux mêmes fichiers. Pour l’exercice de répartition, ouvrez `etl_exercises/01_cost_allocation/delivery_costs.ipynb` dans JupyterLab. Le notebook et le test appellent `allocate_cost` sur un DataFrame pandas. La dernière cellule charge le DataFrame obtenu dans DuckDB. Pour le deuxième exercice, ouvrez `etl_exercises/02_reference_costs/reference_costs.ipynb` et complétez le SQL dans ce même dossier. Les en-têtes des CSV restent ceux des sources étudiées en cours.
 
 ### Travailler sur 250 livraisons
 

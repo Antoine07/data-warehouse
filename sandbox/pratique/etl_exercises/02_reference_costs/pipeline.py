@@ -10,8 +10,8 @@ DB_PATH = DATA_DIR / "reference.duckdb"
 
 
 def open_sources(db):
-    for view, filename in (("exploitation", "delivery_manifest.csv"), ("comptabilite", "accounting_entries.csv")):
-        db.read_csv(str(DATA_DIR / filename)).create_view(view)
+    db.read_csv(str(DATA_DIR / "delivery_manifest.csv")).create_view("exploitation")
+    db.read_csv(str(DATA_DIR / "accounting_entries.csv")).create_view("comptabilite")
 
 
 def compare_sources(db):
@@ -70,19 +70,25 @@ def show_reports(db):
     """).show()
 
 
+def run(action):
+    if action == "sources":
+        with duckdb.connect() as db:
+            open_sources(db)
+            compare_sources(db)
+    elif action in ("load", "charger"):
+        with duckdb.connect(str(DB_PATH)) as db:
+            open_sources(db)
+            load_reference_table(db)
+    elif action in ("reports", "rapports"):
+        if not DB_PATH.exists():
+            raise SystemExit("Chargez la référence avant de consulter les rapports.")
+        with duckdb.connect(str(DB_PATH), read_only=True) as db:
+            show_reports(db)
+    else:
+        raise ValueError(f"Action inconnue : {action}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("sources", "load", "reports", "charger", "rapports"))
-    action = parser.parse_args().action
-    if action in ("reports", "rapports") and not DB_PATH.exists():
-        parser.exit(1, "Exécutez d’abord python pipeline.py charger.\n")
-    with duckdb.connect(":memory:" if action == "sources" else str(DB_PATH),
-                        read_only=action in ("reports", "rapports")) as connection:
-        if action in ("reports", "rapports"):
-            show_reports(connection)
-        else:
-            open_sources(connection)
-            if action == "sources":
-                compare_sources(connection)
-            else:
-                load_reference_table(connection)
+    run(parser.parse_args().action)
