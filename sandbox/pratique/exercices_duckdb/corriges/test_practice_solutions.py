@@ -1,7 +1,9 @@
 from decimal import Decimal
 
-import pyarrow.parquet as pq
+import duckdb
 import pytest
+
+from run_query import open_database
 
 
 @pytest.mark.parametrize(("time_value", "expected"), [
@@ -28,16 +30,15 @@ def test_11_weighting(db, query):
     assert db.execute(query("04_overall_rate.sql")).fetchall() == [(80,)]
 
 
-def test_12_parquet_export(db, tmp_path):
-    file = tmp_path / "register.parquet"
+def test_12_duckdb_persistence(tmp_path):
+    database = tmp_path / "registre.duckdb"
     for _ in range(2):
-        db.table("registre").write_parquet(str(file))
-        table = pq.read_table(file)
-        assert table.num_rows == 4
-        assert table.column("reelle").null_count == 1
-        assert table.column("cout").type.scale == 2
-        summary = db.execute("""
-            SELECT count(DISTINCT id), sum(cout)
-            FROM read_parquet(?)
-        """, [str(file)]).fetchone()
-        assert summary == (4, Decimal("37.00"))
+        open_database(database).close()
+        with duckdb.connect(str(database), read_only=True) as saved:
+            summary = saved.execute("""
+                SELECT COUNT(*), COUNT(DISTINCT id), COUNT(*) - COUNT(reelle), SUM(cout)
+                FROM registre
+            """).fetchone()
+            assert summary == (4, 4, 1, Decimal("37.00"))
+            cost_type = saved.execute("SELECT typeof(cout) FROM registre LIMIT 1").fetchone()
+            assert cost_type == ("DECIMAL(9,2)",)

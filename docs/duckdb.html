@@ -446,13 +446,11 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
             <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 16</span></p>
             <div class="prose">
 <h2 id="garder-le-r%C3%A9sultat-apr%C3%A8s-la-s%C3%A9ance">Garder le résultat après la séance</h2>
-<p>La connexion <code>db</code> est ouverte sur <code>shop.duckdb</code>. Ajoutez le catalogue à la même base et exportez une copie au format Parquet.</p>
+<p>La connexion <code>db</code> est ouverte sur <code>shop.duckdb</code>. Enregistrez le catalogue dans la même base que les ventes.</p>
 <pre tabindex="0"><code class="language-python">db.execute(<span class="hljs-string">&quot;CREATE OR REPLACE TABLE catalog AS SELECT * FROM products&quot;</span>)
-db.sql(<span class="hljs-string">&quot;SELECT * FROM catalog&quot;</span>).write_parquet(<span class="hljs-string">&quot;catalog.parquet&quot;</span>)
-
-db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM read_parquet(&#x27;catalog.parquet&#x27;)&quot;</span>).show()
+db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>).show()
 </code></pre>
-<p><strong>Contrôle.</strong> Vous devez retrouver <strong>12 lignes</strong>. Le fichier <code>shop.duckdb</code> contient <code>sales_clean</code> et <code>catalog</code>. Le fichier <code>catalog.parquet</code> permet de transmettre les colonnes typées du catalogue à un autre outil.</p>
+<p><strong>Contrôle.</strong> La table <code>catalog</code> contient <strong>12 lignes</strong>. Elle est enregistrée dans <code>shop.duckdb</code> avec <code>sales_clean</code>.</p>
 <p><strong>À vous.</strong> Après avoir redémarré le noyau, comment retrouver ces douze lignes sans relire le CSV ?</p>
 <details><summary>Rouvrir la base</summary>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
@@ -461,7 +459,7 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM read_parquet(&#x27;c
     shop.sql(<span class="hljs-string">&quot;SELECT * FROM catalog ORDER BY product_id&quot;</span>).show()
 </code></pre>
 </details>
-<p><a href="https://duckdb.org/docs/stable/clients/python/overview">API Python de DuckDB</a> · <a href="https://duckdb.org/docs/stable/data/parquet/overview">Lecture et écriture de Parquet</a></p>
+<p><a href="https://duckdb.org/docs/stable/clients/python/overview">API Python de DuckDB</a></p>
             </div>
           </article>
           <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>

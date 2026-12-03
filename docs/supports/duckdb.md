@@ -361,16 +361,14 @@ db.sql("""
 
 ## Garder le résultat après la séance
 
-La connexion `db` est ouverte sur `shop.duckdb`. Ajoutez le catalogue à la même base et exportez une copie au format Parquet.
+La connexion `db` est ouverte sur `shop.duckdb`. Enregistrez le catalogue dans la même base que les ventes.
 
 ```python
 db.execute("CREATE OR REPLACE TABLE catalog AS SELECT * FROM products")
-db.sql("SELECT * FROM catalog").write_parquet("catalog.parquet")
-
-db.sql("SELECT COUNT(*) FROM read_parquet('catalog.parquet')").show()
+db.sql("SELECT COUNT(*) FROM catalog").show()
 ```
 
-**Contrôle.** Vous devez retrouver **12 lignes**. Le fichier `shop.duckdb` contient `sales_clean` et `catalog`. Le fichier `catalog.parquet` permet de transmettre les colonnes typées du catalogue à un autre outil.
+**Contrôle.** La table `catalog` contient **12 lignes**. Elle est enregistrée dans `shop.duckdb` avec `sales_clean`.
 
 **À vous.** Après avoir redémarré le noyau, comment retrouver ces douze lignes sans relire le CSV ?
 
@@ -385,7 +383,7 @@ with duckdb.connect("shop.duckdb", read_only=True) as shop:
 
 </details>
 
-[API Python de DuckDB](https://duckdb.org/docs/stable/clients/python/overview) · [Lecture et écriture de Parquet](https://duckdb.org/docs/stable/data/parquet/overview)
+[API Python de DuckDB](https://duckdb.org/docs/stable/clients/python/overview)
 
 ---
 

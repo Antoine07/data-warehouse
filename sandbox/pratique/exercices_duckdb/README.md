@@ -18,7 +18,7 @@ python run_query.py reponses/01_counts.sql
 python -m pytest -q test_sql.py -k test_01
 ```
 
-Chaque lancement ouvre une base DuckDB en mémoire. Chaque test reçoit aussi sa propre base. Remplacez les commentaires dans les neuf fichiers SQL par un `SELECT` chacun. Les tests comparent les colonnes dans l’ordre demandé. Triez les résultats de plusieurs lignes par leur première colonne.
+Chaque lancement de `run_query.py` ouvre une base DuckDB en mémoire. La fixture `db` fournit aussi une base neuve à chaque test. Remplacez les commentaires dans les neuf fichiers SQL par un `SELECT` chacun. Les tests comparent les colonnes dans l’ordre demandé. Triez les résultats de plusieurs lignes par leur première colonne.
 
 | Table | Données disponibles |
 | --- | --- |
@@ -120,11 +120,11 @@ def test_on_time_arrival(db, query):
 
 **Contrôle.** La seconde base comporte cinq livraisons évaluables, dont quatre ponctuelles. Votre test doit détecter une implémentation qui renverrait la moyenne simple des pourcentages des tournées.
 
-### 12. Vérifier un aller-retour Parquet et une relance
+### 12. Rouvrir une base DuckDB et vérifier une relance
 
-Dans un test utilisant `tmp_path`, exportez `registre` vers `register.parquet` avec DuckDB. Relisez le fichier avec PyArrow et vérifiez le nombre de lignes, le nombre d’heures réelles absentes et la conservation des deux décimales du coût. Avec DuckDB, recomptez les identifiants distincts du fichier et additionnez les coûts. Répétez l’export vers le même chemin et contrôlez à nouveau le résultat.
+Dans un test utilisant `tmp_path`, chargez le registre avec `open_database(tmp_path / "registre.duckdb")`, fourni dans `run_query.py`. Fermez la connexion puis rouvrez le fichier avec `duckdb.connect(..., read_only=True)`. Vérifiez les données de `registre` et le type de la colonne `cout`.
 
-**Critères.** Les deux passages produisent quatre identifiants distincts, une heure réelle absente et 37,00 CHF. Utilisez un paramètre pour passer le chemin à `read_parquet(?)`. Le test doit aussi fonctionner dans un répertoire temporaire différent.
+Rejouez le chargement avec le même chemin et vérifiez les deux passages. Vous devez retrouver quatre lignes, quatre identifiants distincts, une heure réelle absente et un coût total de 37,00 CHF. La colonne `cout` reste de type `DECIMAL(9,2)`.
 
 ## Vérifier son travail
 
