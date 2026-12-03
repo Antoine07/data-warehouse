@@ -40,6 +40,18 @@
       </div>
     </section>
 
+    <section class="home-path-section" id="supports-preparatoires" aria-labelledby="titre-supports">
+      <div class="section-heading"><h2 id="titre-supports">Supports préparatoires</h2></div>
+      <a class="prep-card" href="duckdb.html">
+        <div>
+          <p class="eyebrow">12 slides · 45 min · Python et SQL</p>
+          <h3>DuckDB · Du fichier CSV à l’analyse SQL</h3>
+          <p>Suivez les ventes d’une boutique de PostgreSQL à l’entrepôt local. Repérez le rôle de pandas et de DuckDB, puis retrouvez vos données après avoir fermé le notebook.</p>
+        </div>
+        <span class="button primary">Ouvrir le support →</span>
+      </a>
+    </section>
+
     <section class="home-path-section" id="parcours" aria-labelledby="chapitres">
       <div class="section-heading"><h2 id="chapitres">Le parcours</h2></div>
       <nav class="path-grid" aria-label="Chapitres du cours">
@@ -151,7 +163,8 @@ python pipeline.py
 python -m pytest -q</code></pre>
       </article>
 
-      <h3>SQL et DuckDB · Cinq enquêtes sur les ventes</h3>
+      <h3 id="sql-duckdb">SQL et DuckDB · Cinq enquêtes sur les ventes</h3>
+      <p><a href="duckdb.html">Revoir le support préparatoire DuckDB</a></p>
       <div class="prose">
         <p>Une boutique veut calculer ses ventes nettes. Dans <code>08_sales_pipeline</code>, ouvrez <code>sales.csv</code> et <code>products.csv</code>. La colonne <code>price</code> donne le prix unitaire en euros et <code>discount</code> la fraction remise au client.</p>
         <p>Dans le terminal, placez-vous dans le dossier commun. Pour chaque exercice, modifiez son fichier <code>query.sql</code>, puis lancez la commande indiquée. Le script <code>run_sql.py</code> expose les deux CSV sous les noms <code>sales</code> et <code>products</code>. Chaque exécution repart des fichiers bruts.</p>

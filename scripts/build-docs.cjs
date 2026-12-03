@@ -4,6 +4,14 @@ const { Marp } = require('@marp-team/marp-core');
 
 const docs = path.join(__dirname, '..', 'docs');
 const marp = new Marp({ html: true, inlineSVG: false });
+const preparatory = {
+  id: 'duckdb',
+  title: 'DuckDB · Du fichier CSV à l’analyse SQL',
+  label: 'Support préparatoire · 45 min',
+  objective: 'Comprendre le rôle de DuckDB dans un entrepôt et retrouver une vente après le traitement.',
+  next: { title: 'Passer aux cinq exercices SQL', href: 'index.html#sql-duckdb' },
+};
+
 const chapters = [
   {
     id: '01_besoin_metier',
@@ -45,7 +53,7 @@ function renderChapter(chapter, nextChapter) {
   const title = escapeHtml(chapter.title);
   const label = escapeHtml(chapter.label);
   const nextTitle = nextChapter ? escapeHtml(nextChapter.title) : 'Revenir au parcours';
-  const nextLink = nextChapter ? `${nextChapter.id}.html` : 'index.html';
+  const nextLink = nextChapter?.href ?? (nextChapter ? `${nextChapter.id}.html` : 'index.html');
 
   const outline = titles.map((slideTitle, index) => {
     const number = index + 1;
@@ -94,7 +102,9 @@ ${content.trim()}
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
     <nav class="header-actions" aria-label="Navigation principale">
-      <a class="back-link" href="index.html#parcours">Le cours</a>
+      ${chapter === preparatory
+        ? '<a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>'
+        : '<a class="back-link" href="index.html#parcours">Le cours</a>'}
       <a class="back-link" href="index.html#atelier">Bac à sable</a>
     </nav>
   </header>
@@ -146,4 +156,5 @@ ${slides}
   console.log(`${chapter.title} — ${count} slides`);
 }
 
+renderChapter(preparatory, preparatory.next);
 chapters.forEach((chapter, index) => renderChapter(chapter, chapters[index + 1]));

@@ -248,3 +248,31 @@
     display: none;
   }
 }
+
+/* Des sources aux usages de l’entrepôt. */
+.warehouse-flow {
+  --diagram-line: #5787ae;
+  text-align: center;
+  font-size: .88em;
+}
+.warehouse-flow .diagram-node { padding: .55rem .8rem; background: white; }
+.warehouse-flow .diagram-center { width: min(100%, 25rem); }
+.warehouse-flow .warehouse-store {
+  background: #15598d;
+  color: white;
+  border-color: #15598d;
+}
+.warehouse-store span { color: #eaf6ff; }
+.warehouse-load {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  color: var(--green);
+  font-weight: 650;
+  font-size: .9em;
+}
+.warehouse-load span { font-size: 1.5em; }
+@media print {
+  .warehouse-flow .warehouse-store { print-color-adjust: exact; }
+}
