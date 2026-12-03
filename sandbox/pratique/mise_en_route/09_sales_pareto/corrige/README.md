@@ -1,10 +1,10 @@
 # Corrigé · Analyse de Pareto des ventes
 
-Depuis un terminal dans ce dossier, lancer `python pareto.py`. Le script lit les CSV de l’atelier, crée `sales_clean` dans une connexion en mémoire, affiche les résultats et génère `pareto.png`. La requête `sales_clean.sql` s’exécute aussi dans le notebook après la création de la vue `sales_raw` et l’ouverture de `shop.duckdb`.
+Depuis un terminal dans ce dossier, lancer `python pareto.py`. Le script lit les CSV de l’atelier, prépare les deux tables en mémoire, affiche les résultats et génère `pareto.png`. Dans le notebook, `sales_clean.sql` s’exécute après la création de la vue `sales_raw`.
 
 ## Vérifier le nettoyage
 
-Le CSV comporte 43 lignes. V02 est répétée à l’identique. V41 a une quantité négative et V42 a un taux de remise supérieur à 1. `sales_clean` contient 40 lignes et 40 identifiants distincts. Pour V05, `discount` vaut 0 et `discount_missing` vaut `TRUE`. V07 est une vente de 80 € pour le produit P99, absent du catalogue.
+Les **44 lignes** donnent **40 ventes** dans `sales_clean` et **4 lignes** dans `sales_rejected`. Le doublon de V02 et les valeurs invalides de V41 (quantité), V42 (remise) et V43 (prix) sont listés avec leur motif. V05 est retenue avec `discount = 0` et `discount_missing = TRUE`. V07 est une vente de 80 € pour le produit P99, absent du catalogue.
 
 ## Atteindre 80 % du chiffre d’affaires
 

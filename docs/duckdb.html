@@ -51,8 +51,8 @@
               <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Une première requête dans Python</span></a>
               <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Interroger le CSV directement</span></a>
               <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Passer de pandas à DuckDB et revenir</span></a>
-              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Interpréter une remise absente</span></a>
-              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice — Créer la table sales_clean</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Quelles valeurs manquent dans l’export ?</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice — Créer sales_clean et sales_rejected</span></a>
               <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Regrouper les ventes par produit</span></a>
               <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>Que devient un produit inconnu ?</span></a>
               <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>Garder le résultat après la séance</span></a>
@@ -225,15 +225,31 @@ db.sql(<span class="hljs-string">&quot;SELECT 2 * 100 * (1 - 0.10) AS net_eur&qu
 <p>Le fichier <code>sales.csv</code> contient les lignes de l’export. Quel écart attendez-vous entre le nombre de lignes et le nombre d’identifiants de vente ?</p>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;DESCRIBE SELECT * FROM read_csv(&#x27;/atelier/data/sales.csv&#x27;)&quot;</span>).show()
 
+db.execute(<span class="hljs-string">&quot;&quot;&quot;
+    CREATE OR REPLACE TEMP VIEW sales_raw AS
+    SELECT * FROM read_csv(&#x27;/atelier/data/sales.csv&#x27;, all_varchar = true)
+&quot;&quot;&quot;</span>)
+
 db.sql(<span class="hljs-string">&quot;&quot;&quot;
     SELECT COUNT(*) AS rows_read,
            COUNT(DISTINCT sale_id) AS sale_ids
-    FROM read_csv(&#x27;/atelier/data/sales.csv&#x27;)
+    FROM sales_raw
 &quot;&quot;&quot;</span>).show()
 </code></pre>
 <p><code>DESCRIBE</code> affiche les noms et les types détectés. <code>COUNT(*)</code> compte toutes les lignes. <code>COUNT(DISTINCT sale_id)</code> compte les identifiants renseignés différents.</p>
-<details><summary>Comparer les deux compteurs</summary>
-<p><strong>43 lignes, 42 identifiants.</strong> V02 apparaît deux fois à l’identique. Deux lignes de même identifiant peuvent aussi présenter des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ?</p>
+<details><summary>Repérer les identifiants répétés</summary>
+<pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
+    SELECT *
+    FROM sales_raw
+    WHERE sale_id IN (
+        SELECT sale_id FROM sales_raw
+        GROUP BY sale_id
+        HAVING COUNT(*) &gt; 1
+    )
+    ORDER BY sale_id
+&quot;&quot;&quot;</span>).show()
+</code></pre>
+<p><strong>44 lignes, 43 identifiants.</strong> V02 apparaît deux fois à l’identique. Deux lignes de même identifiant peuvent aussi présenter des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ? Le type détecté pour <code>price</code> est <code>VARCHAR</code>. Retrouvez la valeur qui empêche de lire cette colonne comme un nombre.</p>
 </details>
             </div>
           </article>
@@ -266,25 +282,46 @@ display(home_items)
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
             <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 16</span></p>
             <div class="prose">
-<h2 id="interpr%C3%A9ter-une-remise-absente">Interpréter une remise absente</h2>
-<p>Dans l’export, la remise de <strong>V04</strong> a été saisie à zéro. Pour <strong>V05</strong>, la case est vide et DuckDB la lit comme <code>NULL</code>. La boutique décide d’appliquer un taux de zéro aux deux ventes pour calculer leur montant net.</p>
+<h2 id="quelles-valeurs-manquent-dans-lexport">Quelles valeurs manquent dans l’export ?</h2>
+<p><strong>À vous.</strong> Affichez les lignes de <code>sales_raw</code> qui contiennent au moins un champ vide. Dans quelle colonne manque-t-il une valeur ?</p>
+<details><summary>Repérer les cellules vides en SQL</summary>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
-    SELECT sale_id, discount AS source_rate,
-           COALESCE(discount, 0) AS applied_rate,
-           CASE WHEN discount IS NULL THEN &#x27;missing&#x27;
-                ELSE &#x27;recorded&#x27; END AS rate_origin
-    FROM read_csv(&#x27;/atelier/data/sales.csv&#x27;)
-    WHERE sale_id IN (&#x27;V04&#x27;, &#x27;V05&#x27;)
+    SELECT *
+    FROM sales_raw
+    WHERE NULLIF(TRIM(sale_id), &#x27;&#x27;) IS NULL
+       OR NULLIF(TRIM(product_id), &#x27;&#x27;) IS NULL
+       OR NULLIF(TRIM(quantity), &#x27;&#x27;) IS NULL
+       OR NULLIF(TRIM(price), &#x27;&#x27;) IS NULL
+       OR NULLIF(TRIM(discount), &#x27;&#x27;) IS NULL
     ORDER BY sale_id
 &quot;&quot;&quot;</span>).show()
 </code></pre>
+<p><code>TRIM</code> retire les espaces en bordure et <code>NULLIF</code> transforme la chaîne vide en <code>NULL</code>. Sur cet export, la requête trouve une cellule vide dans la colonne <code>discount</code> de <strong>V05</strong>.</p>
+</details>
+<details><summary>Comparer une remise absente et un zéro saisi</summary>
+<p>La boutique applique une remise de zéro quand la case est vide. Affichez les ventes pour lesquelles le taux appliqué vaut zéro.</p>
+<pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
+    WITH remises AS (
+        SELECT sale_id, discount AS source_rate,
+               TRY_CAST(COALESCE(NULLIF(TRIM(discount), &#x27;&#x27;), &#x27;0&#x27;)
+                        AS DECIMAL(9, 6)) AS applied_rate,
+               NULLIF(TRIM(discount), &#x27;&#x27;) IS NULL AS discount_missing
+        FROM sales_raw
+    )
+    SELECT sale_id, source_rate, applied_rate, discount_missing
+    FROM remises
+    WHERE applied_rate = 0
+    ORDER BY discount_missing DESC, sale_id
+&quot;&quot;&quot;</span>).show()
+</code></pre>
+<p>Deux lignes du résultat permettent de comparer les cas.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Vente</th>
 <th>Taux dans le CSV</th>
 <th><code>applied_rate</code></th>
-<th><code>rate_origin</code></th>
+<th><code>discount_missing</code></th>
 <th>Montant net</th>
 </tr>
 </thead>
@@ -293,31 +330,42 @@ display(home_items)
 <td>V04</td>
 <td>0</td>
 <td>0</td>
-<td><code>recorded</code></td>
+<td><code>FALSE</code></td>
 <td>4 × 100 € = 400 €</td>
 </tr>
 <tr>
 <td>V05</td>
 <td>Vide, donc <code>NULL</code></td>
 <td>0</td>
-<td><code>missing</code></td>
+<td><code>TRUE</code></td>
 <td>2 × 80 € = 160 €</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong><code>COALESCE</code> choisit le taux du calcul.</strong> Il reprend le taux de l’export quand il est renseigné. Pour V05, il utilise le zéro prévu par la règle métier.</p>
-<p><strong><code>CASE</code> garde la trace de cette décision.</strong> Il examine <code>discount</code>, la colonne d’origine. On peut ainsi compter les remises complétées et retrouver les ventes à vérifier dans l’export. Dans <code>sales_clean</code>, on conservera cet indicateur avec le booléen <code>discount_missing</code>.</p>
-<details><summary>Et si le prix contient le texte « erreur » ?</summary>
-<pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;SELECT TRY_CAST(&#x27;erreur&#x27; AS DECIMAL(9, 2)) AS price&quot;</span>).show()
+<p><code>COALESCE</code> applique le zéro prévu par la règle métier à la remise vide. Le booléen <code>discount_missing</code> garde la trace de cette décision dans <code>sales_clean</code>.</p>
+</details>
+<details><summary>Repérer un prix illisible</summary>
+<p>Cherchez les prix renseignés que <code>TRY_CAST</code> ne parvient pas à convertir en nombre.</p>
+<pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
+    WITH prix AS (
+        SELECT sale_id, price AS price_raw,
+               TRY_CAST(price AS DECIMAL(9, 2)) AS unit_price
+        FROM sales_raw
+    )
+    SELECT sale_id, price_raw, unit_price
+    FROM prix
+    WHERE NULLIF(TRIM(price_raw), &#x27;&#x27;) IS NOT NULL AND unit_price IS NULL
+    ORDER BY sale_id
+&quot;&quot;&quot;</span>).show()
 </code></pre>
-<p><code>TRY_CAST</code> renvoie <code>NULL</code> quand le texte ne peut pas devenir un nombre. Cette ligne doit être examinée avant d’entrer dans le chiffre d’affaires. La règle du zéro par défaut s’applique aux remises vides.</p>
+<p>La requête retrouve <strong>V43</strong>. Son prix brut vaut <code>erreur</code> et la conversion donne <code>NULL</code>. Cette vente va dans <code>sales_rejected</code> pour vérification dans la source.</p>
 </details>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
             <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 16</span></p>
             <div class="prose">
-<h2 id="exercice--cr%C3%A9er-la-table-sales_clean">Exercice — Créer la table sales_clean</h2>
+<h2 id="exercice--cr%C3%A9er-sales_clean-et-sales_rejected">Exercice — Créer sales_clean et sales_rejected</h2>
 <p>Ouvrez <code>shop.duckdb</code> dans le même dossier que votre notebook et enregistrez le catalogue auprès de cette connexion. Exposez le CSV brut dans une vue temporaire pour contrôler ses valeurs avant de les convertir.</p>
 <pre tabindex="0"><code class="language-python">db.close()
 db = duckdb.connect(<span class="hljs-string">&quot;shop.duckdb&quot;</span>)
@@ -327,13 +375,13 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
     SELECT * FROM read_csv(&#x27;/atelier/data/sales.csv&#x27;, all_varchar = true)
 &quot;&quot;&quot;</span>)
 </code></pre>
-<p>Écrivez et exécutez votre <code>CREATE OR REPLACE TABLE sales_clean AS …</code> à partir de <code>sales_raw</code>.</p>
+<p>À partir de <code>sales_raw</code>, créez <code>sales_clean</code> pour les ventes retenues et <code>sales_rejected</code> pour les lignes écartées. Conservez les valeurs brutes et un motif dans <code>sales_rejected</code>.</p>
 <ol>
 <li>Retenez un exemplaire de chaque ligne identique. Pour un <code>sale_id</code> avec plusieurs versions différentes, mettez ces lignes de côté pour examen.</li>
 <li>Gardez les ventes dont les deux identifiants sont renseignés, la quantité entière strictement positive, le prix strictement positif et la remise comprise entre 0 et 1. Utilisez <code>TRY_CAST</code> pour repérer les valeurs illisibles.</li>
 <li>Convertissez <code>price</code> en décimal sous le nom <code>unit_price</code>. Remplacez une remise vide par zéro et gardez un booléen <code>discount_missing</code> pour la repérer.</li>
 </ol>
-<p><strong>Contrôle.</strong> La table contient <strong>40 ventes</strong> et <strong>40 identifiants distincts</strong>. V02 apparaît une fois et V07 reste disponible pour le contrôle du catalogue. Comparez <code>discount</code> et <code>discount_missing</code> pour V04 et V05. Les deux taux valent zéro et seul V05 porte l’indicateur de remise manquante.</p>
+<p><strong>Contrôle.</strong> Les <strong>44 lignes</strong> donnent <strong>40 ventes</strong> et <strong>4 rejets</strong>. Retrouvez dans <code>sales_rejected</code> l’exemplaire en trop de V02 et les lignes V41, V42 et V43. V05 figure dans les ventes avec une remise de zéro et l’indicateur de remise manquante.</p>
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>

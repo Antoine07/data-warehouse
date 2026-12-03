@@ -144,18 +144,36 @@ Le fichier `sales.csv` contient les lignes de l’export. Quel écart attendez-v
 ```python
 db.sql("DESCRIBE SELECT * FROM read_csv('/atelier/data/sales.csv')").show()
 
+db.execute("""
+    CREATE OR REPLACE TEMP VIEW sales_raw AS
+    SELECT * FROM read_csv('/atelier/data/sales.csv', all_varchar = true)
+""")
+
 db.sql("""
     SELECT COUNT(*) AS rows_read,
            COUNT(DISTINCT sale_id) AS sale_ids
-    FROM read_csv('/atelier/data/sales.csv')
+    FROM sales_raw
 """).show()
 ```
 
 `DESCRIBE` affiche les noms et les types détectés. `COUNT(*)` compte toutes les lignes. `COUNT(DISTINCT sale_id)` compte les identifiants renseignés différents.
 
-<details><summary>Comparer les deux compteurs</summary>
+<details><summary>Repérer les identifiants répétés</summary>
 
-**43 lignes, 42 identifiants.** V02 apparaît deux fois à l’identique. Deux lignes de même identifiant peuvent aussi présenter des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ?
+```python
+db.sql("""
+    SELECT *
+    FROM sales_raw
+    WHERE sale_id IN (
+        SELECT sale_id FROM sales_raw
+        GROUP BY sale_id
+        HAVING COUNT(*) > 1
+    )
+    ORDER BY sale_id
+""").show()
+```
+
+**44 lignes, 43 identifiants.** V02 apparaît deux fois à l’identique. Deux lignes de même identifiant peuvent aussi présenter des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ? Le type détecté pour `price` est `VARCHAR`. Retrouvez la valeur qui empêche de lire cette colonne comme un nombre.
 
 </details>
 
@@ -190,44 +208,85 @@ display(home_items)
 
 ---
 
-## Interpréter une remise absente
+## Quelles valeurs manquent dans l’export ?
 
-Dans l’export, la remise de **V04** a été saisie à zéro. Pour **V05**, la case est vide et DuckDB la lit comme `NULL`. La boutique décide d’appliquer un taux de zéro aux deux ventes pour calculer leur montant net.
+**À vous.** Affichez les lignes de `sales_raw` qui contiennent au moins un champ vide. Dans quelle colonne manque-t-il une valeur ?
+
+<details><summary>Repérer les cellules vides en SQL</summary>
 
 ```python
 db.sql("""
-    SELECT sale_id, discount AS source_rate,
-           COALESCE(discount, 0) AS applied_rate,
-           CASE WHEN discount IS NULL THEN 'missing'
-                ELSE 'recorded' END AS rate_origin
-    FROM read_csv('/atelier/data/sales.csv')
-    WHERE sale_id IN ('V04', 'V05')
+    SELECT *
+    FROM sales_raw
+    WHERE NULLIF(TRIM(sale_id), '') IS NULL
+       OR NULLIF(TRIM(product_id), '') IS NULL
+       OR NULLIF(TRIM(quantity), '') IS NULL
+       OR NULLIF(TRIM(price), '') IS NULL
+       OR NULLIF(TRIM(discount), '') IS NULL
     ORDER BY sale_id
 """).show()
 ```
 
-| Vente | Taux dans le CSV | `applied_rate` | `rate_origin` | Montant net |
-| --- | --- | --- | --- | --- |
-| V04 | 0 | 0 | `recorded` | 4 × 100 € = 400 € |
-| V05 | Vide, donc `NULL` | 0 | `missing` | 2 × 80 € = 160 € |
+`TRIM` retire les espaces en bordure et `NULLIF` transforme la chaîne vide en `NULL`. Sur cet export, la requête trouve une cellule vide dans la colonne `discount` de **V05**.
 
-**`COALESCE` choisit le taux du calcul.** Il reprend le taux de l’export quand il est renseigné. Pour V05, il utilise le zéro prévu par la règle métier.
+</details>
 
-**`CASE` garde la trace de cette décision.** Il examine `discount`, la colonne d’origine. On peut ainsi compter les remises complétées et retrouver les ventes à vérifier dans l’export. Dans `sales_clean`, on conservera cet indicateur avec le booléen `discount_missing`.
+<details><summary>Comparer une remise absente et un zéro saisi</summary>
 
-<details><summary>Et si le prix contient le texte « erreur » ?</summary>
+La boutique applique une remise de zéro quand la case est vide. Affichez les ventes pour lesquelles le taux appliqué vaut zéro.
 
 ```python
-db.sql("SELECT TRY_CAST('erreur' AS DECIMAL(9, 2)) AS price").show()
+db.sql("""
+    WITH remises AS (
+        SELECT sale_id, discount AS source_rate,
+               TRY_CAST(COALESCE(NULLIF(TRIM(discount), ''), '0')
+                        AS DECIMAL(9, 6)) AS applied_rate,
+               NULLIF(TRIM(discount), '') IS NULL AS discount_missing
+        FROM sales_raw
+    )
+    SELECT sale_id, source_rate, applied_rate, discount_missing
+    FROM remises
+    WHERE applied_rate = 0
+    ORDER BY discount_missing DESC, sale_id
+""").show()
 ```
 
-`TRY_CAST` renvoie `NULL` quand le texte ne peut pas devenir un nombre. Cette ligne doit être examinée avant d’entrer dans le chiffre d’affaires. La règle du zéro par défaut s’applique aux remises vides.
+Deux lignes du résultat permettent de comparer les cas.
+
+| Vente | Taux dans le CSV | `applied_rate` | `discount_missing` | Montant net |
+| --- | --- | --- | --- | --- |
+| V04 | 0 | 0 | `FALSE` | 4 × 100 € = 400 € |
+| V05 | Vide, donc `NULL` | 0 | `TRUE` | 2 × 80 € = 160 € |
+
+`COALESCE` applique le zéro prévu par la règle métier à la remise vide. Le booléen `discount_missing` garde la trace de cette décision dans `sales_clean`.
+
+</details>
+
+<details><summary>Repérer un prix illisible</summary>
+
+Cherchez les prix renseignés que `TRY_CAST` ne parvient pas à convertir en nombre.
+
+```python
+db.sql("""
+    WITH prix AS (
+        SELECT sale_id, price AS price_raw,
+               TRY_CAST(price AS DECIMAL(9, 2)) AS unit_price
+        FROM sales_raw
+    )
+    SELECT sale_id, price_raw, unit_price
+    FROM prix
+    WHERE NULLIF(TRIM(price_raw), '') IS NOT NULL AND unit_price IS NULL
+    ORDER BY sale_id
+""").show()
+```
+
+La requête retrouve **V43**. Son prix brut vaut `erreur` et la conversion donne `NULL`. Cette vente va dans `sales_rejected` pour vérification dans la source.
 
 </details>
 
 ---
 
-## Exercice — Créer la table sales_clean
+## Exercice — Créer sales_clean et sales_rejected
 
 Ouvrez `shop.duckdb` dans le même dossier que votre notebook et enregistrez le catalogue auprès de cette connexion. Exposez le CSV brut dans une vue temporaire pour contrôler ses valeurs avant de les convertir.
 
@@ -241,13 +300,13 @@ db.execute("""
 """)
 ```
 
-Écrivez et exécutez votre `CREATE OR REPLACE TABLE sales_clean AS …` à partir de `sales_raw`.
+À partir de `sales_raw`, créez `sales_clean` pour les ventes retenues et `sales_rejected` pour les lignes écartées. Conservez les valeurs brutes et un motif dans `sales_rejected`.
 
 1. Retenez un exemplaire de chaque ligne identique. Pour un `sale_id` avec plusieurs versions différentes, mettez ces lignes de côté pour examen.
 2. Gardez les ventes dont les deux identifiants sont renseignés, la quantité entière strictement positive, le prix strictement positif et la remise comprise entre 0 et 1. Utilisez `TRY_CAST` pour repérer les valeurs illisibles.
 3. Convertissez `price` en décimal sous le nom `unit_price`. Remplacez une remise vide par zéro et gardez un booléen `discount_missing` pour la repérer.
 
-**Contrôle.** La table contient **40 ventes** et **40 identifiants distincts**. V02 apparaît une fois et V07 reste disponible pour le contrôle du catalogue. Comparez `discount` et `discount_missing` pour V04 et V05. Les deux taux valent zéro et seul V05 porte l’indicateur de remise manquante.
+**Contrôle.** Les **44 lignes** donnent **40 ventes** et **4 rejets**. Retrouvez dans `sales_rejected` l’exemplaire en trop de V02 et les lignes V41, V42 et V43. V05 figure dans les ventes avec une remise de zéro et l’indicateur de remise manquante.
 
 ---
 
