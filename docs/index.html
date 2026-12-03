@@ -106,8 +106,10 @@ docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></
     </section>
 
     <section class="home-path-section preparation" id="exercices" aria-labelledby="titre-exercices">
-      <div class="section-heading"><h2 id="titre-exercices">Mise en route · Du compteur d’eau au débit moyen</h2></div>
-      <article class="prose" aria-label="Énoncé du mini-ETL">
+      <div class="section-heading"><h2 id="titre-exercices">Mise en route · ETL, SQL et tests</h2></div>
+      <p class="atelier-intro">Ouvrez <code>mise_en_route</code> dans JupyterLab. Commencez par deux calculs sur papier, vérifiez-les avec pandas et DuckDB, puis testez un pipeline de ventes.</p>
+      <article class="prose" id="exercise-1">
+        <h3>1. Du compteur d’eau au débit moyen</h3>
         <p>À 8&nbsp;h, le compteur d’une serre affiche déjà 1&nbsp;000 litres. On le relève deux fois pendant l’arrosage. <strong>Quel a été le débit moyen entre 8&nbsp;h et 8&nbsp;h&nbsp;40&nbsp;?</strong></p>
         <div class="table-wrap">
           <table><caption>Index du compteur au fil du temps</caption>
@@ -116,144 +118,101 @@ docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></
           </table>
         </div>
         <p><strong>Sur papier.</strong> Pour chaque intervalle, calculez le volume consommé et le débit en litres par minute. Comparez la moyenne de ces deux débits avec le débit calculé sur les 40 minutes. Expliquez l’écart.</p>
-        <p><strong>Dans JupyterLab.</strong> Ouvrez <code>etl_exercises/00_water_meter/</code>. <a href="https://github.com/Antoine07/data-warehouse/tree/main/sandbox/pratique/etl_exercises/00_water_meter">Consultez les trois fichiers de l’exercice</a>&nbsp;: les relevés dans <code>readings.csv</code>, le traitement dans <code>pipeline.py</code> et le test dans <code>test_pipeline.py</code>.</p>
+        <p><strong>Dans JupyterLab.</strong> Ouvrez <code>mise_en_route/01_water_meter/</code>. Les trois fichiers regroupent les relevés dans <code>readings.csv</code>, le traitement dans <code>pipeline.py</code> et le test dans <code>test_pipeline.py</code>.</p>
         <ol>
           <li><strong>Extraire et transformer.</strong> Exécutez le script dans le terminal de JupyterLab. Retrouvez dans le tableau vos deux intervalles. Pourquoi trois relevés donnent-ils deux lignes&nbsp;?</li>
           <li><strong>Charger et interroger.</strong> Le script charge le DataFrame dans la table DuckDB <code>water_intervals</code>, en mémoire le temps de l’exécution. À la fin du bloc <code>with</code>, ajoutez une requête <code>db.sql("SELECT … FROM water_intervals").show()</code> qui retrouve le débit global à partir de <code>liters</code> et <code>minutes</code>. Relancez le script.</li>
           <li><strong>Tester.</strong> Lisez le test fourni et lancez pytest. Ajoutez un deuxième test avec un compteur qui affiche deux fois le même index à cinq minutes d’intervalle. Quel volume et quel débit attendez-vous&nbsp;?</li>
         </ol>
-        <pre tabindex="0"><code>cd /atelier/etl_exercises/00_water_meter
+        <pre tabindex="0"><code>cd /atelier/mise_en_route/01_water_meter
 python pipeline.py
 python -m pytest -q</code></pre>
-        <p>Dans le cours, vous réutiliserez ces deux questions&nbsp;: que représente une ligne et sur quel total faut-il calculer un indicateur&nbsp;?</p>
-        <p><a class="button" href="01_besoin_metier.html">Chapitre 1 · Étudier les livraisons du transporteur →</a></p>
       </article>
-    </section>
+      <article class="prose" id="exercise-2">
+        <h3>2. Quel prix maximise le chiffre d’affaires&nbsp;?</h3>
+        <p>Une boutique teste des prix de 0 à 50&nbsp;€ par pas de 5&nbsp;€. Au prix <var>p</var>, elle prévoit de vendre <strong>Q(p) = 100 − 2p</strong> articles. Le chiffre d’affaires prévu vaut <strong>R(p) = p × Q(p) = −2p² + 100p</strong>.</p>
+        <p><strong>Sur papier.</strong> Comparez les recettes pour 10, 20 et 30&nbsp;€. Déterminez le sommet de la parabole et justifiez pourquoi il donne un maximum. Que mesure ce maximum&nbsp;?</p>
+        <p><strong>Avec pandas.</strong> Ouvrez <code>02_price_optimization</code>. Le fichier <code>prices.csv</code> contient les prix à tester. Dans <code>pipeline.py</code>, complétez <code>price_scenarios</code> avec le chiffre d’affaires <code>revenue</code> et son score <code>normalized_revenue</code> entre 0 et 1.</p>
+        <p>Pour chaque montant, appliquez la normalisation min-max sur les valeurs du fichier&nbsp;: <strong>(R − R<sub>min</sub>) / (R<sub>max</sub> − R<sub>min</sub>)</strong>. Si les montants sont tous égaux, attribuez par convention le score 0 à chacun.</p>
+        <p><strong>Avec DuckDB.</strong> Interrogez la table <code>offers</code> pour retrouver tous les prix qui maximisent le chiffre d’affaires. Comparez avec votre calcul sur papier. La normalisation change-t-elle le classement des prix&nbsp;?</p>
+        <p><strong>Avec pytest.</strong> Dans <code>test_pipeline.py</code>, vérifiez un montant calculé à la main, les deux extrêmes du score et le cas de deux prix donnant la même recette.</p>
+        <details class="indice-exercice"><summary>Indice sur le sommet</summary><p>Pour une fonction <var>ap² + bp + c</var>, l’abscisse du sommet est −b / (2a).</p></details>
+        <pre tabindex="0"><code>cd /atelier/mise_en_route/02_price_optimization
+python pipeline.py
+python -m pytest -q</code></pre>
+      </article>
 
-    <section class="home-path-section preparation" id="exercices-transport" aria-labelledby="titre-transport">
-      <div class="section-heading"><h2 id="titre-transport">Pour la suite du cours · Ateliers sur le transport</h2></div>
-      <details class="question-card prose">
-        <summary>Ouvrir les ateliers ETL, SQL et tests du cas transport</summary>
-      <article class="prose" id="etl-couts" aria-labelledby="titre-etl-couts">
-        <h3 id="titre-etl-couts">Premier ETL · Répartir 48 CHF entre trois livraisons</h3>
-        <p>Le camion a livré trois colis pendant la tournée T-A. Cette tournée a coûté 48 CHF. <strong>Quelle part de ces 48 CHF attribuer à chaque livraison&nbsp;?</strong></p>
-        <p>La comptabilité connaît le coût de la <strong>tournée entière</strong>. L’équipe d’exploitation a besoin d’un coût <strong>par livraison</strong>. Vous allez répartir les 48 CHF entre les trois livraisons, enregistrer une ligne par livraison dans la table <code>fait_livraison</code>, puis vérifier que chacune reçoit la bonne part.</p>
-        <p><strong>1. Extraire avec pandas.</strong> Dans JupyterLab, ouvrez <code>etl_exercises/01_cost_allocation/delivery_costs.ipynb</code>. Exécutez la cellule d’extraction. Elle lit <code>accounting_entries.csv</code> et <code>parcels.csv</code> avec pandas. Un fichier peut contenir plusieurs tournées. Ici, sélectionnez T-A dans les deux sources pour répartir ses 48 CHF entre ses seuls colis. Repérez les unités des poids.</p>
-        <div class="table-wrap" tabindex="0">
+      <h3>SQL et DuckDB · Cinq enquêtes sur les ventes</h3>
+      <div class="prose">
+        <p>Une boutique veut calculer ses ventes nettes. Dans <code>08_sales_pipeline</code>, ouvrez <code>sales.csv</code> et <code>products.csv</code>. La colonne <code>price</code> donne le prix unitaire en euros et <code>discount</code> la fraction remise au client.</p>
+        <p>Dans le terminal, placez-vous dans le dossier commun. Pour chaque exercice, modifiez son fichier <code>query.sql</code>, puis lancez la commande indiquée. Le script <code>run_sql.py</code> expose les deux CSV sous les noms <code>sales</code> et <code>products</code>. Chaque exécution repart des fichiers bruts.</p>
+        <pre tabindex="0"><code>cd /atelier/mise_en_route</code></pre>
+      </div>
+      <ol start="3" class="preparation-liste prose">
+        <li><details id="exercise-3"><summary>Explorer les ventes d’une boutique</summary>
+          <p>Sur les données brutes, affichez l’identifiant de vente, le produit, la quantité et le prix pour les lignes d’au moins deux unités. Triez par quantité décroissante puis par identifiant de vente croissant. Que représente une ligne du résultat&nbsp;?</p>
+          <pre tabindex="0"><code>python run_sql.py 03_explore_sales/query.sql</code></pre>
+          <details class="indice-exercice"><summary>Indice SQL</summary><p>Commencez par <code>WHERE</code>, puis utilisez deux clés dans <code>ORDER BY</code>.</p></details>
+        </details></li>
+        <li><details id="exercise-4"><summary>Détecter les doublons et les valeurs manquantes</summary>
+          <p>Pour chaque vente, comptez les lignes et les remises absentes. Affichez uniquement les ventes répétées ou celles dont une remise manque. Vérifiez si les lignes répétées sont identiques sur toutes les colonnes avant de les supprimer.</p>
+          <pre tabindex="0"><code>python run_sql.py 04_sales_quality/query.sql</code></pre>
+          <details class="indice-exercice"><summary>Indice SQL</summary><p>Comparez <code>COUNT(*)</code> et <code>COUNT(discount)</code>. Pour filtrer des groupes, utilisez <code>HAVING</code>.</p></details>
+        </details></li>
+        <li><details id="exercise-5"><summary>Calculer le chiffre d’affaires après remise</summary>
+          <p>Conservez un seul exemplaire de chaque ligne identique. Une remise absente vaut zéro. Gardez les quantités et prix strictement positifs et les remises entre 0 et 1 inclus. Calculez le montant net de chaque vente à deux décimales. Conservez son identifiant et son produit. Contrôlez V01 et V05 sur papier.</p>
+          <pre tabindex="0"><code>python run_sql.py 05_net_revenue/query.sql</code></pre>
+          <details class="indice-exercice"><summary>Indice SQL</summary><p>Une remise de 0,10 correspond à 10&nbsp;%. <code>COALESCE</code> aide à traiter une valeur absente.</p></details>
+        </details></li>
+        <li><details id="exercise-6"><summary>Rapprocher les ventes et le catalogue produits</summary>
+          <p>Repartez des couples vente-produit distincts du fichier brut. Affichez la catégorie de chacun, même si le produit manque dans le catalogue. Refaites la requête avec une jointure interne. Quelle vente disparaît et quel montant cela représente-t-il d’après l’exercice 5&nbsp;?</p>
+          <pre tabindex="0"><code>python run_sql.py 06_product_catalog/query.sql</code></pre>
+          <details class="indice-exercice"><summary>Indice SQL</summary><p>Comparez <code>LEFT JOIN</code> et <code>INNER JOIN</code> sur <code>product_id</code>.</p></details>
+        </details></li>
+        <li><details id="exercise-7"><summary>Analyser les performances par catégorie</summary>
+          <p>Reprenez les règles de l’exercice 5 et gardez les produits du catalogue. Calculez par catégorie le chiffre d’affaires, le montant moyen par vente et la part du chiffre d’affaires global en pourcentage. Arrondissez à deux décimales à la fin. Vérifiez le total des parts et expliquez votre choix du dénominateur.</p>
+          <pre tabindex="0"><code>python run_sql.py 07_category_revenue/query.sql</code></pre>
+          <details class="indice-exercice"><summary>Indice SQL</summary><p>Une sous-requête peut fournir le total général. Utilisez <code>NULLIF</code> si ce total vaut zéro.</p></details>
+        </details></li>
+      </ol>
+
+      <article class="prose" id="exercise-8">
+        <h3>8. Tester un pipeline ETL avec pytest</h3>
+        <p>Le service comptable veut retrouver avec pandas les totaux calculés en SQL. <strong>Comment vérifier que chaque vente contribue une seule fois au chiffre d’affaires de la bonne catégorie&nbsp;?</strong></p>
+        <p>Dans <code>08_sales_pipeline</code>, lisez <code>pipeline.py</code> et prédisez le sort de V02, V03, V05 et V06. Notez à quelle étape chaque décision intervient.</p>
+        <div class="table-wrap">
           <table>
-            <caption>Colis de la tournée T-A</caption>
-            <thead><tr><th scope="col">Livraison</th><th scope="col">Poids déclaré</th></tr></thead>
-            <tbody><tr><td>L001</td><td>2 kg</td></tr><tr><td>L002</td><td>3 000 g</td></tr><tr><td>L003</td><td>5 kg</td></tr></tbody>
+            <caption>Traitements à vérifier dans le pipeline</caption>
+            <thead><tr><th scope="col">Étape</th><th scope="col">Règle à contrôler</th></tr></thead>
+            <tbody>
+              <tr><td><code>clean</code></td><td>Supprimer les doublons exacts et remplacer les remises absentes par zéro.</td></tr>
+              <tr><td><code>validate</code></td><td>Exiger un prix et une quantité positifs et une remise comprise entre 0 et 1 inclus.</td></tr>
+              <tr><td><code>enrich</code></td><td>Associer chaque vente à un produit connu. Un identifiant produit doit être unique dans le catalogue.</td></tr>
+              <tr><td><code>transform</code></td><td>Calculer le chiffre d’affaires net de chaque vente après remise.</td></tr>
+              <tr><td><code>aggregate</code> et <code>load</code></td><td>Regrouper les montants par catégorie puis charger la table DuckDB <code>category_revenue</code>.</td></tr>
+            </tbody>
           </table>
         </div>
-        <p><strong>2. Transformer, d’abord sur papier.</strong> Les frais fixes sont partagés à parts égales entre les trois livraisons. Le reste du coût de la tournée est réparti au prorata du poids. Quel coût attribuez-vous à L001, L002 et L003&nbsp;? Justifiez votre répartition en précisant l’unité de poids choisie.</p>
-        <p><strong>3. Transformer et tester avec pandas.</strong> Complétez la fonction <code>allocate_cost</code> dans <code>cost_allocation.py</code> à partir de vos calculs, puis appelez-la sur le DataFrame des colis depuis le notebook. Comparez la colonne <code>total_cents</code> de la répartition à vos calculs. Dans <code>test_cost_allocation.py</code>, ajoutez une assertion par livraison avec le montant attendu en centimes. Lancez la cellule de test. Si vous modifiez la fonction dans <code>cost_allocation.py</code>, redémarrez le noyau et réexécutez les cellules dans l’ordre.</p>
-        <p><strong>4. Charger et contrôler avec DuckDB.</strong> Exécutez la dernière cellule. <code>load_costs(allocation, entry)</code> enregistre le DataFrame que vous venez de vérifier dans la table <code>fait_livraison</code> de <code>costs.duckdb</code>, puis relit les lignes de la tournée. Comparez les coûts et le total avec vos calculs. Rejouez cette cellule. Que devient le nombre de lignes&nbsp;?</p>
-        <details class="indice-exercice"><summary>Question pour finir</summary><p>Supposez que votre programme traite les 3 000 g de L002 comme 3 000 kg. Cette livraison reçoit-elle encore la bonne part&nbsp;? Un test qui vérifie uniquement que la somme vaut 48 CHF peut-il détecter l’erreur à coup sûr&nbsp;?</p></details>
+        <p><strong>Lire les tests existants.</strong> Exécutez le pipeline et les quatre fonctions de test de <code>test_pipeline.py</code>. Retrouvez les contrôles des doublons, des remises absentes, des règles métier et du chiffre d’affaires. Pourquoi pytest exécute-t-il plus de quatre cas&nbsp;?</p>
+        <pre tabindex="0"><code>cd /atelier/mise_en_route/08_sales_pipeline
+python pipeline.py
+python -m pytest -v</code></pre>
+        <p><strong>Écrire six tests complémentaires.</strong> Préparez des données minimales pour chaque test unitaire. Réservez les deux CSV complets au test d’intégration.</p>
+        <ol>
+          <li>Vérifiez le résultat de la jointure pour un produit inconnu et un produit connu.</li>
+          <li>Vérifiez que la jointure signale un identifiant en double dans le catalogue.</li>
+          <li>Contrôlez les totaux de deux catégories dont une contient plusieurs ventes.</li>
+          <li>Traitez un DataFrame de ventes vide qui conserve ses colonnes.</li>
+          <li>Comparez les DataFrames sources avant et après les traitements.</li>
+          <li>Lisez les deux CSV, exécutez le pipeline et vérifiez les montants dans DuckDB. Rechargez les données et comparez les deux résultats.</li>
+        </ol>
+        <details class="indice-exercice"><summary>Outils de test</summary><p>Utilisez <code>pytest.raises</code> pour une exception attendue, <code>pytest.approx</code> pour les décimales et <code>pd.testing.assert_frame_equal</code> pour comparer deux tableaux.</p></details>
+        <details class="preparation-donnees"><summary>Contrôle final après votre calcul</summary>
+          <p>Informatique doit totaliser 430&nbsp;€ et Maison 80&nbsp;€, soit <strong>510&nbsp;€</strong> au total. Rapprochez ces deux lignes de votre résultat SQL de l’exercice 7.</p>
+        </details>
+        <p><strong>Prolongement.</strong> Créez une table de rejets qui conserve l’identifiant de chaque vente écartée et son motif. Comment vérifieriez-vous qu’aucune vente n’a disparu sans explication&nbsp;?</p>
+        <p><a class="button" href="01_besoin_metier.html">Commencer le chapitre 1 →</a></p>
       </article>
-      <article class="prose" id="etl-reference" aria-labelledby="titre-etl-reference">
-        <h3 id="titre-etl-reference">Deuxième ETL · Quel coût fait foi&nbsp;?</h3>
-        <p>La direction et l’exploitation comparent les coûts d’une même journée. L’exploitation additionne les estimations de quatre livraisons. La comptabilité additionne les écritures validées de son journal, qui conserve les révisions successives. Les deux rapports annoncent des totaux différents. Quel chiffre afficher sous le libellé <strong>« coût validé des livraisons »</strong>&nbsp;?</p>
-        <p><strong>1. Reproduire le désaccord.</strong> Dans JupyterLab, ouvrez <code>etl_exercises/02_reference_costs/reference_costs.ipynb</code>. Les fichiers <code>delivery_manifest.csv</code> et <code>accounting_entries.csv</code> sont dans le même dossier. Les montants sont en centimes. Calculez les deux totaux sur papier, puis comparez-les aux sorties de la première cellule. Repérez la livraison révisée et celle qui attend encore une validation.</p>
-        <p><strong>2. Établir la règle commune.</strong> Dans ce cas métier, l’exploitation fait foi pour la liste des livraisons et leur tournée. La comptabilité fait foi pour le coût validé. Pour chaque livraison, retenez la pièce <code>VALIDEE</code> de révision la plus élevée. Son montant remplace intégralement le précédent. Sans pièce validée, conservez la livraison avec un coût et un numéro de pièce à <code>NULL</code>. Un brouillon ou une estimation ne vaut pas validation.</p>
-        <p><strong>3. Construire la référence.</strong> Préparez sur papier une ligne par livraison, avec son identifiant, sa tournée, son coût validé et la pièce qui le justifie. Écrivez le <code>SELECT</code> correspondant dans <code>reconcile_costs.sql</code>. Le chargeur fournit les tables sources <code>exploitation</code> et <code>comptabilite</code>, puis enregistre votre résultat dans <code>couts_reference</code>. Comparez chaque ligne chargée à votre feuille.</p>
-        <p>Exécutez les cellules <code>run("load")</code> et <code>run("reports")</code> dans le notebook.</p>
-        <p><strong>4. Prouver que les rapports se réconcilient.</strong> Additionnez les sous-totaux des tournées et comparez-les au total de la direction. Comptez à part les livraisons en attente. Prenez la livraison révisée et retrouvez dans le journal la pièce qui justifie son coût. Relancez le chargement du même lot et vérifiez les effectifs et les montants.</p>
-        <p><strong>5. Faire évoluer la vérité métier.</strong> Dans votre copie de <code>accounting_entries.csv</code>, passez la pièce P105 de <code>BROUILLON</code> à <code>VALIDEE</code>. Prédisez de combien doivent varier la journée, chaque tournée et le nombre de livraisons en attente. Affichez les rapports avant le rechargement, puis rechargez et affichez-les à nouveau. À quel moment la validation devient-elle visible dans les deux rapports&nbsp;?</p>
-        <details class="indice-exercice"><summary>Indice sur les révisions</summary><p>Quelles pièces ont le droit de participer au choix de la dernière révision&nbsp;? Posez cette question avant de chercher un maximum.</p></details>
-      </article>
-      <div class="prose" id="outils-preparatoires">
-        <h3>Du DataFrame à DuckDB</h3>
-        <p>Cette prise en main suppose que vous connaissez déjà Python, NumPy, pandas et les bases de PostgreSQL. <strong>DuckDB est un moteur SQL analytique embarqué</strong> : il s’exécute dans votre processus Python. Utilisez-le pour explorer un export, regrouper ses lignes ou croiser plusieurs fichiers directement depuis un notebook.</p>
-        <p><strong>Combien de lignes le transporteur a-t-il exportées pour chaque tournée&nbsp;?</strong> Dans JupyterLab, ouvrez un notebook à côté du dossier <code>data/</code>. Chargez le CSV avec pandas, puis utilisez le nom du DataFrame dans la clause <code>FROM</code>.</p>
-        <pre tabindex="0"><code>import pandas as pd
-import duckdb
-
-livraisons = pd.read_csv("data/livraisons.csv")
-depuis_pandas = duckdb.sql("""
-    SELECT tournee_id, COUNT(*) AS lignes_exportees
-    FROM livraisons
-    GROUP BY tournee_id
-    ORDER BY tournee_id
-""")
-depuis_pandas.show()</code></pre>
-        <p>Si le CSV est votre point de départ, DuckDB peut aussi le lire directement. Exécutez cette seconde cellule et comparez les résultats. Le tri rend les deux sorties comparables ligne à ligne.</p>
-        <pre tabindex="0"><code>depuis_csv = duckdb.sql("""
-    SELECT tournee_id, COUNT(*) AS lignes_exportees
-    FROM read_csv('data/livraisons.csv')
-    GROUP BY tournee_id
-    ORDER BY tournee_id
-""")
-depuis_csv.show()</code></pre>
-        <p>Le nom <code>lignes_exportees</code> précise ce qui a été compté. Si le transporteur exporte deux versions d’une livraison, les deux lignes entrent dans le calcul.</p>
-
-        <h3>Quand utiliser les autres outils de la stack&nbsp;?</h3>
-        <ul>
-          <li><strong>Parquet et PyArrow — transmettre un tableau typé.</strong> Parquet est un format de fichier en colonnes. PyArrow permet de le lire et de l’écrire. Après un export, vous pouvez inspecter le schéma avec <code>pyarrow.parquet.read_schema(...)</code> pour vérifier qu’un coût en CHF conserve ses deux décimales.</li>
-          <li><strong>Pandera — contrôler chaque lot reçu.</strong> Cette bibliothèque valide un DataFrame selon un schéma. Pour un relevé GPS, vous pouvez autoriser une distance manquante et exiger que chaque distance renseignée soit positive ou nulle. Une mesure de −250&nbsp;m déclenche alors une erreur de validation.</li>
-          <li><strong>pytest — vérifier le comportement du code.</strong> Ce lanceur de tests exécute vos assertions. Par exemple, après une modification de votre fonction de calcul des coûts, testez-la sur une petite tournée dont vous avez calculé le total à la main. Le test signale si la fonction renvoie un montant différent.</li>
-          <li><strong>Prefect — orchestrer un traitement récurrent.</strong> Quand la lecture, la validation et le chargement fonctionnent séparément, Prefect permet de les enchaîner et de suivre chaque exécution. Si le chargement du lundi échoue, son état et ses journaux aident à repérer l’étape à reprendre. Cette variante de la sandbox sert au TP d’orchestration.</li>
-        </ul>
-      </div>
-      <h3>Passer aux 12 exercices</h3>
-      <p class="atelier-intro">Douze exercices sur les livraisons du transporteur. Pour les neuf premiers, écrivez une requête SQL et notez votre prédiction avant de l’exécuter. Pour les trois derniers, écrivez vos propres tests avec pytest.</p>
-      <details class="preparation-donnees prose">
-        <summary>Préparer les données dans JupyterLab</summary>
-        <p>Créez un notebook Python à la racine de l’atelier, à côté du dossier <code>data/</code>. La cellule suivante ouvre une connexion DuckDB en mémoire et fournit les trois tables de départ. Conservez cette connexion pendant les exercices et exécutez vos requêtes dans d’autres cellules avec <code>db.sql("…").show()</code>.</p>
-        <pre tabindex="0"><code>import duckdb
-
-db = duckdb.connect()
-db.read_csv("data/livraisons.csv", all_varchar=True).create_view("brut")
-db.execute("""
-    CREATE TABLE registre (
-        id VARCHAR PRIMARY KEY, tournee VARCHAR, statut VARCHAR,
-        promise TIME, reelle TIME, cout DECIMAL(9,2)
-    );
-    INSERT INTO registre VALUES
-        ('L001', 'T-A', 'LIVREE',  '09:00', '08:55', 12.40),
-        ('L002', 'T-A', 'LIVREE',  '09:30', '09:40', 15.10),
-        ('L003', 'T-B', 'LIVREE',  '10:00', '10:00',  9.50),
-        ('L004', 'T-B', 'ANNULEE', '11:00', NULL,     0.00);
-    CREATE TABLE traces (id VARCHAR PRIMARY KEY, distance_m INTEGER);
-    INSERT INTO traces VALUES ('L001', 3200), ('L002', 4700);
-""")</code></pre>
-        <p>Les heures de <code>registre</code> sont locales et concernent une même journée. Les coûts sont en CHF. La table <code>traces</code> est un échantillon GPS volontairement incomplet. La vue <code>brut</code> conserve les champs du CSV sous forme de texte.</p>
-      </details>
-
-      <h3>Calculer les indicateurs en SQL</h3>
-      <ol class="preparation-liste">
-        <li><details><summary>Compter les livraisons et les heures renseignées</summary><p>Dans <code>registre</code>, renvoyez sur une ligne le nombre de livraisons prévues et le nombre d’heures réelles renseignées. Repérez la ligne qui explique l’écart entre les deux compteurs.</p></details></li>
-        <li><details><summary>Définir la ponctualité d’une livraison</summary><p>Pour chaque livraison, affichez son identifiant et un booléen indiquant si elle est arrivée au plus tard à l’heure promise. Conservez une valeur inconnue lorsqu’une heure manque. Prédisez à la main le résultat pour L003 et L004.</p></details></li>
-        <li><details><summary>Comparer les tournées</summary><p>Pour chaque tournée de <code>registre</code>, gardez les livraisons effectuées. Affichez le nombre de livraisons dont les deux heures sont connues, le nombre de ponctuelles et le coût total en CHF. Vérifiez la ligne de T-A à la main.</p>
-            <details class="indice-exercice"><summary>Indice sur les compteurs</summary><p>Le mot-clé <code>FILTER</code> permet de poser une condition sur un seul compteur. Quelle condition doit concerner uniquement les livraisons ponctuelles&nbsp;?</p></details>
-          </details></li>
-        <li><details><summary>Reconstituer la ponctualité globale</summary><p>Calculez le pourcentage global de livraisons ponctuelles parmi les livraisons effectuées évaluables. Arrondissez à une décimale et prévoyez le cas où aucune livraison n’est évaluable. Comparez au résultat obtenu en faisant la moyenne des deux taux de tournée. Expliquez l’écart.</p>
-            <details class="indice-exercice"><summary>Indice si le dénominateur est nul</summary><p>Regardez à quoi sert <code>NULLIF</code> lorsque ses deux arguments sont égaux.</p></details>
-          </details></li>
-      </ol>
-      <h3>Contrôler les données avec DuckDB</h3>
-      <ol start="5" class="preparation-liste">
-        <li><details><summary>Retrouver les doublons masqués</summary><p>Dans <code>brut</code>, comptez les occurrences de chaque <code>livraison_id</code>. Recommencez en ignorant les espaces extérieurs et les différences de casse. Affichez les identifiants normalisés présents plusieurs fois et leur nombre d’occurrences. Quel doublon échappait au premier essai&nbsp;?</p>
-            <details class="indice-exercice"><summary>Indice sur le filtrage</summary><p>À quel moment connaissez-vous le nombre d’occurrences d’un code&nbsp;? Comparez le rôle de <code>WHERE</code> à celui de <code>HAVING</code>.</p></details>
-          </details></li>
-        <li><details><summary>Distinguer un coût illisible d’un coût de zéro franc</summary><p>Convertissez <code>cout_chf</code> en décimal à deux chiffres après la virgule. Acceptez les deux séparateurs décimaux du fichier et gardez une valeur inconnue en cas d’échec. Comptez les montants lisibles, illisibles et exactement égaux à zéro. Expliquez l’effet d’un remplacement des valeurs illisibles par zéro.</p>
-            <details class="indice-exercice"><summary>Indice sur la conversion</summary><p>DuckDB propose <code>TRY_CAST</code>. Essayez-le sur un texte illisible et observez ce que devient la valeur.</p></details>
-          </details></li>
-        <li><details><summary>Départager plusieurs versions d’une livraison</summary><p>Pour L002 et L011, normalisez les identifiants et retrouvez toutes les lignes à l’instant d’export le plus récent. Affichez l’identifiant, le nombre de candidates et, uniquement si la candidate est unique, son heure de remise en UTC. Comment signaler une égalité à la date d’export&nbsp;?</p>
-            <details class="indice-exercice"><summary>Indice sur les dates</summary><p>Dans DuckDB, <code>TIMESTAMPTZ</code> est l’abréviation de <code>TIMESTAMP WITH TIME ZONE</code>. Ce type tient compte du décalage horaire. Les suffixes <code>Z</code> et <code>+01:00</code> du CSV vous seront utiles.</p></details>
-            <details class="indice-exercice"><summary>Indice sur les ex æquo</summary><p>Une fois le dernier instant connu pour une livraison, combien de lignes de cette livraison peuvent porter ce même instant&nbsp;?</p></details>
-          </details></li>
-        <li><details><summary>Joindre des traces GPS incomplètes</summary><p>Associez chaque livraison effectuée de <code>registre</code> à sa distance en mètres dans <code>traces</code>. Comparez une jointure interne et une jointure qui conserve toutes les livraisons effectuées. Identifiez la livraison qui disparaît dans le premier cas.</p></details></li>
-        <li><details><summary>Mesurer la couverture GPS</summary><p>Pour chaque tournée, calculez le nombre de livraisons effectuées, le nombre de distances mesurées, le pourcentage de couverture et la distance moyenne observée. Expliquez comment interpréter ces deux derniers indicateurs lorsqu’aucune distance n’a été mesurée.</p></details></li>
-      </ol>
-      <h3>Écrire des tests avec pytest</h3>
-      <p>Dans JupyterLab, créez un fichier <code>test_livraisons.py</code>. Faites exécuter vos propres requêtes par les tests sur une base DuckDB en mémoire neuve à chaque test. Depuis un terminal JupyterLab ouvert dans le même dossier, lancez <code>python -m pytest -q test_livraisons.py</code>.</p>
-      <ol start="10" class="preparation-liste">
-        <li><details><summary>Tester la frontière entre ponctualité et retard</summary><p>Paramétrez un test de votre requête de l’exercice 2. Pour une promesse à 09:00, essayez 08:59, 09:00, 09:01 et une heure réelle absente. Fixez la valeur attendue de chaque cas. Introduisez provisoirement une erreur sur l’égalité, observez quel cas échoue, puis rétablissez la règle.</p></details></li>
-        <li><details><summary>Tester un taux quand les effectifs changent</summary><p>Écrivez deux tests indépendants de votre requête de l’exercice 4. Dans le premier, gardez uniquement l’annulation. Dans le second, repartez du registre initial et ajoutez deux livraisons ponctuelles à T-B. Calculez sur papier ce que chaque test doit vérifier.</p></details></li>
-        <li><details><summary>Tester un aller-retour Parquet</summary><p>Dans le dossier temporaire fourni par <code>tmp_path</code>, exportez <code>registre</code> en Parquet avec DuckDB et relisez-le avec PyArrow. Vérifiez les heures absentes, les décimales des coûts, les effectifs, l’unicité des identifiants et le coût total. Répétez l’export vers le même chemin et contrôlez de nouveau chaque propriété.</p></details></li>
-      </ol>
-      </details>
     </section>
 
     <aside class="project-banner" aria-labelledby="projet">
