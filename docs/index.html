@@ -70,25 +70,34 @@
       </nav>
     </section>
 
+    <aside class="project-banner" aria-labelledby="projet">
+      <div>
+        <p class="eyebrow">Projet fil rouge</p>
+        <h2 id="projet">Suivre les livraisons d’un transporteur genevois</h2>
+        <p>L’équipe d’exploitation attend une fiche des indicateurs, un modèle dimensionnel et un lot préparé accompagné de ses rejets.</p>
+      </div>
+      <div class="project-actions"><a class="button" href="01_besoin_metier.html">Lire la situation de départ →</a></div>
+    </aside>
+
     <section class="home-path-section" id="atelier" aria-labelledby="titre-atelier">
       <div class="section-heading"><h2 id="titre-atelier">La sandbox du cours</h2></div>
-      <p class="atelier-intro">Docker Compose démarre deux services sur votre ordinateur. PostgreSQL conserve les données du transporteur. Dans JupyterLab, vous ouvrez un notebook pour explorer le CSV, écrire du SQL avec DuckDB et tester vos calculs.</p>
+      <p class="atelier-intro">Docker Compose démarre JupyterLab et PostgreSQL. Pour la mise en route, ouvrez le dossier <code>mise_en_route</code> dans JupyterLab. Vous y trouverez les relevés du compteur d’eau et les données de la boutique.</p>
       <div class="atelier-grille">
         <article>
-          <h3>La base PostgreSQL</h3>
-          <p>La base <code>formation</code> contient les référentiels des chauffeurs, véhicules et zones ainsi que les distances GPS dans le schéma <code>sources</code>. Le schéma <code>staging</code> accueille les livraisons préparées et les lignes rejetées. Un volume Docker conserve ces tables entre deux séances.</p>
-        </article>
-        <article>
           <h3>Le poste de travail JupyterLab</h3>
-          <p>Dans le service <code>atelier</code>, Python et pandas permettent de lire les livraisons et de normaliser les dates, les codes et les coûts. SQLAlchemy et le pilote Psycopg relient les notebooks à PostgreSQL. Le dossier <code>data/</code> donne accès au CSV en lecture seule.</p>
+          <p>Dans le service <code>atelier</code>, ouvrez les fichiers CSV et les scripts Python. Avec pandas, vous passerez des relevés du compteur aux volumes consommés entre deux mesures. Le terminal intégré vous permet de lancer les scripts et les tests.</p>
         </article>
         <article>
           <h3>Le SQL sur fichiers</h3>
-          <p>DuckDB interroge un CSV ou un fichier Parquet depuis Python. PyArrow permet de lire et d’écrire le format Parquet et de vérifier les types conservés après un export, par exemple les décimales d’un coût en CHF.</p>
+          <p>DuckDB permet d’interroger les ventes et le catalogue en SQL depuis Python. Les exercices utilisent une base en mémoire pendant chaque exécution. PyArrow permet aussi de lire et d’écrire des fichiers Parquet et de vérifier les types des colonnes.</p>
         </article>
         <article>
           <h3>Les contrôles et les tests</h3>
-          <p>Pandera vérifie qu’un tableau pandas respecte les règles attendues pour ses colonnes. Avec pytest, vous écrivez des cas indépendants pour vérifier une règle métier, comme une livraison arrivée exactement à l’heure promise. Prefect est une option pour le TP d’orchestration.</p>
+          <p>Avec pytest, vous vérifierez par exemple qu’une vente enregistrée deux fois compte une seule fois dans le chiffre d’affaires. Pandera permet de vérifier la structure d’un tableau pandas. Prefect est disponible en option pour le TP d’orchestration.</p>
+        </article>
+        <article>
+          <h3>La base PostgreSQL</h3>
+          <p>Pour la suite du cours, la base <code>formation</code> propose les schémas <code>sources</code> et <code>staging</code>. SQLAlchemy et Psycopg relient Python à PostgreSQL. Un volume Docker conserve les tables entre deux séances.</p>
         </article>
       </div>
       <details class="question-card prose atelier-demarrage" id="demarrage">
@@ -107,7 +116,7 @@ docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></
 
     <section class="home-path-section preparation" id="exercices" aria-labelledby="titre-exercices">
       <div class="section-heading"><h2 id="titre-exercices">Mise en route · ETL, SQL et tests</h2></div>
-      <p class="atelier-intro">Ouvrez <code>mise_en_route</code> dans JupyterLab. Commencez par deux calculs sur papier, vérifiez-les avec pandas et DuckDB, puis testez un pipeline de ventes.</p>
+      <p class="atelier-intro">Ouvrez <code>mise_en_route</code> dans JupyterLab. Calculez un débit d’eau, puis cherchez le prix qui maximise les recettes d’une boutique. Les cinq exercices SQL et le TP pytest utilisent ensuite les mêmes données de vente.</p>
       <article class="prose" id="exercise-1">
         <h3>1. Du compteur d’eau au débit moyen</h3>
         <p>À 8&nbsp;h, le compteur d’une serre affiche déjà 1&nbsp;000 litres. On le relève deux fois pendant l’arrosage. <strong>Quel a été le débit moyen entre 8&nbsp;h et 8&nbsp;h&nbsp;40&nbsp;?</strong></p>
@@ -214,15 +223,6 @@ python -m pytest -v</code></pre>
         <p><a class="button" href="01_besoin_metier.html">Commencer le chapitre 1 →</a></p>
       </article>
     </section>
-
-    <aside class="project-banner" aria-labelledby="projet">
-      <div>
-        <p class="eyebrow">Projet fil rouge</p>
-        <h2 id="projet">Suivre les livraisons d’un transporteur genevois</h2>
-        <p>L’équipe d’exploitation attend une fiche des indicateurs, un modèle dimensionnel et un lot préparé accompagné de ses rejets.</p>
-      </div>
-      <div class="project-actions"><a class="button" href="01_besoin_metier.html">Lire la situation de départ →</a></div>
-    </aside>
   </main>
   <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
 </body>
