@@ -1,0 +1,1 @@
+`deliveries["penalty_chf"] = 0.04 * deliveries["delay_min"] ** 2` calcule le montant ligne par ligne. Un retard de 10 donne **4 CHF**. Deux retards de 5 donnent **2 CHF** au total. L004 reste à NULL dans la table.

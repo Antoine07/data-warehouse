@@ -3,6 +3,7 @@ const path = require('node:path');
 const { Marp } = require('@marp-team/marp-core');
 
 const docs = path.join(__dirname, '..', 'docs');
+const practice = path.join(__dirname, '..', 'sandbox', 'pratique');
 const marp = new Marp({ html: true, inlineSVG: false });
 const preparatory = {
   id: 'duckdb',
@@ -45,9 +46,32 @@ function escapeHtml(text) {
   })[character]);
 }
 
+function includeExercises(markdown) {
+  const links = /^\[Énoncé de l’exercice\]\(\.\.\/\.\.\/sandbox\/pratique\/([a-z0-9_/-]+)\/README\.md\)$/gm;
+  return markdown.replace(links, (_, directory) => {
+    const folder = path.join(practice, directory);
+    const instructions = fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
+      .replace(/^#{1,2} [^\n]+\n+/, '').trim();
+    const correctionPath = path.join(folder, 'corrige.md');
+    const correction = fs.existsSync(correctionPath)
+      ? `\n\n<details><summary>Correction</summary>\n\n${fs.readFileSync(correctionPath, 'utf8').trim()}\n\n</details>`
+      : '';
+    return `**Dossier de l’exercice** · \`sandbox/pratique/${directory}/\`\n\n${instructions}${correction}`;
+  });
+}
+
+function checkChapterRhythm(titles, source) {
+  const firstQuiz = titles.findIndex(title => /^QCM\b/.test(title));
+  if (firstQuiz < 3 || firstQuiz % 3 !== 0 ||
+      titles.slice(0, firstQuiz).some((title, index) => /^Exercice\b/.test(title) !== (index % 3 === 2)) ||
+      titles.slice(firstQuiz).some(title => !/^QCM\b/.test(title))) {
+    throw new Error(`Rythme attendu dans ${source} : deux cartes de théorie, un exercice, puis des QCM.`);
+  }
+}
+
 function renderChapter(chapter, nextChapter) {
   const source = `supports/${chapter.id}.md`;
-  const document = marp.render(fs.readFileSync(path.join(docs, source), 'utf8'));
+  const document = marp.render(includeExercises(fs.readFileSync(path.join(docs, source), 'utf8')));
   const sections = Array.from(document.html.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g), match => match[1]);
   if (!sections.length) throw new Error(`Aucune slide dans ${source}`);
 
@@ -55,6 +79,7 @@ function renderChapter(chapter, nextChapter) {
     const title = section.match(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/)?.[1];
     return title ? title.replace(/<[^>]*>/g, '') : `Slide ${index + 1}`;
   });
+  checkChapterRhythm(titles, source);
   const count = sections.length;
   const title = escapeHtml(chapter.title);
   const label = escapeHtml(chapter.label);
@@ -69,7 +94,7 @@ function renderChapter(chapter, nextChapter) {
 
   const slides = sections.map((section, index) => {
     const number = index + 1;
-    const exercise = /^Exercice\b/.test(titles[index]) ? ' exercise' : '';
+    const cardType = /^Exercice\b/.test(titles[index]) ? ' exercise' : /^QCM\b/.test(titles[index]) ? ' qcm' : '';
     const content = section
       .replace(/\b(href|src)="([^"]+)"/g, (attribute, name, url) => {
         if (/^(?:[a-z][a-z\d+.-]*:|[\/#])/i.test(url)) return attribute;
@@ -80,7 +105,7 @@ function renderChapter(chapter, nextChapter) {
       .replace(/<\/table>/g, '</table></div>');
     const nextAction = number === count ? `
             <div class="chapter-end"><a class="button primary" href="${nextLink}">${nextTitle} →</a></div>` : '';
-    return `          <article class="slide-card${exercise}" id="slide-${number}" aria-labelledby="slide-label-${number}"${index > 0 ? ' hidden' : ''}>
+    return `          <article class="slide-card${cardType}" id="slide-${number}" aria-labelledby="slide-label-${number}"${index > 0 ? ' hidden' : ''}>
             <p class="question-kicker" id="slide-label-${number}">${label} <span class="pill">${number} / ${count}</span></p>
             <div class="prose">
 ${content.trim()}

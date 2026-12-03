@@ -1,0 +1,1 @@
+Comparez les listes triées de `source_line` de RAW et de l’audit. Vérifiez l’unicité des livraisons du fait et que la somme des effectifs évaluables du mart retrouve **6**. Pour T-B, le cas témoin attend **50 %** de couverture et environ **1,07 CHF/km**.

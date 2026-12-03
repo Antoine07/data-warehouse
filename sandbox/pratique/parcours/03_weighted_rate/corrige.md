@@ -1,0 +1,1 @@
+T-A a **1 ponctuelle sur 2** et T-B **1 sur 1**. La moyenne simple vaut **75 %**. Le taux global vaut **66,7 %** car il part de 2 livraisons ponctuelles sur 3 évaluables. `NULLIF` protège un dénominateur nul.

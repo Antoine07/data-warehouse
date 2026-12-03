@@ -1,10 +1,12 @@
-## Exercice 03 — Pourquoi les deux moyennes divergent-elles ?
+# Exercice 03 — Pourquoi les deux moyennes divergent-elles ?
 
-**10 min** · `03_weighted_rate/task.sql` · `python run.py 03`
+`03_weighted_rate/task.sql` · `python run.py 03`
 
 Sur `staging.scored`, affichez pour chaque tournée le nombre de retards connus, le nombre de livraisons ponctuelles et le taux de ponctualité. Un retard nul indique une remise ponctuelle.
 
 Comparez la moyenne simple des deux taux au taux global recalculé sur les effectifs. Rendez les deux pourcentages à une décimale et justifiez celui à communiquer. Que renvoyer si personne n’est évaluable ?
+
+**À rendre.** Les effectifs par tournée et les deux pourcentages expliqués.
 
 <details><summary>Deux indices si besoin</summary>
 

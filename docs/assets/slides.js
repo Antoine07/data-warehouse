@@ -12,10 +12,11 @@
   let reading = document.body.classList.contains('reading-mode');
   let observer;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hashTarget = fragment => byId(fragment) ?? byId(decodeURIComponent(fragment));
   function indexFromHash() {
-    const hash = decodeURIComponent(location.hash.slice(1));
+    const hash = location.hash.slice(1);
     if (/^\d+$/.test(hash)) return Math.min(articles.length - 1, Math.max(0, Number(hash) - 1));
-    const target = document.getElementById(hash);
+    const target = hashTarget(hash);
     const index = articles.findIndex(article => article.contains(target));
     return index < 0 ? 0 : index;
   }
@@ -51,7 +52,7 @@
     document.body.classList.toggle('reading-mode', reading);
     byId('mode-slides').setAttribute('aria-pressed', String(!reading));
     byId('mode-reading').setAttribute('aria-pressed', String(reading));
-    select(current);
+    select(current, { hash: false });
     observer?.disconnect();
     if (reading && 'IntersectionObserver' in window) {
       observer = new IntersectionObserver(entries => {
@@ -70,7 +71,7 @@
     byId('toggle-outline').setAttribute('aria-expanded', 'false');
   }));
   document.querySelectorAll('.prose a[href^="#"]').forEach(link => link.addEventListener('click', event => {
-    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    const target = hashTarget(link.hash.slice(1));
     const index = articles.findIndex(article => article.contains(target));
     if (index >= 0) { event.preventDefault(); select(index, { scroll: reading, focus: true }); }
   }));

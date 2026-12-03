@@ -1,0 +1,1 @@
+Calculez le maximum de `exported_at` par livraison et le nombre de lignes par couple livraison–instant. Pour **L002**, une ligne est ancienne et la dernière reste admissible. Les **deux** lignes de L011 sont ambiguës.

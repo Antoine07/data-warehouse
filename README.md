@@ -56,7 +56,11 @@ docker compose -f sandbox/compose.yaml exec atelier python prepare_deliveries.py
 
 ## Modifier les supports
 
-Les fichiers sous `docs/supports/` font référence. Chaque séparateur Markdown `---`, après l’en-tête Marp, commence une slide. Avec Node.js 18 ou supérieur, les deux commandes suivantes régénèrent les présentations :
+Les fichiers sous `docs/supports/` font référence. Chaque séparateur Markdown `---`, après l’en-tête Marp, commence une carte. Les supports enchaînent deux cartes de théorie et une carte d’exercice. À la fin, chaque question de QCM occupe sa propre carte.
+
+Les [dossiers des exercices](sandbox/pratique/exercices_cours/) regroupent les énoncés et les corrections. La carte d’exercice lit le `README.md` lié par « Énoncé de l’exercice » et affiche le fichier `corrige.md` sous un volet replié lorsqu’il est présent.
+
+Avec Node.js 18 ou supérieur, les deux commandes suivantes régénèrent les présentations.
 
 ```sh
 npm ci

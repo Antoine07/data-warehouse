@@ -1,0 +1,1 @@
+Utilisez `upper(trim(...))` pour les codes et le statut, `as_instant(...)` pour les dates et `TRY_CAST(replace(cout_chf, ',', '.') AS DECIMAL(9,2))` pour le coût. La table garde **15 lignes**. L005 est livrée le **1er décembre à Genève**. La promesse de L008 et le coût de L009 deviennent `NULL`.

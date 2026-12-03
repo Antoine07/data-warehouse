@@ -1,0 +1,1 @@
+La copie source contient **3 lignes**. Le fait en contient **2**, une pour L001 et une pour L002. La clé est `livraison_id`. Une ligne par tournée ne permettrait plus de retrouver l’heure réelle propre à L002.

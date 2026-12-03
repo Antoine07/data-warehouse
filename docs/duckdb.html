@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Support préparatoire</p><h1>DuckDB · Du fichier CSV à l’analyse SQL</h1><p>Comprendre le rôle de DuckDB dans un entrepôt et retrouver une vente après le traitement.</p></div>
-      <span class="chapter-count">16 slides</span>
+      <span class="chapter-count">26 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,35 +38,45 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 16</span><span id="progress-label">6 %</span></div>
-    <progress id="progress" max="16" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 26</span><span id="progress-label">4 %</span></div>
+    <progress id="progress" max="26" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
               <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Combien de ventes dans cet export ?</span></a>
               <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Quelle place pour DuckDB dans l’entrepôt ?</span></a>
-              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Où s’exécute DuckDB ?</span></a>
-              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Enregistrer une vente ou en analyser mille ?</span></a>
-              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Une première requête dans Python</span></a>
-              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Interroger le CSV directement</span></a>
-              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Passer de pandas à DuckDB et revenir</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Compter chaque vente une fois</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Où s’exécute DuckDB ?</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Enregistrer une vente ou en analyser mille ?</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Exercice — Comparer mémoire et fichier</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Une première requête dans Python</span></a>
               <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Quelles valeurs manquent dans l’export ?</span></a>
-              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice — Créer sales_clean et sales_rejected</span></a>
-              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Regrouper les ventes par produit</span></a>
-              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>Que devient un produit inconnu ?</span></a>
-              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>Garder le résultat après la séance</span></a>
-              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Retrouver une vente demain</span></a>
-              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Mini-TP — Analyse de Pareto</span></a>
-              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Calculer les contributions avec DuckDB</span></a>
-              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>Tracer et interpréter le diagramme</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice — Profiler les ventes brutes</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Passer de pandas à DuckDB et revenir</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>Convertir les valeurs en gardant leur origine</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>Exercice — Créer sales_clean et sales_rejected</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Regrouper les ventes par produit</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Que devient un produit inconnu ?</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Exercice — Retrouver les ventes sans fiche produit</span></a>
+              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>Garder le résultat après la séance</span></a>
+              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>Retrouver une vente demain</span></a>
+              <a class="slide-link" href="#slide-18" data-slide-link="18"><small>18</small><span>Exercice — Recalculer un montant après réouverture</span></a>
+              <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>Mini-TP — Analyse de Pareto</span></a>
+              <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>Calculer et tracer les contributions</span></a>
+              <a class="slide-link" href="#slide-21" data-slide-link="21"><small>21</small><span>Exercice — Construire et interpréter un diagramme de Pareto</span></a>
+              <a class="slide-link" href="#slide-22" data-slide-link="22"><small>22</small><span>QCM — Grain</span></a>
+              <a class="slide-link" href="#slide-23" data-slide-link="23"><small>23</small><span>QCM — Persistance</span></a>
+              <a class="slide-link" href="#slide-24" data-slide-link="24"><small>24</small><span>QCM — Remises</span></a>
+              <a class="slide-link" href="#slide-25" data-slide-link="25"><small>25</small><span>QCM — Jointure</span></a>
+              <a class="slide-link" href="#slide-26" data-slide-link="26"><small>26</small><span>QCM — Cumul</span></a>
         </nav>
         <a class="source-link" href="supports/duckdb.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 16</span></p>
+            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 26</span></p>
             <div class="prose">
 <h1 id="combien-de-ventes-dans-cet-export">Combien de ventes dans cet export ?</h1>
 <p>Une boutique reçoit deux fichiers chaque matin. Dans <code>sales.csv</code>, chaque ligne décrit une vente exportée. Dans <code>products.csv</code>, chaque ligne décrit un produit du catalogue.</p>
@@ -104,14 +114,10 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>À vous.</strong> Si vous additionnez les montants de ces trois lignes, de combien risquez-vous de surévaluer les ventes ?</p>
-<details><summary>Vérifier le calcul</summary>
-<p>V02 apparaît deux fois à l’identique. Sa seconde occurrence ajoute <strong>3 × 50 = 150 €</strong>. Avant de calculer un total, il faut savoir ce que représente une ligne.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 16</span></p>
+            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 26</span></p>
             <div class="prose">
 <h2 id="quelle-place-pour-duckdb-dans-lentrep%C3%B4t">Quelle place pour DuckDB dans l’entrepôt ?</h2>
 <p>La boutique enregistre ses ventes en continu. Chaque matin, l’analyste veut retrouver le détail de la veille et refaire ses calculs sans solliciter les caisses.</p>
@@ -136,14 +142,22 @@
 </div>
 </figure>
 <p><strong>Un entrepôt de données</strong> organise les données de plusieurs sources et leur historique pour l’analyse. <strong>DuckDB</strong> est le système de gestion de base de données (SGBD) choisi ici pour stocker et interroger ces tables. PostgreSQL peut aussi héberger un entrepôt.</p>
-<p><strong>Exercice 1.</strong> Si l’on conserve seulement le chiffre d’affaires du jour, pourra-t-on encore vérifier la remise de V01 ? Quelle ligne faut-il garder ?</p>
-<details><summary>Où se fait la transformation en ETL et en ELT ?</summary>
-<p>Dans le schéma, pandas prépare les ventes avant leur chargement. C’est un <strong>ETL</strong>. En <strong>ELT</strong>, on charge d’abord les lignes brutes dans la base, puis on les transforme sur place en SQL. Dans les deux cas, conservez le détail utile avant d’agréger.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 26</span></p>
+            <div class="prose">
+<h2 id="exercice--compter-chaque-vente-une-fois">Exercice — Compter chaque vente une fois</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/01_granularite/</code></p>
+<p>Sur les trois lignes du tableau, calculez le chiffre d’affaires net affiché si vous les additionnez toutes. Refaites le calcul avec une seule occurrence de V02. Indiquez quelles valeurs conserver pour retrouver la remise de V01 ultérieurement.</p>
+<p><strong>À rendre.</strong> Deux montants, leur différence et les champs utiles.</p>
+<details><summary>Correction</summary>
+<p>V01 vaut <strong>180 €</strong> et V02 vaut <strong>150 €</strong>. Le calcul brut donne <strong>480 €</strong> et le résultat dédoublonné donne <strong>330 €</strong>. Le doublon ajoute <strong>150 €</strong>. Conservez l’identifiant de vente, la quantité, le prix unitaire et la remise de V01.</p>
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 16</span></p>
+          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 26</span></p>
             <div class="prose">
 <h2 id="o%C3%B9-sex%C3%A9cute-duckdb">Où s’exécute DuckDB ?</h2>
 <p><strong>DuckDB est un moteur SQL analytique embarqué.</strong> Dans le notebook, Python lance le moteur dans son propre processus. Vous pouvez lire directement un export et l’interroger, même si la boutique vous a transmis uniquement des fichiers.</p>
@@ -155,16 +169,12 @@
 <div class="prep-output"><strong>Résultat</strong><small>Tableau dans JupyterLab</small></div>
 </figure>
 <p><strong>Pourquoi est-il léger à installer ?</strong> Dans cette configuration, DuckDB fonctionne sans serveur supplémentaire. pandas est une bibliothèque Python qui manipule des tableaux en mémoire. DuckDB sait interroger ces tableaux, lire des fichiers et conserver des tables sur disque.</p>
-<p><strong>Exercice 2.</strong> On crée une table avec <code>duckdb.connect()</code> et une autre avec <code>duckdb.connect(&quot;shop.duckdb&quot;)</code>. Après fermeture des connexions et redémarrage du noyau, quelle table pourra-t-on rouvrir ?</p>
-<details><summary>Quand faut-il un accès partagé ?</summary>
-<p>Dans le mode embarqué de l’atelier, un seul processus à la fois ouvre le fichier DuckDB en écriture. Pour plusieurs applications qui modifient les mêmes données en parallèle, la boutique utilise son serveur PostgreSQL. <a href="https://duckdb.org/docs/1.5/connect/concurrency">Accès concurrents dans DuckDB</a></p>
-</details>
 <p><strong>À préparer.</strong> Dans JupyterLab, créez un notebook Python et exécutez les cellules du support dans l’ordre. Le dossier <code>sandbox/data/</code> du dépôt est accessible dans le conteneur sous <code>/atelier/data/</code>.</p>
 <p><a href="https://duckdb.org/why_duckdb">Comprendre le moteur DuckDB</a></p>
             </div>
           </article>
-          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 16</span></p>
+          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 26</span></p>
             <div class="prose">
 <h2 id="enregistrer-une-vente-ou-en-analyser-mille">Enregistrer une vente ou en analyser mille ?</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -192,14 +202,34 @@
 <div><strong>price</strong><span>100</span><span>50</span><span>100</span></div>
 <figcaption>SUM(quantity) = 9 articles</figcaption>
 </figure>
-<p><strong>À vous.</strong> Quelles colonnes faudrait-il lire pour calculer le montant brut avant remise ?</p>
-<details><summary>Vérifier le calcul</summary>
-<p>Il faut multiplier la quantité par le prix de chaque ligne. Ici, 2 × 100 + 3 × 50 + 4 × 100 = <strong>750 €</strong>.</p>
+<p>Le montant brut des trois ventes illustrées vaut <strong>750 €</strong>. Pour le calculer, on lit la quantité et le prix unitaire de chaque ligne.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 26</span></p>
+            <div class="prose">
+<h2 id="exercice--comparer-m%C3%A9moire-et-fichier">Exercice — Comparer mémoire et fichier</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/02_mode_connexion/</code></p>
+<p>Importez <code>duckdb</code> dans le notebook. Dans une connexion <code>duckdb.connect()</code>, créez une table <code>exemple</code> contenant un nombre. Créez la même table dans <code>persistance.duckdb</code>. Fermez les connexions, puis rouvrez le fichier pour retrouver le nombre.</p>
+<p><strong>À rendre.</strong> Le résultat après réouverture et l’explication de la différence entre les deux connexions.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
+
+<span class="hljs-keyword">with</span> duckdb.connect() <span class="hljs-keyword">as</span> memoire:
+    memoire.execute(<span class="hljs-string">&quot;CREATE TABLE exemple AS SELECT 1 AS valeur&quot;</span>)
+
+<span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;persistance.duckdb&quot;</span>) <span class="hljs-keyword">as</span> fichier:
+    fichier.execute(<span class="hljs-string">&quot;CREATE OR REPLACE TABLE exemple AS SELECT 1 AS valeur&quot;</span>)
+
+<span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;persistance.duckdb&quot;</span>, read_only=<span class="hljs-literal">True</span>) <span class="hljs-keyword">as</span> fichier:
+    fichier.sql(<span class="hljs-string">&quot;SELECT valeur FROM exemple&quot;</span>).show()
+</code></pre>
+<p>Le résultat rouvert vaut <strong>1</strong>. La table en mémoire a la durée de vie de sa connexion.</p>
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 16</span></p>
+          <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 26</span></p>
             <div class="prose">
 <h2 id="une-premi%C3%A8re-requ%C3%AAte-dans-python">Une première requête dans Python</h2>
 <p>La vente <strong>V01</strong> porte sur deux claviers à 100 € avec une remise de 10 %. Prédisez le montant net avant d’exécuter la cellule.</p>
@@ -218,10 +248,10 @@ db.sql(<span class="hljs-string">&quot;SELECT 2 * 100 * (1 - 0.10) AS net_eur&qu
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 16</span></p>
+          <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 26</span></p>
             <div class="prose">
-<h2 id="interroger-le-csv-directement">Interroger le CSV directement</h2>
+<h2 id="quelles-valeurs-manquent-dans-lexport">Quelles valeurs manquent dans l’export ?</h2>
 <p>Le fichier <code>sales.csv</code> contient les lignes de l’export. Quel écart attendez-vous entre le nombre de lignes et le nombre d’identifiants de vente ?</p>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;DESCRIBE SELECT * FROM read_csv(&#x27;/atelier/data/sales.csv&#x27;)&quot;</span>).show()
 
@@ -237,7 +267,17 @@ db.sql(<span class="hljs-string">&quot;&quot;&quot;
 &quot;&quot;&quot;</span>).show()
 </code></pre>
 <p><code>DESCRIBE</code> affiche les noms et les types détectés. <code>COUNT(*)</code> compte toutes les lignes. <code>COUNT(DISTINCT sale_id)</code> compte les identifiants renseignés différents.</p>
-<details><summary>Repérer les identifiants répétés</summary>
+<p><code>TRIM</code> retire les espaces en bordure, puis <code>NULLIF(valeur, '')</code> transforme une chaîne vide en <code>NULL</code>. On peut alors repérer les champs vides avec <code>IS NULL</code>.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 26</span></p>
+            <div class="prose">
+<h2 id="exercice--profiler-les-ventes-brutes">Exercice — Profiler les ventes brutes</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/03_profiler_ventes/</code></p>
+<p>À partir de <code>sales_raw</code>, trouvez les identifiants répétés et affichez les lignes qui ont au moins un champ vide. Comparez le nombre de lignes au nombre d’identifiants distincts.</p>
+<p><strong>À rendre.</strong> Les deux requêtes de diagnostic et les lignes trouvées.</p>
+<details><summary>Correction</summary>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
     SELECT *
     FROM sales_raw
@@ -250,11 +290,23 @@ db.sql(<span class="hljs-string">&quot;&quot;&quot;
 &quot;&quot;&quot;</span>).show()
 </code></pre>
 <p><strong>44 lignes, 43 identifiants.</strong> V02 apparaît deux fois à l’identique. Deux lignes de même identifiant peuvent aussi présenter des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ? Le type détecté pour <code>price</code> est <code>VARCHAR</code>. Retrouvez la valeur qui empêche de lire cette colonne comme un nombre.</p>
+<pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
+    SELECT *
+    FROM sales_raw
+    WHERE NULLIF(TRIM(sale_id), &#x27;&#x27;) IS NULL
+       OR NULLIF(TRIM(product_id), &#x27;&#x27;) IS NULL
+       OR NULLIF(TRIM(quantity), &#x27;&#x27;) IS NULL
+       OR NULLIF(TRIM(price), &#x27;&#x27;) IS NULL
+       OR NULLIF(TRIM(discount), &#x27;&#x27;) IS NULL
+    ORDER BY sale_id
+&quot;&quot;&quot;</span>).show()
+</code></pre>
+<p><code>TRIM</code> retire les espaces en bordure et <code>NULLIF</code> transforme la chaîne vide en <code>NULL</code>. Sur cet export, la requête trouve une cellule vide dans la colonne <code>discount</code> de <strong>V05</strong>.</p>
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 16</span></p>
+          <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 26</span></p>
             <div class="prose">
 <h2 id="passer-de-pandas-%C3%A0-duckdb-et-revenir">Passer de pandas à DuckDB et revenir</h2>
 <p>Quels produits appartiennent à la catégorie Maison ? Chargez le catalogue avec pandas, puis enregistrez le DataFrame auprès de DuckDB pour l’interroger en SQL.</p>
@@ -279,26 +331,10 @@ display(home_items)
 <p><code>.df()</code> renvoie un nouveau DataFrame avec <strong>P05 · Lampe</strong> et <strong>P08 · Multiprise</strong>. Combien de lignes contient encore <code>products</code> ? Vérifiez avec <code>len(products)</code>.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 16</span></p>
+          <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 26</span></p>
             <div class="prose">
-<h2 id="quelles-valeurs-manquent-dans-lexport">Quelles valeurs manquent dans l’export ?</h2>
-<p><strong>À vous.</strong> Affichez les lignes de <code>sales_raw</code> qui contiennent au moins un champ vide. Dans quelle colonne manque-t-il une valeur ?</p>
-<details><summary>Repérer les cellules vides en SQL</summary>
-<pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
-    SELECT *
-    FROM sales_raw
-    WHERE NULLIF(TRIM(sale_id), &#x27;&#x27;) IS NULL
-       OR NULLIF(TRIM(product_id), &#x27;&#x27;) IS NULL
-       OR NULLIF(TRIM(quantity), &#x27;&#x27;) IS NULL
-       OR NULLIF(TRIM(price), &#x27;&#x27;) IS NULL
-       OR NULLIF(TRIM(discount), &#x27;&#x27;) IS NULL
-    ORDER BY sale_id
-&quot;&quot;&quot;</span>).show()
-</code></pre>
-<p><code>TRIM</code> retire les espaces en bordure et <code>NULLIF</code> transforme la chaîne vide en <code>NULL</code>. Sur cet export, la requête trouve une cellule vide dans la colonne <code>discount</code> de <strong>V05</strong>.</p>
-</details>
-<details><summary>Comparer une remise absente et un zéro saisi</summary>
+<h2 id="convertir-les-valeurs-en-gardant-leur-origine">Convertir les valeurs en gardant leur origine</h2>
 <p>La boutique applique une remise de zéro quand la case est vide. Affichez les ventes pour lesquelles le taux appliqué vaut zéro.</p>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
     WITH remises AS (
@@ -343,8 +379,7 @@ display(home_items)
 </tbody>
 </table></div>
 <p><code>COALESCE</code> applique le zéro prévu par la règle métier à la remise vide. Le booléen <code>discount_missing</code> garde la trace de cette décision dans <code>sales_clean</code>.</p>
-</details>
-<details><summary>Repérer un prix illisible</summary>
+<details><summary>Vérifier les prix renseignés</summary>
 <p>Cherchez les prix renseignés que <code>TRY_CAST</code> ne parvient pas à convertir en nombre.</p>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
     WITH prix AS (
@@ -362,10 +397,11 @@ display(home_items)
 </details>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 16</span></p>
+          <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--cr%C3%A9er-sales_clean-et-sales_rejected">Exercice — Créer sales_clean et sales_rejected</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/04_nettoyer_ventes/</code></p>
 <p>Ouvrez <code>shop.duckdb</code> dans le même dossier que votre notebook et enregistrez le catalogue auprès de cette connexion. Exposez le CSV brut dans une vue temporaire pour contrôler ses valeurs avant de les convertir.</p>
 <pre tabindex="0"><code class="language-python">db.close()
 db = duckdb.connect(<span class="hljs-string">&quot;shop.duckdb&quot;</span>)
@@ -381,11 +417,20 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
 <li>Gardez les ventes dont les deux identifiants sont renseignés, la quantité entière strictement positive, le prix strictement positif et la remise comprise entre 0 et 1. Utilisez <code>TRY_CAST</code> pour repérer les valeurs illisibles.</li>
 <li>Convertissez <code>price</code> en décimal sous le nom <code>unit_price</code>. Remplacez une remise vide par zéro et gardez un booléen <code>discount_missing</code> pour la repérer.</li>
 </ol>
-<p><strong>Contrôle.</strong> Les <strong>44 lignes</strong> donnent <strong>40 ventes</strong> et <strong>4 rejets</strong>. Retrouvez dans <code>sales_rejected</code> l’exemplaire en trop de V02 et les lignes V41, V42 et V43. V05 figure dans les ventes avec une remise de zéro et l’indicateur de remise manquante.</p>
+<p><strong>À rendre.</strong> Les deux tables dans <code>shop.duckdb</code>, les motifs de rejet et un décompte qui retrouve le volume brut.</p>
+<details><summary>Correction</summary>
+<p>Le parcours pas à pas se trouve dans <code>sandbox/pratique/support_preparatoires/01_prepartoire.ipynb</code>. Une version exécutable est fournie dans la sandbox après la création de <code>sales_raw</code>.</p>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+correction = Path(<span class="hljs-string">&quot;/atelier/mise_en_route/09_sales_pareto/corrige/sales_clean.sql&quot;</span>)
+db.execute(correction.read_text())
+</code></pre>
+<p>On retrouve <strong>40 ventes</strong> et <strong>4 rejets</strong> pour <strong>44 lignes brutes</strong>. Les rejets concernent V02, V41, V42 et V43. V05 conserve un taux de zéro et <code>discount_missing = TRUE</code>.</p>
+</details>
             </div>
           </article>
-          <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 16</span></p>
+          <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 26</span></p>
             <div class="prose">
 <h2 id="regrouper-les-ventes-par-produit">Regrouper les ventes par produit</h2>
 <p>Sur l’extrait V01 à V06, quels produits ont été vendus au moins deux fois ? Calculez la quantité totale et la quantité moyenne par vente à partir de <code>sales_clean</code>.</p>
@@ -405,8 +450,8 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 16</span></p>
+          <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 26</span></p>
             <div class="prose">
 <h2 id="que-devient-un-produit-inconnu">Que devient un produit inconnu ?</h2>
 <p>La vente V07 mentionne P99. L’équipe veut la repérer même si le catalogue ne contient aucune fiche correspondante. Réutilisez le DataFrame <code>products</code>.</p>
@@ -439,11 +484,28 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
 </tr>
 </tbody>
 </table></div>
-<p><strong>À vous.</strong> Remplacez <code>LEFT JOIN</code> par <code>INNER JOIN</code>. Quelle ligne disparaît ? Pourquoi le contrôle des ventes inconnues doit-il précéder le calcul du chiffre d’affaires par catégorie ?</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 16</span></p>
+          <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 26</span></p>
+            <div class="prose">
+<h2 id="exercice--retrouver-les-ventes-sans-fiche-produit">Exercice — Retrouver les ventes sans fiche produit</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/05_catalogue/</code></p>
+<p>Interrogez toute la table <code>sales_clean</code> avec le catalogue <code>products</code>. Renvoyez l’identifiant de vente et le code produit des lignes sans correspondance. Comparez votre résultat à celui d’une jointure interne.</p>
+<p><strong>À rendre.</strong> La requête de diagnostic et une phrase expliquant le résultat de la jointure interne.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> s.sale_id, s.product_id
+<span class="hljs-keyword">FROM</span> sales_clean <span class="hljs-keyword">AS</span> s
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> products <span class="hljs-keyword">AS</span> p <span class="hljs-keyword">ON</span> s.product_id <span class="hljs-operator">=</span> p.product_id
+<span class="hljs-keyword">WHERE</span> p.product_id <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> s.sale_id;
+</code></pre>
+<p>La requête retourne <strong>V07, P99</strong>. La jointure interne retire cette ligne avant le diagnostic.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 26</span></p>
             <div class="prose">
 <h2 id="garder-le-r%C3%A9sultat-apr%C3%A8s-la-s%C3%A9ance">Garder le résultat après la séance</h2>
 <p>La connexion <code>db</code> est ouverte sur <code>shop.duckdb</code>. Enregistrez le catalogue dans la même base que les ventes.</p>
@@ -451,23 +513,28 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
 db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>).show()
 </code></pre>
 <p><strong>Contrôle.</strong> La table <code>catalog</code> contient <strong>12 lignes</strong>. Elle est enregistrée dans <code>shop.duckdb</code> avec <code>sales_clean</code>.</p>
-<p><strong>À vous.</strong> Après avoir redémarré le noyau, comment retrouver ces douze lignes sans relire le CSV ?</p>
-<details><summary>Rouvrir la base</summary>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-17" aria-labelledby="slide-label-17" hidden>
+            <p class="question-kicker" id="slide-label-17">Support préparatoire <span class="pill">17 / 26</span></p>
+            <div class="prose">
+<h2 id="retrouver-une-vente-demain">Retrouver une vente demain</h2>
+<p>Après redémarrage du noyau, rouvrez la base en lecture seule. La cellule suivante retrouve les lignes du catalogue déjà enregistrées.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
 
 <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;shop.duckdb&quot;</span>, read_only=<span class="hljs-literal">True</span>) <span class="hljs-keyword">as</span> shop:
     shop.sql(<span class="hljs-string">&quot;SELECT * FROM catalog ORDER BY product_id&quot;</span>).show()
 </code></pre>
-</details>
-<p><a href="https://duckdb.org/docs/stable/clients/python/overview">API Python de DuckDB</a></p>
             </div>
           </article>
-          <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 16</span></p>
+          <article class="slide-card exercise" id="slide-18" aria-labelledby="slide-label-18" hidden>
+            <p class="question-kicker" id="slide-label-18">Support préparatoire <span class="pill">18 / 26</span></p>
             <div class="prose">
-<h2 id="retrouver-une-vente-demain">Retrouver une vente demain</h2>
-<p><strong>Exercice 3.</strong> Prédisez le chiffre d’affaires net des ventes V01 et V04. V01 donne 180 € après remise. V04 contient quatre claviers à 100 € sans remise.</p>
-<p><strong>Redémarrez le noyau</strong>, puis exécutez cette seule cellule dans le même dossier.</p>
+<h2 id="exercice--recalculer-un-montant-apr%C3%A8s-r%C3%A9ouverture">Exercice — Recalculer un montant après réouverture</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/06_rouvrir_base/</code></p>
+<p>Redémarrez le noyau et rouvrez <code>shop.duckdb</code>. Prédisez le chiffre d’affaires net cumulé de V01 et V04, puis vérifiez-le en SQL. Retrouvez aussi la remise de V01 et expliquez quelle étape de préparation vous avez pu éviter.</p>
+<p><strong>À rendre.</strong> Le total, le taux de remise et les requêtes.</p>
+<details><summary>Correction</summary>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
 
 <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;shop.duckdb&quot;</span>, read_only=<span class="hljs-literal">True</span>) <span class="hljs-keyword">as</span> shop:
@@ -477,11 +544,12 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
         WHERE sale_id IN (&#x27;V01&#x27;, &#x27;V04&#x27;)
     &quot;&quot;&quot;</span>).show()
 </code></pre>
-<p>Retrouvez ensuite la remise de V01 avec une requête sur <code>sales_clean</code>. Quelle étape du schéma pourriez-vous éviter pour produire un deuxième rapport demain ?</p>
+<p>V01 donne <strong>180 €</strong> et V04 <strong>400 €</strong>, soit <strong>580 €</strong>. <code>SELECT discount FROM sales_clean WHERE sale_id = 'V01'</code> retrouve <strong>10 %</strong>. Les tables préparées sont déjà dans le fichier.</p>
+</details>
             </div>
           </article>
-          <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 16</span></p>
+          <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
+            <p class="question-kicker" id="slide-label-19">Support préparatoire <span class="pill">19 / 26</span></p>
             <div class="prose">
 <h2 id="mini-tp--analyse-de-pareto">Mini-TP — Analyse de Pareto</h2>
 <p>La boutique veut savoir <strong>quels produits contribuent le plus au chiffre d’affaires net</strong>. Travaillez sur les ventes de <code>sales_clean</code> dans <code>shop.duckdb</code>.</p>
@@ -504,13 +572,12 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
 </tbody>
 </table></div>
 <p>Pour un produit <var>j</var>, <strong>CAⱼ = ∑ᵢ mᵢ</strong>, en sommant les ventes de ce seul produit. Sa contribution vaut <strong>wⱼ = CAⱼ ÷ ∑ₖ CAₖ</strong>. Le cumul additionne ces contributions dans l’ordre décroissant de chiffre d’affaires.</p>
-<p><strong>À la main.</strong> Calculez la contribution lorsque deux produits génèrent respectivement 60 € et 40 €. À partir de quel produit le cumul atteint-il 80 % ?</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 16</span></p>
+          <article class="slide-card" id="slide-20" aria-labelledby="slide-label-20" hidden>
+            <p class="question-kicker" id="slide-label-20">Support préparatoire <span class="pill">20 / 26</span></p>
             <div class="prose">
-<h2 id="calculer-les-contributions-avec-duckdb">Calculer les contributions avec DuckDB</h2>
+<h2 id="calculer-et-tracer-les-contributions">Calculer et tracer les contributions</h2>
 <ol>
 <li>Dans une CTE <code>revenue</code>, calculez le chiffre d’affaires net par <code>product_id</code> à partir de <code>quantity</code>, <code>unit_price</code> et <code>discount</code>. Une remise manquante vaut zéro.</li>
 <li>Utilisez <code>SUM(ca) OVER ()</code> pour obtenir le total général. Calculez la contribution relative et protégez la division lorsque ce total vaut zéro.</li>
@@ -523,33 +590,113 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
 <p>Ce cadre s’applique après le tri de la fenêtre. La contribution et le cumul restent entre 0 et 1 dans cet atelier. Multipliez par 100 pour les afficher en pourcentage.</p>
 </details>
 <p><a href="https://duckdb.org/docs/stable/sql/functions/window_functions">Fonctions de fenêtrage DuckDB</a></p>
-            </div>
-          </article>
-          <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 16</span></p>
-            <div class="prose">
-<h2 id="tracer-et-interpr%C3%A9ter-le-diagramme">Tracer et interpréter le diagramme</h2>
 <p>Avec Matplotlib, affichez le chiffre d’affaires par produit en <strong>barres</strong> sur l’axe de gauche. Superposez la <strong>courbe des contributions cumulées en pourcentage</strong> sur l’axe de droite. Tracez la ligne du seuil à <strong>80 %</strong>.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
 
 fig, ax = plt.subplots(figsize=(<span class="hljs-number">10</span>, <span class="hljs-number">5</span>))
 ax2 = ax.twinx()
 </code></pre>
-<p><strong>À rendre.</strong> Votre requête SQL, le graphique et une réponse argumentée à ces questions.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-21" aria-labelledby="slide-label-21" hidden>
+            <p class="question-kicker" id="slide-label-21">Support préparatoire <span class="pill">21 / 26</span></p>
+            <div class="prose">
+<h2 id="exercice--construire-et-interpr%C3%A9ter-un-diagramme-de-pareto">Exercice — Construire et interpréter un diagramme de Pareto</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/mise_en_route/09_sales_pareto/</code></p>
+<p>Reprenez <code>sales_clean</code> dans <code>shop.duckdb</code>. Avant de coder, calculez à la main les contributions de deux produits qui génèrent 60 € et 40 €.</p>
+<p>Calculez ensuite le chiffre d’affaires et les contributions de chaque produit dans DuckDB. Tracez les montants en barres, le cumul en pourcentage sur le second axe et la ligne du seuil de 80 %.</p>
+<p><strong>À rendre.</strong> La requête SQL, le graphique et des réponses justifiées.</p>
 <ol>
-<li>Quels produits faut-il prendre en partant du plus gros chiffre d’affaires pour atteindre au moins 80 % ? Incluez le produit qui fait franchir le seuil.</li>
-<li>Quel effet a une deuxième occurrence de V02 sur le montant de P02, sa part et son classement ?</li>
-<li>Pourquoi la somme des contributions vaut-elle 1 lorsque le total est positif ? Vérifiez-la en SQL ou en Python.</li>
-<li>Comment obtenir le même tableau par catégorie ? Faites une jointure avec <code>/atelier/data/products.csv</code>, rendez visible le montant des ventes sans fiche produit et vérifiez que le total général est conservé.</li>
+<li>Quels produits faut-il prendre pour atteindre au moins 80 % du chiffre d’affaires ?</li>
+<li>Quel effet aurait une deuxième occurrence de V02 sur le montant, la part et le rang de P02 ?</li>
+<li>Pourquoi la somme des contributions vaut-elle 1 et comment le vérifier sur le lot ?</li>
+<li>Reprenez l’analyse par catégorie avec <code>/atelier/data/products.csv</code>. Rendez visible le montant des ventes sans fiche produit et vérifiez le total.</li>
 </ol>
-<p><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html">Deuxième axe vertical avec Matplotlib</a></p>
+<details><summary>Correction</summary>
+<p>Les quatre premiers produits, P03, P01, P04 et P02, atteignent <strong>87,18 %</strong>. Le total est de <strong>9 426,60 €</strong>. Le corrigé détaillé, le script Python et le graphique se trouvent dans le sous-dossier <code>corrige/</code> de l’exercice.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-22" aria-labelledby="slide-label-22" hidden>
+            <p class="question-kicker" id="slide-label-22">Support préparatoire <span class="pill">22 / 26</span></p>
+            <div class="prose">
+<h2 id="qcm--grain">QCM — Grain</h2>
+<p>Quel grain conserve <code>sales_clean</code> ?</p>
+<ul>
+<li><strong>A.</strong> Une ligne par produit</li>
+<li><strong>B.</strong> Une ligne par vente retenue</li>
+<li><strong>C.</strong> Une ligne par catégorie</li>
+</ul>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Les ventes restent disponibles avant leur agrégation.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-23" aria-labelledby="slide-label-23" hidden>
+            <p class="question-kicker" id="slide-label-23">Support préparatoire <span class="pill">23 / 26</span></p>
+            <div class="prose">
+<h2 id="qcm--persistance">QCM — Persistance</h2>
+<p>Quelle table peut être retrouvée après fermeture de la connexion ?</p>
+<ul>
+<li><strong>A.</strong> Une table de <code>:memory:</code></li>
+<li><strong>B.</strong> Un DataFrame non sauvegardé</li>
+<li><strong>C.</strong> Une table créée dans <code>shop.duckdb</code></li>
+</ul>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le fichier stocke les tables persistantes.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-24" aria-labelledby="slide-label-24" hidden>
+            <p class="question-kicker" id="slide-label-24">Support préparatoire <span class="pill">24 / 26</span></p>
+            <div class="prose">
+<h2 id="qcm--remises">QCM — Remises</h2>
+<p>Que signifie <code>discount_missing = TRUE</code> quand <code>discount = 0</code> ?</p>
+<ul>
+<li><strong>A.</strong> La remise était absente dans l’export</li>
+<li><strong>B.</strong> Le zéro était saisi dans l’export</li>
+<li><strong>C.</strong> Le prix a échoué au contrôle</li>
+</ul>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le taux appliqué est celui de la règle métier et le booléen conserve son origine.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-25" aria-labelledby="slide-label-25" hidden>
+            <p class="question-kicker" id="slide-label-25">Support préparatoire <span class="pill">25 / 26</span></p>
+            <div class="prose">
+<h2 id="qcm--jointure">QCM — Jointure</h2>
+<p>Quelle jointure garde une vente qui n’a aucune fiche produit ?</p>
+<ul>
+<li><strong>A.</strong> Une jointure interne</li>
+<li><strong>B.</strong> Une jointure gauche depuis les ventes</li>
+<li><strong>C.</strong> Une jointure croisée</li>
+</ul>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La vente de gauche reste visible avec des attributs de catalogue à NULL.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-26" aria-labelledby="slide-label-26" hidden>
+            <p class="question-kicker" id="slide-label-26">Support préparatoire <span class="pill">26 / 26</span></p>
+            <div class="prose">
+<h2 id="qcm--cumul">QCM — Cumul</h2>
+<p>Quel ordre utiliser pour le diagramme de Pareto ?</p>
+<ul>
+<li><strong>A.</strong> Par identifiant de vente</li>
+<li><strong>B.</strong> Dans l’ordre du CSV</li>
+<li><strong>C.</strong> Par chiffre d’affaires décroissant, puis par code produit en cas d’égalité</li>
+</ul>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le cumul doit commencer par les produits qui contribuent le plus.</p>
+</details>
             </div>
             <div class="chapter-end"><a class="button primary" href="index.html#sql-duckdb">Passer aux cinq exercices SQL →</a></div>
           </article>
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 16</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 26</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

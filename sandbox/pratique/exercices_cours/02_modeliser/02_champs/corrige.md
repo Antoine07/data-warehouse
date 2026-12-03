@@ -1,0 +1,1 @@
+`distance_m`, `cout_chf` et `jour_promis` sont dans `fait_livraison`. `jour_promis` référence `dim_jour`. `type_vehicule` est dans `dim_vehicule`, `agence` dans `dim_chauffeur`, `zone_id` dans `dim_zone`. Pour le coût moyen, joindre le fait au véhicule sur `vehicule_sk` et regrouper les livraisons effectuées par `type_vehicule`.

@@ -1,0 +1,1 @@
+On retrouve **7 faits**, y compris L004, et une ligne par clé de dimension. Les **6 livraisons effectuées** totalisent **80,00 CHF**. Les jointures aux dimensions doivent retrouver le même effectif et le même coût.

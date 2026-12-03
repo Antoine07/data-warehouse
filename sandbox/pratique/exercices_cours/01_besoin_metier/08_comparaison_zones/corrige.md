@@ -1,0 +1,1 @@
+Filtrer sur la semaine de **date promise en `Europe/Zurich`**. Regrouper par `zone_id`, puis joindre `sources.zones` pour afficher les libellés. Pour chaque zone, calculer le rapport des livraisons à l’heure aux livraisons effectuées évaluables. Afficher aussi les effectifs. Présenter les annulations avec leur propre compteur.

@@ -1,0 +1,1 @@
+La fiche indique la décision, la période, le grain d’une livraison et les sources. Par exemple, examinez T-A avec **1 livraison ponctuelle sur 2** et **13,75 CHF** par livraison effectuée. Rapprochez le dispatch et les traces par l’identifiant de livraison. Comptez les annulations à part et indiquez la couverture des distances.
