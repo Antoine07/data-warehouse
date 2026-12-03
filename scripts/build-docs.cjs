@@ -7,7 +7,7 @@ const marp = new Marp({ html: true, inlineSVG: false });
 const preparatory = {
   id: 'duckdb',
   title: 'DuckDB · Du fichier CSV à l’analyse SQL',
-  label: 'Support préparatoire · 45 min',
+  label: 'Support préparatoire',
   objective: 'Comprendre le rôle de DuckDB dans un entrepôt et retrouver une vente après le traitement.',
   next: { title: 'Passer aux cinq exercices SQL', href: 'index.html#sql-duckdb' },
 };
@@ -30,6 +30,12 @@ const chapters = [
     title: 'Nettoyer et préparer les données',
     label: 'Préparation des données',
     objective: 'Transformer un lot multisource en livraisons préparées et en rejets justifiés.',
+  },
+  {
+    id: '04_delivery_elt',
+    title: 'Du registre au bilan du matin',
+    label: 'Fil rouge · Genève',
+    objective: 'Construire et tester un bilan par tournée en 12 exercices, de pandas à l’ELT dans DuckDB.',
   },
 ];
 

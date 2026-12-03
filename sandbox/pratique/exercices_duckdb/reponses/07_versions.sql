@@ -1,0 +1,2 @@
+-- Exercice 07 · Voir la consigne dans README.md.
+-- Écrivez votre SELECT ici.

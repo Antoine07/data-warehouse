@@ -14,10 +14,10 @@ Depuis la racine du dépôt, avec Docker et son extension Compose :
 
 ```sh
 docker compose -f sandbox/compose.yaml up --build --wait
-docker compose -f sandbox/compose.yaml exec atelier jupyter server list
+docker compose -f sandbox/compose.yaml port atelier 8888
 ```
 
-Ouvrir JupyterLab à `http://127.0.0.1:8888` avec le jeton affiché par `jupyter server list`. Les exercices Python se lancent depuis le conteneur `atelier` ou depuis un notebook dans JupyterLab.
+La seconde commande affiche l’adresse locale et le port de JupyterLab. Ouvrir cette adresse avec le préfixe `http://` et le chemin `/lab` pour accéder directement aux notebooks. Les exercices Python se lancent depuis le conteneur `atelier` ou depuis un notebook dans JupyterLab.
 
 ```sh
 docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation
@@ -25,13 +25,13 @@ docker compose -f sandbox/compose.yaml exec atelier python prepare_deliveries.py
 docker compose -f sandbox/compose.yaml down
 ```
 
-Depuis `atelier`, PostgreSQL écoute à `postgres:5432`. Depuis un client sur l’ordinateur, utiliser `127.0.0.1:5432`. Le compte de démonstration est `student` / `student`, sur la base `formation`. Les ports sont accessibles depuis l’ordinateur qui lance Docker. `POSTGRES_HOST_PORT` et `JUPYTER_HOST_PORT` permettent d’en changer si besoin.
+Depuis `atelier`, PostgreSQL écoute à `postgres:5432`. Depuis un client sur l’ordinateur, utiliser l’adresse indiquée par `docker compose -f sandbox/compose.yaml port postgres 5432`. Le compte de démonstration est `student` / `student`, sur la base `formation`. Les ports sont accessibles depuis l’ordinateur qui lance Docker. `POSTGRES_HOST_PORT` et `JUPYTER_HOST_PORT` permettent d’en changer si besoin.
 
 Le script affiche **15 lignes lues, 7 lignes préparées et 8 rejets** sur le lot fourni. L’option `--charger` remplace le lot dans les deux tables de `staging` au sein d’une transaction. Les entrées du TP se trouvent dans `sandbox/data/` et le schéma `sources` de PostgreSQL. Le volume PostgreSQL est conservé après `docker compose down`.
 
 ### Outils pour les TP
 
-L’image de départ inclut DuckDB pour interroger les données en SQL, PyArrow pour lire et écrire du Parquet, Pandera pour valider les tables pandas et pytest pour tester les calculs.
+L’image de départ inclut DuckDB pour interroger les données en SQL, Matplotlib pour tracer le diagramme de Pareto, PyArrow pour lire et écrire du Parquet, Pandera pour valider les tables pandas et pytest pour tester les calculs.
 
 Pour le TP d’orchestration, enregistrez les notebooks ouverts, puis lancez la variante avec Prefect depuis la racine du dépôt.
 

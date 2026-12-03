@@ -1,0 +1,13 @@
+product_id,product_name,category
+P01,Clavier,Informatique
+P02,Souris,Informatique
+P03,Écran,Informatique
+P04,Casque,Audio
+P05,Lampe,Maison
+P06,Tapis de souris,Informatique
+P07,Enceinte,Audio
+P08,Multiprise,Maison
+P09,Support écran,Informatique
+P10,Câble USB,Accessoires
+P11,Adaptateur HDMI,Accessoires
+P12,Housse,Accessoires

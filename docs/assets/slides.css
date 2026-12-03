@@ -385,3 +385,26 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   .prep-columns { font-size: .8rem; gap: .25rem; }
   .prep-columns > div { padding: .45rem .1rem; }
 }
+
+/* Fil rouge du parcours */
+.delivery-project { margin: 24px 0 0; gap: 22px; }
+.delivery-stages, .delivery-start { grid-column: 1 / -1; }
+.delivery-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.delivery-stages a {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 15px 18px;
+  border: 1px solid #cbd8b7;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.delivery-stages small { font-weight: 500; color: var(--green); }
+.delivery-stages a:is(:hover, :focus-visible) { background: var(--lime); }
+.delivery-project .delivery-start:last-child { max-width: none; line-height: 1.6; }
+@media (max-width: 850px) { .delivery-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .delivery-stages { grid-template-columns: 1fr; } }

@@ -1,0 +1,3 @@
+/corrections/
+*.duckdb
+*.duckdb.wal

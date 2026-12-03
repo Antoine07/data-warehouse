@@ -3,7 +3,7 @@ marp: true
 html: true
 ---
 
-# Sept lignes, combien de ventes ?
+# Combien de ventes dans cet export ?
 
 Une boutique reçoit deux fichiers chaque matin. Dans `sales.csv`, chaque ligne décrit une vente exportée. Dans `products.csv`, chaque ligne décrit un produit du catalogue.
 
@@ -18,18 +18,6 @@ Une boutique reçoit deux fichiers chaque matin. Dans `sales.csv`, chaque ligne 
 <details><summary>Vérifier le calcul</summary>
 
 V02 apparaît deux fois à l’identique. Sa seconde occurrence ajoute **3 × 50 = 150 €**. Avant de calculer un total, il faut savoir ce que représente une ligne.
-
-</details>
-
-<details><summary>Syllabus de la séance · 45 minutes</summary>
-
-**Prérequis.** Savoir ouvrir un notebook, manipuler un DataFrame pandas et lire un SELECT.
-
-**Objectif.** Expliquer le rôle de chaque outil dans un entrepôt, interroger un export avec DuckDB, justifier un comptage, contrôler une jointure et conserver le résultat.
-
-**Déroulé.** 10 min pour identifier les usages et le grain des données, 12 min pour interroger les CSV et pandas, 15 min pour transformer, regrouper et joindre, 8 min pour sauvegarder et relire.
-
-**Évaluation.** Dans les exercices SQL 3 à 7, remettre les requêtes et justifier les écarts entre nombre de lignes, ventes distinctes et ventes rattachées au catalogue.
 
 </details>
 
@@ -94,7 +82,7 @@ Dans le mode embarqué de l’atelier, un seul processus à la fois ouvre le fic
 
 </details>
 
-**À préparer.** Dans JupyterLab, créez un notebook Python dans `mise_en_route/08_sales_pipeline/`, à côté des deux CSV. Exécutez les cellules du support dans l’ordre.
+**À préparer.** Dans JupyterLab, créez un notebook Python et exécutez les cellules du support dans l’ordre. Le dossier `sandbox/data/` du dépôt est accessible dans le conteneur sous `/atelier/data/`.
 
 [Comprendre le moteur DuckDB](https://duckdb.org/why_duckdb)
 
@@ -112,7 +100,7 @@ Dans le mode embarqué de l’atelier, un seul processus à la fois ouvre le fic
 <figure class="course-diagram prep-columns" aria-label="Extrait de trois ventes. La colonne quantité contient 2, 3 et 4. La somme vaut 9.">
 <div><strong>sale_id</strong><span>V01</span><span>V02</span><span>V04</span></div>
 <div class="prep-selected"><strong>quantity</strong><span>2</span><span>3</span><span>4</span></div>
-<div><strong>price</strong><span>100</span><span>50</span><span>25</span></div>
+<div><strong>price</strong><span>100</span><span>50</span><span>100</span></div>
 <figcaption>SUM(quantity) = 9 articles</figcaption>
 </figure>
 
@@ -120,7 +108,7 @@ Dans le mode embarqué de l’atelier, un seul processus à la fois ouvre le fic
 
 <details><summary>Vérifier le calcul</summary>
 
-Il faut multiplier la quantité par le prix de chaque ligne. Ici, 2 × 100 + 3 × 50 + 4 × 25 = **450 €**.
+Il faut multiplier la quantité par le prix de chaque ligne. Ici, 2 × 100 + 3 × 50 + 4 × 100 = **750 €**.
 
 </details>
 
@@ -154,12 +142,12 @@ La colonne `net_eur` contient **180,00 €**. La remise de 10 % retire 20 € au
 Le fichier `sales.csv` contient les lignes de l’export. Quel écart attendez-vous entre le nombre de lignes et le nombre d’identifiants de vente ?
 
 ```python
-db.sql("DESCRIBE SELECT * FROM read_csv('sales.csv')").show()
+db.sql("DESCRIBE SELECT * FROM read_csv('/atelier/data/sales.csv')").show()
 
 db.sql("""
     SELECT COUNT(*) AS rows_read,
            COUNT(DISTINCT sale_id) AS sale_ids
-    FROM read_csv('sales.csv')
+    FROM read_csv('/atelier/data/sales.csv')
 """).show()
 ```
 
@@ -167,7 +155,7 @@ db.sql("""
 
 <details><summary>Comparer les deux compteurs</summary>
 
-**7 lignes, 6 identifiants.** V02 apparaît deux fois. Dans un autre fichier, deux lignes de même identifiant pourraient contenir des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ?
+**43 lignes, 42 identifiants.** V02 apparaît deux fois à l’identique. Deux lignes de même identifiant peuvent aussi présenter des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ?
 
 </details>
 
@@ -175,47 +163,57 @@ db.sql("""
 
 ## Passer de pandas à DuckDB et revenir
 
-Quels produits appartiennent à la catégorie Maison ? Chargez le petit catalogue avec pandas. DuckDB peut utiliser le nom du DataFrame comme source SQL.
+Quels produits appartiennent à la catégorie Maison ? Chargez le catalogue avec pandas, puis enregistrez le DataFrame auprès de DuckDB pour l’interroger en SQL.
 
 <figure class="course-diagram prep-flow" aria-label="Le DataFrame products est filtré par DuckDB et le résultat devient le DataFrame home_items.">
-<div class="prep-output"><strong>products</strong><small>3 produits · pandas</small></div>
+<div class="prep-output"><strong>products</strong><small>12 produits · pandas</small></div>
 <span aria-hidden="true">→</span>
 <div class="prep-host"><strong>DuckDB</strong><span>WHERE category = 'Maison'</span></div>
 <span aria-hidden="true">→</span>
-<div class="prep-output"><strong>home_items</strong><small>1 produit · pandas</small></div>
+<div class="prep-output"><strong>home_items</strong><small>2 produits · pandas</small></div>
 </figure>
 
 ```python
 import pandas as pd
 
-products = pd.read_csv("products.csv")
+products = pd.read_csv("/atelier/data/products.csv")
+db.register("products", products)
 home_items = db.sql("""
-    SELECT product_id, name FROM products
+    SELECT product_id, product_name FROM products
     WHERE category = 'Maison'
+    ORDER BY product_id
 """).df()
 display(home_items)
 ```
 
-`.df()` renvoie un nouveau DataFrame avec **P03 · Lampe**. Combien de lignes contient encore `products` ? Vérifiez avec `len(products)`.
+`.df()` renvoie un nouveau DataFrame avec **P05 · Lampe** et **P08 · Multiprise**. Combien de lignes contient encore `products` ? Vérifiez avec `len(products)`.
 
 ---
 
 ## Interpréter une remise absente
 
-V05 porte sur deux articles à 50 €. La case de remise est vide. La boutique applique une remise de zéro dans ce cas et souhaite garder une trace des remises absentes.
+Dans l’export, la remise de **V04** a été saisie à zéro. Pour **V05**, la case est vide et DuckDB la lit comme `NULL`. La boutique décide d’appliquer un taux de zéro aux deux ventes pour calculer leur montant net.
 
 ```python
 db.sql("""
-    SELECT sale_id, CAST(price AS DECIMAL(9, 2)) AS unit_eur,
-           COALESCE(discount, 0) AS rate,
+    SELECT sale_id, discount AS source_rate,
+           COALESCE(discount, 0) AS applied_rate,
            CASE WHEN discount IS NULL THEN 'missing'
-                ELSE 'recorded' END AS status
-    FROM read_csv('sales.csv')
-    WHERE sale_id = 'V05'
+                ELSE 'recorded' END AS rate_origin
+    FROM read_csv('/atelier/data/sales.csv')
+    WHERE sale_id IN ('V04', 'V05')
+    ORDER BY sale_id
 """).show()
 ```
 
-**Résultat.** V05 · 50,00 € · 0 · `missing`. `CAST` convertit le prix. `COALESCE` fournit le premier argument renseigné. `CASE` garde la provenance du taux.
+| Vente | Taux dans le CSV | `applied_rate` | `rate_origin` | Montant net |
+| --- | --- | --- | --- | --- |
+| V04 | 0 | 0 | `recorded` | 4 × 100 € = 400 € |
+| V05 | Vide, donc `NULL` | 0 | `missing` | 2 × 80 € = 160 € |
+
+**`COALESCE` choisit le taux du calcul.** Il reprend le taux de l’export quand il est renseigné. Pour V05, il utilise le zéro prévu par la règle métier.
+
+**`CASE` garde la trace de cette décision.** Il examine `discount`, la colonne d’origine. On peut ainsi compter les remises complétées et retrouver les ventes à vérifier dans l’export. Dans `sales_clean`, on conservera cet indicateur avec le booléen `discount_missing`.
 
 <details><summary>Et si le prix contient le texte « erreur » ?</summary>
 
@@ -223,24 +221,49 @@ db.sql("""
 db.sql("SELECT TRY_CAST('erreur' AS DECIMAL(9, 2)) AS price").show()
 ```
 
-`TRY_CAST` renvoie `NULL` si cette conversion échoue. `CAST` lèverait une erreur. Un prix illisible doit-il rendre un produit gratuit ?
+`TRY_CAST` renvoie `NULL` quand le texte ne peut pas devenir un nombre. Cette ligne doit être examinée avant d’entrer dans le chiffre d’affaires. La règle du zéro par défaut s’applique aux remises vides.
 
 </details>
 
 ---
 
+## Exercice — Créer la table sales_clean
+
+Ouvrez `shop.duckdb` dans le même dossier que votre notebook et enregistrez le catalogue auprès de cette connexion. Exposez le CSV brut dans une vue temporaire pour contrôler ses valeurs avant de les convertir.
+
+```python
+db.close()
+db = duckdb.connect("shop.duckdb")
+db.register("products", products)
+db.execute("""
+    CREATE OR REPLACE TEMP VIEW sales_raw AS
+    SELECT * FROM read_csv('/atelier/data/sales.csv', all_varchar = true)
+""")
+```
+
+Écrivez et exécutez votre `CREATE OR REPLACE TABLE sales_clean AS …` à partir de `sales_raw`.
+
+1. Retenez un exemplaire de chaque ligne identique. Pour un `sale_id` avec plusieurs versions différentes, mettez ces lignes de côté pour examen.
+2. Gardez les ventes dont les deux identifiants sont renseignés, la quantité entière strictement positive, le prix strictement positif et la remise comprise entre 0 et 1. Utilisez `TRY_CAST` pour repérer les valeurs illisibles.
+3. Convertissez `price` en décimal sous le nom `unit_price`. Remplacez une remise vide par zéro et gardez un booléen `discount_missing` pour la repérer.
+
+**Contrôle.** La table contient **40 ventes** et **40 identifiants distincts**. V02 apparaît une fois et V07 reste disponible pour le contrôle du catalogue. Comparez `discount` et `discount_missing` pour V04 et V05. Les deux taux valent zéro et seul V05 porte l’indicateur de remise manquante.
+
+---
+
 ## Regrouper les ventes par produit
 
-Le produit P02 apparaît sur plusieurs lignes. Combien d’articles ont été vendus si l’on retire les lignes identiques ? On suppose ici qu’une ligne complète décrit une vente.
+Sur l’extrait V01 à V06, quels produits ont été vendus au moins deux fois ? Calculez la quantité totale et la quantité moyenne par vente à partir de `sales_clean`.
 
 ```python
 db.sql("""
     SELECT product_id, SUM(quantity) AS units,
            AVG(quantity) AS mean_units
-    FROM (SELECT DISTINCT * FROM read_csv('sales.csv')) AS sales
-    WHERE quantity > 0
+    FROM sales_clean
+    WHERE sale_id IN ('V01', 'V02', 'V03', 'V04', 'V05', 'V06')
     GROUP BY product_id
     HAVING COUNT(*) >= 2
+    ORDER BY product_id
 """).show()
 ```
 
@@ -248,7 +271,7 @@ db.sql("""
 
 <details><summary>Vérifier le groupe retenu</summary>
 
-**P02** regroupe V02 et V05, soit 3 + 2 = **5 articles**, en moyenne **2,5 par vente**. Sans `DISTINCT`, combien d’articles compterait-on pour P02 ?
+**P01** regroupe V01 et V04, soit **6 articles** et **3 par vente**. **P02** regroupe V02 et V06, soit **8 articles** et **4 par vente**. En comptant le doublon de V02, combien d’articles obtiendrait-on pour P02 ?
 
 </details>
 
@@ -256,22 +279,22 @@ db.sql("""
 
 ## Que devient un produit inconnu ?
 
-La vente V06 mentionne P99. L’équipe veut la repérer même si le catalogue ne contient aucune fiche correspondante. Réutilisez le DataFrame `products`.
+La vente V07 mentionne P99. L’équipe veut la repérer même si le catalogue ne contient aucune fiche correspondante. Réutilisez le DataFrame `products`.
 
 ```python
 db.sql("""
-    SELECT s.sale_id, s.product_id, p.name
-    FROM read_csv('sales.csv') AS s
+    SELECT s.sale_id, s.product_id, p.product_name
+    FROM sales_clean AS s
     LEFT JOIN products AS p ON s.product_id = p.product_id
-    WHERE s.sale_id IN ('V04', 'V06')
+    WHERE s.sale_id IN ('V04', 'V07')
     ORDER BY s.sale_id
 """).show()
 ```
 
 | Vente | Produit | Nom trouvé |
 | --- | --- | --- |
-| V04 | P03 | Lampe |
-| V06 | P99 | NULL |
+| V04 | P01 | Clavier |
+| V07 | P99 | NULL |
 
 **À vous.** Remplacez `LEFT JOIN` par `INNER JOIN`. Quelle ligne disparaît ? Pourquoi le contrôle des ventes inconnues doit-il précéder le calcul du chiffre d’affaires par catégorie ?
 
@@ -279,21 +302,18 @@ db.sql("""
 
 ## Garder le résultat après la séance
 
-La connexion `db` vit en mémoire. Pour retrouver le catalogue demain, créez une table dans une base sur disque et exportez une copie au format Parquet.
+La connexion `db` est ouverte sur `shop.duckdb`. Ajoutez le catalogue à la même base et exportez une copie au format Parquet.
 
 ```python
-with duckdb.connect("shop.duckdb") as shop:
-    shop.execute("""
-        CREATE OR REPLACE TABLE catalog AS SELECT * FROM products
-    """)
-    shop.sql("SELECT * FROM catalog").write_parquet("catalog.parquet")
+db.execute("CREATE OR REPLACE TABLE catalog AS SELECT * FROM products")
+db.sql("SELECT * FROM catalog").write_parquet("catalog.parquet")
 
 db.sql("SELECT COUNT(*) FROM read_parquet('catalog.parquet')").show()
 ```
 
-**Contrôle.** Vous devez retrouver **3 lignes**. Le fichier `shop.duckdb` contient la table. Le fichier `catalog.parquet` permet de transmettre ses colonnes typées à un autre outil.
+**Contrôle.** Vous devez retrouver **12 lignes**. Le fichier `shop.duckdb` contient `sales_clean` et `catalog`. Le fichier `catalog.parquet` permet de transmettre les colonnes typées du catalogue à un autre outil.
 
-**À vous.** Après avoir redémarré le noyau, comment retrouver ces trois lignes sans relire le CSV ?
+**À vous.** Après avoir redémarré le noyau, comment retrouver ces douze lignes sans relire le CSV ?
 
 <details><summary>Rouvrir la base</summary>
 
@@ -312,19 +332,7 @@ with duckdb.connect("shop.duckdb", read_only=True) as shop:
 
 ## Retrouver une vente demain
 
-**Exercice 3.** À partir des deux ventes V01 et V04, prédisez le chiffre d’affaires net. Que pourrez-vous encore vérifier si le noyau redémarre ?
-
-```python
-import duckdb
-import pandas as pd
-
-sales = pd.read_csv("sales.csv")
-sample = sales[sales["sale_id"].isin(["V01", "V04"])].copy()
-sample["net_eur"] = sample["quantity"] * sample["price"] * (1 - sample["discount"])
-
-with duckdb.connect("shop.duckdb") as shop:
-    shop.execute("CREATE OR REPLACE TABLE demo_sales AS SELECT * FROM sample")
-```
+**Exercice 3.** Prédisez le chiffre d’affaires net des ventes V01 et V04. V01 donne 180 € après remise. V04 contient quatre claviers à 100 € sans remise.
 
 **Redémarrez le noyau**, puis exécutez cette seule cellule dans le même dossier.
 
@@ -332,7 +340,68 @@ with duckdb.connect("shop.duckdb") as shop:
 import duckdb
 
 with duckdb.connect("shop.duckdb", read_only=True) as shop:
-    shop.sql("SELECT SUM(net_eur) FROM demo_sales").show()
+    shop.sql("""
+        SELECT SUM(quantity * unit_price * (1 - discount)) AS net_eur
+        FROM sales_clean
+        WHERE sale_id IN ('V01', 'V04')
+    """).show()
 ```
 
-Retrouvez ensuite la remise de V01 avec une requête sur `demo_sales`. Quelle étape du schéma pourriez-vous éviter pour produire un deuxième rapport demain ?
+Retrouvez ensuite la remise de V01 avec une requête sur `sales_clean`. Quelle étape du schéma pourriez-vous éviter pour produire un deuxième rapport demain ?
+
+---
+
+## Mini-TP — Analyse de Pareto
+
+La boutique veut savoir **quels produits contribuent le plus au chiffre d’affaires net**. Travaillez sur les ventes de `sales_clean` dans `shop.duckdb`.
+
+| Quantité | Prix unitaire | Taux de remise | Montant net de la vente |
+| --- | --- | --- | --- |
+| <var>q</var><sub>i</sub> | <var>p</var><sub>i</sub> | <var>r</var><sub>i</sub> | <var>m</var><sub>i</sub> = <var>q</var><sub>i</sub> × <var>p</var><sub>i</sub> × (1 − <var>r</var><sub>i</sub>) |
+
+Pour un produit <var>j</var>, **CAⱼ = ∑ᵢ mᵢ**, en sommant les ventes de ce seul produit. Sa contribution vaut **wⱼ = CAⱼ ÷ ∑ₖ CAₖ**. Le cumul additionne ces contributions dans l’ordre décroissant de chiffre d’affaires.
+
+**À la main.** Calculez la contribution lorsque deux produits génèrent respectivement 60 € et 40 €. À partir de quel produit le cumul atteint-il 80 % ?
+
+---
+
+## Calculer les contributions avec DuckDB
+
+1. Dans une CTE `revenue`, calculez le chiffre d’affaires net par `product_id` à partir de `quantity`, `unit_price` et `discount`. Une remise manquante vaut zéro.
+2. Utilisez `SUM(ca) OVER ()` pour obtenir le total général. Calculez la contribution relative et protégez la division lorsque ce total vaut zéro.
+3. Calculez le cumul avec une fenêtre qui va de la première ligne à la ligne courante. Triez par chiffre d’affaires décroissant, puis par `product_id` pour départager les égalités. Utilisez le même ordre pour l’affichage.
+4. Récupérez un DataFrame `df` avec les colonnes `product_id`, `ca`, `contribution` et `cumulative`.
+
+<details><summary>Indice sur la fenêtre SQL</summary>
+
+```sql
+ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+```
+
+Ce cadre s’applique après le tri de la fenêtre. La contribution et le cumul restent entre 0 et 1 dans cet atelier. Multipliez par 100 pour les afficher en pourcentage.
+
+</details>
+
+[Fonctions de fenêtrage DuckDB](https://duckdb.org/docs/stable/sql/functions/window_functions)
+
+---
+
+## Tracer et interpréter le diagramme
+
+Avec Matplotlib, affichez le chiffre d’affaires par produit en **barres** sur l’axe de gauche. Superposez la **courbe des contributions cumulées en pourcentage** sur l’axe de droite. Tracez la ligne du seuil à **80 %**.
+
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(10, 5))
+ax2 = ax.twinx()
+```
+
+**À rendre.** Votre requête SQL, le graphique et une réponse argumentée à ces questions.
+
+1. Quels produits faut-il prendre en partant du plus gros chiffre d’affaires pour atteindre au moins 80 % ? Incluez le produit qui fait franchir le seuil.
+2. Quel effet a une deuxième occurrence de V02 sur le montant de P02, sa part et son classement ?
+3. Pourquoi la somme des contributions vaut-elle 1 lorsque le total est positif ? Vérifiez-la en SQL ou en Python.
+4. Comment obtenir le même tableau par catégorie ? Faites une jointure avec `/atelier/data/products.csv`, rendez visible le montant des ventes sans fiche produit et vérifiez que le total général est conservé.
+
+[Deuxième axe vertical avec Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html)

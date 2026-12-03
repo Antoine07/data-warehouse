@@ -44,12 +44,13 @@
       <div class="section-heading"><h2 id="titre-supports">Supports préparatoires</h2></div>
       <a class="prep-card" href="duckdb.html">
         <div>
-          <p class="eyebrow">12 slides · 45 min · Python et SQL</p>
+          <p class="eyebrow">Python, SQL et Matplotlib</p>
           <h3>DuckDB · Du fichier CSV à l’analyse SQL</h3>
-          <p>Suivez les ventes d’une boutique de PostgreSQL à l’entrepôt local. Repérez le rôle de pandas et de DuckDB, puis retrouvez vos données après avoir fermé le notebook.</p>
+          <p>Préparez les ventes d’une boutique dans DuckDB, puis mesurez la contribution de chaque produit au chiffre d’affaires avec un diagramme de Pareto.</p>
         </div>
         <span class="button primary">Ouvrir le support →</span>
       </a>
+      <p><a href="duckdb.html#mini-tp--analyse-de-pareto">Accéder au mini-TP Pareto</a></p>
     </section>
 
     <section class="home-path-section" id="parcours" aria-labelledby="chapitres">
@@ -73,23 +74,34 @@
           <p>Rapprocher les sources, traiter les versions et tracer les rejets avec pandas et PostgreSQL.</p>
           <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
         </a>
-        <a class="path-card course-card" href="#atelier">
-          <span class="card-top"><span class="step-number">TP</span><span class="pill">Docker</span></span>
-          <h3>Le bac à sable</h3>
-          <p>Démarrer PostgreSQL et JupyterLab pour travailler avec les données de l’atelier.</p>
-          <span class="card-bottom">Ouvrir les instructions <span aria-hidden="true">→</span></span>
+        <a class="path-card course-card" href="04_delivery_elt.html">
+          <span class="card-top"><span class="step-number">04</span><span class="pill">12 exercices</span></span>
+          <h3>Du registre au bilan du matin</h3>
+          <p>Passer de pandas à l’ELT dans DuckDB, construire les indicateurs et rejouer les contrôles.</p>
+          <span class="card-bottom">Ouvrir le fil rouge <span aria-hidden="true">→</span></span>
         </a>
       </nav>
-    </section>
-
-    <aside class="project-banner" aria-labelledby="projet">
-      <div>
-        <p class="eyebrow">Projet fil rouge</p>
-        <h2 id="projet">Suivre les livraisons d’un transporteur genevois</h2>
-        <p>L’équipe d’exploitation attend une fiche des indicateurs, un modèle dimensionnel et un lot préparé accompagné de ses rejets.</p>
+      <div class="project-banner delivery-project" aria-labelledby="projet">
+        <div>
+          <p class="eyebrow">Projet fil rouge · Genève · 2 h 30</p>
+          <h2 id="projet">Quelle tournée examiner à 7 h ?</h2>
+          <p>Une heure corrigée et une trace GPS absente changent le bilan du transporteur. Partez de quatre livraisons, puis traitez les quinze lignes de l’export. Remettez un bilan par tournée, les motifs de rejet et une recommandation chiffrée.</p>
+        </div>
+        <div class="project-actions">
+          <a class="button" href="04_delivery_elt.html">Démarrer le projet →</a>
+          <a class="source-link" href="#atelier">Ouvrir la sandbox</a>
+        </div>
+        <nav class="delivery-stages" aria-label="Exercices du fil rouge">
+          <a href="04_delivery_elt.html#5"><small>01 – 02 · pandas</small>Retard et pénalité au carré</a>
+          <a href="04_delivery_elt.html#8"><small>03 · DuckDB et SQL</small>Taux simple ou pondéré ?</a>
+          <a href="04_delivery_elt.html#10"><small>04 – 07 · ELT</small>Exports, doublons et rejets</a>
+          <a href="04_delivery_elt.html#16"><small>08 – 10 · Étoile et indicateurs</small>Coût par kilomètre et couverture GPS</a>
+          <a href="04_delivery_elt.html#21"><small>11 · pytest</small>Contrôler le bilan</a>
+          <a href="04_delivery_elt.html#23"><small>12 · Orchestration</small>Rejouer le traitement du matin</a>
+        </nav>
+        <p class="delivery-start">Dans le terminal JupyterLab, tapez <code>cd parcours</code> puis <code>python run.py 01</code>. Chaque dossier contient un énoncé et un fichier à compléter.</p>
       </div>
-      <div class="project-actions"><a class="button" href="01_besoin_metier.html">Lire la situation de départ →</a></div>
-    </aside>
+    </section>
 
     <section class="home-path-section" id="atelier" aria-labelledby="titre-atelier">
       <div class="section-heading"><h2 id="titre-atelier">La sandbox du cours</h2></div>
@@ -116,8 +128,8 @@
         <summary id="installation">Démarrer la sandbox et ouvrir JupyterLab</summary>
         <p>Récupérez le <a href="https://github.com/Antoine07/data-warehouse">dépôt du cours</a>. Démarrez Docker, puis exécutez ces commandes dans un terminal à la racine du dépôt.</p>
         <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml up --build --wait
-docker compose -f sandbox/compose.yaml exec atelier jupyter server list</code></pre>
-        <p>Ouvrez <code>http://127.0.0.1:8888</code> dans votre navigateur et saisissez le jeton affiché. Pour ouvrir la console SQL de la base <code>formation</code>, utilisez cette commande depuis le même terminal.</p>
+docker compose -f sandbox/compose.yaml port atelier 8888</code></pre>
+        <p>La seconde commande affiche l’adresse locale et le port. Dans votre navigateur, ouvrez cette adresse avec le préfixe <code>http://</code> et le chemin <code>/lab</code> pour accéder directement à JupyterLab. Pour ouvrir la console SQL de la base <code>formation</code>, utilisez cette commande depuis le même terminal.</p>
         <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation</code></pre>
         <details><summary>Activer Prefect pour le TP d’orchestration</summary>
           <p>Enregistrez vos notebooks, puis reconstruisez le service d’atelier avec Prefect.</p>
@@ -166,7 +178,7 @@ python -m pytest -q</code></pre>
       <h3 id="sql-duckdb">SQL et DuckDB · Cinq enquêtes sur les ventes</h3>
       <p><a href="duckdb.html">Revoir le support préparatoire DuckDB</a></p>
       <div class="prose">
-        <p>Une boutique veut calculer ses ventes nettes. Dans <code>08_sales_pipeline</code>, ouvrez <code>sales.csv</code> et <code>products.csv</code>. La colonne <code>price</code> donne le prix unitaire en euros et <code>discount</code> la fraction remise au client.</p>
+        <p>Une boutique veut calculer ses ventes nettes. Ces cinq enquêtes utilisent les CSV du dossier <code>08_sales_pipeline</code>. Le support préparatoire et le mini-TP Pareto utilisent le lot étendu de <code>sandbox/data</code>. La colonne <code>price</code> donne le prix unitaire en euros et <code>discount</code> la fraction remise au client.</p>
         <p>Dans le terminal, placez-vous dans le dossier commun. Pour chaque exercice, modifiez son fichier <code>query.sql</code>, puis lancez la commande indiquée. Le script <code>run_sql.py</code> expose les deux CSV sous les noms <code>sales</code> et <code>products</code>. Chaque exécution repart des fichiers bruts.</p>
         <pre tabindex="0"><code>cd /atelier/mise_en_route</code></pre>
       </div>
