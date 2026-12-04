@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Pytest et DuckDB · Tester le nettoyage des données · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="pytest_duckdb">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">Support préparatoire</p><h1>Pytest et DuckDB · Tester le nettoyage des données</h1><p>Écrire des tests courts et vérifier les opérations d’un nettoyage de données.</p></div>
+      <span class="chapter-count">9 slides</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label">11 %</span></div>
+    <progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Préparer les tests dans JupyterLab</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Lire un test simple en trois étapes</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice 01 — Convertir une quantité</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Exercice 02 — Remplacer une remise manquante</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Exercice 03 — Supprimer les doublons</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Exercice 04 — Garder les quantités positives</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Exercice 05 — Vérifier un mini-ETL</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>QCM — Lire le résultat</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>QCM — Tester le traitement du pipeline</span></a>
+        </nav>
+        <a class="source-link" href="supports/pytest_duckdb.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 9</span></p>
+            <div class="prose">
+<h1 id="pr%C3%A9parer-les-tests-dans-jupyterlab">Préparer les tests dans JupyterLab</h1>
+<p>Ouvrez un terminal à la racine de l’atelier. Pytest et DuckDB sont disponibles dans l’image du cours.</p>
+<pre tabindex="0"><code class="language-sh"><span class="hljs-built_in">cd</span> /atelier
+python -m pytest --version
+</code></pre>
+<p>Pytest découvre les fonctions <code>test_…</code> dans les fichiers <code>test_*.py</code>. Dans ces exercices, chaque test ouvre sa propre base DuckDB en mémoire.</p>
+<ul>
+<li><strong>Arrange</strong> — Préparer les données et le résultat attendu.</li>
+<li><strong>Act</strong> — Exécuter le traitement à tester.</li>
+<li><strong>Assert</strong> — Comparer le résultat obtenu au résultat attendu.</li>
+</ul>
+<p>Les fichiers à compléter contiennent un appel à <code>pytest.fail</code> comme repère. Retirez-le une fois la requête et l’assertion écrites.</p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 9</span></p>
+            <div class="prose">
+<h2 id="lire-un-test-simple-en-trois-%C3%A9tapes">Lire un test simple en trois étapes</h2>
+<p>Copiez cet exemple dans un fichier <code>test_exemple.py</code> et lancez <code>python -m pytest -v test_exemple.py</code> depuis son dossier.</p>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_addition</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Vérifie une addition dans DuckDB.&quot;&quot;&quot;</span>
+
+    <span class="hljs-comment"># Arrange</span>
+    <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
+        quantities = [<span class="hljs-number">2</span>, <span class="hljs-number">3</span>]
+
+        <span class="hljs-comment"># Act</span>
+        result = db.execute(<span class="hljs-string">&quot;SELECT ? + ?&quot;</span>, quantities).fetchone()[<span class="hljs-number">0</span>]
+
+        <span class="hljs-comment"># Assert</span>
+        <span class="hljs-keyword">assert</span> result == <span class="hljs-number">5</span>
+</code></pre>
+<p>Remplacez temporairement le résultat attendu par <code>6</code>. Lisez le message d’échec, puis rétablissez <code>5</code>.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 9</span></p>
+            <div class="prose">
+<h2 id="exercice-01--convertir-une-quantit%C3%A9">Exercice 01 — Convertir une quantité</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/pytest_duckdb/01_conversion/</code></p>
+<p>Complétez <code>test_conversion.py</code>. Convertissez la quantité textuelle <code>&quot;12&quot;</code> avec <code>TRY_CAST</code> et vérifiez que le résultat est l’entier <code>12</code>. Récupérez une seule valeur avec <code>fetchone()[0]</code>.</p>
+<p><strong>Lancer le test.</strong> Depuis <code>/atelier</code>, exécutez <code>python -m pytest -v exercices/pytest_duckdb/01_conversion</code>.</p>
+<p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_quantity_conversion</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Vérifie la conversion d’une quantité en entier.&quot;&quot;&quot;</span>
+
+    <span class="hljs-comment"># Arrange</span>
+    <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
+        quantity = <span class="hljs-string">&quot;12&quot;</span>
+
+        <span class="hljs-comment"># Act</span>
+        result = db.execute(<span class="hljs-string">&quot;SELECT TRY_CAST(? AS INTEGER)&quot;</span>, [quantity]).fetchone()[<span class="hljs-number">0</span>]
+
+        <span class="hljs-comment"># Assert</span>
+        <span class="hljs-keyword">assert</span> result == <span class="hljs-number">12</span>
+</code></pre>
+</details>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 9</span></p>
+            <div class="prose">
+<h2 id="exercice-02--remplacer-une-remise-manquante">Exercice 02 — Remplacer une remise manquante</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/pytest_duckdb/02_remise_absente/</code></p>
+<p>Complétez <code>test_remise_absente.py</code>. La remise absente est représentée par <code>None</code> en Python et par <code>NULL</code> en SQL. Appliquez la convention du cours avec <code>COALESCE</code> et vérifiez que la remise obtenue vaut zéro.</p>
+<p><strong>Lancer le test.</strong> Depuis <code>/atelier</code>, exécutez <code>python -m pytest -v exercices/pytest_duckdb/02_remise_absente</code>.</p>
+<p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_missing_discount</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Vérifie la remise appliquée quand la valeur est absente.&quot;&quot;&quot;</span>
+
+    <span class="hljs-comment"># Arrange</span>
+    <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
+        discount = <span class="hljs-literal">None</span>
+
+        <span class="hljs-comment"># Act</span>
+        result = db.execute(<span class="hljs-string">&quot;SELECT COALESCE(?, 0)&quot;</span>, [discount]).fetchone()[<span class="hljs-number">0</span>]
+
+        <span class="hljs-comment"># Assert</span>
+        <span class="hljs-keyword">assert</span> result == <span class="hljs-number">0</span>
+</code></pre>
+</details>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 9</span></p>
+            <div class="prose">
+<h2 id="exercice-03--supprimer-les-doublons">Exercice 03 — Supprimer les doublons</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/pytest_duckdb/03_doublons/</code></p>
+<p>La table fournie dans <code>test_doublons.py</code> contient une seule colonne, <code>sale_id</code>, avec <code>V01</code>, <code>V01</code> et <code>V02</code>. Sélectionnez les identifiants distincts, triez-les et vérifiez que chaque vente apparaît une fois. Comparez le résultat de <code>fetchall()</code> à une liste de tuples.</p>
+<p><strong>Lancer le test.</strong> Depuis <code>/atelier</code>, exécutez <code>python -m pytest -v exercices/pytest_duckdb/03_doublons</code>.</p>
+<p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_duplicates</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Vérifie que chaque identifiant de vente apparaît une seule fois.&quot;&quot;&quot;</span>
+
+    <span class="hljs-comment"># Arrange</span>
+    <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
+        db.execute(<span class="hljs-string">&quot;&quot;&quot;
+            CREATE TABLE sales AS
+            SELECT * FROM (VALUES (&#x27;V01&#x27;), (&#x27;V01&#x27;), (&#x27;V02&#x27;)) AS t(sale_id)
+        &quot;&quot;&quot;</span>)
+
+        <span class="hljs-comment"># Act</span>
+        result = db.sql(<span class="hljs-string">&quot;&quot;&quot;
+            SELECT DISTINCT sale_id
+            FROM sales
+            ORDER BY sale_id
+        &quot;&quot;&quot;</span>).fetchall()
+
+        <span class="hljs-comment"># Assert</span>
+        <span class="hljs-keyword">assert</span> result == [(<span class="hljs-string">&quot;V01&quot;</span>,), (<span class="hljs-string">&quot;V02&quot;</span>,)]
+</code></pre>
+</details>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 9</span></p>
+            <div class="prose">
+<h2 id="exercice-04--garder-les-quantit%C3%A9s-positives">Exercice 04 — Garder les quantités positives</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/pytest_duckdb/04_quantites_positives/</code></p>
+<p>Dans <code>test_quantites_positives.py</code>, la table contient les quantités <code>2</code>, <code>-3</code> et <code>0</code>. Appliquez la règle métier qui conserve uniquement les quantités strictement positives. Vérifiez la liste complète des lignes retenues pour contrôler aussi que zéro est écarté.</p>
+<p><strong>Lancer le test.</strong> Depuis <code>/atelier</code>, exécutez <code>python -m pytest -v exercices/pytest_duckdb/04_quantites_positives</code>.</p>
+<p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_positive_quantity</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Vérifie que seules les quantités positives restent.&quot;&quot;&quot;</span>
+
+    <span class="hljs-comment"># Arrange</span>
+    <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
+        db.execute(<span class="hljs-string">&quot;&quot;&quot;
+            CREATE TABLE sales AS
+            SELECT * FROM (VALUES (2), (-3), (0)) AS t(quantity)
+        &quot;&quot;&quot;</span>)
+
+        <span class="hljs-comment"># Act</span>
+        result = db.sql(<span class="hljs-string">&quot;&quot;&quot;
+            SELECT quantity
+            FROM sales
+            WHERE quantity &gt; 0
+        &quot;&quot;&quot;</span>).fetchall()
+
+        <span class="hljs-comment"># Assert</span>
+        <span class="hljs-keyword">assert</span> result == [(<span class="hljs-number">2</span>,)]
+</code></pre>
+</details>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 9</span></p>
+            <div class="prose">
+<h2 id="exercice-05--v%C3%A9rifier-un-mini-etl">Exercice 05 — Vérifier un mini-ETL</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/pytest_duckdb/05_mini_etl/</code></p>
+<p>Dans <code>test_mini_etl.py</code>, les quantités et les prix de <code>sales_raw</code> sont du texte. Convertissez-les avec <code>TRY_CAST</code> en entier et en décimal. Retenez les lignes de quantité strictement positive, puis calculez le nombre de ventes retenues et la somme des produits quantité × prix.</p>
+<p>Vérifiez qu’il reste <strong>une vente</strong> et que le total vaut <code>Decimal(&quot;200.00&quot;)</code>. Le nombre de lignes permet de contrôler le rejet de la quantité illisible. La quantité négative permet de détecter un filtre oublié.</p>
+<p><strong>Lancer le test.</strong> Depuis <code>/atelier</code>, exécutez <code>python -m pytest -v exercices/pytest_duckdb/05_mini_etl</code>.</p>
+<p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
+<p>Une fois les cinq exercices complétés, exécutez-les ensemble avec <code>python -m pytest -v exercices/pytest_duckdb</code>.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> decimal <span class="hljs-keyword">import</span> Decimal
+
+<span class="hljs-keyword">import</span> duckdb
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_clean_sales</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Vérifie les ventes retenues et leur total après nettoyage.&quot;&quot;&quot;</span>
+
+    <span class="hljs-comment"># Arrange</span>
+    <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
+        db.execute(<span class="hljs-string">&quot;&quot;&quot;
+            CREATE TABLE sales_raw AS
+            SELECT * FROM (VALUES (&#x27;2&#x27;, &#x27;100&#x27;), (&#x27;abc&#x27;, &#x27;50&#x27;), (&#x27;-1&#x27;, &#x27;50&#x27;))
+            AS t(quantity, price)
+        &quot;&quot;&quot;</span>)
+
+        <span class="hljs-comment"># Act</span>
+        result = db.sql(<span class="hljs-string">&quot;&quot;&quot;
+            SELECT COUNT(*), SUM(
+                TRY_CAST(quantity AS INTEGER)
+                * TRY_CAST(price AS DECIMAL(9, 2))
+            )
+            FROM sales_raw
+            WHERE TRY_CAST(quantity AS INTEGER) &gt; 0
+        &quot;&quot;&quot;</span>).fetchone()
+
+        <span class="hljs-comment"># Assert</span>
+        <span class="hljs-keyword">assert</span> result == (<span class="hljs-number">1</span>, Decimal(<span class="hljs-string">&quot;200.00&quot;</span>))
+</code></pre>
+</details>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 9</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--lire-le-r%C3%A9sultat">QCM — Lire le résultat</h2>
+<p>À quelle étape vérifie-t-on que le résultat obtenu vaut <code>12</code> ?</p>
+<ul>
+<li><strong>A.</strong> Arrange</li>
+<li><strong>B.</strong> Act</li>
+<li><strong>C.</strong> Assert</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-8">
+                <h3 id="qcm-feedback-8">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> L’assertion compare le résultat de la requête au résultat attendu.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 9</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--tester-le-traitement-du-pipeline">QCM — Tester le traitement du pipeline</h2>
+<p>Votre pipeline utilise une fonction Python pour nettoyer les ventes dans DuckDB. Comment tester l’intégration de cette fonction avec la base ?</p>
+<ul>
+<li><strong>A.</strong> Appeler la fonction du pipeline sur une base de test et vérifier ses résultats</li>
+<li><strong>B.</strong> Recopier la requête SQL dans le test et exécuter la copie</li>
+<li><strong>C.</strong> Vérifier que le fichier Python contient le nom de la fonction</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-9">
+                <h3 id="qcm-feedback-9">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Les exercices de ce support exécutent des requêtes dans DuckDB. En appelant la fonction du pipeline, le test vérifie le traitement utilisé par l’application avec la base.</p>
+</details>
+              </aside>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="index.html#supports-preparatoires">Revenir aux supports préparatoires →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 9</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

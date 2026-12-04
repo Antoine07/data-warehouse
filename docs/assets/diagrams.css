@@ -276,3 +276,137 @@
 @media print {
   .warehouse-flow .warehouse-store { print-color-adjust: exact; }
 }
+
+.warehouse-overview {
+  --diagram-gap: .5rem;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.warehouse-overview-label {
+  display: block;
+  margin-bottom: .35rem;
+}
+
+.warehouse-overview .warehouse-store {
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.warehouse-overview-tables {
+  display: block;
+  width: 100%;
+}
+
+.warehouse-overview-tables path {
+  vector-effect: non-scaling-stroke;
+}
+
+.warehouse-overview .warehouse-store ul {
+  margin: 0;
+  padding-inline-start: 1.15em;
+}
+
+.warehouse-overview .warehouse-store li {
+  margin-bottom: .15rem;
+}
+
+.warehouse-overview .warehouse-mart {
+  border-color: #b7d4e5;
+  background: #edf5f9;
+}
+
+@media (max-width: 600px) {
+  .warehouse-overview .diagram-problem .diagram-branches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    font-size: .92em;
+  }
+
+  .warehouse-overview .diagram-problem .diagram-junction::before {
+    display: block;
+  }
+
+  .warehouse-overview .diagram-node {
+    padding-inline: .35rem;
+  }
+
+  .warehouse-overview .warehouse-store {
+    grid-template-columns: minmax(0, .6fr) minmax(0, 1fr);
+    gap: .4rem;
+  }
+}
+
+.sales-cleaning {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.sales-cleaning-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: .6rem;
+}
+
+.sales-flow-step,
+.sales-flow-arrow {
+  grid-column: 2;
+}
+
+.sales-flow-arrow {
+  color: #15598d;
+  font-size: 1.2em;
+}
+
+.sales-dedup-step {
+  position: relative;
+}
+
+.sales-duplicates {
+  position: absolute;
+  inset-inline-start: calc(100% + .6rem);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inline-size: 50%;
+  padding: .45rem .6rem;
+  border: 1px dashed #c99a78;
+  border-radius: 9px;
+  background: #fff6ec;
+  color: #684023;
+  font-size: .85em;
+}
+
+.sales-cleaning .sales-clean-output {
+  border-color: #9eba93;
+  background: #edf5e7;
+}
+
+.sales-cleaning .sales-rejected-output {
+  border-color: #d7ae91;
+  background: #fff3e8;
+}
+
+@media (max-width: 680px) {
+  .sales-cleaning-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sales-flow-step,
+  .sales-flow-arrow {
+    grid-column: 1;
+  }
+
+  .sales-duplicates {
+    position: static;
+    transform: none;
+    inline-size: auto;
+    justify-self: center;
+    margin-top: .2rem;
+  }
+}

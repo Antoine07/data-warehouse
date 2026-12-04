@@ -51,57 +51,50 @@
         <span class="button primary">Ouvrir le support →</span>
       </a>
       <p><a href="duckdb.html#mini-tp--analyse-de-pareto">Accéder au mini-TP Pareto</a></p>
+      <a class="prep-card prep-card-tests" href="pytest_duckdb.html">
+        <div>
+          <p class="eyebrow">Python et SQL</p>
+          <h3>Pytest et DuckDB · Tester le nettoyage des données</h3>
+          <p>Découvrez le modèle Arrange, Act, Assert puis écrivez cinq tests, de la conversion d’une quantité au contrôle d’un mini-ETL.</p>
+        </div>
+        <span class="button primary">Ouvrir le support →</span>
+      </a>
     </section>
 
     <section class="home-path-section" id="parcours" aria-labelledby="chapitres">
       <div class="section-heading"><h2 id="chapitres">Le parcours</h2></div>
-      <p class="atelier-intro">Lisez deux cartes de théorie, puis ouvrez le dossier indiqué pour réaliser l’exercice. Chaque support se termine par un QCM, avec une question par carte.</p>
+      <p class="atelier-intro">Le parcours part d’une décision métier et suit les données jusqu’au bilan. Après les deux cartes d’introduction, chaque bloc propose au maximum deux cartes de théorie, puis un exercice dans son propre dossier.</p>
+      <section class="project-banner" aria-labelledby="projet">
+        <p class="eyebrow">Projet fil rouge · Genève</p>
+        <h3 id="projet">Comment construire un bilan fiable des tournées&nbsp;?</h3>
+        <p>Suivez les données de livraison du registre brut jusqu’au data mart pour expliquer les coûts, les retards et les anomalies qui influencent la décision.</p>
+      </section>
       <nav class="path-grid" aria-label="Chapitres du cours">
         <a class="path-card course-card" href="01_besoin_metier.html">
-          <span class="card-top"><span class="step-number">01</span><span class="pill">Jour 1</span></span>
+          <span class="card-top"><span class="step-number">01</span><span class="pill">Indicateurs</span></span>
           <h3>Le besoin métier</h3>
-          <p>Comparer quatre livraisons à la main, puis retrouver les coûts et la ponctualité en SQL.</p>
+          <p>Quelle décision faut-il éclairer et comment définir les indicateurs&nbsp;?</p>
           <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
         </a>
         <a class="path-card course-card" href="02_modeliser.html">
           <span class="card-top"><span class="step-number">02</span><span class="pill">Modélisation</span></span>
           <h3>Le schéma en étoile</h3>
-          <p>Fixer le grain, identifier les dimensions et relier les clés de l’entrepôt.</p>
+          <p>Que représente une ligne et comment relier les faits aux dimensions&nbsp;?</p>
           <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
         </a>
         <a class="path-card course-card" href="03_preparer_donnees.html">
-          <span class="card-top"><span class="step-number">03</span><span class="pill">Qualité des données</span></span>
-          <h3>Nettoyer et préparer</h3>
-          <p>Rapprocher les sources, traiter les versions et tracer les rejets avec pandas et PostgreSQL.</p>
+          <span class="card-top"><span class="step-number">03</span><span class="pill">Préparation</span></span>
+          <h3>La qualité des données</h3>
+          <p>Comment rendre les sources comparables et expliquer les rejets&nbsp;?</p>
           <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
         </a>
         <a class="path-card course-card" href="04_delivery_elt.html">
-          <span class="card-top"><span class="step-number">04</span><span class="pill">12 exercices</span></span>
-          <h3>Du registre au bilan du matin</h3>
-          <p>Passer de pandas à l’ELT dans DuckDB, construire les indicateurs et rejouer les contrôles.</p>
-          <span class="card-bottom">Ouvrir le fil rouge <span aria-hidden="true">→</span></span>
+          <span class="card-top"><span class="step-number">04</span><span class="pill">ELT</span></span>
+          <h3>Le pipeline et le data mart</h3>
+          <p>Comment passer des données brutes à des indicateurs vérifiables et reproductibles&nbsp;?</p>
+          <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
         </a>
       </nav>
-      <div class="project-banner delivery-project" aria-labelledby="projet">
-        <div>
-          <p class="eyebrow">Projet fil rouge · Genève</p>
-          <h2 id="projet">Quelle tournée examiner à 7 h ?</h2>
-          <p>Une heure corrigée et une trace GPS absente changent le bilan du transporteur. Partez de quatre livraisons, puis traitez les quinze lignes de l’export. Remettez un bilan par tournée, les motifs de rejet et une recommandation chiffrée.</p>
-        </div>
-        <div class="project-actions">
-          <a class="button" href="04_delivery_elt.html">Démarrer le projet →</a>
-          <a class="source-link" href="#atelier">Ouvrir la sandbox</a>
-        </div>
-        <nav class="delivery-stages" aria-label="Exercices du fil rouge">
-          <a href="04_delivery_elt.html#mesurer-le-retard-avec-pandas"><small>01 – 02 · pandas</small>Retard et pénalité au carré</a>
-          <a href="04_delivery_elt.html#passer-des-observations-au-taux-global"><small>03 · DuckDB et SQL</small>Taux simple ou pondéré ?</a>
-          <a href="04_delivery_elt.html#repartir-des-quinze-lignes-brutes"><small>04 – 07 · ELT</small>Exports, doublons et rejets</a>
-          <a href="04_delivery_elt.html#du-d%C3%A9tail-au-bilan"><small>08 – 10 · Étoile et indicateurs</small>Coût par kilomètre et couverture GPS</a>
-          <a href="04_delivery_elt.html#prot%C3%A9ger-le-bilan-avec-des-tests"><small>11 · pytest</small>Contrôler le bilan</a>
-          <a href="04_delivery_elt.html#ordonner-le-traitement-du-matin"><small>12 · Orchestration</small>Rejouer le traitement du matin</a>
-        </nav>
-        <p class="delivery-start">Dans le terminal JupyterLab, tapez <code>cd exercices/parcours</code> puis <code>python run.py 01</code>. Chaque dossier contient un énoncé et un fichier à compléter.</p>
-      </div>
     </section>
 
     <section class="home-path-section" id="atelier" aria-labelledby="titre-atelier">

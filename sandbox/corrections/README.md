@@ -1,6 +1,6 @@
 # Corrigés de référence
 
-Les dossiers et les fichiers reprennent les noms des exercices. Les commentaires indiquent les étapes à vérifier.
+Retrouvez chaque corrigé par le numéro et le nom de son exercice. Quand un corrigé contient plusieurs fichiers, commencez par le `README.md` de son dossier.
 
 ## Mise en route
 
@@ -21,7 +21,17 @@ Les dossiers et les fichiers reprennent les noms des exercices. Les commentaires
 - 03 · Profiler les ventes brutes · [Corrigé](duckdb/03_profiler_ventes.md)
 - 04 · Créer sales_clean et sales_rejected · [Corrigé](duckdb/04_nettoyer_ventes/README.md)
 - 05 · Retrouver les ventes sans fiche produit · [Corrigé](duckdb/05_catalogue.md)
-- 06 · Recalculer un montant après réouverture · [Corrigé](duckdb/06_rouvrir_base.md)
+- 06 · Vérifier la persistance des données après un pipeline ETL · [Corrigé](duckdb/06_rouvrir_base.md)
+
+## Support Pytest et DuckDB
+
+Depuis la racine `/atelier` dans JupyterLab, lancez `python -m pytest -v corrections/pytest_duckdb` pour exécuter les cinq corrigés.
+
+- 01 · Convertir une quantité · [Corrigé](pytest_duckdb/test_01_conversion.py)
+- 02 · Remplacer une remise manquante · [Corrigé](pytest_duckdb/test_02_remise_absente.py)
+- 03 · Supprimer les doublons · [Corrigé](pytest_duckdb/test_03_doublons.py)
+- 04 · Garder les quantités positives · [Corrigé](pytest_duckdb/test_04_quantites_positives.py)
+- 05 · Vérifier un mini-ETL · [Corrigé](pytest_duckdb/test_05_mini_etl.py)
 
 ## Cadrage métier
 
@@ -66,23 +76,3 @@ Les dossiers et les fichiers reprennent les noms des exercices. Les commentaires
 - 10 · Combien coûte un kilomètre observé ? · [Corrigé](parcours/10_gps_coverage/README.md)
 - 11 · Un total juste suffit-il ? · [Corrigé](parcours/11_pipeline_tests/README.md)
 - 12 · Rejouer le bilan du matin · [Corrigé](parcours/12_daily_flow/README.md)
-
-## Ateliers ETL complémentaires
-
-- 01 · Répartir le coût d’une tournée · [Corrigé](etl_exercises/01_cost_allocation.md)
-- 02 · Retrouver les coûts validés · [Corrigé](etl_exercises/02_reference_costs.sql)
-
-## Série SQL et pytest
-
-- 01 · Compter les lignes et les valeurs connues · [Corrigé](exercices_duckdb/01_counts.sql)
-- 02 · Définir la ponctualité au niveau d’une livraison · [Corrigé](exercices_duckdb/02_punctuality.sql)
-- 03 · Comparer les coûts et les effectifs par tournée · [Corrigé](exercices_duckdb/03_routes.sql)
-- 04 · Reconstituer le taux global · [Corrigé](exercices_duckdb/04_overall_rate.sql)
-- 05 · Retrouver les doublons masqués par le format des codes · [Corrigé](exercices_duckdb/05_duplicates.sql)
-- 06 · Distinguer coût invalide et coût nul · [Corrigé](exercices_duckdb/06_costs.sql)
-- 07 · Choisir la dernière version et signaler les égalités · [Corrigé](exercices_duckdb/07_versions.sql)
-- 08 · Joindre des traces sans perdre de livraison · [Corrigé](exercices_duckdb/08_gps_readings.sql)
-- 09 · Mesurer la couverture GPS avant de comparer les distances · [Corrigé](exercices_duckdb/09_coverage.sql)
-- 10 · Faire échouer le test sur une erreur de frontière · [Corrigé](exercices_duckdb/10_boundary_cases.py)
-- 11 · Tester un dénominateur vide et des volumes inégaux · [Corrigé](exercices_duckdb/11_weighting.py)
-- 12 · Rouvrir une base DuckDB et vérifier une relance · [Corrigé](exercices_duckdb/12_persistence.py)

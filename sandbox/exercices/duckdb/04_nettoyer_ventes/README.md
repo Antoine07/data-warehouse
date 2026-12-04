@@ -1,5 +1,28 @@
 # Exercice — Créer sales_clean et sales_rejected
 
+<figure class="course-diagram warehouse-flow sales-cleaning" aria-label="Les étapes du nettoyage des ventes et le chemin des copies retirées">
+<div class="sales-cleaning-steps">
+<div class="diagram-node sales-flow-step"><strong><code>sales_raw</code></strong><span>Vue des ventes brutes en texte</span></div>
+<span class="sales-flow-arrow" aria-hidden="true">↓</span>
+<div class="diagram-node sales-flow-step sales-dedup-step">
+<strong><code>sales_unique</code></strong><span>Un exemplaire de chaque ligne</span>
+<div class="sales-duplicates">Copies retirées vers <code>sales_rejected</code></div>
+</div>
+<span class="sales-flow-arrow" aria-hidden="true">↓</span>
+<div class="diagram-node sales-flow-step"><strong><code>sales_typed</code></strong><span>Identifiants normalisés et valeurs converties</span></div>
+<span class="sales-flow-arrow" aria-hidden="true">↓</span>
+<div class="diagram-node sales-flow-step"><strong><code>sales_checked</code></strong><span>Règles métier et motif de rejet</span></div>
+</div>
+<div class="diagram-pipeline">
+<div class="diagram-junction diagram-split" aria-hidden="true"></div>
+<div class="diagram-branches">
+<div class="diagram-node sales-clean-output"><strong><code>sales_clean</code></strong><span>Ventes retenues</span></div>
+<div class="diagram-node sales-rejected-output"><strong><code>sales_rejected</code></strong><span>Lignes avec un motif et copies retirées</span></div>
+</div>
+</div>
+<figcaption>Les deux tables finales sont écrites ensemble dans une transaction.</figcaption>
+</figure>
+
 Ouvrez `shop.duckdb` dans le même dossier que votre notebook et enregistrez le catalogue auprès de cette connexion. Exposez le CSV brut dans une vue temporaire pour contrôler ses valeurs avant de les convertir.
 
 ```python

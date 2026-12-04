@@ -32,7 +32,7 @@ L’évaluation porte sur la justification des dénominateurs, la traçabilité 
 
 ## Mesurer le retard avec pandas
 
-Retrouvez le [registre de départ](../01_besoin_metier.html#1). Les quatre lignes de l’exercice sont déjà sélectionnées. Ici les heures appartiennent au même jour. À 8 h 55, il s’est écoulé 8 × 60 + 55 = 535 minutes depuis minuit.
+Retrouvez le [registre de départ](../01_besoin_metier.html#quelle-tourn%C3%A9e-examiner-en-premier). Les quatre lignes de l’exercice sont déjà sélectionnées. Ici les heures appartiennent au même jour. À 8 h 55, il s’est écoulé 8 × 60 + 55 = 535 minutes depuis minuit.
 
 Pour une arrivée à 14 h 03 prévue à 14 h, l’écart signé vaut 843 − 840 = 3 min. Le retard `r = max(0, écart)` vaut 3 min. Pour une arrivée en avance, il vaut zéro. Une annulation n’a aucune durée mesurable.
 

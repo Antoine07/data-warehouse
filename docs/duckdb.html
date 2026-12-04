@@ -61,7 +61,7 @@
               <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Exercice — Retrouver les ventes sans fiche produit</span></a>
               <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>Garder le résultat après la séance</span></a>
               <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>Retrouver une vente demain</span></a>
-              <a class="slide-link" href="#slide-18" data-slide-link="18"><small>18</small><span>Exercice — Recalculer un montant après réouverture</span></a>
+              <a class="slide-link" href="#slide-18" data-slide-link="18"><small>18</small><span>Exercice — Vérifier la persistance des données après un pipeline ETL</span></a>
               <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>Mini-TP — Analyse de Pareto</span></a>
               <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>Calculer et tracer les contributions</span></a>
               <a class="slide-link" href="#slide-21" data-slide-link="21"><small>21</small><span>Exercice — Construire et interpréter un diagramme de Pareto</span></a>
@@ -121,11 +121,11 @@
             <div class="prose">
 <h2 id="quelle-place-pour-duckdb-dans-lentrep%C3%B4t">Quelle place pour DuckDB dans l’entrepôt ?</h2>
 <p>La boutique enregistre ses ventes en continu. Chaque matin, l’analyste veut retrouver le détail de la veille et refaire ses calculs sans solliciter les caisses.</p>
-<figure class="course-diagram warehouse-flow" aria-label="Les ventes de PostgreSQL et les fichiers CSV ou Parquet convergent vers Python et pandas. Les données préparées sont chargées dans DuckDB, qui alimente les analyses SQL, les indicateurs et les rapports.">
+<figure class="course-diagram warehouse-flow" aria-label="Les ventes de PostgreSQL et les fichiers CSV convergent vers Python et pandas. Les données préparées sont chargées dans DuckDB, qui alimente les analyses SQL, les indicateurs et les rapports.">
 <div class="diagram-pipeline">
 <div class="diagram-branches">
 <div class="diagram-node"><strong>PostgreSQL</strong><span>Ventes en caisse · OLTP</span></div>
-<div class="diagram-node"><strong>CSV et Parquet</strong><span>Catalogue et exports</span></div>
+<div class="diagram-node"><strong>Fichiers CSV</strong><span>Catalogue et exports</span></div>
 </div>
 <div class="diagram-junction" aria-hidden="true"></div>
 </div>
@@ -337,16 +337,12 @@ display(home_items)
 <h2 id="convertir-les-valeurs-en-gardant-leur-origine">Convertir les valeurs en gardant leur origine</h2>
 <p>La boutique applique une remise de zéro quand la case est vide. Affichez les ventes pour lesquelles le taux appliqué vaut zéro.</p>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
-    WITH remises AS (
-        SELECT sale_id, discount AS source_rate,
-               TRY_CAST(COALESCE(NULLIF(TRIM(discount), &#x27;&#x27;), &#x27;0&#x27;)
-                        AS DECIMAL(9, 6)) AS applied_rate,
-               NULLIF(TRIM(discount), &#x27;&#x27;) IS NULL AS discount_missing
-        FROM sales_raw
-    )
-    SELECT sale_id, source_rate, applied_rate, discount_missing
-    FROM remises
-    WHERE applied_rate = 0
+    SELECT sale_id,
+           discount AS source_rate,
+           COALESCE(TRY_CAST(discount AS DECIMAL(9, 6)), 0) AS applied_rate,
+           NULLIF(TRIM(discount), &#x27;&#x27;) IS NULL AS discount_missing
+    FROM sales_raw
+    WHERE discount_missing OR TRY_CAST(discount AS DECIMAL(9, 6)) = 0
     ORDER BY discount_missing DESC, sale_id
 &quot;&quot;&quot;</span>).show()
 </code></pre>
@@ -378,7 +374,7 @@ display(home_items)
 </tr>
 </tbody>
 </table></div>
-<p><code>COALESCE</code> applique le zéro prévu par la règle métier à la remise vide. Le booléen <code>discount_missing</code> garde la trace de cette décision dans <code>sales_clean</code>.</p>
+<p>Le filtre garde les remises vides et les zéros saisis. <code>COALESCE</code> applique zéro à une case vide. Le booléen <code>discount_missing</code> permet de retrouver son origine dans <code>sales_clean</code>.</p>
 <details><summary>Vérifier les prix renseignés</summary>
 <p>Cherchez les prix renseignés que <code>TRY_CAST</code> ne parvient pas à convertir en nombre.</p>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
@@ -402,6 +398,28 @@ display(home_items)
             <div class="prose">
 <h2 id="exercice--cr%C3%A9er-sales_clean-et-sales_rejected">Exercice — Créer sales_clean et sales_rejected</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/04_nettoyer_ventes/</code></p>
+<figure class="course-diagram warehouse-flow sales-cleaning" aria-label="Les étapes du nettoyage des ventes et le chemin des copies retirées">
+<div class="sales-cleaning-steps">
+<div class="diagram-node sales-flow-step"><strong><code>sales_raw</code></strong><span>Vue des ventes brutes en texte</span></div>
+<span class="sales-flow-arrow" aria-hidden="true">↓</span>
+<div class="diagram-node sales-flow-step sales-dedup-step">
+<strong><code>sales_unique</code></strong><span>Un exemplaire de chaque ligne</span>
+<div class="sales-duplicates">Copies retirées vers <code>sales_rejected</code></div>
+</div>
+<span class="sales-flow-arrow" aria-hidden="true">↓</span>
+<div class="diagram-node sales-flow-step"><strong><code>sales_typed</code></strong><span>Identifiants normalisés et valeurs converties</span></div>
+<span class="sales-flow-arrow" aria-hidden="true">↓</span>
+<div class="diagram-node sales-flow-step"><strong><code>sales_checked</code></strong><span>Règles métier et motif de rejet</span></div>
+</div>
+<div class="diagram-pipeline">
+<div class="diagram-junction diagram-split" aria-hidden="true"></div>
+<div class="diagram-branches">
+<div class="diagram-node sales-clean-output"><strong><code>sales_clean</code></strong><span>Ventes retenues</span></div>
+<div class="diagram-node sales-rejected-output"><strong><code>sales_rejected</code></strong><span>Lignes avec un motif et copies retirées</span></div>
+</div>
+</div>
+<figcaption>Les deux tables finales sont écrites ensemble dans une transaction.</figcaption>
+</figure>
 <p>Ouvrez <code>shop.duckdb</code> dans le même dossier que votre notebook et enregistrez le catalogue auprès de cette connexion. Exposez le CSV brut dans une vue temporaire pour contrôler ses valeurs avant de les convertir.</p>
 <pre tabindex="0"><code class="language-python">db.close()
 db = duckdb.connect(<span class="hljs-string">&quot;shop.duckdb&quot;</span>)
@@ -531,7 +549,7 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
           <article class="slide-card exercise" id="slide-18" aria-labelledby="slide-label-18" hidden>
             <p class="question-kicker" id="slide-label-18">Support préparatoire <span class="pill">18 / 26</span></p>
             <div class="prose">
-<h2 id="exercice--recalculer-un-montant-apr%C3%A8s-r%C3%A9ouverture">Exercice — Recalculer un montant après réouverture</h2>
+<h2 id="exercice--v%C3%A9rifier-la-persistance-des-donn%C3%A9es-apr%C3%A8s-un-pipeline-etl">Exercice — Vérifier la persistance des données après un pipeline ETL</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/06_rouvrir_base/</code></p>
 <p>Redémarrez le noyau et rouvrez <code>shop.duckdb</code>. Prédisez le chiffre d’affaires net cumulé de V01 et V04, puis vérifiez-le en SQL. Retrouvez aussi la remise de V01 et expliquez quelle étape de préparation vous avez pu éviter.</p>
 <p><strong>À rendre.</strong> Le total, le taux de remise et les requêtes.</p>

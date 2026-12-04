@@ -5,19 +5,31 @@ const { Marp } = require('@marp-team/marp-core');
 const docs = path.join(__dirname, '..', 'docs');
 const sandbox = path.join(__dirname, '..', 'sandbox');
 const marp = new Marp({ html: true, inlineSVG: false });
-const preparatory = {
-  id: 'duckdb',
-  title: 'DuckDB · Du fichier CSV à l’analyse SQL',
-  label: 'Support préparatoire',
-  objective: 'Comprendre le rôle de DuckDB dans un entrepôt et retrouver une vente après le traitement.',
-  next: { title: 'Passer aux cinq exercices SQL', href: 'index.html#sql-duckdb' },
-};
+const preparatory = [
+  {
+    id: 'duckdb',
+    title: 'DuckDB · Du fichier CSV à l’analyse SQL',
+    label: 'Support préparatoire',
+    objective: 'Comprendre le rôle de DuckDB dans un entrepôt et retrouver une vente après le traitement.',
+    next: { title: 'Passer aux cinq exercices SQL', href: 'index.html#sql-duckdb' },
+  },
+  {
+    id: 'pytest_duckdb',
+    title: 'Pytest et DuckDB · Tester le nettoyage des données',
+    label: 'Support préparatoire',
+    objective: 'Écrire des tests courts et vérifier les opérations d’un nettoyage de données.',
+    introductionSlides: 2,
+    slidesPerExercise: 1,
+    next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
+  },
+];
 
 const chapters = [
   {
     id: '01_besoin_metier',
     title: 'Le besoin métier',
     label: 'Jour 1 · Transport et logistique',
+    introductionSlides: 2,
     objective: 'Comparer quatre livraisons à la main, puis retrouver les coûts et la ponctualité en SQL.',
   },
   {
@@ -53,22 +65,31 @@ function includeExercises(markdown) {
     const instructions = fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
       .replace(/^#{1,2} [^\n]+\n+/, '').trim();
     const reference = path.join(sandbox, 'corrections', directory);
-    const correctionPath = [reference + '.md', path.join(reference, 'README.md')]
+    const pythonCorrection = path.join(path.dirname(reference), `test_${path.basename(reference)}.py`);
+    const correctionPath = [reference + '.md', path.join(reference, 'README.md'), pythonCorrection]
       .find(file => fs.existsSync(file));
-    const correction = correctionPath
-      ? `\n\n<details><summary>Correction</summary>\n\n${fs.readFileSync(correctionPath, 'utf8')
-        .replace(/^# [^\n]+\n+/, '').trim()}\n\n</details>`
-      : '';
+    let correction = '';
+    if (correctionPath) {
+      const fileContent = fs.readFileSync(correctionPath, 'utf8');
+      const solution = correctionPath === pythonCorrection
+        ? `\`\`\`python\n${fileContent.trim()}\n\`\`\``
+        : fileContent.replace(/^# [^\n]+\n+/, '').trim();
+      correction = `\n\n<details><summary>Correction</summary>\n\n${solution}\n\n</details>`;
+    }
     return `**Dossier de l’exercice** · \`sandbox/exercices/${directory}/\`\n\n${instructions}${correction}`;
   });
 }
 
-function checkChapterRhythm(titles, source) {
-  const firstQuiz = titles.findIndex(title => /^QCM\b/.test(title));
-  if (firstQuiz < 3 || firstQuiz % 3 !== 0 ||
-      titles.slice(0, firstQuiz).some((title, index) => /^Exercice\b/.test(title) !== (index % 3 === 2)) ||
-      titles.slice(firstQuiz).some(title => !/^QCM\b/.test(title))) {
-    throw new Error(`Rythme attendu dans ${source} : deux cartes de théorie, un exercice, puis des QCM.`);
+function checkChapterRhythm(titles, source, { introductionSlides = 0, slidesPerExercise = 3 }) {
+  const introduction = titles.slice(0, introductionSlides);
+  const lessons = titles.slice(introductionSlides);
+  const firstQuiz = lessons.findIndex(title => /^QCM\b/.test(title));
+  if (introduction.some(title => /^(Exercice|QCM)\b/.test(title)) ||
+      firstQuiz < slidesPerExercise || firstQuiz % slidesPerExercise !== 0 ||
+      lessons.slice(0, firstQuiz).some((title, index) =>
+        /^Exercice\b/.test(title) !== ((index + 1) % slidesPerExercise === 0)) ||
+      lessons.slice(firstQuiz).some(title => !/^QCM\b/.test(title))) {
+    throw new Error(`Rythme incorrect dans ${source} (introduction éventuelle, ${slidesPerExercise} carte(s) par exercice et QCM en fin de chapitre).`);
   }
 }
 
@@ -96,7 +117,7 @@ function renderChapter(chapter, nextChapter) {
     const title = section.match(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/)?.[1];
     return title ? title.replace(/<[^>]*>/g, '') : `Slide ${index + 1}`;
   });
-  checkChapterRhythm(titles, source);
+  checkChapterRhythm(titles, source, chapter);
   const count = sections.length;
   const title = escapeHtml(chapter.title);
   const label = escapeHtml(chapter.label);
@@ -151,7 +172,7 @@ ${body}${nextAction}
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
     <nav class="header-actions" aria-label="Navigation principale">
-      ${chapter === preparatory
+      ${preparatory.includes(chapter)
         ? '<a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>'
         : '<a class="back-link" href="index.html#parcours">Le cours</a>'}
       <a class="back-link" href="index.html#atelier">Bac à sable</a>
@@ -206,5 +227,5 @@ ${slides}
   console.log(`${chapter.title} — ${count} slides`);
 }
 
-renderChapter(preparatory, preparatory.next);
+preparatory.forEach(chapter => renderChapter(chapter, chapter.next));
 chapters.forEach((chapter, index) => renderChapter(chapter, chapters[index + 1]));

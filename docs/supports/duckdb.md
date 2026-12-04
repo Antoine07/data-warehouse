@@ -19,11 +19,11 @@ Une boutique reçoit deux fichiers chaque matin. Dans `sales.csv`, chaque ligne 
 
 La boutique enregistre ses ventes en continu. Chaque matin, l’analyste veut retrouver le détail de la veille et refaire ses calculs sans solliciter les caisses.
 
-<figure class="course-diagram warehouse-flow" aria-label="Les ventes de PostgreSQL et les fichiers CSV ou Parquet convergent vers Python et pandas. Les données préparées sont chargées dans DuckDB, qui alimente les analyses SQL, les indicateurs et les rapports.">
+<figure class="course-diagram warehouse-flow" aria-label="Les ventes de PostgreSQL et les fichiers CSV convergent vers Python et pandas. Les données préparées sont chargées dans DuckDB, qui alimente les analyses SQL, les indicateurs et les rapports.">
 <div class="diagram-pipeline">
 <div class="diagram-branches">
 <div class="diagram-node"><strong>PostgreSQL</strong><span>Ventes en caisse · OLTP</span></div>
-<div class="diagram-node"><strong>CSV et Parquet</strong><span>Catalogue et exports</span></div>
+<div class="diagram-node"><strong>Fichiers CSV</strong><span>Catalogue et exports</span></div>
 </div>
 <div class="diagram-junction" aria-hidden="true"></div>
 </div>
@@ -185,16 +185,12 @@ La boutique applique une remise de zéro quand la case est vide. Affichez les ve
 
 ```python
 db.sql("""
-    WITH remises AS (
-        SELECT sale_id, discount AS source_rate,
-               TRY_CAST(COALESCE(NULLIF(TRIM(discount), ''), '0')
-                        AS DECIMAL(9, 6)) AS applied_rate,
-               NULLIF(TRIM(discount), '') IS NULL AS discount_missing
-        FROM sales_raw
-    )
-    SELECT sale_id, source_rate, applied_rate, discount_missing
-    FROM remises
-    WHERE applied_rate = 0
+    SELECT sale_id,
+           discount AS source_rate,
+           COALESCE(TRY_CAST(discount AS DECIMAL(9, 6)), 0) AS applied_rate,
+           NULLIF(TRIM(discount), '') IS NULL AS discount_missing
+    FROM sales_raw
+    WHERE discount_missing OR TRY_CAST(discount AS DECIMAL(9, 6)) = 0
     ORDER BY discount_missing DESC, sale_id
 """).show()
 ```
@@ -206,7 +202,7 @@ Deux lignes du résultat permettent de comparer les cas.
 | V04 | 0 | 0 | `FALSE` | 4 × 100 € = 400 € |
 | V05 | Vide, donc `NULL` | 0 | `TRUE` | 2 × 80 € = 160 € |
 
-`COALESCE` applique le zéro prévu par la règle métier à la remise vide. Le booléen `discount_missing` garde la trace de cette décision dans `sales_clean`.
+Le filtre garde les remises vides et les zéros saisis. `COALESCE` applique zéro à une case vide. Le booléen `discount_missing` permet de retrouver son origine dans `sales_clean`.
 
 <details><summary>Vérifier les prix renseignés</summary>
 
@@ -317,7 +313,7 @@ with duckdb.connect("shop.duckdb", read_only=True) as shop:
 
 ---
 
-## Exercice — Recalculer un montant après réouverture
+## Exercice — Vérifier la persistance des données après un pipeline ETL
 
 [Énoncé de l’exercice](../../sandbox/exercices/duckdb/06_rouvrir_base/README.md)
 
