@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>pandas et PostgreSQL · Du registre de ventes au data mart · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="ventes_postgres">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">Support préparatoire</p><h1>pandas et PostgreSQL · Du registre de ventes au data mart</h1><p>Charger six ventes dans PostgreSQL et construire des indicateurs par produit.</p></div>
+      <span class="chapter-count">17 slides</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 17</span><span id="progress-label">6 %</span></div>
+    <progress id="progress" max="17" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Préparer l’analyse des ventes</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Du registre brut à la table de faits</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice 01 — Nettoyer et charger les ventes</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Calculer le prix moyen d’une unité</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Exercice 02 — Comparer deux prix moyens</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Mesurer le poids d’un produit</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Exercice 03 — Mesurer la contribution des produits</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Mesurer l’écart d’une vente à la moyenne</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice 04 — Repérer les ventes atypiques</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Agréger les faits dans un data mart</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>Exercice 05 — Construire le data mart des produits</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>Lire une contribution cumulée</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Exercice 06 — Calculer le chiffre d’affaires cumulé</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Comparer la dispersion relative</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Exercice 07 — Comparer les coefficients de variation</span></a>
+              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>QCM — Choisir une moyenne</span></a>
+              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>QCM — Interpréter une seule observation</span></a>
+        </nav>
+        <a class="source-link" href="supports/ventes_postgres.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 17</span></p>
+            <div class="prose">
+<h1 id="pr%C3%A9parer-lanalyse-des-ventes">Préparer l’analyse des ventes</h1>
+<p>Dans JupyterLab, placez le terminal à la racine <code>/atelier</code>. pandas, SQLAlchemy, Psycopg et Matplotlib sont disponibles dans l’image du cours. Dans un notebook ouvert à cette racine, vérifiez la connexion.</p>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine, text
+
+engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
+
+<span class="hljs-keyword">with</span> engine.connect() <span class="hljs-keyword">as</span> connection:
+    <span class="hljs-built_in">print</span>(connection.execute(text(<span class="hljs-string">&quot;SELECT current_database()&quot;</span>)).scalar_one())
+</code></pre>
+<p>La connexion doit afficher <code>formation</code>. <strong>SQLAlchemy</strong> fournit l’interface utilisée par pandas. <strong>Psycopg</strong> est le pilote PostgreSQL.</p>
+<p>Ouvrez les exercices dans l’ordre. Le premier charge les six lignes de <code>data/ventes_atelier_postgres.csv</code> dans le schéma <code>atelier_ventes</code>. Pour afficher les graphiques, lancez le fichier indiqué avec <code>%run</code> depuis un notebook.</p>
+<details><summary>Voir les six ventes</summary>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Vente</th>
+<th>Produit</th>
+<th style="text-align:right">Quantité</th>
+<th style="text-align:right">Prix unitaire (€)</th>
+<th style="text-align:right">Remise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>Écran</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">10 %</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>Clavier</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">0 %</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>Écran</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">20 %</td>
+</tr>
+<tr>
+<td>V04</td>
+<td>Casque</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">Absente</td>
+</tr>
+<tr>
+<td>V05</td>
+<td>Clavier</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">15 %</td>
+</tr>
+<tr>
+<td>V06</td>
+<td>Écran</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">0 %</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 17</span></p>
+            <div class="prose">
+<h2 id="du-registre-brut-%C3%A0-la-table-de-faits">Du registre brut à la table de faits</h2>
+<figure class="course-diagram warehouse-flow" aria-labelledby="ventes-architecture-legende">
+  <div class="diagram-node diagram-center"><strong>CSV des ventes</strong><span>Quantités, prix, remises</span></div>
+  <div class="warehouse-load" aria-hidden="true"><span>↓</span></div>
+  <div class="diagram-node diagram-center"><strong>pandas</strong><span>Repérer les remises et calculer le net</span></div>
+  <div class="warehouse-load"><span aria-hidden="true">↓</span> Charger via SQLAlchemy et Psycopg</div>
+  <div class="diagram-node diagram-center warehouse-store"><strong>PostgreSQL</strong><span>fact_sales · Une ligne par vente</span></div>
+  <div class="warehouse-load"><span aria-hidden="true">↓</span> Agréger par produit avec pandas</div>
+  <div class="diagram-pipeline">
+    <div class="diagram-junction diagram-split" aria-hidden="true"></div>
+    <div class="diagram-branches">
+      <div class="diagram-node"><strong><code>mart_<wbr />products</code></strong><span>Chiffre d’affaires et panier moyen</span></div>
+      <div class="diagram-node"><strong><code>mart_<wbr />variability</code></strong><span>Dispersion des montants par produit</span></div>
+    </div>
+  </div>
+  <figcaption id="ventes-architecture-legende">La table de faits conserve une ligne par vente. Les data marts et les graphiques résument les ventes par produit.</figcaption>
+</figure>
+<p>Pour une vente, le <strong>montant net</strong> est <var>m</var><sub>i</sub> = <var>q</var><sub>i</sub> × <var>p</var><sub>i</sub> × (1 − <var>r</var><sub>i</sub>). Une remise de 20 % laisse 80 % du montant. Pour l’atelier, une remise absente vaut zéro et une colonne séparée garde la trace de cette absence.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 17</span></p>
+            <div class="prose">
+<h2 id="exercice-01--nettoyer-et-charger-les-ventes">Exercice 01 — Nettoyer et charger les ventes</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/01_nettoyer/</code></p>
+<ol>
+<li>Dans <code>nettoyer.py</code>, recherchez les lignes où <code>discount</code> est manquante et affichez les identifiants trouvés.</li>
+<li>Enregistrez le masque dans <code>discount_missing</code>, puis remplacez les remises absentes par zéro.</li>
+<li>Calculez <code>net_amount</code>, arrondi à deux décimales, puis chargez <code>fact_sales</code> dans le schéma <code>atelier_ventes</code>. Utilisez <code>to_sql</code> avec <code>index=False</code> et relisez la table pour vérifier le chargement.</li>
+</ol>
+<p><strong>Question.</strong> Pourquoi une remise de 20 % multiplie-t-elle le montant brut par 0,8 ?</p>
+<p><strong>Exécution.</strong> Depuis <code>/atelier</code>, lancez <code>python exercices/ventes_postgres/01_nettoyer/nettoyer.py</code>.</p>
+<p><strong>À rendre.</strong> Le script, les identifiants des remises absentes et le total net des six ventes.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
+
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> Numeric, create_engine, text
+
+engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
+sales = pd.read_csv(<span class="hljs-string">&quot;data/ventes_atelier_postgres.csv&quot;</span>)
+
+<span class="hljs-comment"># Garder le masque avant de remplacer les remises absentes.</span>
+sales[<span class="hljs-string">&quot;discount_missing&quot;</span>] = sales[<span class="hljs-string">&quot;discount&quot;</span>].isna()
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Remises absentes&quot;</span>, sales.loc[sales[<span class="hljs-string">&quot;discount_missing&quot;</span>], <span class="hljs-string">&quot;sale_id&quot;</span>].tolist())
+sales[<span class="hljs-string">&quot;discount&quot;</span>] = sales[<span class="hljs-string">&quot;discount&quot;</span>].fillna(<span class="hljs-number">0</span>)
+
+<span class="hljs-comment"># Une remise de 20 % laisse 80 % du montant brut.</span>
+sales[<span class="hljs-string">&quot;net_amount&quot;</span>] = (
+    sales[<span class="hljs-string">&quot;quantity&quot;</span>] * sales[<span class="hljs-string">&quot;price&quot;</span>] * (<span class="hljs-number">1</span> - sales[<span class="hljs-string">&quot;discount&quot;</span>])
+).<span class="hljs-built_in">round</span>(<span class="hljs-number">2</span>)
+
+<span class="hljs-keyword">with</span> engine.begin() <span class="hljs-keyword">as</span> connection:
+    connection.execute(text(<span class="hljs-string">&quot;CREATE SCHEMA IF NOT EXISTS atelier_ventes&quot;</span>))
+    sales.to_sql(
+        <span class="hljs-string">&quot;fact_sales&quot;</span>,
+        connection,
+        schema=<span class="hljs-string">&quot;atelier_ventes&quot;</span>,
+        if_exists=<span class="hljs-string">&quot;replace&quot;</span>,
+        index=<span class="hljs-literal">False</span>,
+        dtype={<span class="hljs-string">&quot;net_amount&quot;</span>: Numeric(<span class="hljs-number">12</span>, <span class="hljs-number">2</span>)},
+    )
+
+loaded = pd.read_sql(<span class="hljs-string">&quot;SELECT * FROM atelier_ventes.fact_sales ORDER BY sale_id&quot;</span>, engine)
+<span class="hljs-built_in">print</span>(loaded.to_string(index=<span class="hljs-literal">False</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total net = <span class="hljs-subst">{loaded[<span class="hljs-string">&#x27;net_amount&#x27;</span>].<span class="hljs-built_in">sum</span>():<span class="hljs-number">.2</span>f}</span> €&quot;</span>)
+</code></pre>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 17</span></p>
+            <div class="prose">
+<h2 id="calculer-le-prix-moyen-dune-unit%C3%A9">Calculer le prix moyen d’une unité</h2>
+<ul>
+<li><strong>Moyenne des prix par ligne</strong> · Σ <var>p</var><sub>i</sub> ÷ nombre de lignes.</li>
+<li><strong>Moyenne pondérée par les quantités</strong> · Σ (<var>q</var><sub>i</sub> × <var>p</var><sub>i</sub>) ÷ Σ <var>q</var><sub>i</sub>.</li>
+</ul>
+<p>Dans la moyenne pondérée, une vente de cinq unités compte cinq fois. Le numérateur est le montant brut des ventes et le dénominateur est le nombre total d’unités. Le résultat décrit le prix moyen d’une unité <strong>avant remise</strong>.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 17</span></p>
+            <div class="prose">
+<h2 id="exercice-02--comparer-deux-prix-moyens">Exercice 02 — Comparer deux prix moyens</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/02_moyennes/</code></p>
+<p>Complétez <code>moyennes.py</code> à partir de <code>fact_sales</code>. Calculez d’abord la moyenne de <code>price</code> par ligne. Calculez ensuite le prix moyen pondéré par les quantités. Affichez les deux valeurs arrondies à deux décimales.</p>
+<p><strong>Question.</strong> Quelle moyenne décrit le prix d’une unité vendue avant remise et pourquoi ?</p>
+<p><strong>À rendre.</strong> Le script, les deux moyennes et une phrase d’interprétation.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
+
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
+
+engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
+sales = pd.read_sql(<span class="hljs-string">&quot;SELECT quantity, price FROM atelier_ventes.fact_sales&quot;</span>, engine)
+
+<span class="hljs-comment"># Une voix par ligne, puis une voix par unité vendue.</span>
+mean_price = sales[<span class="hljs-string">&quot;price&quot;</span>].mean()
+units = sales[<span class="hljs-string">&quot;quantity&quot;</span>].<span class="hljs-built_in">sum</span>()
+gross_sales = (sales[<span class="hljs-string">&quot;quantity&quot;</span>] * sales[<span class="hljs-string">&quot;price&quot;</span>]).<span class="hljs-built_in">sum</span>()
+weighted_price = gross_sales / units
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Prix moyen par ligne = <span class="hljs-subst">{mean_price:<span class="hljs-number">.2</span>f}</span> €&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Prix moyen par unité avant remise = <span class="hljs-subst">{weighted_price:<span class="hljs-number">.2</span>f}</span> €&quot;</span>)
+</code></pre>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 17</span></p>
+            <div class="prose">
+<h2 id="mesurer-le-poids-dun-produit">Mesurer le poids d’un produit</h2>
+<p>Additionnez les montants nets des lignes d’un même produit. Vous obtenez son chiffre d’affaires <var>CA</var><sub>j</sub>. Sa contribution <var>w</var><sub>j</sub> vaut <var>CA</var><sub>j</sub> ÷ <var>CA</var><sub>total</sub>.</p>
+<p>Un produit à 600 € sur un total de 1 000 € contribue à hauteur de 60 %. Les contributions peuvent se lire sur un graphique en barres.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 17</span></p>
+            <div class="prose">
+<h2 id="exercice-03--mesurer-la-contribution-des-produits">Exercice 03 — Mesurer la contribution des produits</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/03_contributions/</code></p>
+<p>Dans <code>contributions.py</code>, regroupez <code>fact_sales</code> par produit. Calculez le chiffre d’affaires net de chaque groupe et divisez-le par le total. Triez les contributions par ordre décroissant et représentez-les en pourcentage sur un graphique en barres.</p>
+<p><strong>Question.</strong> Quelle valeur doit donner la somme des contributions ?</p>
+<p><strong>À rendre.</strong> Le script, les trois contributions et le graphique légendé.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
+
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
+
+engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
+sales = pd.read_sql(<span class="hljs-string">&quot;SELECT product, net_amount FROM atelier_ventes.fact_sales&quot;</span>, engine)
+
+revenue = sales.groupby(<span class="hljs-string">&quot;product&quot;</span>)[<span class="hljs-string">&quot;net_amount&quot;</span>].<span class="hljs-built_in">sum</span>().sort_values(ascending=<span class="hljs-literal">False</span>)
+share = revenue / revenue.<span class="hljs-built_in">sum</span>()
+<span class="hljs-built_in">print</span>(share.mul(<span class="hljs-number">100</span>).<span class="hljs-built_in">round</span>(<span class="hljs-number">2</span>).to_string())
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Somme des contributions = <span class="hljs-subst">{share.<span class="hljs-built_in">sum</span>():<span class="hljs-number">.0</span>%}</span>&quot;</span>)
+
+<span class="hljs-comment"># Les plus fortes contributions apparaissent en haut du graphique.</span>
+percentages = share.sort_values().mul(<span class="hljs-number">100</span>)
+fig, ax = plt.subplots(figsize=(<span class="hljs-number">6.1</span>, <span class="hljs-number">3.1</span>), layout=<span class="hljs-string">&quot;constrained&quot;</span>)
+bars = ax.barh(percentages.index, percentages, color=<span class="hljs-string">&quot;#15598d&quot;</span>)
+labels = [<span class="hljs-string">f&quot;<span class="hljs-subst">{value:<span class="hljs-number">.2</span>f}</span>&quot;</span>.replace(<span class="hljs-string">&quot;.&quot;</span>, <span class="hljs-string">&quot;,&quot;</span>) + <span class="hljs-string">&quot; %&quot;</span> <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> percentages]
+ax.bar_label(bars, labels=labels, padding=<span class="hljs-number">5</span>)
+ax.<span class="hljs-built_in">set</span>(xlabel=<span class="hljs-string">&quot;Part du chiffre d’affaires (%)&quot;</span>, xlim=(<span class="hljs-number">0</span>, <span class="hljs-number">100</span>))
+ax.set_axisbelow(<span class="hljs-literal">True</span>)
+ax.grid(axis=<span class="hljs-string">&quot;x&quot;</span>, alpha=<span class="hljs-number">0.2</span>)
+plt.show()
+</code></pre>
+</details>
+<details><summary>Graphique de référence</summary>
+<figure class="course-diagram sales-reference">
+  <a href="assets/ventes_postgres/contributions.png"><img src="assets/ventes_postgres/contributions.png" alt="Contribution au chiffre d’affaires. Écran 60,90 %, Clavier 20,00 % et Casque 19,10 %." loading="lazy" /></a>
+  <figcaption>Le chiffre d’affaires total vaut 1 675 €. Les trois contributions totalisent 100 %, aux arrondis près.</figcaption>
+</figure>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 17</span></p>
+            <div class="prose">
+<h2 id="mesurer-l%C3%A9cart-dune-vente-%C3%A0-la-moyenne">Mesurer l’écart d’une vente à la moyenne</h2>
+<p>Calculez la moyenne <var>μ</var> des montants et leur variance · Σ (<var>x</var><sub>i</sub> − <var>μ</var>)² ÷ <var>n</var>. L’écart-type <var>σ</var> est la racine carrée de cette variance. On décrit ici les six ventes du lot avec <code>std(ddof=0)</code>.</p>
+<p>Le <strong>Z-score</strong> <var>z</var><sub>i</sub> = (<var>x</var><sub>i</sub> − <var>μ</var>) ÷ <var>σ</var> exprime l’écart à la moyenne en unités d’écart-type. Il est indéfini quand <var>σ</var> vaut zéro.</p>
+<p>On signale une vente si |<var>z</var><sub>i</sub>| &gt; 2. Comparez au seuil avec le score complet et examinez les ventes signalées pour comprendre leur contexte.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 17</span></p>
+            <div class="prose">
+<h2 id="exercice-04--rep%C3%A9rer-les-ventes-atypiques">Exercice 04 — Repérer les ventes atypiques</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/04_zscore/</code></p>
+<p>Dans <code>zscore.py</code>, standardisez les montants nets des six ventes avec <code>std(ddof=0)</code>. Ajoutez <code>z_score</code> et une colonne booléenne qui signale les scores dont la valeur absolue dépasse strictement 2. Comparez au seuil avant d’arrondir.</p>
+<p>Tracez les scores par vente avec les deux seuils et recommencez avec un seuil de 1,5.</p>
+<p><strong>À rendre.</strong> Le script, le graphique et les identifiants signalés pour chaque seuil.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
+
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
+
+engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
+sales = pd.read_sql(
+    <span class="hljs-string">&quot;SELECT sale_id, net_amount FROM atelier_ventes.fact_sales ORDER BY sale_id&quot;</span>,
+    engine,
+)
+
+<span class="hljs-comment"># Décrire les six ventes avec l’écart-type de population.</span>
+mean = sales[<span class="hljs-string">&quot;net_amount&quot;</span>].mean()
+sigma = sales[<span class="hljs-string">&quot;net_amount&quot;</span>].std(ddof=<span class="hljs-number">0</span>)
+scores = (sales[<span class="hljs-string">&quot;net_amount&quot;</span>] - mean) / sigma <span class="hljs-keyword">if</span> sigma &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;nan&quot;</span>)
+sales[<span class="hljs-string">&quot;z_score&quot;</span>] = scores
+
+threshold = <span class="hljs-number">2</span>
+sales[<span class="hljs-string">&quot;outlier&quot;</span>] = sales[<span class="hljs-string">&quot;z_score&quot;</span>].<span class="hljs-built_in">abs</span>() &gt; threshold
+<span class="hljs-built_in">print</span>(sales.to_string(index=<span class="hljs-literal">False</span>))
+<span class="hljs-keyword">for</span> limit <span class="hljs-keyword">in</span> (threshold, <span class="hljs-number">1.5</span>):
+    flagged = sales.loc[sales[<span class="hljs-string">&quot;z_score&quot;</span>].<span class="hljs-built_in">abs</span>() &gt; limit, <span class="hljs-string">&quot;sale_id&quot;</span>].tolist()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Seuil <span class="hljs-subst">{limit}</span>&quot;</span>, flagged)
+
+fig, ax = plt.subplots(figsize=(<span class="hljs-number">6.1</span>, <span class="hljs-number">3.4</span>), layout=<span class="hljs-string">&quot;constrained&quot;</span>)
+ax.scatter(sales[<span class="hljs-string">&quot;sale_id&quot;</span>], sales[<span class="hljs-string">&quot;z_score&quot;</span>], color=<span class="hljs-string">&quot;#15598d&quot;</span>, s=<span class="hljs-number">56</span>, zorder=<span class="hljs-number">3</span>)
+ax.axhline(<span class="hljs-number">0</span>, color=<span class="hljs-string">&quot;#82927b&quot;</span>, linewidth=<span class="hljs-number">1</span>)
+<span class="hljs-keyword">for</span> limit <span class="hljs-keyword">in</span> (-threshold, threshold):
+    ax.axhline(limit, color=<span class="hljs-string">&quot;#a34a24&quot;</span>, linestyle=<span class="hljs-string">&quot;--&quot;</span>)
+ax.<span class="hljs-built_in">set</span>(xlabel=<span class="hljs-string">&quot;Vente&quot;</span>, ylabel=<span class="hljs-string">&quot;Z-score&quot;</span>, ylim=(-<span class="hljs-number">2.35</span>, <span class="hljs-number">2.35</span>))
+ax.set_yticks([-<span class="hljs-number">2</span>, -<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>])
+plt.show()
+</code></pre>
+</details>
+<details><summary>Graphique de référence</summary>
+<figure class="course-diagram sales-reference">
+  <a href="assets/ventes_postgres/zscore.png"><img src="assets/ventes_postgres/zscore.png" alt="Scores standardisés des six ventes avec les seuils −2 et 2. V06 atteint environ 1,9992." loading="lazy" /></a>
+  <figcaption>Au seuil strict de 2, aucune vente n’est signalée. Avec un seuil de 1,5, seule V06 est signalée.</figcaption>
+</figure>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 17</span></p>
+            <div class="prose">
+<h2 id="agr%C3%A9ger-les-faits-dans-un-data-mart">Agréger les faits dans un data mart</h2>
+<figure class="course-diagram prep-flow" aria-label="Des lignes de vente au bilan par produit">
+  <div class="prep-output"><strong><code>fact_sales</code></strong><span>Une ligne par vente</span></div>
+  <span aria-hidden="true">→</span>
+  <div class="prep-output"><strong>Regrouper par produit</strong><span>Sommer les montants et compter les ventes</span></div>
+  <span aria-hidden="true">→</span>
+  <div class="prep-output"><strong><code>mart_products</code></strong><span>Une ligne par produit</span></div>
+</figure>
+<p>Le panier moyen par ligne de vente <var>PM</var><sub>j</sub> vaut <var>CA</var><sub>j</sub> ÷ <var>N</var><sub>j</sub>, où <var>N</var><sub>j</sub> compte les ventes du produit. Le nombre d’unités vendues est un autre indicateur, calculé en sommant les quantités.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 17</span></p>
+            <div class="prose">
+<h2 id="exercice-05--construire-le-data-mart-des-produits">Exercice 05 — Construire le data mart des produits</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/05_data_mart/</code></p>
+<p>Complétez <code>data_mart.py</code>. Regroupez les ventes par produit pour obtenir <code>revenue</code> (chiffre d’affaires net), <code>sales_count</code> (nombre de ventes) et <code>units</code> (nombre d’unités). Ajoutez le montant moyen par vente <code>average_sale</code>.</p>
+<p>Créez <code>atelier_ventes.mart_products</code> avec une ligne par produit. Ce data mart sert à l’exercice 06.</p>
+<p><strong>À rendre.</strong> Le script et la table de synthèse par produit.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
+
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> Numeric, create_engine
+
+engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
+sales = pd.read_sql(
+    <span class="hljs-string">&quot;SELECT sale_id, product, quantity, net_amount FROM atelier_ventes.fact_sales&quot;</span>,
+    engine,
+)
+
+<span class="hljs-comment"># Chaque groupe produit une ligne dans le data mart.</span>
+mart = sales.groupby(<span class="hljs-string">&quot;product&quot;</span>, as_index=<span class="hljs-literal">False</span>).agg(
+    revenue=(<span class="hljs-string">&quot;net_amount&quot;</span>, <span class="hljs-string">&quot;sum&quot;</span>),
+    sales_count=(<span class="hljs-string">&quot;sale_id&quot;</span>, <span class="hljs-string">&quot;count&quot;</span>),
+    units=(<span class="hljs-string">&quot;quantity&quot;</span>, <span class="hljs-string">&quot;sum&quot;</span>),
+)
+mart[<span class="hljs-string">&quot;average_sale&quot;</span>] = (mart[<span class="hljs-string">&quot;revenue&quot;</span>] / mart[<span class="hljs-string">&quot;sales_count&quot;</span>]).<span class="hljs-built_in">round</span>(<span class="hljs-number">2</span>)
+
+mart.to_sql(
+    <span class="hljs-string">&quot;mart_products&quot;</span>,
+    engine,
+    schema=<span class="hljs-string">&quot;atelier_ventes&quot;</span>,
+    if_exists=<span class="hljs-string">&quot;replace&quot;</span>,
+    index=<span class="hljs-literal">False</span>,
+    dtype={<span class="hljs-string">&quot;revenue&quot;</span>: Numeric(<span class="hljs-number">12</span>, <span class="hljs-number">2</span>), <span class="hljs-string">&quot;average_sale&quot;</span>: Numeric(<span class="hljs-number">12</span>, <span class="hljs-number">2</span>)},
+)
+<span class="hljs-built_in">print</span>(mart.sort_values(<span class="hljs-string">&quot;revenue&quot;</span>, ascending=<span class="hljs-literal">False</span>).to_string(index=<span class="hljs-literal">False</span>))
+</code></pre>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 17</span></p>
+            <div class="prose">
+<h2 id="lire-une-contribution-cumul%C3%A9e">Lire une contribution cumulée</h2>
+<p>Classez les produits par chiffre d’affaires décroissant. Au rang <var>k</var>, la part cumulée <var>F</var><sub>k</sub> vaut Σ<sub>i ≤ k</sub> <var>CA</var><sub>i</sub> ÷ <var>CA</var><sub>total</sub>.</p>
+<p>Sur un diagramme de Pareto, les barres représentent le chiffre d’affaires et la courbe représente la part cumulée. Pour atteindre 80 %, gardez tous les produits jusqu’au premier rang où le cumul atteint ou dépasse le seuil.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 17</span></p>
+            <div class="prose">
+<h2 id="exercice-06--calculer-le-chiffre-daffaires-cumul%C3%A9">Exercice 06 — Calculer le chiffre d’affaires cumulé</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/06_pareto/</code></p>
+<p>Complétez <code>pareto.py</code> à partir de <code>mart_products</code>. Triez les produits par chiffre d’affaires décroissant, calculez le cumul avec <code>cumsum()</code> et exprimez-le en pourcentage du total.</p>
+<p>Tracez un diagramme de Pareto avec le chiffre d’affaires en barres, le cumul en courbe et le seuil à 80 %.</p>
+<p><strong>Question.</strong> Quels produits faut-il prendre, dans l’ordre, pour atteindre au moins 80 % du chiffre d’affaires ?</p>
+<p><strong>À rendre.</strong> Le script, le diagramme et la liste des produits retenus.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
+
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
+
+engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
+mart = pd.read_sql(<span class="hljs-string">&quot;SELECT product, revenue FROM atelier_ventes.mart_products&quot;</span>, engine)
+
+mart = mart.sort_values([<span class="hljs-string">&quot;revenue&quot;</span>, <span class="hljs-string">&quot;product&quot;</span>], ascending=[<span class="hljs-literal">False</span>, <span class="hljs-literal">True</span>])
+total = mart[<span class="hljs-string">&quot;revenue&quot;</span>].<span class="hljs-built_in">sum</span>()
+<span class="hljs-keyword">if</span> total &lt;= <span class="hljs-number">0</span>:
+    <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;Le chiffre d’affaires total doit être positif.&quot;</span>)
+
+mart[<span class="hljs-string">&quot;cumulative&quot;</span>] = mart[<span class="hljs-string">&quot;revenue&quot;</span>].cumsum()
+mart[<span class="hljs-string">&quot;percentage&quot;</span>] = mart[<span class="hljs-string">&quot;cumulative&quot;</span>] / total * <span class="hljs-number">100</span>
+
+<span class="hljs-comment"># Garder le produit qui fait atteindre ou dépasser le seuil.</span>
+before_product = mart[<span class="hljs-string">&quot;percentage&quot;</span>].shift(fill_value=<span class="hljs-number">0</span>)
+selected = mart.loc[before_product &lt; <span class="hljs-number">80</span>, <span class="hljs-string">&quot;product&quot;</span>].tolist()
+<span class="hljs-built_in">print</span>(mart.to_string(index=<span class="hljs-literal">False</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Produits nécessaires pour 80 %&quot;</span>, selected)
+
+fig, ax = plt.subplots(figsize=(<span class="hljs-number">6.1</span>, <span class="hljs-number">3.5</span>), layout=<span class="hljs-string">&quot;constrained&quot;</span>)
+ax.bar(mart[<span class="hljs-string">&quot;product&quot;</span>], mart[<span class="hljs-string">&quot;revenue&quot;</span>], color=<span class="hljs-string">&quot;#15598d&quot;</span>, alpha=<span class="hljs-number">0.8</span>)
+ax.<span class="hljs-built_in">set</span>(xlabel=<span class="hljs-string">&quot;Produit&quot;</span>, ylabel=<span class="hljs-string">&quot;Chiffre d’affaires net (€)&quot;</span>)
+
+ax2 = ax.twinx()
+ax2.plot(mart[<span class="hljs-string">&quot;product&quot;</span>], mart[<span class="hljs-string">&quot;percentage&quot;</span>], color=<span class="hljs-string">&quot;#a34a24&quot;</span>, marker=<span class="hljs-string">&quot;o&quot;</span>)
+ax2.axhline(<span class="hljs-number">80</span>, color=<span class="hljs-string">&quot;#a34a24&quot;</span>, linestyle=<span class="hljs-string">&quot;--&quot;</span>)
+ax2.<span class="hljs-built_in">set</span>(ylabel=<span class="hljs-string">&quot;Contribution cumulée (%)&quot;</span>, ylim=(<span class="hljs-number">0</span>, <span class="hljs-number">108</span>))
+plt.show()
+</code></pre>
+</details>
+<details><summary>Graphique de référence</summary>
+<figure class="course-diagram sales-reference">
+  <a href="assets/ventes_postgres/pareto.png"><img src="assets/ventes_postgres/pareto.png" alt="Diagramme de Pareto. Le cumul atteint 60,90 % après Écran, 80,90 % après Clavier et 100 % après Casque." loading="lazy" /></a>
+  <figcaption>Écran et Clavier suffisent pour atteindre le seuil de 80 %. Leur cumul est de 80,90 %.</figcaption>
+</figure>
+</details>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 17</span></p>
+            <div class="prose">
+<h2 id="comparer-la-dispersion-relative">Comparer la dispersion relative</h2>
+<p>Le <strong>coefficient de variation</strong> rapporte l’écart-type <var>s</var> à la moyenne <var>x̄</var> · <var>CV</var> = <var>s</var> ÷ <var>x̄</var>. Il compare la dispersion de produits dont les ventes ont des montants moyens différents.</p>
+<p>Pour chaque produit, pandas calcule ici l’écart-type échantillonnal avec <code>std(ddof=1)</code>. Il faut au moins deux ventes et une moyenne positive pour calculer le coefficient dans cet exercice.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 17</span></p>
+            <div class="prose">
+<h2 id="exercice-07--comparer-les-coefficients-de-variation">Exercice 07 — Comparer les coefficients de variation</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/07_variabilite/</code></p>
+<p>Complétez <code>variabilite.py</code>. Pour chaque produit, calculez la moyenne, l’écart-type échantillonnal et le nombre de ventes. Divisez l’écart-type par la moyenne pour obtenir le coefficient de variation. Conservez la valeur manquante quand le coefficient est indéfini.</p>
+<p>Chargez <code>atelier_ventes.mart_variability</code> et tracez les coefficients calculables. Indiquez le nombre de ventes pour chaque produit.</p>
+<p><strong>Questions.</strong> Quel produit a la dispersion relative la plus élevée ? Pourquoi le Casque a-t-il un coefficient indéfini ?</p>
+<p><strong>À rendre.</strong> Le script, le graphique et la table de dispersion.</p>
+<details><summary>Correction</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
+
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
+
+engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
+sales = pd.read_sql(<span class="hljs-string">&quot;SELECT product, net_amount FROM atelier_ventes.fact_sales&quot;</span>, engine)
+
+<span class="hljs-comment"># std utilise l’écart-type échantillonnal. Une vente seule donne NaN.</span>
+stats = sales.groupby(<span class="hljs-string">&quot;product&quot;</span>, as_index=<span class="hljs-literal">False</span>).agg(
+    mean=(<span class="hljs-string">&quot;net_amount&quot;</span>, <span class="hljs-string">&quot;mean&quot;</span>),
+    std=(<span class="hljs-string">&quot;net_amount&quot;</span>, <span class="hljs-string">&quot;std&quot;</span>),
+    count=(<span class="hljs-string">&quot;net_amount&quot;</span>, <span class="hljs-string">&quot;count&quot;</span>),
+)
+stats[<span class="hljs-string">&quot;cv&quot;</span>] = stats[<span class="hljs-string">&quot;std&quot;</span>] / stats[<span class="hljs-string">&quot;mean&quot;</span>].where(stats[<span class="hljs-string">&quot;mean&quot;</span>] &gt; <span class="hljs-number">0</span>)
+<span class="hljs-built_in">print</span>(stats.sort_values(<span class="hljs-string">&quot;cv&quot;</span>, ascending=<span class="hljs-literal">False</span>).to_string(index=<span class="hljs-literal">False</span>, na_rep=<span class="hljs-string">&quot;indéfini&quot;</span>))
+
+<span class="hljs-comment"># pandas écrit les coefficients indéfinis comme NULL dans PostgreSQL.</span>
+stats.to_sql(
+    <span class="hljs-string">&quot;mart_variability&quot;</span>, engine, schema=<span class="hljs-string">&quot;atelier_ventes&quot;</span>, if_exists=<span class="hljs-string">&quot;replace&quot;</span>, index=<span class="hljs-literal">False</span>,
+)
+
+defined = stats.dropna(subset=[<span class="hljs-string">&quot;cv&quot;</span>]).sort_values(<span class="hljs-string">&quot;cv&quot;</span>)
+labels = [<span class="hljs-string">f&quot;<span class="hljs-subst">{product}</span> (n=<span class="hljs-subst">{count}</span>)&quot;</span> <span class="hljs-keyword">for</span> product, count <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(defined[<span class="hljs-string">&quot;product&quot;</span>], defined[<span class="hljs-string">&quot;count&quot;</span>])]
+percentages = defined[<span class="hljs-string">&quot;cv&quot;</span>] * <span class="hljs-number">100</span>
+fig, ax = plt.subplots(figsize=(<span class="hljs-number">6.1</span>, <span class="hljs-number">2.8</span>), layout=<span class="hljs-string">&quot;constrained&quot;</span>)
+bars = ax.barh(labels, percentages, color=<span class="hljs-string">&quot;#15598d&quot;</span>)
+values = [<span class="hljs-string">f&quot;<span class="hljs-subst">{value:<span class="hljs-number">.2</span>f}</span>&quot;</span>.replace(<span class="hljs-string">&quot;.&quot;</span>, <span class="hljs-string">&quot;,&quot;</span>) + <span class="hljs-string">&quot; %&quot;</span> <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> percentages]
+ax.bar_label(bars, labels=values, padding=<span class="hljs-number">5</span>)
+ax.<span class="hljs-built_in">set</span>(xlabel=<span class="hljs-string">&quot;Coefficient de variation (%)&quot;</span>, xlim=(<span class="hljs-number">0</span>, <span class="hljs-number">100</span>))
+ax.set_axisbelow(<span class="hljs-literal">True</span>)
+ax.grid(axis=<span class="hljs-string">&quot;x&quot;</span>, alpha=<span class="hljs-number">0.2</span>)
+plt.show()
+</code></pre>
+</details>
+<details><summary>Graphique de référence</summary>
+<figure class="course-diagram sales-reference">
+  <a href="assets/ventes_postgres/variabilite.png"><img src="assets/ventes_postgres/variabilite.png" alt="Coefficients de variation. Clavier 69,66 %, Écran 66,81 % et Casque indéfini pour une seule vente." loading="lazy" /></a>
+  <figcaption>Clavier présente la plus grande dispersion relative parmi les produits évaluables. Casque a une seule vente et son coefficient est indéfini.</figcaption>
+</figure>
+</details>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 17</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--choisir-une-moyenne">QCM — Choisir une moyenne</h2>
+<p>Quel calcul donne le prix moyen d’une unité vendue avant remise ?</p>
+<ul>
+<li><strong>A.</strong> La moyenne simple des prix par ligne</li>
+<li><strong>B.</strong> La somme des produits quantité × prix divisée par le nombre total d’unités</li>
+<li><strong>C.</strong> Le chiffre d’affaires net divisé par le nombre de ventes</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-16">
+                <h3 id="qcm-feedback-16">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La quantité donne son poids à chaque prix et le dénominateur compte les unités vendues.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-17" aria-labelledby="slide-label-17" hidden>
+            <p class="question-kicker" id="slide-label-17">Support préparatoire <span class="pill">17 / 17</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--interpr%C3%A9ter-une-seule-observation">QCM — Interpréter une seule observation</h2>
+<p>Comment lire le coefficient de variation du Casque ?</p>
+<ul>
+<li><strong>A.</strong> Sa valeur est zéro</li>
+<li><strong>B.</strong> Sa valeur vaut le montant de sa seule vente</li>
+<li><strong>C.</strong> Il est indéfini avec l’écart-type échantillonnal</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-17">
+                <h3 id="qcm-feedback-17">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> L’écart-type échantillonnal demande au moins deux observations. pandas renvoie <code>NaN</code> et le chargement enregistre un <code>NULL</code> dans le data mart.</p>
+</details>
+              </aside>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="index.html#supports-preparatoires">Revenir aux supports préparatoires →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 17</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

@@ -262,6 +262,17 @@
   color: white;
   border-color: #15598d;
 }
+.sales-reference {
+  max-width: 39rem;
+  margin-inline: auto;
+}
+.sales-reference a { display: block; }
+.slide-card .sales-reference img {
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+}
 .warehouse-store span { color: #eaf6ff; }
 .warehouse-load {
   display: flex;

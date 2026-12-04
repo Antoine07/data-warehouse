@@ -33,6 +33,18 @@ Depuis la racine `/atelier` dans JupyterLab, lancez `python -m pytest -v correct
 - 04 · Garder les quantités positives · [Corrigé](pytest_duckdb/test_04_quantites_positives.py)
 - 05 · Vérifier un mini-ETL · [Corrigé](pytest_duckdb/test_05_mini_etl.py)
 
+## Support pandas et PostgreSQL
+
+Exécutez les corrigés depuis `/atelier`. Le premier charge `atelier_ventes.fact_sales` et le cinquième construit `atelier_ventes.mart_products` pour le calcul du cumul. Pour les graphiques, lancez le fichier depuis un notebook avec `%run`.
+
+- 01 · Nettoyer et charger les ventes · [Corrigé](ventes_postgres/01_nettoyer.py)
+- 02 · Comparer deux prix moyens · [Corrigé](ventes_postgres/02_moyennes.py)
+- 03 · Mesurer la contribution des produits · [Corrigé](ventes_postgres/03_contributions.py)
+- 04 · Repérer les ventes atypiques · [Corrigé](ventes_postgres/04_zscore.py)
+- 05 · Construire le data mart des produits · [Corrigé](ventes_postgres/05_data_mart.py)
+- 06 · Calculer le chiffre d’affaires cumulé · [Corrigé](ventes_postgres/06_pareto.py)
+- 07 · Comparer les coefficients de variation · [Corrigé](ventes_postgres/07_variabilite.py)
+
 ## Cadrage métier
 
 - 01 · Compléter le registre · [Corrigé](01_besoin_metier/01_registre.md)

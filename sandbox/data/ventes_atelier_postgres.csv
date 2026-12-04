@@ -1,0 +1,7 @@
+sale_id,product,quantity,price,discount
+V01,Écran,2,100,0.10
+V02,Clavier,5,50,0
+V03,Écran,3,100,0.20
+V04,Casque,4,80,
+V05,Clavier,2,50,0.15
+V06,Écran,6,100,0

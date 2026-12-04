@@ -22,6 +22,15 @@ const preparatory = [
     slidesPerExercise: 1,
     next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
   },
+  {
+    id: 'ventes_postgres',
+    title: 'pandas et PostgreSQL · Du registre de ventes au data mart',
+    label: 'Support préparatoire',
+    objective: 'Charger six ventes dans PostgreSQL et construire des indicateurs par produit.',
+    introductionSlides: 1,
+    slidesPerExercise: 2,
+    next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
+  },
 ];
 
 const chapters = [
@@ -65,13 +74,13 @@ function includeExercises(markdown) {
     const instructions = fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
       .replace(/^#{1,2} [^\n]+\n+/, '').trim();
     const reference = path.join(sandbox, 'corrections', directory);
-    const pythonCorrection = path.join(path.dirname(reference), `test_${path.basename(reference)}.py`);
-    const correctionPath = [reference + '.md', path.join(reference, 'README.md'), pythonCorrection]
+    const testCorrection = path.join(path.dirname(reference), `test_${path.basename(reference)}.py`);
+    const correctionPath = [reference + '.md', path.join(reference, 'README.md'), reference + '.py', testCorrection]
       .find(file => fs.existsSync(file));
     let correction = '';
     if (correctionPath) {
       const fileContent = fs.readFileSync(correctionPath, 'utf8');
-      const solution = correctionPath === pythonCorrection
+      const solution = correctionPath.endsWith('.py')
         ? `\`\`\`python\n${fileContent.trim()}\n\`\`\``
         : fileContent.replace(/^# [^\n]+\n+/, '').trim();
       correction = `\n\n<details><summary>Correction</summary>\n\n${solution}\n\n</details>`;
