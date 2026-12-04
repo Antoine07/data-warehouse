@@ -38,7 +38,7 @@ Le modèle attend une ligne par livraison. L’export terrain contient plusieurs
 
 ## Exercice — Choisir où va chaque ligne
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/03_preparer_donnees/01_decisions_qualite/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/03_preparer_donnees/01_decisions_qualite/README.md)
 
 ---
 
@@ -76,7 +76,7 @@ Les points de zone utilisent latitude puis longitude. Vérifier aussi les bornes
 
 ## Exercice — Mesurer l’effet de la normalisation
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/03_preparer_donnees/02_profiler_codes/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/03_preparer_donnees/02_profiler_codes/README.md)
 
 ---
 
@@ -138,7 +138,7 @@ Le pilote renvoie les lignes et la description des colonnes. Le bloc `with` ferm
 
 ## Exercice — Repérer les distances négatives
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/03_preparer_donnees/03_filtrer_trajets/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/03_preparer_donnees/03_filtrer_trajets/README.md)
 
 ---
 
@@ -172,7 +172,7 @@ Pour `L002`, l’export de 11 h est la version à retenir. Pour `L011`, deux co�
 
 ## Exercice — Prévoir le résultat de la préparation
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/03_preparer_donnees/04_fuseaux_versions/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/03_preparer_donnees/04_fuseaux_versions/README.md)
 
 ---
 
@@ -202,7 +202,7 @@ Vérifiez aussi les valeurs sur quelques lignes du résultat. Sur le lot de l’
 
 ## Exercice — Corriger une jointure qui perd des livraisons
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/03_preparer_donnees/05_jointure/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/03_preparer_donnees/05_jointure/README.md)
 
 ---
 
@@ -235,7 +235,7 @@ Le TP traite le fichier comme un lot complet. La transaction remplace ensemble l
 ## Vérifier le résultat du traitement
 
 ```sh
-docker compose -f sandbox/compose.yaml exec atelier python prepare_deliveries.py --charger
+docker compose -f docker/compose.yaml exec atelier python corrections/03_preparer_donnees/06_audit/prepare_deliveries.py --charger
 ```
 
 ```sql
@@ -252,7 +252,7 @@ FROM staging.livraisons_preparees;
 
 ## Exercice — Auditer le lot préparé
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/03_preparer_donnees/06_audit/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/03_preparer_donnees/06_audit/README.md)
 
 ---
 
@@ -297,7 +297,7 @@ Le modèle fixe ce qu’une livraison valide doit contenir. Le traitement prépa
 
 ## Exercice — Contrôler le bilan sur le lot complet
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/03_preparer_donnees/07_bilan_complet/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/03_preparer_donnees/07_bilan_complet/README.md)
 
 ---
 

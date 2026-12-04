@@ -11,3 +11,20 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# Fichiers produits pendant les exercices
+*.duckdb
+*.duckdb.wal
+sandbox/**/pareto.png
+
+# Corrigés enseignants locaux
+sandbox/corrections/mise_en_route/0[1-8]_*.py
+sandbox/corrections/mise_en_route/0[1-8]_*.sql
+sandbox/corrections/parcours/run.py
+sandbox/corrections/parcours/*/task.py
+sandbox/corrections/parcours/*/task.sql
+sandbox/corrections/parcours/*/test_pipeline.py
+sandbox/corrections/parcours/*/flow.py
+
+# Archive locale de l’ancienne sandbox
+brouillons/sandbox-avant-reorganisation*/

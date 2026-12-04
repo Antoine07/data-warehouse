@@ -148,7 +148,7 @@
             <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--compter-chaque-vente-une-fois">Exercice — Compter chaque vente une fois</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/01_granularite/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/01_granularite/</code></p>
 <p>Sur les trois lignes du tableau, calculez le chiffre d’affaires net affiché si vous les additionnez toutes. Refaites le calcul avec une seule occurrence de V02. Indiquez quelles valeurs conserver pour retrouver la remise de V01 ultérieurement.</p>
 <p><strong>À rendre.</strong> Deux montants, leur différence et les champs utiles.</p>
 <details><summary>Correction</summary>
@@ -169,7 +169,7 @@
 <div class="prep-output"><strong>Résultat</strong><small>Tableau dans JupyterLab</small></div>
 </figure>
 <p><strong>Pourquoi est-il léger à installer ?</strong> Dans cette configuration, DuckDB fonctionne sans serveur supplémentaire. pandas est une bibliothèque Python qui manipule des tableaux en mémoire. DuckDB sait interroger ces tableaux, lire des fichiers et conserver des tables sur disque.</p>
-<p><strong>À préparer.</strong> Dans JupyterLab, créez un notebook Python et exécutez les cellules du support dans l’ordre. Le dossier <code>sandbox/data/</code> du dépôt est accessible dans le conteneur sous <code>/atelier/data/</code>.</p>
+<p><strong>À préparer.</strong> Dans JupyterLab, créez un notebook Python et exécutez les cellules du support dans l’ordre. Les données sont dans <code>/atelier/data/</code>. Pour les ventes nettoyées, utilisez le notebook dans <code>exercices/duckdb/04_nettoyer_ventes/</code>.</p>
 <p><a href="https://duckdb.org/why_duckdb">Comprendre le moteur DuckDB</a></p>
             </div>
           </article>
@@ -209,7 +209,7 @@
             <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--comparer-m%C3%A9moire-et-fichier">Exercice — Comparer mémoire et fichier</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/02_mode_connexion/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/02_mode_connexion/</code></p>
 <p>Importez <code>duckdb</code> dans le notebook. Dans une connexion <code>duckdb.connect()</code>, créez une table <code>exemple</code> contenant un nombre. Créez la même table dans <code>persistance.duckdb</code>. Fermez les connexions, puis rouvrez le fichier pour retrouver le nombre.</p>
 <p><strong>À rendre.</strong> Le résultat après réouverture et l’explication de la différence entre les deux connexions.</p>
 <details><summary>Correction</summary>
@@ -274,7 +274,7 @@ db.sql(<span class="hljs-string">&quot;&quot;&quot;
             <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--profiler-les-ventes-brutes">Exercice — Profiler les ventes brutes</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/03_profiler_ventes/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/03_profiler_ventes/</code></p>
 <p>À partir de <code>sales_raw</code>, trouvez les identifiants répétés et affichez les lignes qui ont au moins un champ vide. Comparez le nombre de lignes au nombre d’identifiants distincts.</p>
 <p><strong>À rendre.</strong> Les deux requêtes de diagnostic et les lignes trouvées.</p>
 <details><summary>Correction</summary>
@@ -401,7 +401,7 @@ display(home_items)
             <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--cr%C3%A9er-sales_clean-et-sales_rejected">Exercice — Créer sales_clean et sales_rejected</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/04_nettoyer_ventes/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/04_nettoyer_ventes/</code></p>
 <p>Ouvrez <code>shop.duckdb</code> dans le même dossier que votre notebook et enregistrez le catalogue auprès de cette connexion. Exposez le CSV brut dans une vue temporaire pour contrôler ses valeurs avant de les convertir.</p>
 <pre tabindex="0"><code class="language-python">db.close()
 db = duckdb.connect(<span class="hljs-string">&quot;shop.duckdb&quot;</span>)
@@ -422,9 +422,10 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
 <p>Dans le notebook de l’exercice, exécutez le script de référence après avoir ouvert <code>shop.duckdb</code> et créé la vue <code>sales_raw</code>.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 
-correction = Path(<span class="hljs-string">&quot;/atelier/mise_en_route/09_sales_pareto/corrige/sales_clean.sql&quot;</span>)
+correction = Path(<span class="hljs-string">&quot;/atelier/corrections/duckdb/04_nettoyer_ventes/sales_clean.sql&quot;</span>)
 db.execute(correction.read_text())
 </code></pre>
+<p>Le notebook <code>nettoyer_ventes.ipynb</code> montre les mêmes étapes avec les tables intermédiaires.</p>
 <p>On retrouve <strong>40 ventes</strong> et <strong>4 rejets</strong> pour <strong>44 lignes brutes</strong>. Les rejets concernent V02, V41, V42 et V43. V05 conserve un taux de zéro et <code>discount_missing = TRUE</code>.</p>
 </details>
             </div>
@@ -490,7 +491,7 @@ db.execute(correction.read_text())
             <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--retrouver-les-ventes-sans-fiche-produit">Exercice — Retrouver les ventes sans fiche produit</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/05_catalogue/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/05_catalogue/</code></p>
 <p>Interrogez toute la table <code>sales_clean</code> avec le catalogue <code>products</code>. Renvoyez l’identifiant de vente et le code produit des lignes sans correspondance. Comparez votre résultat à celui d’une jointure interne.</p>
 <p><strong>À rendre.</strong> La requête de diagnostic et une phrase expliquant le résultat de la jointure interne.</p>
 <details><summary>Correction</summary>
@@ -531,7 +532,7 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
             <p class="question-kicker" id="slide-label-18">Support préparatoire <span class="pill">18 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--recalculer-un-montant-apr%C3%A8s-r%C3%A9ouverture">Exercice — Recalculer un montant après réouverture</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/duckdb/06_rouvrir_base/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/06_rouvrir_base/</code></p>
 <p>Redémarrez le noyau et rouvrez <code>shop.duckdb</code>. Prédisez le chiffre d’affaires net cumulé de V01 et V04, puis vérifiez-le en SQL. Retrouvez aussi la remise de V01 et expliquez quelle étape de préparation vous avez pu éviter.</p>
 <p><strong>À rendre.</strong> Le total, le taux de remise et les requêtes.</p>
 <details><summary>Correction</summary>
@@ -602,7 +603,7 @@ ax2 = ax.twinx()
             <p class="question-kicker" id="slide-label-21">Support préparatoire <span class="pill">21 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--construire-et-interpr%C3%A9ter-un-diagramme-de-pareto">Exercice — Construire et interpréter un diagramme de Pareto</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/mise_en_route/09_sales_pareto/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/mise_en_route/09_sales_pareto/</code></p>
 <p>Reprenez <code>sales_clean</code> dans <code>shop.duckdb</code>. Avant de coder, calculez à la main les contributions de deux produits qui génèrent 60 € et 40 €.</p>
 <p>Calculez ensuite le chiffre d’affaires et les contributions de chaque produit dans DuckDB. Tracez les montants en barres, le cumul en pourcentage sur le second axe et la ligne du seuil de 80 %.</p>
 <p><strong>À rendre.</strong> La requête SQL, le graphique et des réponses justifiées.</p>
@@ -613,7 +614,7 @@ ax2 = ax.twinx()
 <li>Reprenez l’analyse par catégorie avec <code>/atelier/data/products.csv</code>. Rendez visible le montant des ventes sans fiche produit et vérifiez le total.</li>
 </ol>
 <details><summary>Correction</summary>
-<p>Depuis le dossier de l’exercice, lancez <code>python corrige/pareto.py</code>. Le script lit les CSV de l’atelier, prépare les deux tables en mémoire et génère <code>corrige/pareto.png</code>. Dans le notebook, exécutez <code>corrige/sales_clean.sql</code> après la création de la vue <code>sales_raw</code>.</p>
+<p>Dans JupyterLab, lancez <code>python /atelier/corrections/mise_en_route/09_sales_pareto/pareto.py</code>. Le script utilise le nettoyage de référence de DuckDB et génère <code>pareto.png</code> dans le dossier courant.</p>
 <h2 id="v%C3%A9rifier-le-nettoyage">Vérifier le nettoyage</h2>
 <p>Les <strong>44 lignes</strong> donnent <strong>40 ventes</strong> dans <code>sales_clean</code> et <strong>4 lignes</strong> dans <code>sales_rejected</code>. Le doublon de V02 et les valeurs invalides de V41 (quantité), V42 (remise) et V43 (prix) sont listés avec leur motif. V05 est retenue avec <code>discount = 0</code> et <code>discount_missing = TRUE</code>. V07 est une vente de 80 € pour le produit P99, absent du catalogue.</p>
 <h2 id="atteindre-80--du-chiffre-daffaires">Atteindre 80 % du chiffre d’affaires</h2>

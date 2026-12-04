@@ -46,7 +46,7 @@ La boutique enregistre ses ventes en continu. Chaque matin, l’analyste veut re
 
 ## Exercice — Compter chaque vente une fois
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/duckdb/01_granularite/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/01_granularite/README.md)
 
 ---
 
@@ -64,7 +64,7 @@ La boutique enregistre ses ventes en continu. Chaque matin, l’analyste veut re
 
 **Pourquoi est-il léger à installer ?** Dans cette configuration, DuckDB fonctionne sans serveur supplémentaire. pandas est une bibliothèque Python qui manipule des tableaux en mémoire. DuckDB sait interroger ces tableaux, lire des fichiers et conserver des tables sur disque.
 
-**À préparer.** Dans JupyterLab, créez un notebook Python et exécutez les cellules du support dans l’ordre. Le dossier `sandbox/data/` du dépôt est accessible dans le conteneur sous `/atelier/data/`.
+**À préparer.** Dans JupyterLab, créez un notebook Python et exécutez les cellules du support dans l’ordre. Les données sont dans `/atelier/data/`. Pour les ventes nettoyées, utilisez le notebook dans `exercices/duckdb/04_nettoyer_ventes/`.
 
 [Comprendre le moteur DuckDB](https://duckdb.org/why_duckdb)
 
@@ -92,7 +92,7 @@ Le montant brut des trois ventes illustrées vaut **750 €**. Pour le calculer,
 
 ## Exercice — Comparer mémoire et fichier
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/duckdb/02_mode_connexion/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/02_mode_connexion/README.md)
 
 ---
 
@@ -146,7 +146,7 @@ db.sql("""
 
 ## Exercice — Profiler les ventes brutes
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/duckdb/03_profiler_ventes/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/03_profiler_ventes/README.md)
 
 ---
 
@@ -234,7 +234,7 @@ La requête retrouve **V43**. Son prix brut vaut `erreur` et la conversion donne
 
 ## Exercice — Créer sales_clean et sales_rejected
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/duckdb/04_nettoyer_ventes/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/04_nettoyer_ventes/README.md)
 
 ---
 
@@ -287,7 +287,7 @@ db.sql("""
 
 ## Exercice — Retrouver les ventes sans fiche produit
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/duckdb/05_catalogue/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/05_catalogue/README.md)
 
 ---
 
@@ -319,7 +319,7 @@ with duckdb.connect("shop.duckdb", read_only=True) as shop:
 
 ## Exercice — Recalculer un montant après réouverture
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/duckdb/06_rouvrir_base/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/06_rouvrir_base/README.md)
 
 ---
 
@@ -367,7 +367,7 @@ ax2 = ax.twinx()
 
 ## Exercice — Construire et interpréter un diagramme de Pareto
 
-[Énoncé de l’exercice](../../sandbox/pratique/mise_en_route/09_sales_pareto/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/mise_en_route/09_sales_pareto/README.md)
 
 ---
 

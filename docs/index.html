@@ -100,13 +100,13 @@
           <a href="04_delivery_elt.html#prot%C3%A9ger-le-bilan-avec-des-tests"><small>11 · pytest</small>Contrôler le bilan</a>
           <a href="04_delivery_elt.html#ordonner-le-traitement-du-matin"><small>12 · Orchestration</small>Rejouer le traitement du matin</a>
         </nav>
-        <p class="delivery-start">Dans le terminal JupyterLab, tapez <code>cd parcours</code> puis <code>python run.py 01</code>. Chaque dossier contient un énoncé et un fichier à compléter.</p>
+        <p class="delivery-start">Dans le terminal JupyterLab, tapez <code>cd exercices/parcours</code> puis <code>python run.py 01</code>. Chaque dossier contient un énoncé et un fichier à compléter.</p>
       </div>
     </section>
 
     <section class="home-path-section" id="atelier" aria-labelledby="titre-atelier">
       <div class="section-heading"><h2 id="titre-atelier">La sandbox du cours</h2></div>
-      <p class="atelier-intro">Docker Compose démarre JupyterLab et PostgreSQL. Pour la mise en route, ouvrez le dossier <code>mise_en_route</code> dans JupyterLab. Vous y trouverez les relevés du compteur d’eau et les données de la boutique.</p>
+      <p class="atelier-intro">Docker Compose démarre JupyterLab et PostgreSQL. Pour la mise en route, ouvrez le dossier <code>exercices/mise_en_route</code> dans JupyterLab. Les fichiers utilisés sont dans <code>data/</code>.</p>
       <div class="atelier-grille">
         <article>
           <h3>Le poste de travail JupyterLab</h3>
@@ -128,20 +128,20 @@
       <details class="question-card prose atelier-demarrage" id="demarrage">
         <summary id="installation">Démarrer la sandbox et ouvrir JupyterLab</summary>
         <p>Récupérez le <a href="https://github.com/Antoine07/data-warehouse">dépôt du cours</a>. Démarrez Docker, puis exécutez ces commandes dans un terminal à la racine du dépôt.</p>
-        <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml up --build --wait
-docker compose -f sandbox/compose.yaml port atelier 8888</code></pre>
+        <pre tabindex="0"><code>docker compose -f docker/compose.yaml up --build --wait
+docker compose -f docker/compose.yaml port atelier 8888</code></pre>
         <p>La seconde commande affiche l’adresse locale et le port. Dans votre navigateur, ouvrez cette adresse avec le préfixe <code>http://</code> et le chemin <code>/lab</code> pour accéder directement à JupyterLab. Pour ouvrir la console SQL de la base <code>formation</code>, utilisez cette commande depuis le même terminal.</p>
-        <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation</code></pre>
+        <pre tabindex="0"><code>docker compose -f docker/compose.yaml exec postgres psql -U student -d formation</code></pre>
         <details><summary>Activer Prefect pour le TP d’orchestration</summary>
           <p>Enregistrez vos notebooks, puis reconstruisez le service d’atelier avec Prefect.</p>
-          <pre tabindex="0"><code>docker compose -f sandbox/compose.yaml -f sandbox/compose.prefect.yaml up --build --wait</code></pre>
+          <pre tabindex="0"><code>docker compose -f docker/compose.yaml -f docker/compose.prefect.yaml up --build --wait</code></pre>
         </details>
       </details>
     </section>
 
     <section class="home-path-section preparation" id="exercices" aria-labelledby="titre-exercices">
       <div class="section-heading"><h2 id="titre-exercices">Mise en route · ETL, SQL et tests</h2></div>
-      <p class="atelier-intro">Ouvrez <code>mise_en_route</code> dans JupyterLab. Calculez un débit d’eau, puis cherchez le prix qui maximise les recettes d’une boutique. Les cinq exercices SQL et le TP pytest utilisent ensuite les mêmes données de vente.</p>
+      <p class="atelier-intro">Ouvrez <code>exercices/mise_en_route</code> dans JupyterLab. Calculez un débit d’eau, puis cherchez le prix qui maximise les recettes d’une boutique. Les cinq exercices SQL et le TP pytest utilisent ensuite les mêmes données de vente.</p>
       <article class="prose" id="exercise-1">
         <h3>1. Du compteur d’eau au débit moyen</h3>
         <p>À 8&nbsp;h, le compteur d’une serre affiche déjà 1&nbsp;000 litres. On le relève deux fois pendant l’arrosage. <strong>Quel a été le débit moyen entre 8&nbsp;h et 8&nbsp;h&nbsp;40&nbsp;?</strong></p>
@@ -152,13 +152,13 @@ docker compose -f sandbox/compose.yaml port atelier 8888</code></pre>
           </table>
         </div>
         <p><strong>Sur papier.</strong> Pour chaque intervalle, calculez le volume consommé et le débit en litres par minute. Comparez la moyenne de ces deux débits avec le débit calculé sur les 40 minutes. Expliquez l’écart.</p>
-        <p><strong>Dans JupyterLab.</strong> Ouvrez <code>mise_en_route/01_water_meter/</code>. Les trois fichiers regroupent les relevés dans <code>readings.csv</code>, le traitement dans <code>pipeline.py</code> et le test dans <code>test_pipeline.py</code>.</p>
+        <p><strong>Dans JupyterLab.</strong> Ouvrez <code>exercices/mise_en_route/01_water_meter/</code>. Le dossier contient <code>pipeline.py</code> et <code>test_pipeline.py</code>. Les relevés sont dans <code>data/water_readings.csv</code>.</p>
         <ol>
           <li><strong>Extraire et transformer.</strong> Exécutez le script dans le terminal de JupyterLab. Retrouvez dans le tableau vos deux intervalles. Pourquoi trois relevés donnent-ils deux lignes&nbsp;?</li>
           <li><strong>Charger et interroger.</strong> Le script charge le DataFrame dans la table DuckDB <code>water_intervals</code>, en mémoire le temps de l’exécution. À la fin du bloc <code>with</code>, ajoutez une requête <code>db.sql("SELECT … FROM water_intervals").show()</code> qui retrouve le débit global à partir de <code>liters</code> et <code>minutes</code>. Relancez le script.</li>
           <li><strong>Tester.</strong> Lisez le test fourni et lancez pytest. Ajoutez un deuxième test avec un compteur qui affiche deux fois le même index à cinq minutes d’intervalle. Quel volume et quel débit attendez-vous&nbsp;?</li>
         </ol>
-        <pre tabindex="0"><code>cd /atelier/mise_en_route/01_water_meter
+        <pre tabindex="0"><code>cd /atelier/exercices/mise_en_route/01_water_meter
 python pipeline.py
 python -m pytest -q</code></pre>
       </article>
@@ -166,12 +166,12 @@ python -m pytest -q</code></pre>
         <h3>2. Quel prix maximise le chiffre d’affaires&nbsp;?</h3>
         <p>Une boutique teste des prix de 0 à 50&nbsp;€ par pas de 5&nbsp;€. Au prix <var>p</var>, elle prévoit de vendre <strong>Q(p) = 100 − 2p</strong> articles. Le chiffre d’affaires prévu vaut <strong>R(p) = p × Q(p) = −2p² + 100p</strong>.</p>
         <p><strong>Sur papier.</strong> Comparez les recettes pour 10, 20 et 30&nbsp;€. Déterminez le sommet de la parabole et justifiez pourquoi il donne un maximum. Que mesure ce maximum&nbsp;?</p>
-        <p><strong>Avec pandas.</strong> Ouvrez <code>02_price_optimization</code>. Le fichier <code>prices.csv</code> contient les prix à tester. Dans <code>pipeline.py</code>, complétez <code>price_scenarios</code> avec le chiffre d’affaires <code>revenue</code> et son score <code>normalized_revenue</code> entre 0 et 1.</p>
+        <p><strong>Avec pandas.</strong> Ouvrez <code>exercices/mise_en_route/02_price_optimization</code>. Le fichier <code>data/prices.csv</code> contient les prix à tester. Dans <code>pipeline.py</code>, complétez <code>price_scenarios</code> avec le chiffre d’affaires <code>revenue</code> et son score <code>normalized_revenue</code> entre 0 et 1.</p>
         <p>Pour chaque montant, appliquez la normalisation min-max sur les valeurs du fichier&nbsp;: <strong>(R − R<sub>min</sub>) / (R<sub>max</sub> − R<sub>min</sub>)</strong>. Si les montants sont tous égaux, attribuez par convention le score 0 à chacun.</p>
         <p><strong>Avec DuckDB.</strong> Interrogez la table <code>offers</code> pour retrouver tous les prix qui maximisent le chiffre d’affaires. Comparez avec votre calcul sur papier. La normalisation change-t-elle le classement des prix&nbsp;?</p>
         <p><strong>Avec pytest.</strong> Dans <code>test_pipeline.py</code>, vérifiez un montant calculé à la main, les deux extrêmes du score et le cas de deux prix donnant la même recette.</p>
         <details class="indice-exercice"><summary>Indice sur le sommet</summary><p>Pour une fonction <var>ap² + bp + c</var>, l’abscisse du sommet est −b / (2a).</p></details>
-        <pre tabindex="0"><code>cd /atelier/mise_en_route/02_price_optimization
+        <pre tabindex="0"><code>cd /atelier/exercices/mise_en_route/02_price_optimization
 python pipeline.py
 python -m pytest -q</code></pre>
       </article>
@@ -179,9 +179,9 @@ python -m pytest -q</code></pre>
       <h3 id="sql-duckdb">SQL et DuckDB · Cinq enquêtes sur les ventes</h3>
       <p><a href="duckdb.html">Revoir le support préparatoire DuckDB</a></p>
       <div class="prose">
-        <p>Une boutique veut calculer ses ventes nettes. Ces cinq enquêtes utilisent les CSV du dossier <code>08_sales_pipeline</code>. Le support préparatoire et le mini-TP Pareto utilisent le lot étendu de <code>sandbox/data</code>. La colonne <code>price</code> donne le prix unitaire en euros et <code>discount</code> la fraction remise au client.</p>
+        <p>Une boutique veut calculer ses ventes nettes. Ces cinq enquêtes utilisent <code>data/pipeline_sales.csv</code> et <code>data/pipeline_products.csv</code>. Le support préparatoire et le mini-TP Pareto utilisent le lot étendu de <code>sandbox/data</code>. La colonne <code>price</code> donne le prix unitaire en euros et <code>discount</code> la fraction remise au client.</p>
         <p>Dans le terminal, placez-vous dans le dossier commun. Pour chaque exercice, modifiez son fichier <code>query.sql</code>, puis lancez la commande indiquée. Le script <code>run_sql.py</code> expose les deux CSV sous les noms <code>sales</code> et <code>products</code>. Chaque exécution repart des fichiers bruts.</p>
-        <pre tabindex="0"><code>cd /atelier/mise_en_route</code></pre>
+        <pre tabindex="0"><code>cd /atelier/exercices/mise_en_route</code></pre>
       </div>
       <ol start="3" class="preparation-liste prose">
         <li><details id="exercise-3"><summary>Explorer les ventes d’une boutique</summary>
@@ -214,7 +214,7 @@ python -m pytest -q</code></pre>
       <article class="prose" id="exercise-8">
         <h3>8. Tester un pipeline ETL avec pytest</h3>
         <p>Le service comptable veut retrouver avec pandas les totaux calculés en SQL. <strong>Comment vérifier que chaque vente contribue une seule fois au chiffre d’affaires de la bonne catégorie&nbsp;?</strong></p>
-        <p>Dans <code>08_sales_pipeline</code>, lisez <code>pipeline.py</code> et prédisez le sort de V02, V03, V05 et V06. Notez à quelle étape chaque décision intervient.</p>
+        <p>Dans <code>exercices/mise_en_route/08_sales_pipeline</code>, lisez <code>pipeline.py</code> et prédisez le sort de V02, V03, V05 et V06. Notez à quelle étape chaque décision intervient.</p>
         <div class="table-wrap">
           <table>
             <caption>Traitements à vérifier dans le pipeline</caption>
@@ -229,7 +229,7 @@ python -m pytest -q</code></pre>
           </table>
         </div>
         <p><strong>Lire les tests existants.</strong> Exécutez le pipeline et les quatre fonctions de test de <code>test_pipeline.py</code>. Retrouvez les contrôles des doublons, des remises absentes, des règles métier et du chiffre d’affaires. Pourquoi pytest exécute-t-il plus de quatre cas&nbsp;?</p>
-        <pre tabindex="0"><code>cd /atelier/mise_en_route/08_sales_pipeline
+        <pre tabindex="0"><code>cd /atelier/exercices/mise_en_route/08_sales_pipeline
 python pipeline.py
 python -m pytest -v</code></pre>
         <p><strong>Écrire six tests complémentaires.</strong> Préparez des données minimales pour chaque test unitaire. Réservez les deux CSV complets au test d’intégration.</p>

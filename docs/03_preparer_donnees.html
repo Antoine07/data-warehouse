@@ -133,7 +133,7 @@
             <p class="question-kicker" id="slide-label-3">Préparation des données <span class="pill">3 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--choisir-o%C3%B9-va-chaque-ligne">Exercice — Choisir où va chaque ligne</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/03_preparer_donnees/01_decisions_qualite/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/01_decisions_qualite/</code></p>
 <p>Un lot contient L004, annulée sans heure réelle, L006, livrée sans trace GPS, et une ligne livrée dont le chauffeur est inconnu. Indiquez pour chaque cas si la ligne doit aller dans le lot préparé ou dans les rejets. Précisez le champ manquant ou le motif à conserver.</p>
 <p><strong>À rendre.</strong> Trois décisions avec la règle qui les justifie.</p>
 <details><summary>Correction</summary>
@@ -204,7 +204,7 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
             <p class="question-kicker" id="slide-label-6">Préparation des données <span class="pill">6 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--mesurer-leffet-de-la-normalisation">Exercice — Mesurer l’effet de la normalisation</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/03_preparer_donnees/02_profiler_codes/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/02_profiler_codes/</code></p>
 <p>Reprenez <code>brutes</code> et <code>cles</code> après la cellule de profilage. Comptez les identifiants que la normalisation a modifiés et le nombre d’identifiants distincts après transformation. Expliquez pourquoi ce dernier nombre ne donne pas encore la taille du lot préparé.</p>
 <p><strong>Indice.</strong> Comparez les valeurs ligne à ligne, puis utilisez <code>nunique()</code> sur les clés normalisées.</p>
 <p><strong>À rendre.</strong> Les deux compteurs et leur interprétation.</p>
@@ -289,7 +289,7 @@ trajets = pd.read_sql(
             <p class="question-kicker" id="slide-label-9">Préparation des données <span class="pill">9 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--rep%C3%A9rer-les-distances-n%C3%A9gatives">Exercice — Repérer les distances négatives</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/03_preparer_donnees/03_filtrer_trajets/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/03_filtrer_trajets/</code></p>
 <p>Adaptez la requête exécutée avec <code>pd.read_sql</code> ou Psycopg. Dans <code>sources.trajets</code>, affichez l’identifiant et la distance de chaque trajet dont la distance est strictement négative.</p>
 <p><strong>À rendre.</strong> La requête et les lignes renvoyées.</p>
 <details><summary>Correction</summary>
@@ -333,7 +333,7 @@ ecart = (utc.iloc[<span class="hljs-number">1</span>] - utc.iloc[<span class="hl
             <p class="question-kicker" id="slide-label-12">Préparation des données <span class="pill">12 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--pr%C3%A9voir-le-r%C3%A9sultat-de-la-pr%C3%A9paration">Exercice — Prévoir le résultat de la préparation</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/03_preparer_donnees/04_fuseaux_versions/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/04_fuseaux_versions/</code></p>
 <p><strong>Objectif</strong> — Appliquer la normalisation, le choix de version et le fuseau. <strong>Prérequis</strong> — Lecture du CSV de départ.</p>
 <p>Sur <code>L002</code>, indiquer la clé normalisée, la version retenue et le retard. Sur <code>L005</code>, donner le jour local de livraison. Utiliser les valeurs du CSV et justifier chaque réponse par une règle.</p>
 <p><strong>Livrable et réussite</strong> — Deux fiches courtes avec le résultat prévu et les champs qui le justifient.</p>
@@ -374,7 +374,7 @@ enrichies = livraisons.merge(
             <p class="question-kicker" id="slide-label-15">Préparation des données <span class="pill">15 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--corriger-une-jointure-qui-perd-des-livraisons">Exercice — Corriger une jointure qui perd des livraisons</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/03_preparer_donnees/05_jointure/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/05_jointure/</code></p>
 <p><strong>Objectif</strong> — Déboguer l’enrichissement avec les traces. <strong>Prérequis</strong> — <code>merge</code>, cardinalité et trace facultative.</p>
 <p>Un collègue exécute <code>livraisons.merge(trajets, on=&quot;livraison_id&quot;)</code>. Il obtient moins de lignes que dans le CSV. Corriger l’instruction, puis vérifier le nombre de lignes et la distance de <code>L006</code>.</p>
 <p><strong>Livrable et réussite</strong> — Une jointure corrigée qui garde les 15 lignes et détecte un identifiant dupliqué côté trajets.</p>
@@ -423,7 +423,7 @@ types_sql = {
             <p class="question-kicker" id="slide-label-17">Préparation des données <span class="pill">17 / 26</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-le-r%C3%A9sultat-du-traitement">Vérifier le résultat du traitement</h2>
-<pre tabindex="0"><code class="language-sh">docker compose -f sandbox/compose.yaml <span class="hljs-built_in">exec</span> atelier python prepare_deliveries.py --charger
+<pre tabindex="0"><code class="language-sh">docker compose -f docker/compose.yaml <span class="hljs-built_in">exec</span> atelier python corrections/03_preparer_donnees/06_audit/prepare_deliveries.py --charger
 </code></pre>
 <pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> statut <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;LIVREE&#x27;</span>) <span class="hljs-keyword">AS</span> effectuees,
        <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> ponctuelle) <span class="hljs-keyword">AS</span> ponctuelles,
@@ -438,7 +438,7 @@ types_sql = {
             <p class="question-kicker" id="slide-label-18">Préparation des données <span class="pill">18 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--auditer-le-lot-pr%C3%A9par%C3%A9">Exercice — Auditer le lot préparé</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/03_preparer_donnees/06_audit/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/06_audit/</code></p>
 <p><strong>Objectif</strong> — Justifier les rejets et contrôler la relance. <strong>Prérequis</strong> — Mode <code>--charger</code> et requêtes avec <code>GROUP BY</code>.</p>
 <p>Charger le lot, puis compter les rejets par motif et repérer les lignes qui concernent <code>L011</code>. Relancer le chargement et contrôler l’unicité du lot préparé. Choisir un rejet à expliquer au responsable d’exploitation.</p>
 <p><strong>Livrable et réussite</strong> — Une requête de contrôle, le bilan de <code>L011</code>, et la preuve que les 15 lignes sont réparties entre le lot préparé et le registre des rejets lors des deux exécutions.</p>
@@ -505,7 +505,7 @@ types_sql = {
             <p class="question-kicker" id="slide-label-21">Préparation des données <span class="pill">21 / 26</span></p>
             <div class="prose">
 <h2 id="exercice--contr%C3%B4ler-le-bilan-sur-le-lot-complet">Exercice — Contrôler le bilan sur le lot complet</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/exercices_cours/03_preparer_donnees/07_bilan_complet/</code></p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/07_bilan_complet/</code></p>
 <p>Reproduire le tableau du premier chapitre, cette fois sur les <strong>15 lignes source</strong>. Réconcilier d’abord le nombre de lignes entre versions écartées, anomalies et livraisons préparées. Regrouper ensuite les livraisons effectuées par tournée pour calculer la ponctualité, le coût et la couverture GPS.</p>
 <p>Reconstituez aussi le coût total, la ponctualité globale et la couverture GPS. Donnez le retard moyen de toutes les livraisons effectuées, puis celui des seules livraisons en retard.</p>
 <p><strong>À rendre.</strong> Une requête et un tableau des résultats par tournée.</p>

@@ -24,7 +24,7 @@ Pour L001, le colis arrive à 08 h 55, cinq minutes avant 09 h 00. Son **écart*
 
 ## Exercice — Compléter le registre
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/01_besoin_metier/01_registre/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/01_besoin_metier/01_registre/README.md)
 
 ---
 
@@ -51,7 +51,7 @@ Sur cet extrait, T-A concentre l’unique retard et présente le coût moyen le 
 
 ## Exercice — Calculer un taux d’annulation
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/01_besoin_metier/02_annulations/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/01_besoin_metier/02_annulations/README.md)
 
 ---
 
@@ -88,7 +88,7 @@ Notre projet construit un **entrepôt relationnel** pour suivre les livraisons. 
 
 ## Exercice — Choisir où conserver chaque donnée
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/01_besoin_metier/03_architectures/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/01_besoin_metier/03_architectures/README.md)
 
 ---
 
@@ -116,7 +116,7 @@ Chaque comparaison indique sa période, le volume de livraisons et la couverture
 
 ## Exercice — Cadrer la décision du transporteur
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/01_besoin_metier/04_fiche_cadrage/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/01_besoin_metier/04_fiche_cadrage/README.md)
 
 ---
 
@@ -145,7 +145,7 @@ Pour tester une nouvelle tournée, le transporteur tient aussi compte des créne
 
 ## Exercice — Mesurer la couverture GPS
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/01_besoin_metier/05_couverture/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/01_besoin_metier/05_couverture/README.md)
 
 ---
 
@@ -178,7 +178,7 @@ Le TP propose SQLAlchemy comme option. On peut aussi ouvrir une connexion direct
 
 ## Exercice — Relier les outils à une tâche
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/01_besoin_metier/06_outils/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/01_besoin_metier/06_outils/README.md)
 
 ---
 
@@ -187,7 +187,7 @@ Le TP propose SQLAlchemy comme option. On peut aussi ouvrir une connexion direct
 Ouvrez le [bac à sable](../index.html#atelier), puis lancez le client depuis la racine du dépôt.
 
 ```sh
-docker compose -f sandbox/compose.yaml exec postgres psql -U student -d formation
+docker compose -f docker/compose.yaml exec postgres psql -U student -d formation
 ```
 
 Dans `psql`, créez cette vue temporaire des quatre livraisons. Elle dure le temps de votre connexion. Les heures sont locales et les quatre lignes concernent le même jour.
@@ -232,7 +232,7 @@ L’égalité inclut L003 parmi les ponctuelles. Pour comparer le résultat glob
 
 ## Exercice — Lire un référentiel en SQL
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/01_besoin_metier/07_zones_sql/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/01_besoin_metier/07_zones_sql/README.md)
 
 ---
 
@@ -283,7 +283,7 @@ Les décisions d’exploitation déterminent les indicateurs. Leurs règles de c
 
 ## Exercice — Définir une comparaison entre zones
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/01_besoin_metier/08_comparaison_zones/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/01_besoin_metier/08_comparaison_zones/README.md)
 
 ---
 

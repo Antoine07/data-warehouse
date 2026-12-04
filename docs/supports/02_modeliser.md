@@ -30,7 +30,7 @@ La ponctualité se recalcule avec un numérateur et un dénominateur après chaq
 
 ## Exercice — Fixer le grain du fait
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/02_modeliser/01_grain/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/02_modeliser/01_grain/README.md)
 
 ---
 
@@ -65,7 +65,7 @@ La dimension jour joue deux rôles. `jour_promis` fixe la période de l’indica
 
 ## Exercice — Choisir où ranger les champs
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/02_modeliser/02_champs/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/02_modeliser/02_champs/README.md)
 
 ---
 
@@ -81,12 +81,12 @@ CREATE TABLE exemple_livraison (
 
 `PRIMARY KEY` impose une valeur unique et renseignée. `REFERENCES` exige un véhicule présent dans la dimension. `CHECK` refuse une distance négative et la colonne accepte `NULL`.
 
-Pour exécuter la correction complète de l’atelier, créer les dimensions et le fait à l’aide de `sandbox/pratique/star_schema.sql` depuis la racine du dépôt.
+Pour exécuter la correction complète de l’atelier, créer les dimensions et le fait à l’aide de `sandbox/corrections/02_modeliser/05_modele_livraisons/star_schema.sql` depuis la racine du dépôt.
 
 ```sh
-docker compose -f sandbox/compose.yaml exec -T postgres \
+docker compose -f docker/compose.yaml exec -T postgres \
   psql -v ON_ERROR_STOP=1 -U student -d formation \
-  < sandbox/pratique/star_schema.sql
+  < sandbox/corrections/02_modeliser/05_modele_livraisons/star_schema.sql
 ```
 
 **Résultat attendu** — Cinq tables vides dans `entrepot`. Leurs contraintes sont prêtes à accueillir les données préparées.
@@ -103,7 +103,7 @@ La colonne `distance_m` accepte une mesure positive, zéro ou une valeur absente
 
 ## Exercice — Reconnaître la contrainte en cause
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/02_modeliser/03_contraintes/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/02_modeliser/03_contraintes/README.md)
 
 ---
 
@@ -129,7 +129,7 @@ Les zones et les heures du modèle répondent aux premiers besoins. Étudier un 
 
 ## Exercice — Corriger un coût multiplié après une jointure
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/02_modeliser/04_cout_multiplie/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/02_modeliser/04_cout_multiplie/README.md)
 
 ---
 
@@ -166,7 +166,7 @@ Le schéma en étoile fixe le grain et les relations. Les clés, types et règle
 
 ## Exercice — Dessiner le modèle et vérifier son grain
 
-[Énoncé de l’exercice](../../sandbox/pratique/exercices_cours/02_modeliser/05_modele_livraisons/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/02_modeliser/05_modele_livraisons/README.md)
 
 ---
 

@@ -3,7 +3,7 @@ const path = require('node:path');
 const { Marp } = require('@marp-team/marp-core');
 
 const docs = path.join(__dirname, '..', 'docs');
-const practice = path.join(__dirname, '..', 'sandbox', 'pratique');
+const sandbox = path.join(__dirname, '..', 'sandbox');
 const marp = new Marp({ html: true, inlineSVG: false });
 const preparatory = {
   id: 'duckdb',
@@ -47,18 +47,19 @@ function escapeHtml(text) {
 }
 
 function includeExercises(markdown) {
-  const links = /^\[Énoncé de l’exercice\]\(\.\.\/\.\.\/sandbox\/pratique\/([a-z0-9_/-]+)\/README\.md\)$/gm;
+  const links = /^\[Énoncé de l’exercice\]\(\.\.\/\.\.\/sandbox\/exercices\/([a-z0-9_/-]+)\/README\.md\)$/gm;
   return markdown.replace(links, (_, directory) => {
-    const folder = path.join(practice, directory);
+    const folder = path.join(sandbox, 'exercices', directory);
     const instructions = fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
       .replace(/^#{1,2} [^\n]+\n+/, '').trim();
-    const correctionPath = [path.join(folder, 'corrige.md'), path.join(folder, 'corrige', 'README.md')]
+    const reference = path.join(sandbox, 'corrections', directory);
+    const correctionPath = [reference + '.md', path.join(reference, 'README.md')]
       .find(file => fs.existsSync(file));
     const correction = correctionPath
       ? `\n\n<details><summary>Correction</summary>\n\n${fs.readFileSync(correctionPath, 'utf8')
         .replace(/^# [^\n]+\n+/, '').trim()}\n\n</details>`
       : '';
-    return `**Dossier de l’exercice** · \`sandbox/pratique/${directory}/\`\n\n${instructions}${correction}`;
+    return `**Dossier de l’exercice** · \`sandbox/exercices/${directory}/\`\n\n${instructions}${correction}`;
   });
 }
 

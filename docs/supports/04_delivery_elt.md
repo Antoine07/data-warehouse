@@ -9,7 +9,7 @@ html: true
 
 **Votre mission.** Partez de quatre livraisons, puis traitez le lot complet. Remettez un bilan par tournée, un registre des anomalies et un avis justifié en trois phrases.
 
-**Démarrer dans JupyterLab.** Ouvrez un terminal à la racine de l’atelier. Tapez `cd parcours`. Dans chaque dossier, lisez `README.md` et complétez le fichier indiqué. Exécutez ensuite `python run.py 01` depuis `parcours`, en changeant le numéro. Dans un notebook ouvert à cet endroit, utilisez `%run run.py 01`.
+**Démarrer dans JupyterLab.** Ouvrez un terminal à la racine de l’atelier. Tapez `cd exercices/parcours`. Dans chaque dossier, lisez `README.md` et complétez le fichier indiqué. Exécutez ensuite `python run.py 01` depuis `parcours`, en changeant le numéro. Dans un notebook ouvert à cet endroit, utilisez `%run run.py 01`.
 
 <details><summary>Progression et livrables</summary>
 
@@ -42,7 +42,7 @@ Dans le fichier fourni, `build(db)` reçoit la connexion DuckDB. La commande `CR
 
 ## Exercice 01 — Une avance peut-elle effacer un retard ?
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/01_delivery_delay/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/01_delivery_delay/README.md)
 
 ---
 
@@ -64,7 +64,7 @@ En pandas, une expression sur la colonne `delay_min` s’applique à toutes les 
 
 ## Exercice 02 — Un grand retard ou deux petits ?
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/02_delay_penalty/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/02_delay_penalty/README.md)
 
 ---
 
@@ -91,7 +91,7 @@ Une ligne à l’heure contribue à `ok` et à `n`. Une ligne en retard contribu
 
 ## Exercice 03 — Pourquoi les deux moyennes divergent-elles ?
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/03_weighted_rate/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/03_weighted_rate/README.md)
 
 ---
 
@@ -121,7 +121,7 @@ Le prototype a utilisé un extrait déjà arbitré. Pour reproduire le bilan, re
 
 ## Exercice 04 — Conserver une preuve de l’export
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/04_raw_load/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/04_raw_load/README.md)
 
 ---
 
@@ -163,7 +163,7 @@ Après l’exercice 04, cette lecture affiche le texte d’origine et le montant
 
 ## Exercice 05 — Rendre les valeurs comparables
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/05_normalize/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/05_normalize/README.md)
 
 ---
 
@@ -191,7 +191,7 @@ Gardez la décision sur chaque ligne afin de pouvoir expliquer les rejets.
 
 ## Exercice 06 — Quelle version fait foi ?
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/06_latest_export/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/06_latest_export/README.md)
 
 ---
 
@@ -213,7 +213,7 @@ Comptez les lignes par motif et comptez aussi celles dont le motif est `NULL`. L
 
 ## Exercice 07 — Retrouver chaque ligne reçue
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/07_rejects/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/07_rejects/README.md)
 
 ---
 
@@ -246,7 +246,7 @@ Vérifiez qu’un identifiant correspond à une seule ligne dans chaque dimensio
 
 ## Exercice 08 — Construire une étoile sans multiplier les coûts
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/08_star_schema/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/08_star_schema/README.md)
 
 ---
 
@@ -266,7 +266,7 @@ Pour reconstituer le taux global, calculez le quotient des deux sommes d’effec
 
 ## Exercice 09 — Quelle tournée examiner demain ?
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/09_route_mart/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/09_route_mart/README.md)
 
 ---
 
@@ -291,7 +291,7 @@ Une distance de zéro est une mesure connue. Pour ce ratio, l’exploitation ne 
 
 ## Exercice 10 — Combien coûte un kilomètre observé ?
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/10_gps_coverage/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/10_gps_coverage/README.md)
 
 ---
 
@@ -318,7 +318,7 @@ Après `import pytest`, ce test vérifie la pénalité avec une tolérance numé
 
 ## Exercice 11 — Un total juste suffit-il ?
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/11_pipeline_tests/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/11_pipeline_tests/README.md)
 
 ---
 
@@ -377,7 +377,7 @@ Une requête de test qui cherche les lignes en infraction doit renvoyer zéro li
 
 ## Exercice 12 — Rejouer le bilan du matin
 
-[Énoncé de l’exercice](../../sandbox/pratique/parcours/12_daily_flow/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/parcours/12_daily_flow/README.md)
 
 ---
 
