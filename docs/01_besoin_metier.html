@@ -444,6 +444,7 @@
 <p>Sur une journée, <code>T-A</code> totalise 48 km observés pour 8 livraisons, toutes couvertes. <code>T-B</code> totalise 30 km observés pour 10 livraisons, dont 5 seulement ont une trace. Un tableau conseille de revoir <code>T-A</code> car <code>48 / 8 &gt; 30 / 10</code>.</p>
 <p><strong>Livrable et réussite</strong> — Donner les couvertures, recalculer les deux distances moyennes parmi les livraisons observées et proposer une vérification avant décision.</p>
 <details><summary>Correction</summary>
+<h3 id="registre-de-r%C3%A9f%C3%A9rence">Registre de référence</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -482,7 +483,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Les écarts sont <strong>−5, +10 et 0 minutes</strong>. La ponctualité de l’extrait est <strong>66,7 %</strong> et le coût moyen est <strong>12,33 CHF</strong>. <code>L004</code> reste dans le décompte des annulations.</p>
+<p>L004 reste dans le décompte des annulations.</p>
+<h3 id="alerte-sur-les-tourn%C3%A9es">Alerte sur les tournées</h3>
 <p>Les couvertures sont <strong>100 %</strong> et <strong>50 %</strong>. Les moyennes observées sont <code>48 / 8 = 6 km</code> et <code>30 / 5 = 6 km</code>. Il faut d’abord enquêter sur les cinq traces manquantes de <code>T-B</code>, puis comparer des tournées semblables en volume, créneaux et type de véhicule.</p>
 </details>
             </div>
@@ -718,7 +720,8 @@
           </article>
           <article class="slide-card qcm" id="slide-25" aria-labelledby="slide-label-25" hidden>
             <p class="question-kicker" id="slide-label-25">Jour 1 · Transport et logistique <span class="pill">25 / 32</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-1">QCM — Question 1</h2>
 <p>Quel niveau d’observation choisit-on ?</p>
 <ul>
@@ -726,14 +729,19 @@
 <li><strong>B.</strong> La livraison</li>
 <li><strong>C.</strong> Le véhicule</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-25">
+                <h3 id="qcm-feedback-25">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> Chaque livraison est un événement qui peut être relié à une tournée.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-26" aria-labelledby="slide-label-26" hidden>
             <p class="question-kicker" id="slide-label-26">Jour 1 · Transport et logistique <span class="pill">26 / 32</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-2">QCM — Question 2</h2>
 <p>Une livraison effectuée exactement à l’heure promise est-elle à l’heure ?</p>
 <ul>
@@ -741,14 +749,19 @@
 <li><strong>B.</strong> Non</li>
 <li><strong>C.</strong> Cela dépend de la zone</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-26">
+                <h3 id="qcm-feedback-26">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> La règle inclut l’égalité avec l’heure promise.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-27" aria-labelledby="slide-label-27" hidden>
             <p class="question-kicker" id="slide-label-27">Jour 1 · Transport et logistique <span class="pill">27 / 32</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-3">QCM — Question 3</h2>
 <p>Quelle unité utilise le champ <code>distance_m</code> ?</p>
 <ul>
@@ -756,14 +769,19 @@
 <li><strong>B.</strong> Le centimètre</li>
 <li><strong>C.</strong> Le mètre</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-27">
+                <h3 id="qcm-feedback-27">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> On divise la distance par <code>1 000</code> pour l’afficher en kilomètres.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-28" aria-labelledby="slide-label-28" hidden>
             <p class="question-kicker" id="slide-label-28">Jour 1 · Transport et logistique <span class="pill">28 / 32</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-4">QCM — Question 4</h2>
 <p>Quel champ rapproche les trajets et le dispatch ?</p>
 <ul>
@@ -771,14 +789,19 @@
 <li><strong>B.</strong> Le jour</li>
 <li><strong>C.</strong> L’identifiant de livraison</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-28">
+                <h3 id="qcm-feedback-28">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> L’identifiant désigne le même événement dans les deux sources.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-29" aria-labelledby="slide-label-29" hidden>
             <p class="question-kicker" id="slide-label-29">Jour 1 · Transport et logistique <span class="pill">29 / 32</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-5">QCM — Question 5</h2>
 <p>Une tournée a zéro livraison évaluable. Quelle ponctualité afficher ?</p>
 <ul>
@@ -786,14 +809,19 @@
 <li><strong>B.</strong> Sans observation</li>
 <li><strong>C.</strong> 100 %</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-29">
+                <h3 id="qcm-feedback-29">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> Le rapport est indéfini lorsque son dénominateur vaut zéro.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-30" aria-labelledby="slide-label-30" hidden>
             <p class="question-kicker" id="slide-label-30">Jour 1 · Transport et logistique <span class="pill">30 / 32</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-6">QCM — Question 6</h2>
 <p>Où comparer la ponctualité par zone sur plusieurs mois ?</p>
 <ul>
@@ -801,14 +829,19 @@
 <li><strong>B.</strong> Dans l’écran de saisie de tournée</li>
 <li><strong>C.</strong> Dans un seul événement GPS</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-30">
+                <h3 id="qcm-feedback-30">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> L’entrepôt rassemble un historique adapté aux comparaisons sur plusieurs périodes.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-31" aria-labelledby="slide-label-31" hidden>
             <p class="question-kicker" id="slide-label-31">Jour 1 · Transport et logistique <span class="pill">31 / 32</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-7">QCM — Question 7</h2>
 <p>Comment qualifier un événement GPS envoyé sous forme d’objet JSON à champs facultatifs ?</p>
 <ul>
@@ -816,14 +849,19 @@
 <li><strong>B.</strong> Semi-structuré</li>
 <li><strong>C.</strong> Non structuré</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-31">
+                <h3 id="qcm-feedback-31">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> Les clés décrivent les champs, qui peuvent être imbriqués ou facultatifs.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-32" aria-labelledby="slide-label-32" hidden>
             <p class="question-kicker" id="slide-label-32">Jour 1 · Transport et logistique <span class="pill">32 / 32</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-8">QCM — Question 8</h2>
 <p>Que lance Docker Compose pendant cet atelier ?</p>
 <ul>
@@ -831,9 +869,13 @@
 <li><strong>B.</strong> Les corrections du cours</li>
 <li><strong>C.</strong> PostgreSQL et JupyterLab</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-32">
+                <h3 id="qcm-feedback-32">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Le fichier Compose déclare les deux services de l’atelier.</p>
 </details>
+              </aside>
             </div>
             <div class="chapter-end"><a class="button primary" href="02_modeliser.html">Le schéma en étoile →</a></div>
           </article>
@@ -848,5 +890,6 @@
   </main>
   <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
   <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
 </body>
 </html>

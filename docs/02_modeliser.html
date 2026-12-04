@@ -204,10 +204,10 @@
 );
 </code></pre>
 <p><code>PRIMARY KEY</code> impose une valeur unique et renseignée. <code>REFERENCES</code> exige un véhicule présent dans la dimension. <code>CHECK</code> refuse une distance négative et la colonne accepte <code>NULL</code>.</p>
-<p>Pour exécuter la correction complète de l’atelier, créer les dimensions et le fait à l’aide de <code>sandbox/pratique/modele_etoile.sql</code> depuis la racine du dépôt.</p>
+<p>Pour exécuter la correction complète de l’atelier, créer les dimensions et le fait à l’aide de <code>sandbox/pratique/star_schema.sql</code> depuis la racine du dépôt.</p>
 <pre tabindex="0"><code class="language-sh">docker compose -f sandbox/compose.yaml <span class="hljs-built_in">exec</span> -T postgres \
   psql -v ON_ERROR_STOP=1 -U student -d formation \
-  &lt; sandbox/pratique/modele_etoile.sql
+  &lt; sandbox/pratique/star_schema.sql
 </code></pre>
 <p><strong>Résultat attendu</strong> — Cinq tables vides dans <code>entrepot</code>. Leurs contraintes sont prêtes à accueillir les données préparées.</p>
             </div>
@@ -350,15 +350,16 @@
 <li>Simuler un doublon de zone au moment d’une jointure. Identifier les lignes et les coûts que le doublon multiplierait, puis écrire le contrôle de clé qui l’empêche.</li>
 </ol>
 <details><summary>Correction</summary>
-<p><code>fait_livraison</code> est unique par <code>livraison_id</code>. Chaque fait pointe vers un chauffeur, un véhicule, une zone et un jour promis. Le jour livré est facultatif et référence aussi <code>dim_jour</code>. Un même jour, chauffeur, véhicule ou zone peut apparaître dans plusieurs faits. Le script <code>sandbox/pratique/modele_etoile.sql</code> est une réalisation de ce schéma.</p>
-<p>Il y a <strong>quatre faits</strong> avec l’annulation. Une jointure vers une dimension conserve ces quatre lignes. Parmi les trois livraisons effectuées, on calcule <code>(1 + 1) / (2 + 1) = 66,7 %</code>. La moyenne simple des taux <code>50 %</code> et <code>100 %</code> donne <code>75 %</code> car elle donne le même poids à chaque tournée. Le coût moyen correct vaut <code>(27,50 + 9,50) / 3 = 12,33 CHF</code>.</p>
+<p><code>fait_livraison</code> est unique par <code>livraison_id</code>. Chaque fait pointe vers un chauffeur, un véhicule, une zone et un jour promis. Le jour livré est facultatif et référence aussi <code>dim_jour</code>. Un même jour, chauffeur, véhicule ou zone peut apparaître dans plusieurs faits. Le script de référence est <code>sandbox/pratique/star_schema.sql</code>.</p>
+<p>Il y a <strong>quatre faits</strong> avec l’annulation. La jointure retrouve exactement une ligne de dimension par fait et conserve donc les quatre lignes. Parmi les trois livraisons effectuées, on calcule <code>(1 + 1) / (2 + 1) = 66,7 %</code>. La moyenne simple des taux <code>50 %</code> et <code>100 %</code> donne <code>75 %</code> car elle donne le même poids à chaque tournée. Le coût moyen correct vaut <code>(27,50 + 9,50) / 3 = 12,33 CHF</code>.</p>
 <p>Si la jointure dédouble <code>Z-GE-C</code>, les deux faits de <code>T-A</code> seraient répétés. Le nombre de faits passerait à <strong>six</strong> et le coût des livraisons effectuées à <strong>64,50 CHF</strong>. L’unicité de <code>zone_sk</code> dans la dimension et de <code>zone_id</code> lors de la recherche du code métier protège le grain.</p>
 </details>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-16" aria-labelledby="slide-label-16" hidden>
             <p class="question-kicker" id="slide-label-16">Modélisation dimensionnelle <span class="pill">16 / 20</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-1">QCM — Question 1</h2>
 <p>Quelle est la clé primaire du fait ?</p>
 <ul>
@@ -366,14 +367,19 @@
 <li><strong>B.</strong> <code>vehicule_sk</code></li>
 <li><strong>C.</strong> <code>livraison_id</code></li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-16">
+                <h3 id="qcm-feedback-16">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> L’identifiant est unique au grain d’une livraison.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-17" aria-labelledby="slide-label-17" hidden>
             <p class="question-kicker" id="slide-label-17">Modélisation dimensionnelle <span class="pill">17 / 20</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-2">QCM — Question 2</h2>
 <p>Où stocker le type de véhicule ?</p>
 <ul>
@@ -381,14 +387,19 @@
 <li><strong>B.</strong> <code>dim_jour</code></li>
 <li><strong>C.</strong> <code>dim_zone</code></li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-17">
+                <h3 id="qcm-feedback-17">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Le type décrit le véhicule et permet de regrouper les faits.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-18" aria-labelledby="slide-label-18" hidden>
             <p class="question-kicker" id="slide-label-18">Modélisation dimensionnelle <span class="pill">18 / 20</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-3">QCM — Question 3</h2>
 <p>Quelle date groupe les indicateurs par jour dans le cas fil rouge ?</p>
 <ul>
@@ -396,14 +407,19 @@
 <li><strong>B.</strong> Le jour promis</li>
 <li><strong>C.</strong> Le jour de génération du rapport</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-18">
+                <h3 id="qcm-feedback-18">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> La règle métier est fixée sur la date promise locale.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-19" aria-labelledby="slide-label-19" hidden>
             <p class="question-kicker" id="slide-label-19">Modélisation dimensionnelle <span class="pill">19 / 20</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-4">QCM — Question 4</h2>
 <p>Un trajet manque. Quelle valeur donner à <code>distance_m</code> ?</p>
 <ul>
@@ -411,14 +427,19 @@
 <li><strong>B.</strong> <code>0</code></li>
 <li><strong>C.</strong> La moyenne de la tournée</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-19">
+                <h3 id="qcm-feedback-19">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Une absence de mesure est représentée explicitement.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-20" aria-labelledby="slide-label-20" hidden>
             <p class="question-kicker" id="slide-label-20">Modélisation dimensionnelle <span class="pill">20 / 20</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--question-5">QCM — Question 5</h2>
 <p>Que garantit <code>REFERENCES entrepot.dim_vehicule</code> ?</p>
 <ul>
@@ -426,9 +447,13 @@
 <li><strong>B.</strong> L’unicité de la tournée</li>
 <li><strong>C.</strong> L’existence du véhicule référencé</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-20">
+                <h3 id="qcm-feedback-20">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> La clé est recherchée dans la table référencée.</p>
 </details>
+              </aside>
             </div>
             <div class="chapter-end"><a class="button primary" href="03_preparer_donnees.html">Nettoyer et préparer les données →</a></div>
           </article>
@@ -443,5 +468,6 @@
   </main>
   <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
   <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
 </body>
 </html>

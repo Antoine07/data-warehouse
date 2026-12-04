@@ -81,12 +81,12 @@ CREATE TABLE exemple_livraison (
 
 `PRIMARY KEY` impose une valeur unique et renseignée. `REFERENCES` exige un véhicule présent dans la dimension. `CHECK` refuse une distance négative et la colonne accepte `NULL`.
 
-Pour exécuter la correction complète de l’atelier, créer les dimensions et le fait à l’aide de `sandbox/pratique/modele_etoile.sql` depuis la racine du dépôt.
+Pour exécuter la correction complète de l’atelier, créer les dimensions et le fait à l’aide de `sandbox/pratique/star_schema.sql` depuis la racine du dépôt.
 
 ```sh
 docker compose -f sandbox/compose.yaml exec -T postgres \
   psql -v ON_ERROR_STOP=1 -U student -d formation \
-  < sandbox/pratique/modele_etoile.sql
+  < sandbox/pratique/star_schema.sql
 ```
 
 **Résultat attendu** — Cinq tables vides dans `entrepot`. Leurs contraintes sont prêtes à accueillir les données préparées.

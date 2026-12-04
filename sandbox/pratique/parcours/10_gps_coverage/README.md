@@ -4,7 +4,7 @@
 
 Un collègue divise tous les coûts par les seuls kilomètres connus. Repérez le biais sur T-B. Dans `mart.gps`, calculez par tournée la couverture GPS des livraisons effectuées et le coût par kilomètre sur les seules distances strictement positives.
 
-Une distance nulle compte comme connue pour la couverture. Affichez `NULL` si aucun kilomètre n’est exploitable. Rendez les deux mesures avec leurs unités et justifiez le périmètre du numérateur.
+Une distance égale à zéro compte comme connue pour la couverture. Affichez `NULL` si aucun kilomètre n’est exploitable. Rendez les deux mesures avec leurs unités et justifiez le périmètre du numérateur.
 
 **À rendre.** Les deux mesures par tournée et le calcul détaillé pour T-B.
 

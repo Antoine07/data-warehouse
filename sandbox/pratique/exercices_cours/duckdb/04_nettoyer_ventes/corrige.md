@@ -1,4 +1,4 @@
-Le parcours pas à pas se trouve dans `sandbox/pratique/support_preparatoires/01_prepartoire.ipynb`. Une version exécutable est fournie dans la sandbox après la création de `sales_raw`.
+Dans le notebook de l’exercice, exécutez le script de référence après avoir ouvert `shop.duckdb` et créé la vue `sales_raw`.
 
 ```python
 from pathlib import Path

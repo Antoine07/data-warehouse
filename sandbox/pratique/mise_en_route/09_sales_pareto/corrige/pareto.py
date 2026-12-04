@@ -44,6 +44,7 @@ def tracer_pareto(produits):
 
 
 def main():
+    plt.switch_backend("Agg")
     donnees = Path("/atelier/data")
     if not (donnees / "sales.csv").is_file():
         donnees = CORRIGE.parents[3] / "data"

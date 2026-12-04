@@ -11,7 +11,7 @@ db.sql("""
 """).show()
 ```
 
-**44 lignes, 43 identifiants.** V02 apparaît deux fois à l’identique. Deux lignes de même identifiant peuvent aussi présenter des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ? Le type détecté pour `price` est `VARCHAR`. Retrouvez la valeur qui empêche de lire cette colonne comme un nombre.
+**44 lignes, 43 identifiants.** V02 apparaît deux fois à l’identique.
 
 ```python
 db.sql("""

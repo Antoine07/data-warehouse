@@ -289,7 +289,7 @@ db.sql(<span class="hljs-string">&quot;&quot;&quot;
     ORDER BY sale_id
 &quot;&quot;&quot;</span>).show()
 </code></pre>
-<p><strong>44 lignes, 43 identifiants.</strong> V02 apparaît deux fois à l’identique. Deux lignes de même identifiant peuvent aussi présenter des valeurs différentes. Quels champs compareriez-vous avant de supprimer une ligne ? Le type détecté pour <code>price</code> est <code>VARCHAR</code>. Retrouvez la valeur qui empêche de lire cette colonne comme un nombre.</p>
+<p><strong>44 lignes, 43 identifiants.</strong> V02 apparaît deux fois à l’identique.</p>
 <pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
     SELECT *
     FROM sales_raw
@@ -419,7 +419,7 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
 </ol>
 <p><strong>À rendre.</strong> Les deux tables dans <code>shop.duckdb</code>, les motifs de rejet et un décompte qui retrouve le volume brut.</p>
 <details><summary>Correction</summary>
-<p>Le parcours pas à pas se trouve dans <code>sandbox/pratique/support_preparatoires/01_prepartoire.ipynb</code>. Une version exécutable est fournie dans la sandbox après la création de <code>sales_raw</code>.</p>
+<p>Dans le notebook de l’exercice, exécutez le script de référence après avoir ouvert <code>shop.duckdb</code> et créé la vue <code>sales_raw</code>.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 
 correction = Path(<span class="hljs-string">&quot;/atelier/mise_en_route/09_sales_pareto/corrige/sales_clean.sql&quot;</span>)
@@ -613,13 +613,87 @@ ax2 = ax.twinx()
 <li>Reprenez l’analyse par catégorie avec <code>/atelier/data/products.csv</code>. Rendez visible le montant des ventes sans fiche produit et vérifiez le total.</li>
 </ol>
 <details><summary>Correction</summary>
-<p>Les quatre premiers produits, P03, P01, P04 et P02, atteignent <strong>87,18 %</strong>. Le total est de <strong>9 426,60 €</strong>. Le corrigé détaillé, le script Python et le graphique se trouvent dans le sous-dossier <code>corrige/</code> de l’exercice.</p>
+<p>Depuis le dossier de l’exercice, lancez <code>python corrige/pareto.py</code>. Le script lit les CSV de l’atelier, prépare les deux tables en mémoire et génère <code>corrige/pareto.png</code>. Dans le notebook, exécutez <code>corrige/sales_clean.sql</code> après la création de la vue <code>sales_raw</code>.</p>
+<h2 id="v%C3%A9rifier-le-nettoyage">Vérifier le nettoyage</h2>
+<p>Les <strong>44 lignes</strong> donnent <strong>40 ventes</strong> dans <code>sales_clean</code> et <strong>4 lignes</strong> dans <code>sales_rejected</code>. Le doublon de V02 et les valeurs invalides de V41 (quantité), V42 (remise) et V43 (prix) sont listés avec leur motif. V05 est retenue avec <code>discount = 0</code> et <code>discount_missing = TRUE</code>. V07 est une vente de 80 € pour le produit P99, absent du catalogue.</p>
+<h2 id="atteindre-80--du-chiffre-daffaires">Atteindre 80 % du chiffre d’affaires</h2>
+<p>Dans l’exemple à 60 € et 40 €, les contributions sont 0,60 et 0,40. Le cumul vaut 60 % après le premier produit et 100 % après le deuxième.</p>
+<p>Sur le lot complet, les quatre premiers produits représentent <strong>8 218,00 € sur 9 426,60 €</strong>, soit <strong>87,18 %</strong>. Le quatrième produit fait franchir le seuil. Le cumul des trois premiers est de <strong>77,21 %</strong>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Rang</th>
+<th>Produit</th>
+<th style="text-align:right">Chiffre d’affaires net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>P03 · Écran</td>
+<td style="text-align:right">3 500,00 €</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>P01 · Clavier</td>
+<td style="text-align:right">2 710,00 €</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>P04 · Casque</td>
+<td style="text-align:right">1 068,00 €</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>P02 · Souris</td>
+<td style="text-align:right">940,00 €</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mesurer-leffet-du-doublon-v02">Mesurer l’effet du doublon V02</h2>
+<p>Une occurrence supplémentaire ajoute <strong>150,00 €</strong> au produit P02 et au total général. Son chiffre d’affaires passe de 940,00 € à 1 090,00 €, sa part de <strong>9,97 % à 11,38 %</strong>, et son rang de la quatrième à la troisième place. Le total devient <strong>9 576,60 €</strong>.</p>
+<h2 id="justifier-que-la-somme-des-contributions-vaut-1">Justifier que la somme des contributions vaut 1</h2>
+<p>Toutes les contributions ont le même dénominateur, le chiffre d’affaires total. En additionnant leurs numérateurs, on retrouve ce total. Tant qu’il est positif, le quotient vaut 1. La somme calculée en Python se vérifie avec une tolérance, car les parts renvoyées dans le DataFrame sont des nombres en virgule flottante.</p>
+<h2 id="refaire-lanalyse-par-cat%C3%A9gorie">Refaire l’analyse par catégorie</h2>
+<p>Une jointure gauche sur <code>product_id</code> rattache les ventes au catalogue. Le groupe <code>Hors catalogue</code> rend visible la vente de P99 et permet de garder le même total général. Le catalogue contient un seul enregistrement par produit, ce qui évite de multiplier les ventes lors de la jointure.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th style="text-align:right">Chiffre d’affaires net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Informatique</td>
+<td style="text-align:right">7 374,50 €</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td style="text-align:right">1 500,00 €</td>
+</tr>
+<tr>
+<td>Accessoires</td>
+<td style="text-align:right">254,60 €</td>
+</tr>
+<tr>
+<td>Maison</td>
+<td style="text-align:right">217,50 €</td>
+</tr>
+<tr>
+<td>Hors catalogue</td>
+<td style="text-align:right">80,00 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le groupe Informatique seul représente <strong>78,23 %</strong> du total. Les deux premiers groupes représentent ensemble <strong>94,14 %</strong>.</p>
 </details>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-22" aria-labelledby="slide-label-22" hidden>
             <p class="question-kicker" id="slide-label-22">Support préparatoire <span class="pill">22 / 26</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--grain">QCM — Grain</h2>
 <p>Quel grain conserve <code>sales_clean</code> ?</p>
 <ul>
@@ -627,14 +701,19 @@ ax2 = ax.twinx()
 <li><strong>B.</strong> Une ligne par vente retenue</li>
 <li><strong>C.</strong> Une ligne par catégorie</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-22">
+                <h3 id="qcm-feedback-22">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> Les ventes restent disponibles avant leur agrégation.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-23" aria-labelledby="slide-label-23" hidden>
             <p class="question-kicker" id="slide-label-23">Support préparatoire <span class="pill">23 / 26</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--persistance">QCM — Persistance</h2>
 <p>Quelle table peut être retrouvée après fermeture de la connexion ?</p>
 <ul>
@@ -642,14 +721,19 @@ ax2 = ax.twinx()
 <li><strong>B.</strong> Un DataFrame non sauvegardé</li>
 <li><strong>C.</strong> Une table créée dans <code>shop.duckdb</code></li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-23">
+                <h3 id="qcm-feedback-23">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Le fichier stocke les tables persistantes.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-24" aria-labelledby="slide-label-24" hidden>
             <p class="question-kicker" id="slide-label-24">Support préparatoire <span class="pill">24 / 26</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--remises">QCM — Remises</h2>
 <p>Que signifie <code>discount_missing = TRUE</code> quand <code>discount = 0</code> ?</p>
 <ul>
@@ -657,14 +741,19 @@ ax2 = ax.twinx()
 <li><strong>B.</strong> Le zéro était saisi dans l’export</li>
 <li><strong>C.</strong> Le prix a échoué au contrôle</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-24">
+                <h3 id="qcm-feedback-24">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Le taux appliqué est celui de la règle métier et le booléen conserve son origine.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-25" aria-labelledby="slide-label-25" hidden>
             <p class="question-kicker" id="slide-label-25">Support préparatoire <span class="pill">25 / 26</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--jointure">QCM — Jointure</h2>
 <p>Quelle jointure garde une vente qui n’a aucune fiche produit ?</p>
 <ul>
@@ -672,14 +761,19 @@ ax2 = ax.twinx()
 <li><strong>B.</strong> Une jointure gauche depuis les ventes</li>
 <li><strong>C.</strong> Une jointure croisée</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-25">
+                <h3 id="qcm-feedback-25">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> La vente de gauche reste visible avec des attributs de catalogue à NULL.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-26" aria-labelledby="slide-label-26" hidden>
             <p class="question-kicker" id="slide-label-26">Support préparatoire <span class="pill">26 / 26</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--cumul">QCM — Cumul</h2>
 <p>Quel ordre utiliser pour le diagramme de Pareto ?</p>
 <ul>
@@ -687,9 +781,13 @@ ax2 = ax.twinx()
 <li><strong>B.</strong> Dans l’ordre du CSV</li>
 <li><strong>C.</strong> Par chiffre d’affaires décroissant, puis par code produit en cas d’égalité</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-26">
+                <h3 id="qcm-feedback-26">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Le cumul doit commencer par les produits qui contribuent le plus.</p>
 </details>
+              </aside>
             </div>
             <div class="chapter-end"><a class="button primary" href="index.html#sql-duckdb">Passer aux cinq exercices SQL →</a></div>
           </article>
@@ -704,5 +802,6 @@ ax2 = ax.twinx()
   </main>
   <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
   <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
 </body>
 </html>

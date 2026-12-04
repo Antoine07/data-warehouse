@@ -1,1 +1,0 @@
-Les quatre premiers produits, P03, P01, P04 et P02, atteignent **87,18 %**. Le total est de **9 426,60 €**. Le corrigé détaillé, le script Python et le graphique se trouvent dans le sous-dossier `corrige/` de l’exercice.

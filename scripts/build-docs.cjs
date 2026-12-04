@@ -52,9 +52,11 @@ function includeExercises(markdown) {
     const folder = path.join(practice, directory);
     const instructions = fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
       .replace(/^#{1,2} [^\n]+\n+/, '').trim();
-    const correctionPath = path.join(folder, 'corrige.md');
-    const correction = fs.existsSync(correctionPath)
-      ? `\n\n<details><summary>Correction</summary>\n\n${fs.readFileSync(correctionPath, 'utf8').trim()}\n\n</details>`
+    const correctionPath = [path.join(folder, 'corrige.md'), path.join(folder, 'corrige', 'README.md')]
+      .find(file => fs.existsSync(file));
+    const correction = correctionPath
+      ? `\n\n<details><summary>Correction</summary>\n\n${fs.readFileSync(correctionPath, 'utf8')
+        .replace(/^# [^\n]+\n+/, '').trim()}\n\n</details>`
       : '';
     return `**Dossier de l’exercice** · \`sandbox/pratique/${directory}/\`\n\n${instructions}${correction}`;
   });
@@ -67,6 +69,20 @@ function checkChapterRhythm(titles, source) {
       titles.slice(firstQuiz).some(title => !/^QCM\b/.test(title))) {
     throw new Error(`Rythme attendu dans ${source} : deux cartes de théorie, un exercice, puis des QCM.`);
   }
+}
+
+function renderQuiz(content, number) {
+  const correction = content.match(/<details><summary>Réponse expliquée<\/summary>[\s\S]*?<\/details>\s*$/);
+  if (!correction) throw new Error(`Réponse expliquée manquante pour le QCM de la carte ${number}.`);
+  return `            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+${content.slice(0, correction.index).trim()}
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-${number}">
+                <h3 id="qcm-feedback-${number}">Retour sur votre réponse</h3>
+${correction[0].trim()}
+              </aside>
+            </div>`;
 }
 
 function renderChapter(chapter, nextChapter) {
@@ -103,13 +119,14 @@ function renderChapter(chapter, nextChapter) {
       .replace(/<pre>/g, '<pre tabindex="0">')
       .replace(/<table>/g, '<div class="table-wrap" tabindex="0"><table>')
       .replace(/<\/table>/g, '</table></div>');
+    const body = cardType === ' qcm' ? renderQuiz(content, number) : `            <div class="prose">
+${content.trim()}
+            </div>`;
     const nextAction = number === count ? `
             <div class="chapter-end"><a class="button primary" href="${nextLink}">${nextTitle} →</a></div>` : '';
     return `          <article class="slide-card${cardType}" id="slide-${number}" aria-labelledby="slide-label-${number}"${index > 0 ? ' hidden' : ''}>
             <p class="question-kicker" id="slide-label-${number}">${label} <span class="pill">${number} / ${count}</span></p>
-            <div class="prose">
-${content.trim()}
-            </div>${nextAction}
+${body}${nextAction}
           </article>`;
   }).join('\n');
 
@@ -179,6 +196,7 @@ ${slides}
   </main>
   <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
   <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
 </body>
 </html>
 `;

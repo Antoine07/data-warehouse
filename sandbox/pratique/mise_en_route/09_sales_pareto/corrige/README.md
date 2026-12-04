@@ -1,6 +1,6 @@
 # Corrigé · Analyse de Pareto des ventes
 
-Depuis un terminal dans ce dossier, lancer `python pareto.py`. Le script lit les CSV de l’atelier, prépare les deux tables en mémoire, affiche les résultats et génère `pareto.png`. Dans le notebook, `sales_clean.sql` s’exécute après la création de la vue `sales_raw`.
+Depuis le dossier de l’exercice, lancez `python corrige/pareto.py`. Le script lit les CSV de l’atelier, prépare les deux tables en mémoire et génère `corrige/pareto.png`. Dans le notebook, exécutez `corrige/sales_clean.sql` après la création de la vue `sales_raw`.
 
 ## Vérifier le nettoyage
 

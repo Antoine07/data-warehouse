@@ -208,7 +208,10 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 </ol>
 </details>
 <details><summary>Correction</summary>
-<p><code>deliveries[&quot;penalty_chf&quot;] = 0.04 * deliveries[&quot;delay_min&quot;] ** 2</code> calcule le montant ligne par ligne. Un retard de 10 donne <strong>4 CHF</strong>. Deux retards de 5 donnent <strong>2 CHF</strong> au total. L004 reste à NULL dans la table.</p>
+<p>Dans <code>build(db)</code>, ajoutez ce calcul juste avant de créer <code>staging.scored</code>.</p>
+<pre tabindex="0"><code class="language-python">sample[<span class="hljs-string">&quot;penalty_chf&quot;</span>] = <span class="hljs-number">0.04</span> * sample[<span class="hljs-string">&quot;delay_min&quot;</span>] ** <span class="hljs-number">2</span>
+</code></pre>
+<p>Un retard de 10 donne <strong>4 CHF</strong>. Deux retards de 5 donnent <strong>2 CHF</strong> au total. La pénalité de L004 reste à <code>NULL</code> dans la table.</p>
 </details>
             </div>
           </article>
@@ -578,7 +581,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/pratique/parcours/10_gps_coverage/</code></p>
 <p><code>10_gps_coverage/task.sql</code> · <code>python run.py 10</code></p>
 <p>Un collègue divise tous les coûts par les seuls kilomètres connus. Repérez le biais sur T-B. Dans <code>mart.gps</code>, calculez par tournée la couverture GPS des livraisons effectuées et le coût par kilomètre sur les seules distances strictement positives.</p>
-<p>Une distance nulle compte comme connue pour la couverture. Affichez <code>NULL</code> si aucun kilomètre n’est exploitable. Rendez les deux mesures avec leurs unités et justifiez le périmètre du numérateur.</p>
+<p>Une distance égale à zéro compte comme connue pour la couverture. Affichez <code>NULL</code> si aucun kilomètre n’est exploitable. Rendez les deux mesures avec leurs unités et justifiez le périmètre du numérateur.</p>
 <p><strong>À rendre.</strong> Les deux mesures par tournée et le calcul détaillé pour T-B.</p>
 <details><summary>Deux indices si besoin</summary>
 <ol>
@@ -753,7 +756,8 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
           </article>
           <article class="slide-card qcm" id="slide-37" aria-labelledby="slide-label-37" hidden>
             <p class="question-kicker" id="slide-label-37">Fil rouge · Genève <span class="pill">37 / 41</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--etl-et-elt">QCM — ETL et ELT</h2>
 <p>Dans le traitement ELT de l’atelier, où le coût brut est-il converti ?</p>
 <ul>
@@ -761,14 +765,19 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
 <li><strong>B.</strong> Dans pandas avant toute écriture</li>
 <li><strong>C.</strong> Dans le logiciel de dispatch</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-37">
+                <h3 id="qcm-feedback-37">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Le lot brut est d’abord chargé, puis transformé en SQL.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-38" aria-labelledby="slide-label-38" hidden>
             <p class="question-kicker" id="slide-label-38">Fil rouge · Genève <span class="pill">38 / 41</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--versions">QCM — Versions</h2>
 <p>Deux versions de L011 partagent la date d’export la plus récente. Où vérifier leurs coûts d’origine ?</p>
 <ul>
@@ -776,14 +785,19 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
 <li><strong>B.</strong> Dans RAW</li>
 <li><strong>C.</strong> Dans la dimension des zones</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-38">
+                <h3 id="qcm-feedback-38">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> RAW garde les deux lignes et leurs valeurs d’origine.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-39" aria-labelledby="slide-label-39" hidden>
             <p class="question-kicker" id="slide-label-39">Fil rouge · Genève <span class="pill">39 / 41</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--annulations">QCM — Annulations</h2>
 <p>Quelle table conserve L004 pour permettre le suivi des annulations ?</p>
 <ul>
@@ -791,14 +805,19 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
 <li><strong>B.</strong> La dimension des zones</li>
 <li><strong>C.</strong> La table de faits</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-39">
+                <h3 id="qcm-feedback-39">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Le statut d’annulation reste dans le fait, avec une ponctualité inconnue.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-40" aria-labelledby="slide-label-40" hidden>
             <p class="question-kicker" id="slide-label-40">Fil rouge · Genève <span class="pill">40 / 41</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--gps">QCM — GPS</h2>
 <p>Si L006 disparaît à la jointure alors qu’elle a été livrée sans trace, que devient le dénominateur de couverture de T-B ?</p>
 <ul>
@@ -806,14 +825,19 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
 <li><strong>B.</strong> Il passe de deux à trois</li>
 <li><strong>C.</strong> Il reste à deux</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-40">
+                <h3 id="qcm-feedback-40">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> La couverture serait artificiellement de 100 % au lieu de 50 %.</p>
 </details>
+              </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-41" aria-labelledby="slide-label-41" hidden>
             <p class="question-kicker" id="slide-label-41">Fil rouge · Genève <span class="pill">41 / 41</span></p>
-            <div class="prose">
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
 <h2 id="qcm--orchestration">QCM — Orchestration</h2>
 <p>Quand afficher « Bilan validé » ?</p>
 <ul>
@@ -821,9 +845,13 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
 <li><strong>B.</strong> Après l’agrégation, avant les tests</li>
 <li><strong>C.</strong> Après la réussite des contrôles</li>
 </ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-41">
+                <h3 id="qcm-feedback-41">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Un échec de test interrompt l’exécution avant le message de succès.</p>
 </details>
+              </aside>
             </div>
             <div class="chapter-end"><a class="button primary" href="index.html">Revenir au parcours →</a></div>
           </article>
@@ -838,5 +866,6 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
   </main>
   <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
   <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
 </body>
 </html>
