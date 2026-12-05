@@ -13,7 +13,7 @@
     .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
   </style></noscript>
 </head>
-<body class="deck-page" data-deck="ventes_postgres">
+<body class="deck-page" data-deck="ventes_postgres" data-prep-theme="ventes_postgres">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Support préparatoire</p><h1>pandas et PostgreSQL · Du registre de ventes au data mart</h1><p>Charger six ventes dans PostgreSQL et construire des indicateurs par produit.</p></div>
-      <span class="chapter-count">17 slides</span>
+      <span class="chapter-count">15 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 17</span><span id="progress-label">6 %</span></div>
-    <progress id="progress" max="17" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 15</span><span id="progress-label">7 %</span></div>
+    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -59,15 +59,13 @@
               <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Exercice 06 — Calculer le chiffre d’affaires cumulé</span></a>
               <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Comparer la dispersion relative</span></a>
               <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Exercice 07 — Comparer les coefficients de variation</span></a>
-              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>QCM — Choisir une moyenne</span></a>
-              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>QCM — Interpréter une seule observation</span></a>
         </nav>
         <a class="source-link" href="supports/ventes_postgres.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 17</span></p>
+            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 15</span></p>
             <div class="prose">
 <h1 id="pr%C3%A9parer-lanalyse-des-ventes">Préparer l’analyse des ventes</h1>
 <p>Dans JupyterLab, placez le terminal à la racine <code>/atelier</code>. pandas, SQLAlchemy, Psycopg et Matplotlib sont disponibles dans l’image du cours. Dans un notebook ouvert à cette racine, vérifiez la connexion.</p>
@@ -141,7 +139,7 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             </div>
           </article>
           <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 17</span></p>
+            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 15</span></p>
             <div class="prose">
 <h2 id="du-registre-brut-%C3%A0-la-table-de-faits">Du registre brut à la table de faits</h2>
 <figure class="course-diagram warehouse-flow" aria-labelledby="ventes-architecture-legende">
@@ -164,7 +162,7 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 17</span></p>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-01--nettoyer-et-charger-les-ventes">Exercice 01 — Nettoyer et charger les ventes</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/01_nettoyer/</code></p>
@@ -214,7 +212,7 @@ loaded = pd.read_sql(<span class="hljs-string">&quot;SELECT * FROM atelier_vente
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 17</span></p>
+            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 15</span></p>
             <div class="prose">
 <h2 id="calculer-le-prix-moyen-dune-unit%C3%A9">Calculer le prix moyen d’une unité</h2>
 <ul>
@@ -225,7 +223,7 @@ loaded = pd.read_sql(<span class="hljs-string">&quot;SELECT * FROM atelier_vente
             </div>
           </article>
           <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 17</span></p>
+            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-02--comparer-deux-prix-moyens">Exercice 02 — Comparer deux prix moyens</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/02_moyennes/</code></p>
@@ -254,7 +252,7 @@ weighted_price = gross_sales / units
             </div>
           </article>
           <article class="slide-card" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 17</span></p>
+            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 15</span></p>
             <div class="prose">
 <h2 id="mesurer-le-poids-dun-produit">Mesurer le poids d’un produit</h2>
 <p>Additionnez les montants nets des lignes d’un même produit. Vous obtenez son chiffre d’affaires <var>CA</var><sub>j</sub>. Sa contribution <var>w</var><sub>j</sub> vaut <var>CA</var><sub>j</sub> ÷ <var>CA</var><sub>total</sub>.</p>
@@ -262,7 +260,7 @@ weighted_price = gross_sales / units
             </div>
           </article>
           <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 17</span></p>
+            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-03--mesurer-la-contribution-des-produits">Exercice 03 — Mesurer la contribution des produits</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/03_contributions/</code></p>
@@ -305,7 +303,7 @@ plt.show()
             </div>
           </article>
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 17</span></p>
+            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 15</span></p>
             <div class="prose">
 <h2 id="mesurer-l%C3%A9cart-dune-vente-%C3%A0-la-moyenne">Mesurer l’écart d’une vente à la moyenne</h2>
 <p>Calculez la moyenne <var>μ</var> des montants et leur variance · Σ (<var>x</var><sub>i</sub> − <var>μ</var>)² ÷ <var>n</var>. L’écart-type <var>σ</var> est la racine carrée de cette variance. On décrit ici les six ventes du lot avec <code>std(ddof=0)</code>.</p>
@@ -314,7 +312,7 @@ plt.show()
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 17</span></p>
+            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-04--rep%C3%A9rer-les-ventes-atypiques">Exercice 04 — Repérer les ventes atypiques</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/04_zscore/</code></p>
@@ -366,7 +364,7 @@ plt.show()
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 17</span></p>
+            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 15</span></p>
             <div class="prose">
 <h2 id="agr%C3%A9ger-les-faits-dans-un-data-mart">Agréger les faits dans un data mart</h2>
 <figure class="course-diagram prep-flow" aria-label="Des lignes de vente au bilan par produit">
@@ -380,10 +378,11 @@ plt.show()
             </div>
           </article>
           <article class="slide-card exercise" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 17</span></p>
+            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-05--construire-le-data-mart-des-produits">Exercice 05 — Construire le data mart des produits</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/05_data_mart/</code></p>
+<p>Un <strong>data mart</strong> rassemble les données utiles à un métier ou à une équipe, souvent à partir d’un entrepôt de données. Ici, <code>mart_products</code> résume les données de <code>fact_sales</code> pour suivre les ventes par produit.</p>
 <p>Complétez <code>data_mart.py</code>. Regroupez les ventes par produit pour obtenir <code>revenue</code> (chiffre d’affaires net), <code>sales_count</code> (nombre de ventes) et <code>units</code> (nombre d’unités). Ajoutez le montant moyen par vente <code>average_sale</code>.</p>
 <p>Créez <code>atelier_ventes.mart_products</code> avec une ligne par produit. Ce data mart sert à l’exercice 06.</p>
 <p><strong>À rendre.</strong> Le script et la table de synthèse par produit.</p>
@@ -421,7 +420,7 @@ mart.to_sql(
             </div>
           </article>
           <article class="slide-card" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 17</span></p>
+            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 15</span></p>
             <div class="prose">
 <h2 id="lire-une-contribution-cumul%C3%A9e">Lire une contribution cumulée</h2>
 <p>Classez les produits par chiffre d’affaires décroissant. Au rang <var>k</var>, la part cumulée <var>F</var><sub>k</sub> vaut Σ<sub>i ≤ k</sub> <var>CA</var><sub>i</sub> ÷ <var>CA</var><sub>total</sub>.</p>
@@ -429,7 +428,7 @@ mart.to_sql(
             </div>
           </article>
           <article class="slide-card exercise" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 17</span></p>
+            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-06--calculer-le-chiffre-daffaires-cumul%C3%A9">Exercice 06 — Calculer le chiffre d’affaires cumulé</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/06_pareto/</code></p>
@@ -445,30 +444,48 @@ mart.to_sql(
 <span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
 
 engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
-mart = pd.read_sql(<span class="hljs-string">&quot;SELECT product, revenue FROM atelier_ventes.mart_products&quot;</span>, engine)
 
-mart = mart.sort_values([<span class="hljs-string">&quot;revenue&quot;</span>, <span class="hljs-string">&quot;product&quot;</span>], ascending=[<span class="hljs-literal">False</span>, <span class="hljs-literal">True</span>])
+mart = pd.read_sql(
+    <span class="hljs-string">&quot;SELECT product, revenue FROM atelier_ventes.mart_products&quot;</span>,
+    engine
+)
+
+<span class="hljs-comment"># Trier les produits par chiffre d&#x27;affaires décroissant</span>
+mart = mart.sort_values(<span class="hljs-string">&quot;revenue&quot;</span>, ascending=<span class="hljs-literal">False</span>)
+
+<span class="hljs-comment"># Calculer le chiffre d&#x27;affaires total</span>
 total = mart[<span class="hljs-string">&quot;revenue&quot;</span>].<span class="hljs-built_in">sum</span>()
-<span class="hljs-keyword">if</span> total &lt;= <span class="hljs-number">0</span>:
-    <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;Le chiffre d’affaires total doit être positif.&quot;</span>)
 
+<span class="hljs-keyword">if</span> total &lt;= <span class="hljs-number">0</span>:
+    <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;Le chiffre d&#x27;affaires total doit être positif.&quot;</span>)
+
+<span class="hljs-comment"># Calculer les contributions cumulées</span>
 mart[<span class="hljs-string">&quot;cumulative&quot;</span>] = mart[<span class="hljs-string">&quot;revenue&quot;</span>].cumsum()
 mart[<span class="hljs-string">&quot;percentage&quot;</span>] = mart[<span class="hljs-string">&quot;cumulative&quot;</span>] / total * <span class="hljs-number">100</span>
 
-<span class="hljs-comment"># Garder le produit qui fait atteindre ou dépasser le seuil.</span>
-before_product = mart[<span class="hljs-string">&quot;percentage&quot;</span>].shift(fill_value=<span class="hljs-number">0</span>)
-selected = mart.loc[before_product &lt; <span class="hljs-number">80</span>, <span class="hljs-string">&quot;product&quot;</span>].tolist()
+<span class="hljs-comment"># Sélectionner les produits jusqu&#x27;à atteindre 80 %</span>
+selected = []
+
+<span class="hljs-keyword">for</span> _, row <span class="hljs-keyword">in</span> mart.iterrows():
+    selected.append(row[<span class="hljs-string">&quot;product&quot;</span>])
+
+    <span class="hljs-keyword">if</span> row[<span class="hljs-string">&quot;percentage&quot;</span>] &gt;= <span class="hljs-number">80</span>:
+        <span class="hljs-keyword">break</span>
+
 <span class="hljs-built_in">print</span>(mart.to_string(index=<span class="hljs-literal">False</span>))
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Produits nécessaires pour 80 %&quot;</span>, selected)
 
+<span class="hljs-comment"># Graphique de Pareto</span>
 fig, ax = plt.subplots(figsize=(<span class="hljs-number">6.1</span>, <span class="hljs-number">3.5</span>), layout=<span class="hljs-string">&quot;constrained&quot;</span>)
-ax.bar(mart[<span class="hljs-string">&quot;product&quot;</span>], mart[<span class="hljs-string">&quot;revenue&quot;</span>], color=<span class="hljs-string">&quot;#15598d&quot;</span>, alpha=<span class="hljs-number">0.8</span>)
-ax.<span class="hljs-built_in">set</span>(xlabel=<span class="hljs-string">&quot;Produit&quot;</span>, ylabel=<span class="hljs-string">&quot;Chiffre d’affaires net (€)&quot;</span>)
+
+ax.bar(mart[<span class="hljs-string">&quot;product&quot;</span>], mart[<span class="hljs-string">&quot;revenue&quot;</span>])
+ax.<span class="hljs-built_in">set</span>(xlabel=<span class="hljs-string">&quot;Produit&quot;</span>, ylabel=<span class="hljs-string">&quot;Chiffre d&#x27;affaires (€)&quot;</span>)
 
 ax2 = ax.twinx()
-ax2.plot(mart[<span class="hljs-string">&quot;product&quot;</span>], mart[<span class="hljs-string">&quot;percentage&quot;</span>], color=<span class="hljs-string">&quot;#a34a24&quot;</span>, marker=<span class="hljs-string">&quot;o&quot;</span>)
-ax2.axhline(<span class="hljs-number">80</span>, color=<span class="hljs-string">&quot;#a34a24&quot;</span>, linestyle=<span class="hljs-string">&quot;--&quot;</span>)
+ax2.plot(mart[<span class="hljs-string">&quot;product&quot;</span>], mart[<span class="hljs-string">&quot;percentage&quot;</span>], marker=<span class="hljs-string">&quot;o&quot;</span>, color=<span class="hljs-string">&quot;red&quot;</span>)
+ax2.axhline(<span class="hljs-number">80</span>, linestyle=<span class="hljs-string">&quot;--&quot;</span>, color=<span class="hljs-string">&quot;red&quot;</span>)
 ax2.<span class="hljs-built_in">set</span>(ylabel=<span class="hljs-string">&quot;Contribution cumulée (%)&quot;</span>, ylim=(<span class="hljs-number">0</span>, <span class="hljs-number">108</span>))
+
 plt.show()
 </code></pre>
 </details>
@@ -481,7 +498,7 @@ plt.show()
             </div>
           </article>
           <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 17</span></p>
+            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 15</span></p>
             <div class="prose">
 <h2 id="comparer-la-dispersion-relative">Comparer la dispersion relative</h2>
 <p>Le <strong>coefficient de variation</strong> rapporte l’écart-type <var>s</var> à la moyenne <var>x̄</var> · <var>CV</var> = <var>s</var> ÷ <var>x̄</var>. Il compare la dispersion de produits dont les ventes ont des montants moyens différents.</p>
@@ -489,7 +506,7 @@ plt.show()
             </div>
           </article>
           <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 17</span></p>
+            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-07--comparer-les-coefficients-de-variation">Exercice 07 — Comparer les coefficients de variation</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/07_variabilite/</code></p>
@@ -541,52 +558,12 @@ plt.show()
 </figure>
 </details>
             </div>
-          </article>
-          <article class="slide-card qcm" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 17</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--choisir-une-moyenne">QCM — Choisir une moyenne</h2>
-<p>Quel calcul donne le prix moyen d’une unité vendue avant remise ?</p>
-<ul>
-<li><strong>A.</strong> La moyenne simple des prix par ligne</li>
-<li><strong>B.</strong> La somme des produits quantité × prix divisée par le nombre total d’unités</li>
-<li><strong>C.</strong> Le chiffre d’affaires net divisé par le nombre de ventes</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-16">
-                <h3 id="qcm-feedback-16">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> La quantité donne son poids à chaque prix et le dénominateur compte les unités vendues.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-17" aria-labelledby="slide-label-17" hidden>
-            <p class="question-kicker" id="slide-label-17">Support préparatoire <span class="pill">17 / 17</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--interpr%C3%A9ter-une-seule-observation">QCM — Interpréter une seule observation</h2>
-<p>Comment lire le coefficient de variation du Casque ?</p>
-<ul>
-<li><strong>A.</strong> Sa valeur est zéro</li>
-<li><strong>B.</strong> Sa valeur vaut le montant de sa seule vente</li>
-<li><strong>C.</strong> Il est indéfini avec l’écart-type échantillonnal</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-17">
-                <h3 id="qcm-feedback-17">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> L’écart-type échantillonnal demande au moins deux observations. pandas renvoie <code>NaN</code> et le chargement enregistre un <code>NULL</code> dans le data mart.</p>
-</details>
-              </aside>
-            </div>
             <div class="chapter-end"><a class="button primary" href="index.html#supports-preparatoires">Revenir aux supports préparatoires →</a></div>
           </article>
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 17</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

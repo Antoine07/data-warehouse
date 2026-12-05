@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>QCM · DuckDB · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="qcm_duckdb" data-prep-theme="duckdb" data-quiz-deck>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · DuckDB</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
+      <span class="chapter-count">5 questions</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 5</span><span id="progress-label">20 %</span></div>
+    <progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Grain</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Persistance</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Remises</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Jointure</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Cumul</span></a>
+        </nav>
+        <a class="source-link" href="supports/qcm_duckdb.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--grain">QCM — Grain</h2>
+<p>Quel grain conserve <code>sales_clean</code> ?</p>
+<ul>
+<li><strong>A.</strong> Une ligne par produit</li>
+<li><strong>B.</strong> Une ligne par vente retenue</li>
+<li><strong>C.</strong> Une ligne par catégorie</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
+                <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Les ventes restent disponibles avant leur agrégation.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--persistance">QCM — Persistance</h2>
+<p>Quelle table peut être retrouvée après fermeture de la connexion ?</p>
+<ul>
+<li><strong>A.</strong> Une table de <code>:memory:</code></li>
+<li><strong>B.</strong> Un DataFrame non sauvegardé</li>
+<li><strong>C.</strong> Une table créée dans <code>shop.duckdb</code></li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
+                <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le fichier stocke les tables persistantes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--remises">QCM — Remises</h2>
+<p>Que signifie <code>discount_missing = TRUE</code> quand <code>discount = 0</code> ?</p>
+<ul>
+<li><strong>A.</strong> La remise était absente dans l’export</li>
+<li><strong>B.</strong> Le zéro était saisi dans l’export</li>
+<li><strong>C.</strong> Le prix a échoué au contrôle</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
+                <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le taux appliqué est celui de la règle métier et le booléen conserve son origine.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--jointure">QCM — Jointure</h2>
+<p>Quelle jointure garde une vente qui n’a aucune fiche produit ?</p>
+<ul>
+<li><strong>A.</strong> Une jointure interne</li>
+<li><strong>B.</strong> Une jointure gauche depuis les ventes</li>
+<li><strong>C.</strong> Une jointure croisée</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
+                <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La vente de gauche reste visible avec des attributs de catalogue à NULL.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--cumul">QCM — Cumul</h2>
+<p>Quel ordre utiliser pour le diagramme de Pareto ?</p>
+<ul>
+<li><strong>A.</strong> Par identifiant de vente</li>
+<li><strong>B.</strong> Dans l’ordre du CSV</li>
+<li><strong>C.</strong> Par chiffre d’affaires décroissant, puis par code produit en cas d’égalité</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
+                <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le cumul doit commencer par les produits qui contribuent le plus.</p>
+</details>
+              </aside>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="duckdb.html">Revenir au support →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 5</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

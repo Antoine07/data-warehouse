@@ -13,7 +13,7 @@
     .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
   </style></noscript>
 </head>
-<body class="deck-page" data-deck="duckdb">
+<body class="deck-page" data-deck="duckdb" data-prep-theme="duckdb">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Support préparatoire</p><h1>DuckDB · Du fichier CSV à l’analyse SQL</h1><p>Comprendre le rôle de DuckDB dans un entrepôt et retrouver une vente après le traitement.</p></div>
-      <span class="chapter-count">26 slides</span>
+      <span class="chapter-count">21 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 26</span><span id="progress-label">4 %</span></div>
-    <progress id="progress" max="26" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 21</span><span id="progress-label">5 %</span></div>
+    <progress id="progress" max="21" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -65,18 +65,13 @@
               <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>Mini-TP — Analyse de Pareto</span></a>
               <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>Calculer et tracer les contributions</span></a>
               <a class="slide-link" href="#slide-21" data-slide-link="21"><small>21</small><span>Exercice — Construire et interpréter un diagramme de Pareto</span></a>
-              <a class="slide-link" href="#slide-22" data-slide-link="22"><small>22</small><span>QCM — Grain</span></a>
-              <a class="slide-link" href="#slide-23" data-slide-link="23"><small>23</small><span>QCM — Persistance</span></a>
-              <a class="slide-link" href="#slide-24" data-slide-link="24"><small>24</small><span>QCM — Remises</span></a>
-              <a class="slide-link" href="#slide-25" data-slide-link="25"><small>25</small><span>QCM — Jointure</span></a>
-              <a class="slide-link" href="#slide-26" data-slide-link="26"><small>26</small><span>QCM — Cumul</span></a>
         </nav>
         <a class="source-link" href="supports/duckdb.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 26</span></p>
+            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 21</span></p>
             <div class="prose">
 <h1 id="combien-de-ventes-dans-cet-export">Combien de ventes dans cet export ?</h1>
 <p>Une boutique reçoit deux fichiers chaque matin. Dans <code>sales.csv</code>, chaque ligne décrit une vente exportée. Dans <code>products.csv</code>, chaque ligne décrit un produit du catalogue.</p>
@@ -117,7 +112,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 26</span></p>
+            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 21</span></p>
             <div class="prose">
 <h2 id="quelle-place-pour-duckdb-dans-lentrep%C3%B4t">Quelle place pour DuckDB dans l’entrepôt ?</h2>
 <p>La boutique enregistre ses ventes en continu. Chaque matin, l’analyste veut retrouver le détail de la veille et refaire ses calculs sans solliciter les caisses.</p>
@@ -145,7 +140,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 26</span></p>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 21</span></p>
             <div class="prose">
 <h2 id="exercice--compter-chaque-vente-une-fois">Exercice — Compter chaque vente une fois</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/01_granularite/</code></p>
@@ -157,7 +152,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 26</span></p>
+            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 21</span></p>
             <div class="prose">
 <h2 id="o%C3%B9-sex%C3%A9cute-duckdb">Où s’exécute DuckDB ?</h2>
 <p><strong>DuckDB est un moteur SQL analytique embarqué.</strong> Dans le notebook, Python lance le moteur dans son propre processus. Vous pouvez lire directement un export et l’interroger, même si la boutique vous a transmis uniquement des fichiers.</p>
@@ -174,7 +169,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 26</span></p>
+            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 21</span></p>
             <div class="prose">
 <h2 id="enregistrer-une-vente-ou-en-analyser-mille">Enregistrer une vente ou en analyser mille ?</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -206,7 +201,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 26</span></p>
+            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 21</span></p>
             <div class="prose">
 <h2 id="exercice--comparer-m%C3%A9moire-et-fichier">Exercice — Comparer mémoire et fichier</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/02_mode_connexion/</code></p>
@@ -229,7 +224,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 26</span></p>
+            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 21</span></p>
             <div class="prose">
 <h2 id="une-premi%C3%A8re-requ%C3%AAte-dans-python">Une première requête dans Python</h2>
 <p>La vente <strong>V01</strong> porte sur deux claviers à 100 € avec une remise de 10 %. Prédisez le montant net avant d’exécuter la cellule.</p>
@@ -249,7 +244,7 @@ db.sql(<span class="hljs-string">&quot;SELECT 2 * 100 * (1 - 0.10) AS net_eur&qu
             </div>
           </article>
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 26</span></p>
+            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 21</span></p>
             <div class="prose">
 <h2 id="quelles-valeurs-manquent-dans-lexport">Quelles valeurs manquent dans l’export ?</h2>
 <p>Le fichier <code>sales.csv</code> contient les lignes de l’export. Quel écart attendez-vous entre le nombre de lignes et le nombre d’identifiants de vente ?</p>
@@ -271,7 +266,7 @@ db.sql(<span class="hljs-string">&quot;&quot;&quot;
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 26</span></p>
+            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 21</span></p>
             <div class="prose">
 <h2 id="exercice--profiler-les-ventes-brutes">Exercice — Profiler les ventes brutes</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/03_profiler_ventes/</code></p>
@@ -306,7 +301,7 @@ db.sql(<span class="hljs-string">&quot;&quot;&quot;
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 26</span></p>
+            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 21</span></p>
             <div class="prose">
 <h2 id="passer-de-pandas-%C3%A0-duckdb-et-revenir">Passer de pandas à DuckDB et revenir</h2>
 <p>Quels produits appartiennent à la catégorie Maison ? Chargez le catalogue avec pandas, puis enregistrez le DataFrame auprès de DuckDB pour l’interroger en SQL.</p>
@@ -332,7 +327,7 @@ display(home_items)
             </div>
           </article>
           <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 26</span></p>
+            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 21</span></p>
             <div class="prose">
 <h2 id="convertir-les-valeurs-en-gardant-leur-origine">Convertir les valeurs en gardant leur origine</h2>
 <p>La boutique applique une remise de zéro quand la case est vide. Affichez les ventes pour lesquelles le taux appliqué vaut zéro.</p>
@@ -394,7 +389,7 @@ display(home_items)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 26</span></p>
+            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 21</span></p>
             <div class="prose">
 <h2 id="exercice--cr%C3%A9er-sales_clean-et-sales_rejected">Exercice — Créer sales_clean et sales_rejected</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/04_nettoyer_ventes/</code></p>
@@ -449,7 +444,7 @@ db.execute(correction.read_text())
             </div>
           </article>
           <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 26</span></p>
+            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 21</span></p>
             <div class="prose">
 <h2 id="regrouper-les-ventes-par-produit">Regrouper les ventes par produit</h2>
 <p>Sur l’extrait V01 à V06, quels produits ont été vendus au moins deux fois ? Calculez la quantité totale et la quantité moyenne par vente à partir de <code>sales_clean</code>.</p>
@@ -470,7 +465,7 @@ db.execute(correction.read_text())
             </div>
           </article>
           <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 26</span></p>
+            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 21</span></p>
             <div class="prose">
 <h2 id="que-devient-un-produit-inconnu">Que devient un produit inconnu ?</h2>
 <p>La vente V07 mentionne P99. L’équipe veut la repérer même si le catalogue ne contient aucune fiche correspondante. Réutilisez le DataFrame <code>products</code>.</p>
@@ -506,7 +501,7 @@ db.execute(correction.read_text())
             </div>
           </article>
           <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 26</span></p>
+            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 21</span></p>
             <div class="prose">
 <h2 id="exercice--retrouver-les-ventes-sans-fiche-produit">Exercice — Retrouver les ventes sans fiche produit</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/05_catalogue/</code></p>
@@ -524,7 +519,7 @@ db.execute(correction.read_text())
             </div>
           </article>
           <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 26</span></p>
+            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 21</span></p>
             <div class="prose">
 <h2 id="garder-le-r%C3%A9sultat-apr%C3%A8s-la-s%C3%A9ance">Garder le résultat après la séance</h2>
 <p>La connexion <code>db</code> est ouverte sur <code>shop.duckdb</code>. Enregistrez le catalogue dans la même base que les ventes.</p>
@@ -535,7 +530,7 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
             </div>
           </article>
           <article class="slide-card" id="slide-17" aria-labelledby="slide-label-17" hidden>
-            <p class="question-kicker" id="slide-label-17">Support préparatoire <span class="pill">17 / 26</span></p>
+            <p class="question-kicker" id="slide-label-17">Support préparatoire <span class="pill">17 / 21</span></p>
             <div class="prose">
 <h2 id="retrouver-une-vente-demain">Retrouver une vente demain</h2>
 <p>Après redémarrage du noyau, rouvrez la base en lecture seule. La cellule suivante retrouve les lignes du catalogue déjà enregistrées.</p>
@@ -547,7 +542,7 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-18" aria-labelledby="slide-label-18" hidden>
-            <p class="question-kicker" id="slide-label-18">Support préparatoire <span class="pill">18 / 26</span></p>
+            <p class="question-kicker" id="slide-label-18">Support préparatoire <span class="pill">18 / 21</span></p>
             <div class="prose">
 <h2 id="exercice--v%C3%A9rifier-la-persistance-des-donn%C3%A9es-apr%C3%A8s-un-pipeline-etl">Exercice — Vérifier la persistance des données après un pipeline ETL</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/06_rouvrir_base/</code></p>
@@ -568,7 +563,7 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
             </div>
           </article>
           <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
-            <p class="question-kicker" id="slide-label-19">Support préparatoire <span class="pill">19 / 26</span></p>
+            <p class="question-kicker" id="slide-label-19">Support préparatoire <span class="pill">19 / 21</span></p>
             <div class="prose">
 <h2 id="mini-tp--analyse-de-pareto">Mini-TP — Analyse de Pareto</h2>
 <p>La boutique veut savoir <strong>quels produits contribuent le plus au chiffre d’affaires net</strong>. Travaillez sur les ventes de <code>sales_clean</code> dans <code>shop.duckdb</code>.</p>
@@ -594,7 +589,7 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
             </div>
           </article>
           <article class="slide-card" id="slide-20" aria-labelledby="slide-label-20" hidden>
-            <p class="question-kicker" id="slide-label-20">Support préparatoire <span class="pill">20 / 26</span></p>
+            <p class="question-kicker" id="slide-label-20">Support préparatoire <span class="pill">20 / 21</span></p>
             <div class="prose">
 <h2 id="calculer-et-tracer-les-contributions">Calculer et tracer les contributions</h2>
 <ol>
@@ -618,7 +613,7 @@ ax2 = ax.twinx()
             </div>
           </article>
           <article class="slide-card exercise" id="slide-21" aria-labelledby="slide-label-21" hidden>
-            <p class="question-kicker" id="slide-label-21">Support préparatoire <span class="pill">21 / 26</span></p>
+            <p class="question-kicker" id="slide-label-21">Support préparatoire <span class="pill">21 / 21</span></p>
             <div class="prose">
 <h2 id="exercice--construire-et-interpr%C3%A9ter-un-diagramme-de-pareto">Exercice — Construire et interpréter un diagramme de Pareto</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/mise_en_route/09_sales_pareto/</code></p>
@@ -708,112 +703,12 @@ ax2 = ax.twinx()
 <p>Le groupe Informatique seul représente <strong>78,23 %</strong> du total. Les deux premiers groupes représentent ensemble <strong>94,14 %</strong>.</p>
 </details>
             </div>
-          </article>
-          <article class="slide-card qcm" id="slide-22" aria-labelledby="slide-label-22" hidden>
-            <p class="question-kicker" id="slide-label-22">Support préparatoire <span class="pill">22 / 26</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--grain">QCM — Grain</h2>
-<p>Quel grain conserve <code>sales_clean</code> ?</p>
-<ul>
-<li><strong>A.</strong> Une ligne par produit</li>
-<li><strong>B.</strong> Une ligne par vente retenue</li>
-<li><strong>C.</strong> Une ligne par catégorie</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-22">
-                <h3 id="qcm-feedback-22">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> Les ventes restent disponibles avant leur agrégation.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-23" aria-labelledby="slide-label-23" hidden>
-            <p class="question-kicker" id="slide-label-23">Support préparatoire <span class="pill">23 / 26</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--persistance">QCM — Persistance</h2>
-<p>Quelle table peut être retrouvée après fermeture de la connexion ?</p>
-<ul>
-<li><strong>A.</strong> Une table de <code>:memory:</code></li>
-<li><strong>B.</strong> Un DataFrame non sauvegardé</li>
-<li><strong>C.</strong> Une table créée dans <code>shop.duckdb</code></li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-23">
-                <h3 id="qcm-feedback-23">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> Le fichier stocke les tables persistantes.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-24" aria-labelledby="slide-label-24" hidden>
-            <p class="question-kicker" id="slide-label-24">Support préparatoire <span class="pill">24 / 26</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--remises">QCM — Remises</h2>
-<p>Que signifie <code>discount_missing = TRUE</code> quand <code>discount = 0</code> ?</p>
-<ul>
-<li><strong>A.</strong> La remise était absente dans l’export</li>
-<li><strong>B.</strong> Le zéro était saisi dans l’export</li>
-<li><strong>C.</strong> Le prix a échoué au contrôle</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-24">
-                <h3 id="qcm-feedback-24">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> Le taux appliqué est celui de la règle métier et le booléen conserve son origine.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-25" aria-labelledby="slide-label-25" hidden>
-            <p class="question-kicker" id="slide-label-25">Support préparatoire <span class="pill">25 / 26</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--jointure">QCM — Jointure</h2>
-<p>Quelle jointure garde une vente qui n’a aucune fiche produit ?</p>
-<ul>
-<li><strong>A.</strong> Une jointure interne</li>
-<li><strong>B.</strong> Une jointure gauche depuis les ventes</li>
-<li><strong>C.</strong> Une jointure croisée</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-25">
-                <h3 id="qcm-feedback-25">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> La vente de gauche reste visible avec des attributs de catalogue à NULL.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-26" aria-labelledby="slide-label-26" hidden>
-            <p class="question-kicker" id="slide-label-26">Support préparatoire <span class="pill">26 / 26</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--cumul">QCM — Cumul</h2>
-<p>Quel ordre utiliser pour le diagramme de Pareto ?</p>
-<ul>
-<li><strong>A.</strong> Par identifiant de vente</li>
-<li><strong>B.</strong> Dans l’ordre du CSV</li>
-<li><strong>C.</strong> Par chiffre d’affaires décroissant, puis par code produit en cas d’égalité</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-26">
-                <h3 id="qcm-feedback-26">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> Le cumul doit commencer par les produits qui contribuent le plus.</p>
-</details>
-              </aside>
-            </div>
             <div class="chapter-end"><a class="button primary" href="index.html#sql-duckdb">Passer aux cinq exercices SQL →</a></div>
           </article>
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 26</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 21</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

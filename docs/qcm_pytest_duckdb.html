@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>QCM · Pytest et DuckDB · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="qcm_pytest_duckdb" data-prep-theme="pytest_duckdb" data-quiz-deck>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · Pytest et DuckDB</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
+      <span class="chapter-count">2 questions</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 2</span><span id="progress-label">50 %</span></div>
+    <progress id="progress" max="2" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Lire le résultat</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Tester le traitement du pipeline</span></a>
+        </nav>
+        <a class="source-link" href="supports/qcm_pytest_duckdb.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 2</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--lire-le-r%C3%A9sultat">QCM — Lire le résultat</h2>
+<p>À quelle étape vérifie-t-on que le résultat obtenu vaut <code>12</code> ?</p>
+<ul>
+<li><strong>A.</strong> Arrange</li>
+<li><strong>B.</strong> Act</li>
+<li><strong>C.</strong> Assert</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
+                <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> L’assertion compare le résultat de la requête au résultat attendu.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 2</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--tester-le-traitement-du-pipeline">QCM — Tester le traitement du pipeline</h2>
+<p>Votre pipeline utilise une fonction Python pour nettoyer les ventes dans DuckDB. Comment tester l’intégration de cette fonction avec la base ?</p>
+<ul>
+<li><strong>A.</strong> Appeler la fonction du pipeline sur une base de test et vérifier ses résultats</li>
+<li><strong>B.</strong> Recopier la requête SQL dans le test et exécuter la copie</li>
+<li><strong>C.</strong> Vérifier que le fichier Python contient le nom de la fonction</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
+                <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Les exercices de ce support exécutent des requêtes dans DuckDB. En appelant la fonction du pipeline, le test vérifie le traitement utilisé par l’application avec la base.</p>
+</details>
+              </aside>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="pytest_duckdb.html">Revenir au support →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 2</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

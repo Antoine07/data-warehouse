@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>QCM · pandas et PostgreSQL · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="qcm_ventes_postgres" data-prep-theme="ventes_postgres" data-quiz-deck>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · pandas et PostgreSQL</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
+      <span class="chapter-count">2 questions</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 2</span><span id="progress-label">50 %</span></div>
+    <progress id="progress" max="2" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Choisir une moyenne</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Interpréter une seule observation</span></a>
+        </nav>
+        <a class="source-link" href="supports/qcm_ventes_postgres.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 2</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--choisir-une-moyenne">QCM — Choisir une moyenne</h2>
+<p>Quel calcul donne le prix moyen d’une unité vendue avant remise ?</p>
+<ul>
+<li><strong>A.</strong> La moyenne simple des prix par ligne</li>
+<li><strong>B.</strong> La somme des produits quantité × prix divisée par le nombre total d’unités</li>
+<li><strong>C.</strong> Le chiffre d’affaires net divisé par le nombre de ventes</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
+                <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La quantité donne son poids à chaque prix et le dénominateur compte les unités vendues.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 2</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--interpr%C3%A9ter-une-seule-observation">QCM — Interpréter une seule observation</h2>
+<p>Comment lire le coefficient de variation du Casque ?</p>
+<ul>
+<li><strong>A.</strong> Sa valeur est zéro</li>
+<li><strong>B.</strong> Sa valeur vaut le montant de sa seule vente</li>
+<li><strong>C.</strong> Il est indéfini avec l’écart-type échantillonnal</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
+                <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> L’écart-type échantillonnal demande au moins deux observations. pandas renvoie <code>NaN</code> et le chargement enregistre un <code>NULL</code> dans le data mart.</p>
+</details>
+              </aside>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="ventes_postgres.html">Revenir au support →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 2</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

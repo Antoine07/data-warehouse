@@ -8,6 +8,7 @@
   const next = byId('next');
   const progress = byId('progress');
   const outline = byId('outline');
+  const itemLabel = document.body.hasAttribute('data-quiz-deck') ? 'Question' : 'Slide';
   let current = 0;
   let reading = document.body.classList.contains('reading-mode');
   let observer;
@@ -22,7 +23,7 @@
   }
   function updateProgress() {
     const number = current + 1;
-    byId('position').textContent = `Slide ${number} sur ${articles.length}`;
+    byId('position').textContent = `${itemLabel} ${number} sur ${articles.length}`;
     byId('page-number').textContent = `${String(number).padStart(2, '0')} / ${articles.length}`;
     byId('progress-label').textContent = `${Math.round(100 * number / articles.length)} %`;
     progress.value = number;

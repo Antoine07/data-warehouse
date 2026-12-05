@@ -9,6 +9,7 @@ const preparatory = [
   {
     id: 'duckdb',
     title: 'DuckDB · Du fichier CSV à l’analyse SQL',
+    quizTitle: 'DuckDB',
     label: 'Support préparatoire',
     objective: 'Comprendre le rôle de DuckDB dans un entrepôt et retrouver une vente après le traitement.',
     next: { title: 'Passer aux cinq exercices SQL', href: 'index.html#sql-duckdb' },
@@ -16,6 +17,7 @@ const preparatory = [
   {
     id: 'pytest_duckdb',
     title: 'Pytest et DuckDB · Tester le nettoyage des données',
+    quizTitle: 'Pytest et DuckDB',
     label: 'Support préparatoire',
     objective: 'Écrire des tests courts et vérifier les opérations d’un nettoyage de données.',
     introductionSlides: 2,
@@ -25,6 +27,7 @@ const preparatory = [
   {
     id: 'ventes_postgres',
     title: 'pandas et PostgreSQL · Du registre de ventes au data mart',
+    quizTitle: 'pandas et PostgreSQL',
     label: 'Support préparatoire',
     objective: 'Charger six ventes dans PostgreSQL et construire des indicateurs par produit.',
     introductionSlides: 1,
@@ -89,16 +92,25 @@ function includeExercises(markdown) {
   });
 }
 
-function checkChapterRhythm(titles, source, { introductionSlides = 0, slidesPerExercise = 3 }) {
+function checkChapterRhythm(titles, source, { introductionSlides = 0, slidesPerExercise = 3 }, kind) {
+  const isQuiz = title => /^QCM\b/.test(title);
+  if (kind === 'quiz') {
+    if (!titles.every(isQuiz)) throw new Error(`Seules les questions du QCM sont attendues dans ${source}.`);
+    return;
+  }
+
   const introduction = titles.slice(0, introductionSlides);
   const lessons = titles.slice(introductionSlides);
-  const firstQuiz = lessons.findIndex(title => /^QCM\b/.test(title));
+  const firstQuiz = lessons.findIndex(isQuiz);
+  const hasQuiz = firstQuiz >= 0;
+  const practice = hasQuiz ? lessons.slice(0, firstQuiz) : lessons;
   if (introduction.some(title => /^(Exercice|QCM)\b/.test(title)) ||
-      firstQuiz < slidesPerExercise || firstQuiz % slidesPerExercise !== 0 ||
-      lessons.slice(0, firstQuiz).some((title, index) =>
+      hasQuiz !== (kind === 'chapter') ||
+      practice.length < slidesPerExercise || practice.length % slidesPerExercise !== 0 ||
+      practice.some((title, index) =>
         /^Exercice\b/.test(title) !== ((index + 1) % slidesPerExercise === 0)) ||
-      lessons.slice(firstQuiz).some(title => !/^QCM\b/.test(title))) {
-    throw new Error(`Rythme incorrect dans ${source} (introduction éventuelle, ${slidesPerExercise} carte(s) par exercice et QCM en fin de chapitre).`);
+      (hasQuiz && !lessons.slice(firstQuiz).every(isQuiz))) {
+    throw new Error(`Rythme incorrect dans ${source} (introduction éventuelle et ${slidesPerExercise} carte(s) par exercice). Vérifiez la place des QCM.`);
   }
 }
 
@@ -116,7 +128,7 @@ ${correction[0].trim()}
             </div>`;
 }
 
-function renderChapter(chapter, nextChapter) {
+function renderChapter(chapter, nextChapter, kind = 'chapter') {
   const source = `supports/${chapter.id}.md`;
   const document = marp.render(includeExercises(fs.readFileSync(path.join(docs, source), 'utf8')));
   const sections = Array.from(document.html.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g), match => match[1]);
@@ -126,8 +138,13 @@ function renderChapter(chapter, nextChapter) {
     const title = section.match(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/)?.[1];
     return title ? title.replace(/<[^>]*>/g, '') : `Slide ${index + 1}`;
   });
-  checkChapterRhythm(titles, source, chapter);
+  checkChapterRhythm(titles, source, chapter, kind);
   const count = sections.length;
+  const isPreparatory = kind !== 'chapter';
+  const isQuiz = kind === 'quiz';
+  const theme = isPreparatory ? ` data-prep-theme="${chapter.theme ?? chapter.id}"` : '';
+  const itemLabel = isQuiz ? 'Question' : 'Slide';
+  const itemsLabel = isQuiz ? 'questions' : 'slides';
   const title = escapeHtml(chapter.title);
   const label = escapeHtml(chapter.label);
   const nextTitle = nextChapter ? escapeHtml(nextChapter.title) : 'Revenir au parcours';
@@ -176,12 +193,12 @@ ${body}${nextAction}
     .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
   </style></noscript>
 </head>
-<body class="deck-page" data-deck="${chapter.id}">
+<body class="deck-page" data-deck="${chapter.id}"${theme}${isQuiz ? ' data-quiz-deck' : ''}>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
     <nav class="header-actions" aria-label="Navigation principale">
-      ${preparatory.includes(chapter)
+      ${isPreparatory
         ? '<a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>'
         : '<a class="back-link" href="index.html#parcours">Le cours</a>'}
       <a class="back-link" href="index.html#atelier">Bac à sable</a>
@@ -190,7 +207,7 @@ ${body}${nextAction}
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">${label}</p><h1>${title}</h1><p>${escapeHtml(chapter.objective)}</p></div>
-      <span class="chapter-count">${count} slides</span>
+      <span class="chapter-count">${count} ${itemsLabel}</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -203,7 +220,7 @@ ${body}${nextAction}
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur ${count}</span><span id="progress-label">${Math.round(100 / count)} %</span></div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">${itemLabel} 1 sur ${count}</span><span id="progress-label">${Math.round(100 / count)} %</span></div>
     <progress id="progress" max="${count}" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
@@ -233,8 +250,17 @@ ${slides}
 `;
 
   fs.writeFileSync(path.join(docs, `${chapter.id}.html`), html);
-  console.log(`${chapter.title} — ${count} slides`);
+  console.log(`${chapter.title} — ${count} ${itemsLabel}`);
 }
 
-preparatory.forEach(chapter => renderChapter(chapter, chapter.next));
+preparatory.forEach(chapter => {
+  renderChapter(chapter, chapter.next, 'preparatory');
+  renderChapter({
+    id: `qcm_${chapter.id}`,
+    title: `QCM · ${chapter.quizTitle}`,
+    label: 'QCM préparatoire',
+    objective: 'Choisissez une réponse par question, puis lisez l’explication après validation.',
+    theme: chapter.id,
+  }, { title: 'Revenir au support', href: `${chapter.id}.html` }, 'quiz');
+});
 chapters.forEach((chapter, index) => renderChapter(chapter, chapters[index + 1]));
