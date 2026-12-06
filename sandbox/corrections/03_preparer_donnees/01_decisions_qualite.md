@@ -1,1 +1,0 @@
-L004 reste dans les livraisons préparées avec son statut d’annulation et une heure réelle absente. L006 y reste aussi, avec une distance inconnue. La ligne au chauffeur inconnu est isolée avec un motif lié au référentiel.

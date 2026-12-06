@@ -1,1 +1,0 @@
-On retrouve **15 lignes** dans l’audit, dont **7 admises** et **8 rejetées**. L004 reste admise avec son statut d’annulation. L006 reste admise avec une distance inconnue. L010 reçoit le motif de distance négative.

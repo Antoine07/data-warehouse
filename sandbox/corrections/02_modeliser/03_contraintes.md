@@ -1,1 +1,0 @@
-L001 est refusée par la clé primaire. L006 est acceptée avec une distance inconnue. L007 est refusée par `CHECK` à cause de la distance négative. L008 est refusée par la clé étrangère, car le véhicule 99 est absent.

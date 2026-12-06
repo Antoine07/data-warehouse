@@ -124,9 +124,6 @@
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/01_grain/</code></p>
 <p>Le dispatch a transmis une ligne pour L001 et deux versions de L002. Après préparation, une seule version de L002 est retenue. Combien de lignes conservez-vous dans la copie source puis dans <code>fait_livraison</code> ? Indiquez la clé du fait et expliquez ce qu’une ligne par tournée ferait perdre.</p>
 <p><strong>À rendre.</strong> Les deux effectifs, la clé et un exemple de détail perdu.</p>
-<details><summary>Correction</summary>
-<p>La copie source contient <strong>3 lignes</strong>. Le fait en contient <strong>2</strong>, une pour L001 et une pour L002. La clé est <code>livraison_id</code>. Une ligne par tournée ne permettrait plus de retrouver l’heure réelle propre à L002.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
@@ -188,9 +185,6 @@
 <li>Relier l’événement au véhicule par la clé étrangère du fait.</li>
 </ol>
 </details>
-<details><summary>Correction</summary>
-<p><code>distance_m</code>, <code>cout_chf</code> et <code>jour_promis</code> sont dans <code>fait_livraison</code>. <code>jour_promis</code> référence <code>dim_jour</code>. <code>type_vehicule</code> est dans <code>dim_vehicule</code>, <code>agence</code> dans <code>dim_chauffeur</code>, <code>zone_id</code> dans <code>dim_zone</code>. Pour le coût moyen, joindre le fait au véhicule sur <code>vehicule_sk</code> et regrouper les livraisons effectuées par <code>type_vehicule</code>.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
@@ -204,12 +198,7 @@
 );
 </code></pre>
 <p><code>PRIMARY KEY</code> impose une valeur unique et renseignée. <code>REFERENCES</code> exige un véhicule présent dans la dimension. <code>CHECK</code> refuse une distance négative et la colonne accepte <code>NULL</code>.</p>
-<p>Pour exécuter la correction complète de l’atelier, créer les dimensions et le fait à l’aide de <code>sandbox/corrections/02_modeliser/05_modele_livraisons/star_schema.sql</code> depuis la racine du dépôt.</p>
-<pre tabindex="0"><code class="language-sh">docker compose -f docker/compose.yaml <span class="hljs-built_in">exec</span> -T postgres \
-  psql -v ON_ERROR_STOP=1 -U student -d formation \
-  &lt; sandbox/corrections/02_modeliser/05_modele_livraisons/star_schema.sql
-</code></pre>
-<p><strong>Résultat attendu</strong> — Cinq tables vides dans <code>entrepot</code>. Leurs contraintes sont prêtes à accueillir les données préparées.</p>
+<p>Créez les dimensions avant le fait. Les clés étrangères du fait pourront ainsi référencer des tables déjà définies.</p>
             </div>
           </article>
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
@@ -258,9 +247,6 @@
 </tbody>
 </table></div>
 <p><strong>À rendre.</strong> Quatre décisions motivées. Considérez chaque ligne séparément.</p>
-<details><summary>Correction</summary>
-<p>L001 est refusée par la clé primaire. L006 est acceptée avec une distance inconnue. L007 est refusée par <code>CHECK</code> à cause de la distance négative. L008 est refusée par la clé étrangère, car le véhicule 99 est absent.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
@@ -298,9 +284,6 @@
 <li>Comparer les nombres de lignes de chaque côté de la jointure.</li>
 <li>Déterminer si les deux rapports sont des versions ou des mesures indépendantes avant de les agréger.</li>
 </ol>
-</details>
-<details><summary>Correction</summary>
-<p>Chaque livraison rencontre deux rapports, ce qui explique <code>3 × 2</code>. Si ce sont des versions, retenir une version par tournée avec une règle de priorité documentée. Pour analyser un coût global de tournée, travailler au grain tournée et regrouper les livraisons à ce niveau avant la jointure. Vérifier l’unicité de la clé au niveau retenu et réconcilier la somme du coût avec sa source.</p>
 </details>
             </div>
           </article>
@@ -349,11 +332,6 @@
 <li>Reconstituer le coût moyen et la ponctualité de l’extrait à partir des deux tournées. Comparer à la moyenne simple des deux taux de ponctualité.</li>
 <li>Simuler un doublon de zone au moment d’une jointure. Identifier les lignes et les coûts que le doublon multiplierait, puis écrire le contrôle de clé qui l’empêche.</li>
 </ol>
-<details><summary>Correction</summary>
-<p><code>fait_livraison</code> est unique par <code>livraison_id</code>. Chaque fait pointe vers un chauffeur, un véhicule, une zone et un jour promis. Le jour livré est facultatif et référence aussi <code>dim_jour</code>. Un même jour, chauffeur, véhicule ou zone peut apparaître dans plusieurs faits. Le script de référence est <code>sandbox/corrections/02_modeliser/05_modele_livraisons/star_schema.sql</code>.</p>
-<p>Il y a <strong>quatre faits</strong> avec l’annulation. La jointure retrouve exactement une ligne de dimension par fait et conserve donc les quatre lignes. Parmi les trois livraisons effectuées, on calcule <code>(1 + 1) / (2 + 1) = 66,7 %</code>. La moyenne simple des taux <code>50 %</code> et <code>100 %</code> donne <code>75 %</code> car elle donne le même poids à chaque tournée. Le coût moyen correct vaut <code>(27,50 + 9,50) / 3 = 12,33 CHF</code>.</p>
-<p>Si la jointure dédouble <code>Z-GE-C</code>, les deux faits de <code>T-A</code> seraient répétés. Le nombre de faits passerait à <strong>six</strong> et le coût des livraisons effectuées à <strong>64,50 CHF</strong>. L’unicité de <code>zone_sk</code> dans la dimension et de <code>zone_id</code> lors de la recherche du code métier protège le grain.</p>
-</details>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-16" aria-labelledby="slide-label-16" hidden>

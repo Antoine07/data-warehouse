@@ -98,19 +98,7 @@ function includeExercises(markdown) {
     const folder = path.join(sandbox, 'exercices', directory);
     const instructions = fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
       .replace(/^#{1,2} [^\n]+\n+/, '').trim();
-    const reference = path.join(sandbox, 'corrections', directory);
-    const testCorrection = path.join(path.dirname(reference), `test_${path.basename(reference)}.py`);
-    const correctionPath = [reference + '.md', path.join(reference, 'README.md'), reference + '.py', testCorrection]
-      .find(file => fs.existsSync(file));
-    let correction = '';
-    if (correctionPath) {
-      const fileContent = fs.readFileSync(correctionPath, 'utf8');
-      const solution = correctionPath.endsWith('.py')
-        ? `\`\`\`python\n${fileContent.trim()}\n\`\`\``
-        : fileContent.replace(/^# [^\n]+\n+/, '').trim();
-      correction = `\n\n<details><summary>Correction</summary>\n\n${solution}\n\n</details>`;
-    }
-    return `**Dossier de l’exercice** · \`sandbox/exercices/${directory}/\`\n\n${instructions}${correction}`;
+    return `**Dossier de l’exercice** · \`sandbox/exercices/${directory}/\`\n\n${instructions}`;
   });
 }
 

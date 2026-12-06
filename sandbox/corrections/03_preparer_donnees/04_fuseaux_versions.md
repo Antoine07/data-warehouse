@@ -1,1 +1,0 @@
-La clé vaut `L002`. L’export de 11 h indique une livraison à `08:40Z` pour une promesse à `08:30Z`, soit 10 minutes de retard. `L005` est livrée le 1er décembre à `00:20` à Genève. La livraison correspond à cinq minutes d’avance sur `00:25`.

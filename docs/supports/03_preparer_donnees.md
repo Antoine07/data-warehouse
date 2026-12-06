@@ -228,15 +228,13 @@ with engine.begin() as connexion:
 
 Le TP traite le fichier comme un lot complet. La transaction remplace ensemble les lignes préparées et les rejets du lot précédent. Si une insertion échoue, PostgreSQL annule aussi le remplacement. `dtype` associe explicitement les décimaux et les jours à leurs types PostgreSQL. `index=False` écrit les colonnes du lot sans ajouter l’index pandas.
 
-`prepare_deliveries.py` fournit une réalisation de ces étapes. L’option `--charger` exécute l’écriture. Les tables recevant le lot sont créées par l’initialisation de PostgreSQL.
+Appliquez cette écriture aux DataFrames de livraisons préparées et de rejets construits dans votre notebook. Les tables de destination sont créées par l’initialisation de PostgreSQL.
 
 ---
 
 ## Vérifier le résultat du traitement
 
-```sh
-docker compose -f docker/compose.yaml exec atelier python corrections/03_preparer_donnees/06_audit/prepare_deliveries.py --charger
-```
+Une fois le lot chargé depuis votre notebook, exécutez cette requête dans la console PostgreSQL.
 
 ```sql
 SELECT count(*) FILTER (WHERE statut = 'LIVREE') AS effectuees,

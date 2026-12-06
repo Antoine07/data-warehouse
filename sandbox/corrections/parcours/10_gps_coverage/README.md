@@ -1,1 +1,0 @@
-La couverture de T-B vaut **1 sur 2**, soit **50 %**. Seule L003 entre dans son coût par kilomètre. **9,50 ÷ 8,9 ≈ 1,07 CHF/km**, alors que prendre les 23,50 CHF de la tournée entière donnerait environ **2,64 CHF/km**.

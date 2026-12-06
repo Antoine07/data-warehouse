@@ -164,12 +164,6 @@
 <li><code>clip(lower=0)</code> pose un plancher et conserve les valeurs manquantes.</li>
 </ol>
 </details>
-<details><summary>Correction</summary>
-<pre tabindex="0"><code class="language-python">deliveries[<span class="hljs-string">&quot;gap_min&quot;</span>] = deliveries[<span class="hljs-string">&quot;actual&quot;</span>] - deliveries[<span class="hljs-string">&quot;promised&quot;</span>]
-deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[<span class="hljs-string">&quot;gap_min&quot;</span>].clip(lower=<span class="hljs-number">0</span>)
-</code></pre>
-<p>Les écarts de L001 à L003 valent −5, +10 et 0. Le total des écarts vaut <strong>5</strong> et le total des retards <strong>10</strong>. Les deux valeurs de L004 restent inconnues.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
@@ -202,12 +196,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>Calculez chaque pénalité avant de sommer.</li>
 <li>En Python, <code>** 2</code> élève une valeur au carré.</li>
 </ol>
-</details>
-<details><summary>Correction</summary>
-<p>Dans <code>build(db)</code>, ajoutez ce calcul juste avant de créer <code>staging.scored</code>.</p>
-<pre tabindex="0"><code class="language-python">sample[<span class="hljs-string">&quot;penalty_chf&quot;</span>] = <span class="hljs-number">0.04</span> * sample[<span class="hljs-string">&quot;delay_min&quot;</span>] ** <span class="hljs-number">2</span>
-</code></pre>
-<p>Un retard de 10 donne <strong>4 CHF</strong>. Deux retards de 5 donnent <strong>2 CHF</strong> au total. La pénalité de L004 reste à <code>NULL</code> dans la table.</p>
 </details>
             </div>
           </article>
@@ -262,9 +250,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li><code>count(delay_min)</code> ignore les valeurs absentes. <code>FILTER (WHERE …)</code> limite un agrégat.</li>
 <li>Gardez les effectifs dans une vue puis protégez la division avec <code>NULLIF</code>.</li>
 </ol>
-</details>
-<details><summary>Correction</summary>
-<p>T-A a <strong>1 ponctuelle sur 2</strong> et T-B <strong>1 sur 1</strong>. La moyenne simple vaut <strong>75 %</strong>. Le taux global vaut <strong>66,7 %</strong> car il part de 2 livraisons ponctuelles sur 3 évaluables. <code>NULLIF</code> protège un dénominateur nul.</p>
 </details>
             </div>
           </article>
@@ -326,13 +311,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>Dans une lecture séquentielle simple, <code>row_number() OVER ()</code> numérote les lignes dès 1.</li>
 </ol>
 </details>
-<details><summary>Correction</summary>
-<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">OR</span> REPLACE <span class="hljs-keyword">TABLE</span> raw.deliveries <span class="hljs-keyword">AS</span>
-<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">row_number</span>() <span class="hljs-keyword">OVER</span> () <span class="hljs-operator">+</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AS</span> source_line, <span class="hljs-operator">*</span>
-<span class="hljs-keyword">FROM</span> source_file;
-</code></pre>
-<p>Les <strong>15</strong> lignes sont toujours présentes. La numérotation commence à <strong>2</strong>. Le coût de L001 garde sa virgule et l’identifiant brut de la deuxième ligne garde ses espaces.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
@@ -386,9 +364,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>Réutilisez la macro fournie pour les instants. <code>AT TIME ZONE 'Europe/Zurich'</code> donne l’heure locale d’un instant.</li>
 </ol>
 </details>
-<details><summary>Correction</summary>
-<p>Utilisez <code>upper(trim(...))</code> pour les codes et le statut, <code>as_instant(...)</code> pour les dates et <code>TRY_CAST(replace(cout_chf, ',', '.') AS DECIMAL(9,2))</code> pour le coût. La table garde <strong>15 lignes</strong>. L005 est livrée le <strong>1er décembre à Genève</strong>. La promesse de L008 et le coût de L009 deviennent <code>NULL</code>.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
@@ -426,9 +401,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>Comptez les lignes par couple identifiant et instant. Traitez les anciennes versions en premier.</li>
 </ol>
 </details>
-<details><summary>Correction</summary>
-<p>Calculez le maximum de <code>exported_at</code> par livraison et le nombre de lignes par couple livraison–instant. Pour <strong>L002</strong>, une ligne est ancienne et la dernière reste admissible. Les <strong>deux</strong> lignes de L011 sont ambiguës.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
@@ -461,9 +433,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>Un <code>CASE</code> retient la première condition vraie.</li>
 <li><code>IS NULL</code> teste une absence. Une distance inconnue est autorisée.</li>
 </ol>
-</details>
-<details><summary>Correction</summary>
-<p>On retrouve <strong>15 lignes</strong> dans l’audit, dont <strong>7 admises</strong> et <strong>8 rejetées</strong>. L004 reste admise avec son statut d’annulation. L006 reste admise avec une distance inconnue. L010 reçoit le motif de distance négative.</p>
 </details>
             </div>
           </article>
@@ -509,9 +478,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>Une comparaison SQL avec <code>NULL</code> reste inconnue. Vérifiez aussi le nombre de clés distinctes.</li>
 </ol>
 </details>
-<details><summary>Correction</summary>
-<p>On retrouve <strong>7 faits</strong>, y compris L004, et une ligne par clé de dimension. Les <strong>6 livraisons effectuées</strong> totalisent <strong>80,00 CHF</strong>. Les jointures aux dimensions doivent retrouver le même effectif et le même coût.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-25" aria-labelledby="slide-label-25" hidden>
@@ -543,9 +509,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li><code>count(on_time)</code> compte les valeurs vraies et fausses.</li>
 <li>Conservez les deux effectifs et arrondissez le pourcentage seulement à l’affichage.</li>
 </ol>
-</details>
-<details><summary>Correction</summary>
-<p>T-C donne <strong>0 sur 1</strong>, T-B <strong>1 sur 2</strong>, T-A <strong>2 sur 3</strong>. Le taux global est <strong>3 sur 6</strong>, soit <strong>50 %</strong>. Retenez T-C comme piste à examiner et signalez que son taux repose sur une seule livraison.</p>
 </details>
             </div>
           </article>
@@ -586,9 +549,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>Appliquez le même filtre aux deux sommes et convertissez les mètres en kilomètres.</li>
 </ol>
 </details>
-<details><summary>Correction</summary>
-<p>La couverture de T-B vaut <strong>1 sur 2</strong>, soit <strong>50 %</strong>. Seule L003 entre dans son coût par kilomètre. <strong>9,50 ÷ 8,9 ≈ 1,07 CHF/km</strong>, alors que prendre les 23,50 CHF de la tournée entière donnerait environ <strong>2,64 CHF/km</strong>.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-31" aria-labelledby="slide-label-31" hidden>
@@ -624,9 +584,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>Comparez les identifiants de ligne triés, doublons compris.</li>
 <li><code>fetchone()[0]</code> extrait un scalaire. <code>pytest.approx</code> compare des décimaux approchés.</li>
 </ol>
-</details>
-<details><summary>Correction</summary>
-<p>Comparez les listes triées de <code>source_line</code> de RAW et de l’audit. Vérifiez l’unicité des livraisons du fait et que la somme des effectifs évaluables du mart retrouve <strong>6</strong>. Pour T-B, le cas témoin attend <strong>50 %</strong> de couverture et environ <strong>1,07 CHF/km</strong>.</p>
 </details>
             </div>
           </article>
@@ -740,14 +697,6 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
 <li>La borne finale de <code>range</code> est exclue. L’étape 12 ne doit jamais s’appeler elle-même.</li>
 <li>Laissez remonter l’exception du contrôle. Un message placé après la boucle ne s’affiche qu’en cas de succès.</li>
 </ol>
-</details>
-<details><summary>Correction</summary>
-<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">run_step</span>):
-    <span class="hljs-keyword">for</span> number <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>, <span class="hljs-number">12</span>):
-        run_step(number)
-    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Bilan validé&quot;</span>)
-</code></pre>
-<p>Le message suit les contrôles. Une exception à l’étape 11 interrompt la boucle avant son affichage. Deux passages valides retrouvent <strong>15 lignes brutes</strong>, <strong>7 faits</strong> et <strong>6 livraisons évaluables</strong>.</p>
 </details>
 <p><a href="qcm_04_delivery_elt.html">Faire le QCM du pipeline</a></p>
             </div>

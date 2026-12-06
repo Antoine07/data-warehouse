@@ -1,8 +1,8 @@
 # Exercice — Auditer le lot préparé
 
-**Objectif** — Justifier les rejets et contrôler la relance. **Prérequis** — Mode `--charger` et requêtes avec `GROUP BY`.
+**Objectif** — Justifier les rejets et contrôler la relance. **Prérequis** — Écriture dans PostgreSQL et requêtes avec `GROUP BY`.
 
-Charger le lot, puis compter les rejets par motif et repérer les lignes qui concernent `L011`. Relancer le chargement et contrôler l’unicité du lot préparé. Choisir un rejet à expliquer au responsable d’exploitation.
+Dans votre notebook, reprenez les transformations précédentes pour obtenir les livraisons préparées et les rejets. Chargez les deux tableaux dans une même transaction. Comptez les rejets par motif et repérez les lignes qui concernent `L011`. Relancez le chargement, contrôlez l’unicité du lot préparé et choisissez un rejet à expliquer au responsable d’exploitation.
 
 **Livrable et réussite** — Une requête de contrôle, le bilan de `L011`, et la preuve que les 15 lignes sont réparties entre le lot préparé et le registre des rejets lors des deux exécutions.
 

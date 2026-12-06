@@ -1,1 +1,0 @@
-SQL sélectionne les colonnes et filtre la zone. Psycopg transmet la requête à PostgreSQL et récupère les lignes. JupyterLab exécute la cellule et affiche le résultat. pandas peut lire la requête avec un moteur SQLAlchemy configuré pour utiliser Psycopg.

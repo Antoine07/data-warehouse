@@ -1,1 +1,0 @@
-V01 vaut **180 €** et V02 vaut **150 €**. Le calcul brut donne **480 €** et le résultat dédoublonné donne **330 €**. Le doublon ajoute **150 €**. Conservez l’identifiant de vente, la quantité, le prix unitaire et la remise de V01.

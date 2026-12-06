@@ -146,9 +146,6 @@
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/01_granularite/</code></p>
 <p>Sur les trois lignes du tableau, calculez le chiffre d’affaires net affiché si vous les additionnez toutes. Refaites le calcul avec une seule occurrence de V02. Indiquez quelles valeurs conserver pour retrouver la remise de V01 ultérieurement.</p>
 <p><strong>À rendre.</strong> Deux montants, leur différence et les champs utiles.</p>
-<details><summary>Correction</summary>
-<p>V01 vaut <strong>180 €</strong> et V02 vaut <strong>150 €</strong>. Le calcul brut donne <strong>480 €</strong> et le résultat dédoublonné donne <strong>330 €</strong>. Le doublon ajoute <strong>150 €</strong>. Conservez l’identifiant de vente, la quantité, le prix unitaire et la remise de V01.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
@@ -207,20 +204,6 @@
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/02_mode_connexion/</code></p>
 <p>Importez <code>duckdb</code> dans le notebook. Dans une connexion <code>duckdb.connect()</code>, créez une table <code>exemple</code> contenant un nombre. Créez la même table dans <code>persistance.duckdb</code>. Fermez les connexions, puis rouvrez le fichier pour retrouver le nombre.</p>
 <p><strong>À rendre.</strong> Le résultat après réouverture et l’explication de la différence entre les deux connexions.</p>
-<details><summary>Correction</summary>
-<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
-
-<span class="hljs-keyword">with</span> duckdb.connect() <span class="hljs-keyword">as</span> memoire:
-    memoire.execute(<span class="hljs-string">&quot;CREATE TABLE exemple AS SELECT 1 AS valeur&quot;</span>)
-
-<span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;persistance.duckdb&quot;</span>) <span class="hljs-keyword">as</span> fichier:
-    fichier.execute(<span class="hljs-string">&quot;CREATE OR REPLACE TABLE exemple AS SELECT 1 AS valeur&quot;</span>)
-
-<span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;persistance.duckdb&quot;</span>, read_only=<span class="hljs-literal">True</span>) <span class="hljs-keyword">as</span> fichier:
-    fichier.sql(<span class="hljs-string">&quot;SELECT valeur FROM exemple&quot;</span>).show()
-</code></pre>
-<p>Le résultat rouvert vaut <strong>1</strong>. La table en mémoire a la durée de vie de sa connexion.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
@@ -272,32 +255,6 @@ db.sql(<span class="hljs-string">&quot;&quot;&quot;
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/03_profiler_ventes/</code></p>
 <p>À partir de <code>sales_raw</code>, trouvez les identifiants répétés et affichez les lignes qui ont au moins un champ vide. Comparez le nombre de lignes au nombre d’identifiants distincts.</p>
 <p><strong>À rendre.</strong> Les deux requêtes de diagnostic et les lignes trouvées.</p>
-<details><summary>Correction</summary>
-<pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
-    SELECT *
-    FROM sales_raw
-    WHERE sale_id IN (
-        SELECT sale_id FROM sales_raw
-        GROUP BY sale_id
-        HAVING COUNT(*) &gt; 1
-    )
-    ORDER BY sale_id
-&quot;&quot;&quot;</span>).show()
-</code></pre>
-<p><strong>44 lignes, 43 identifiants.</strong> V02 apparaît deux fois à l’identique.</p>
-<pre tabindex="0"><code class="language-python">db.sql(<span class="hljs-string">&quot;&quot;&quot;
-    SELECT *
-    FROM sales_raw
-    WHERE NULLIF(TRIM(sale_id), &#x27;&#x27;) IS NULL
-       OR NULLIF(TRIM(product_id), &#x27;&#x27;) IS NULL
-       OR NULLIF(TRIM(quantity), &#x27;&#x27;) IS NULL
-       OR NULLIF(TRIM(price), &#x27;&#x27;) IS NULL
-       OR NULLIF(TRIM(discount), &#x27;&#x27;) IS NULL
-    ORDER BY sale_id
-&quot;&quot;&quot;</span>).show()
-</code></pre>
-<p><code>TRIM</code> retire les espaces en bordure et <code>NULLIF</code> transforme la chaîne vide en <code>NULL</code>. Sur cet export, la requête trouve une cellule vide dans la colonne <code>discount</code> de <strong>V05</strong>.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
@@ -431,16 +388,6 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
 <li>Convertissez <code>price</code> en décimal sous le nom <code>unit_price</code>. Remplacez une remise vide par zéro et gardez un booléen <code>discount_missing</code> pour la repérer.</li>
 </ol>
 <p><strong>À rendre.</strong> Les deux tables dans <code>shop.duckdb</code>, les motifs de rejet et un décompte qui retrouve le volume brut.</p>
-<details><summary>Correction</summary>
-<p>Dans le notebook de l’exercice, exécutez le script de référence après avoir ouvert <code>shop.duckdb</code> et créé la vue <code>sales_raw</code>.</p>
-<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
-
-correction = Path(<span class="hljs-string">&quot;/atelier/corrections/duckdb/04_nettoyer_ventes/sales_clean.sql&quot;</span>)
-db.execute(correction.read_text())
-</code></pre>
-<p>Le notebook <code>nettoyer_ventes.ipynb</code> montre les mêmes étapes avec les tables intermédiaires.</p>
-<p>On retrouve <strong>40 ventes</strong> et <strong>4 rejets</strong> pour <strong>44 lignes brutes</strong>. Les rejets concernent V02, V41, V42 et V43. V05 conserve un taux de zéro et <code>discount_missing = TRUE</code>.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
@@ -507,15 +454,6 @@ db.execute(correction.read_text())
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/05_catalogue/</code></p>
 <p>Interrogez toute la table <code>sales_clean</code> avec le catalogue <code>products</code>. Renvoyez l’identifiant de vente et le code produit des lignes sans correspondance. Comparez votre résultat à celui d’une jointure interne.</p>
 <p><strong>À rendre.</strong> La requête de diagnostic et une phrase expliquant le résultat de la jointure interne.</p>
-<details><summary>Correction</summary>
-<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> s.sale_id, s.product_id
-<span class="hljs-keyword">FROM</span> sales_clean <span class="hljs-keyword">AS</span> s
-<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> products <span class="hljs-keyword">AS</span> p <span class="hljs-keyword">ON</span> s.product_id <span class="hljs-operator">=</span> p.product_id
-<span class="hljs-keyword">WHERE</span> p.product_id <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>
-<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> s.sale_id;
-</code></pre>
-<p>La requête retourne <strong>V07, P99</strong>. La jointure interne retire cette ligne avant le diagnostic.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
@@ -548,18 +486,6 @@ db.sql(<span class="hljs-string">&quot;SELECT COUNT(*) FROM catalog&quot;</span>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/06_rouvrir_base/</code></p>
 <p>Redémarrez le noyau et rouvrez <code>shop.duckdb</code>. Prédisez le chiffre d’affaires net cumulé de V01 et V04, puis vérifiez-le en SQL. Retrouvez aussi la remise de V01 et expliquez quelle étape de préparation vous avez pu éviter.</p>
 <p><strong>À rendre.</strong> Le total, le taux de remise et les requêtes.</p>
-<details><summary>Correction</summary>
-<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
-
-<span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;shop.duckdb&quot;</span>, read_only=<span class="hljs-literal">True</span>) <span class="hljs-keyword">as</span> shop:
-    shop.sql(<span class="hljs-string">&quot;&quot;&quot;
-        SELECT SUM(quantity * unit_price * (1 - discount)) AS net_eur
-        FROM sales_clean
-        WHERE sale_id IN (&#x27;V01&#x27;, &#x27;V04&#x27;)
-    &quot;&quot;&quot;</span>).show()
-</code></pre>
-<p>V01 donne <strong>180 €</strong> et V04 <strong>400 €</strong>, soit <strong>580 €</strong>. <code>SELECT discount FROM sales_clean WHERE sale_id = 'V01'</code> retrouve <strong>10 %</strong>. Les tables préparées sont déjà dans le fichier.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
@@ -626,82 +552,6 @@ ax2 = ax.twinx()
 <li>Pourquoi la somme des contributions vaut-elle 1 et comment le vérifier sur le lot ?</li>
 <li>Reprenez l’analyse par catégorie avec <code>/atelier/data/products.csv</code>. Rendez visible le montant des ventes sans fiche produit et vérifiez le total.</li>
 </ol>
-<details><summary>Correction</summary>
-<p>Dans JupyterLab, lancez <code>python /atelier/corrections/mise_en_route/09_sales_pareto/pareto.py</code>. Le script utilise le nettoyage de référence de DuckDB et génère <code>pareto.png</code> dans le dossier courant.</p>
-<h2 id="v%C3%A9rifier-le-nettoyage">Vérifier le nettoyage</h2>
-<p>Les <strong>44 lignes</strong> donnent <strong>40 ventes</strong> dans <code>sales_clean</code> et <strong>4 lignes</strong> dans <code>sales_rejected</code>. Le doublon de V02 et les valeurs invalides de V41 (quantité), V42 (remise) et V43 (prix) sont listés avec leur motif. V05 est retenue avec <code>discount = 0</code> et <code>discount_missing = TRUE</code>. V07 est une vente de 80 € pour le produit P99, absent du catalogue.</p>
-<h2 id="atteindre-80--du-chiffre-daffaires">Atteindre 80 % du chiffre d’affaires</h2>
-<p>Dans l’exemple à 60 € et 40 €, les contributions sont 0,60 et 0,40. Le cumul vaut 60 % après le premier produit et 100 % après le deuxième.</p>
-<p>Sur le lot complet, les quatre premiers produits représentent <strong>8 218,00 € sur 9 426,60 €</strong>, soit <strong>87,18 %</strong>. Le quatrième produit fait franchir le seuil. Le cumul des trois premiers est de <strong>77,21 %</strong>.</p>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th style="text-align:right">Rang</th>
-<th>Produit</th>
-<th style="text-align:right">Chiffre d’affaires net</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:right">1</td>
-<td>P03 · Écran</td>
-<td style="text-align:right">3 500,00 €</td>
-</tr>
-<tr>
-<td style="text-align:right">2</td>
-<td>P01 · Clavier</td>
-<td style="text-align:right">2 710,00 €</td>
-</tr>
-<tr>
-<td style="text-align:right">3</td>
-<td>P04 · Casque</td>
-<td style="text-align:right">1 068,00 €</td>
-</tr>
-<tr>
-<td style="text-align:right">4</td>
-<td>P02 · Souris</td>
-<td style="text-align:right">940,00 €</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="mesurer-leffet-du-doublon-v02">Mesurer l’effet du doublon V02</h2>
-<p>Une occurrence supplémentaire ajoute <strong>150,00 €</strong> au produit P02 et au total général. Son chiffre d’affaires passe de 940,00 € à 1 090,00 €, sa part de <strong>9,97 % à 11,38 %</strong>, et son rang de la quatrième à la troisième place. Le total devient <strong>9 576,60 €</strong>.</p>
-<h2 id="justifier-que-la-somme-des-contributions-vaut-1">Justifier que la somme des contributions vaut 1</h2>
-<p>Toutes les contributions ont le même dénominateur, le chiffre d’affaires total. En additionnant leurs numérateurs, on retrouve ce total. Tant qu’il est positif, le quotient vaut 1. La somme calculée en Python se vérifie avec une tolérance, car les parts renvoyées dans le DataFrame sont des nombres en virgule flottante.</p>
-<h2 id="refaire-lanalyse-par-cat%C3%A9gorie">Refaire l’analyse par catégorie</h2>
-<p>Une jointure gauche sur <code>product_id</code> rattache les ventes au catalogue. Le groupe <code>Hors catalogue</code> rend visible la vente de P99 et permet de garder le même total général. Le catalogue contient un seul enregistrement par produit, ce qui évite de multiplier les ventes lors de la jointure.</p>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Catégorie</th>
-<th style="text-align:right">Chiffre d’affaires net</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Informatique</td>
-<td style="text-align:right">7 374,50 €</td>
-</tr>
-<tr>
-<td>Audio</td>
-<td style="text-align:right">1 500,00 €</td>
-</tr>
-<tr>
-<td>Accessoires</td>
-<td style="text-align:right">254,60 €</td>
-</tr>
-<tr>
-<td>Maison</td>
-<td style="text-align:right">217,50 €</td>
-</tr>
-<tr>
-<td>Hors catalogue</td>
-<td style="text-align:right">80,00 €</td>
-</tr>
-</tbody>
-</table></div>
-<p>Le groupe Informatique seul représente <strong>78,23 %</strong> du total. Les deux premiers groupes représentent ensemble <strong>94,14 %</strong>.</p>
-</details>
             </div>
             <div class="chapter-end"><a class="button primary" href="pytest_duckdb.html">Passer au support Pytest et DuckDB →</a></div>
           </article>

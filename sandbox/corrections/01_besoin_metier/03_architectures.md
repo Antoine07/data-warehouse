@@ -1,1 +1,0 @@
-Le système transactionnel reçoit la saisie. L’entrepôt conserve l’historique harmonisé pour comparer les mois. Le lac conserve les photos d’origine. Le data mart présente le bilan que consulte l’exploitation.

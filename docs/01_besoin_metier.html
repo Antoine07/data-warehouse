@@ -143,46 +143,6 @@
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/01_besoin_metier/01_registre/</code></p>
 <p>Reprenez les quatre livraisons du premier tableau. Comptez les livraisons prévues, effectuées et évaluables. Ajoutez pour chaque livraison l’écart signé, le retard et la ponctualité. Traitez l’annulation sans inventer d’heure réelle.</p>
 <p><strong>À rendre.</strong> Un tableau de quatre lignes et les trois effectifs.</p>
-<details><summary>Correction</summary>
-<p><strong>4 prévues, 3 effectuées, 3 évaluables.</strong> L004 compte dans le suivi des annulations. Seules L001, L002 et L003 ont une heure réelle à comparer à l’heure promise.</p>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Livraison</th>
-<th style="text-align:right">Écart en min</th>
-<th style="text-align:right">Retard en min</th>
-<th>À l’heure ?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>L001</td>
-<td style="text-align:right">−5</td>
-<td style="text-align:right">0</td>
-<td>Oui</td>
-</tr>
-<tr>
-<td>L002</td>
-<td style="text-align:right">+10</td>
-<td style="text-align:right">10</td>
-<td>Non</td>
-</tr>
-<tr>
-<td>L003</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">0</td>
-<td>Oui</td>
-</tr>
-<tr>
-<td>L004</td>
-<td style="text-align:right">—</td>
-<td style="text-align:right">—</td>
-<td>Sans observation</td>
-</tr>
-</tbody>
-</table></div>
-<p>L003 arrive exactement à l’heure promise. Pour L004, écrire « 0 min » donnerait à une annulation la même valeur mesurée qu’à L003.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
@@ -235,9 +195,6 @@
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/01_besoin_metier/02_annulations/</code></p>
 <p>Sur le même extrait, calculez le taux d’annulation de T-A, de T-B et de l’ensemble du registre. Pour chaque taux, écrivez le nombre d’annulations et le nombre de livraisons prévues avant de passer au pourcentage.</p>
 <p><strong>À rendre.</strong> Trois fractions et trois pourcentages, avec le périmètre utilisé.</p>
-<details><summary>Correction</summary>
-<p>T-A donne 0 sur 2, soit <strong>0 %</strong>. T-B donne 1 sur 2, soit <strong>50 %</strong>. L’ensemble donne 1 sur 4, soit <strong>25 %</strong>. Le dénominateur inclut toutes les livraisons prévues, y compris L004.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
@@ -312,9 +269,6 @@
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/01_besoin_metier/03_architectures/</code></p>
 <p>Le dispatch saisit un statut corrigé. L’exploitation veut ensuite comparer la ponctualité sur plusieurs mois. Elle veut aussi conserver les photos de remise dans leur format d’origine et consulter chaque matin un bilan des tournées.</p>
 <p><strong>À rendre.</strong> Associez à chaque besoin un système transactionnel, un entrepôt, un lac de données ou un data mart. Justifiez chaque choix en une phrase.</p>
-<details><summary>Correction</summary>
-<p>Le système transactionnel reçoit la saisie. L’entrepôt conserve l’historique harmonisé pour comparer les mois. Le lac conserve les photos d’origine. Le data mart présente le bilan que consulte l’exploitation.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
@@ -376,9 +330,6 @@
 <li>Expliquez comment votre comparaison traiterait une livraison annulée et une distance manquante.</li>
 </ol>
 <p><strong>Livrable</strong> — Une fiche courte qui permet à une autre équipe de comprendre le périmètre et la raison de votre choix. Illustrez votre choix avec les effectifs et les coûts calculés sur l’extrait.</p>
-<details><summary>Correction</summary>
-<p>La fiche indique la décision, la période, le grain d’une livraison et les sources. Par exemple, examinez T-A avec <strong>1 livraison ponctuelle sur 2</strong> et <strong>13,75 CHF</strong> par livraison effectuée. Rapprochez le dispatch et les traces par l’identifiant de livraison. Comptez les annulations à part et indiquez la couverture des distances.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
@@ -443,50 +394,6 @@
 <p><strong>Objectif</strong> — Détecter une comparaison trompeuse. <strong>Prérequis</strong> — Distance, couverture et choix du dénominateur.</p>
 <p>Sur une journée, <code>T-A</code> totalise 48 km observés pour 8 livraisons, toutes couvertes. <code>T-B</code> totalise 30 km observés pour 10 livraisons, dont 5 seulement ont une trace. Un tableau conseille de revoir <code>T-A</code> car <code>48 / 8 &gt; 30 / 10</code>.</p>
 <p><strong>Livrable et réussite</strong> — Donner les couvertures, recalculer les deux distances moyennes parmi les livraisons observées et proposer une vérification avant décision.</p>
-<details><summary>Correction</summary>
-<h3 id="registre-de-r%C3%A9f%C3%A9rence">Registre de référence</h3>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Tournée</th>
-<th>Effectuées</th>
-<th>À l’heure</th>
-<th>Coût total</th>
-<th>Distance observée</th>
-<th>Couverture</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>T-A</td>
-<td>2</td>
-<td>1</td>
-<td>27,50 CHF</td>
-<td>7,9 km</td>
-<td>2 sur 2</td>
-</tr>
-<tr>
-<td>T-B</td>
-<td>1</td>
-<td>1</td>
-<td>9,50 CHF</td>
-<td>8,9 km</td>
-<td>1 sur 1</td>
-</tr>
-<tr>
-<td>Total</td>
-<td>3</td>
-<td>2</td>
-<td>37,00 CHF</td>
-<td>16,8 km</td>
-<td>3 sur 3</td>
-</tr>
-</tbody>
-</table></div>
-<p>L004 reste dans le décompte des annulations.</p>
-<h3 id="alerte-sur-les-tourn%C3%A9es">Alerte sur les tournées</h3>
-<p>Les couvertures sont <strong>100 %</strong> et <strong>50 %</strong>. Les moyennes observées sont <code>48 / 8 = 6 km</code> et <code>30 / 5 = 6 km</code>. Il faut d’abord enquêter sur les cinq traces manquantes de <code>T-B</code>, puis comparer des tournées semblables en volume, créneaux et type de véhicule.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
@@ -570,9 +477,6 @@
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/01_besoin_metier/06_outils/</code></p>
 <p>Vous voulez afficher dans un notebook le code et le libellé de la zone de Nyon, stockés dans PostgreSQL. Quel rôle jouent SQL, Psycopg et JupyterLab dans cette opération ? Où intervient SQLAlchemy si vous choisissez de lire le résultat dans pandas ?</p>
 <p><strong>À rendre.</strong> Une chaîne de lecture avec le rôle de chaque outil.</p>
-<details><summary>Correction</summary>
-<p>SQL sélectionne les colonnes et filtre la zone. Psycopg transmet la requête à PostgreSQL et récupère les lignes. JupyterLab exécute la cellule et affiche le résultat. pandas peut lire la requête avec un moteur SQLAlchemy configuré pour utiliser Psycopg.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
@@ -646,13 +550,6 @@
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/01_besoin_metier/07_zones_sql/</code></p>
 <p>Dans la console <code>psql</code> de la base <code>formation</code>, affichez les codes et libellés de <code>sources.zones</code> dans l’ordre des codes. Ajoutez ensuite un filtre pour afficher uniquement la zone de Nyon.</p>
 <p><strong>À rendre.</strong> Les deux requêtes et le code de Nyon.</p>
-<details><summary>Correction</summary>
-<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> zone_id, libelle <span class="hljs-keyword">FROM</span> sources.zones <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> zone_id;
-
-<span class="hljs-keyword">SELECT</span> zone_id, libelle <span class="hljs-keyword">FROM</span> sources.zones <span class="hljs-keyword">WHERE</span> libelle <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Nyon&#x27;</span>;
-</code></pre>
-<p>La première requête donne <code>Z-GE-C</code>, <code>Z-GE-O</code> et <code>Z-VD</code>. La seconde donne uniquement <code>Z-VD</code>, Nyon.</p>
-</details>
             </div>
           </article>
           <article class="slide-card" id="slide-22" aria-labelledby="slide-label-22" hidden>
@@ -712,9 +609,6 @@
 <li>Identifier la date métier et la population observée.</li>
 <li>Vérifier le rôle de <code>zone_id</code> et celui des deux horaires.</li>
 </ol>
-</details>
-<details><summary>Correction</summary>
-<p>Filtrer sur la semaine de <strong>date promise en <code>Europe/Zurich</code></strong>. Regrouper par <code>zone_id</code>, puis joindre <code>sources.zones</code> pour afficher les libellés. Pour chaque zone, calculer le rapport des livraisons à l’heure aux livraisons effectuées évaluables. Afficher aussi les effectifs. Présenter les annulations avec leur propre compteur.</p>
 </details>
             </div>
           </article>

@@ -131,11 +131,6 @@ body{min-width:320px}
 .prose details[open]{padding-bottom:18px}
 .prose details[open]>summary{border-bottom:1px solid #d6e2c1;margin-bottom:18px}
 .prose details>:last-child{margin-bottom:0}
-/* Keep answer keys out of the public course pages; local teacher copies use a separate view. */
-body.deck-page details.public-correction{display:none!important}
-body.deck-page[data-deck*="Corrections"] .learning-main{display:none!important}
-body.deck-page .source-link[href*="sources/"]{display:none!important}
-a[href*="Corrections/"]{display:none!important}
 .qcm-review{margin:18px 0;padding:16px 18px;border:1px solid #c9d4ee;border-left:5px solid #6478b5;border-radius:16px;background:#eef2fb}
 .qcm-intro{margin:0 0 12px!important;color:#4f5d81;font-size:.78rem}
 .qcm-question{margin:12px 0;padding:12px 14px;border:1px solid #d9e0f1;border-radius:12px;background:#fff}

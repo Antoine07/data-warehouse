@@ -10,5 +10,3 @@ Ouvrez le dossier indiqué dans le cours, puis son `README.md`.
 - [Modélisation en étoile](02_modeliser/)
 - [Préparation des données](03_preparer_donnees/)
 - [Fil rouge transport et logistique](parcours/README.md)
-
-[Index des corrigés](../corrections/README.md)

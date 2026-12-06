@@ -81,15 +81,7 @@ CREATE TABLE exemple_livraison (
 
 `PRIMARY KEY` impose une valeur unique et renseignée. `REFERENCES` exige un véhicule présent dans la dimension. `CHECK` refuse une distance négative et la colonne accepte `NULL`.
 
-Pour exécuter la correction complète de l’atelier, créer les dimensions et le fait à l’aide de `sandbox/corrections/02_modeliser/05_modele_livraisons/star_schema.sql` depuis la racine du dépôt.
-
-```sh
-docker compose -f docker/compose.yaml exec -T postgres \
-  psql -v ON_ERROR_STOP=1 -U student -d formation \
-  < sandbox/corrections/02_modeliser/05_modele_livraisons/star_schema.sql
-```
-
-**Résultat attendu** — Cinq tables vides dans `entrepot`. Leurs contraintes sont prêtes à accueillir les données préparées.
+Créez les dimensions avant le fait. Les clés étrangères du fait pourront ainsi référencer des tables déjà définies.
 
 ---
 
