@@ -12,7 +12,7 @@ const preparatory = [
     quizTitle: 'DuckDB',
     label: 'Support préparatoire',
     objective: 'Comprendre le rôle de DuckDB dans un entrepôt et retrouver une vente après le traitement.',
-    next: { title: 'Passer aux cinq exercices SQL', href: 'index.html#sql-duckdb' },
+    next: { title: 'Passer au support Pytest et DuckDB', href: 'pytest_duckdb.html' },
   },
   {
     id: 'pytest_duckdb',
@@ -32,6 +32,14 @@ const preparatory = [
     objective: 'Charger six ventes dans PostgreSQL et construire des indicateurs par produit.',
     introductionSlides: 1,
     slidesPerExercise: 2,
+    next: { title: 'Passer au support ETL et ELT', href: '04_delivery_elt.html' },
+  },
+  {
+    id: '04_delivery_elt',
+    title: 'ETL et ELT · Du registre au bilan du matin',
+    quizTitle: 'ETL et ELT',
+    label: 'Support préparatoire',
+    objective: 'Construire et tester un bilan par tournée en 12 exercices, de pandas à l’ELT dans DuckDB.',
     next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
   },
 ];
@@ -55,12 +63,6 @@ const chapters = [
     title: 'Nettoyer et préparer les données',
     label: 'Préparation des données',
     objective: 'Transformer un lot multisource en livraisons préparées et en rejets justifiés.',
-  },
-  {
-    id: '04_delivery_elt',
-    title: 'Du registre au bilan du matin',
-    label: 'Fil rouge · Genève',
-    objective: 'Construire et tester un bilan par tournée en 12 exercices, de pandas à l’ELT dans DuckDB.',
   },
 ];
 
@@ -148,7 +150,7 @@ function renderChapter(chapter, nextChapter, kind = 'chapter') {
   const title = escapeHtml(chapter.title);
   const label = escapeHtml(chapter.label);
   const nextTitle = nextChapter ? escapeHtml(nextChapter.title) : 'Revenir au parcours';
-  const nextLink = nextChapter?.href ?? (nextChapter ? `${nextChapter.id}.html` : 'index.html');
+  const nextLink = nextChapter?.href ?? (nextChapter ? `${nextChapter.id}.html` : 'index.html#parcours');
 
   const outline = titles.map((slideTitle, index) => {
     const number = index + 1;
@@ -263,4 +265,5 @@ preparatory.forEach(chapter => {
     theme: chapter.id,
   }, { title: 'Revenir au support', href: `${chapter.id}.html` }, 'quiz');
 });
-chapters.forEach((chapter, index) => renderChapter(chapter, chapters[index + 1]));
+const project = { title: 'Ouvrir le projet de synthèse', href: 'index.html#projet-dashboard' };
+chapters.forEach((chapter, index) => renderChapter(chapter, chapters[index + 1] ?? project));

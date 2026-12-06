@@ -8,7 +8,7 @@ body{min-width:320px}
 .home-path-section{margin:0 0 48px}
 .home-path-section .section-heading{align-items:center}
 .section-heading>p{max-width:380px;line-height:1.65}
-.home-path-section .path-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-path-section .path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .path-card{min-width:0}
 .card-top{align-items:flex-start;flex-wrap:wrap}
 .pill{white-space:normal}
@@ -480,6 +480,7 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
 }
 .prep-unit + .prep-unit { margin-top: 1.65rem; }
 .prep-unit .prep-extra { margin: 0; font-size: .9rem; }
+.prep-unit .preparation { padding: .8rem 1.15rem; border-radius: 12px; }
 .prep-card, .prep-quiz-card {
   display: flex;
   align-items: center;

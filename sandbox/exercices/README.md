@@ -2,7 +2,7 @@
 
 Ouvrez le dossier indiqué dans le cours, puis son `README.md`.
 
-- [Mise en route](mise_en_route/)
+- [Exercices complémentaires et mini-TP Pareto](mise_en_route/)
 - [Support DuckDB](duckdb/)
 - [Support Pytest et DuckDB](pytest_duckdb/)
 - [Support pandas et PostgreSQL](ventes_postgres/)

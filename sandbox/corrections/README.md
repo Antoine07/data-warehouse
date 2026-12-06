@@ -2,7 +2,7 @@
 
 Retrouvez chaque corrigé par le numéro et le nom de son exercice. Quand un corrigé contient plusieurs fichiers, commencez par le `README.md` de son dossier.
 
-## Mise en route
+## Exercices complémentaires et mini-TP Pareto
 
 - 01 · Du compteur au débit moyen · `mise_en_route/01_water_meter.py` (enseignant)
 - 02 · Trouver le prix qui maximise les recettes · `mise_en_route/02_price_optimization.py` (enseignant)

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>QCM · ETL et ELT · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="qcm_04_delivery_elt" data-prep-theme="04_delivery_elt" data-quiz-deck>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · ETL et ELT</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
+      <span class="chapter-count">5 questions</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 5</span><span id="progress-label">20 %</span></div>
+    <progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — ETL et ELT</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Versions</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Annulations</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — GPS</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Orchestration</span></a>
+        </nav>
+        <a class="source-link" href="supports/qcm_04_delivery_elt.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--etl-et-elt">QCM — ETL et ELT</h2>
+<p>Dans le traitement ELT de l’atelier, où le coût brut est-il converti ?</p>
+<ul>
+<li><strong>A.</strong> Dans DuckDB après chargement dans RAW</li>
+<li><strong>B.</strong> Dans pandas avant toute écriture</li>
+<li><strong>C.</strong> Dans le logiciel de dispatch</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
+                <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le lot brut est d’abord chargé, puis transformé en SQL.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--versions">QCM — Versions</h2>
+<p>Deux versions de L011 partagent la date d’export la plus récente. Où vérifier leurs coûts d’origine ?</p>
+<ul>
+<li><strong>A.</strong> Dans le mart des tournées</li>
+<li><strong>B.</strong> Dans RAW</li>
+<li><strong>C.</strong> Dans la dimension des zones</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
+                <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> RAW garde les deux lignes et leurs valeurs d’origine.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--annulations">QCM — Annulations</h2>
+<p>Quelle table conserve L004 pour permettre le suivi des annulations ?</p>
+<ul>
+<li><strong>A.</strong> Le bilan de ponctualité filtré sur les livraisons effectuées</li>
+<li><strong>B.</strong> La dimension des zones</li>
+<li><strong>C.</strong> La table de faits</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
+                <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le statut d’annulation reste dans le fait, avec une ponctualité inconnue.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--gps">QCM — GPS</h2>
+<p>Si L006 disparaît à la jointure alors qu’elle a été livrée sans trace, que devient le dénominateur de couverture de T-B ?</p>
+<ul>
+<li><strong>A.</strong> Il passe de deux livraisons à une</li>
+<li><strong>B.</strong> Il passe de deux à trois</li>
+<li><strong>C.</strong> Il reste à deux</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
+                <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> La couverture serait artificiellement de 100 % au lieu de 50 %.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 5</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--orchestration">QCM — Orchestration</h2>
+<p>Quand afficher « Bilan validé » ?</p>
+<ul>
+<li><strong>A.</strong> Dès que RAW est chargé</li>
+<li><strong>B.</strong> Après l’agrégation, avant les tests</li>
+<li><strong>C.</strong> Après la réussite des contrôles</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
+                <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Un échec de test interrompt l’exécution avant le message de succès.</p>
+</details>
+              </aside>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="04_delivery_elt.html">Revenir au support →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 5</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

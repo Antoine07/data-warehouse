@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f2">
-  <title>Du registre au bilan du matin · Data Warehouse</title>
+  <title>ETL et ELT · Du registre au bilan du matin · Data Warehouse</title>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/slides.css">
   <link rel="stylesheet" href="assets/diagrams.css">
@@ -13,19 +13,19 @@
     .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
   </style></noscript>
 </head>
-<body class="deck-page" data-deck="04_delivery_elt">
+<body class="deck-page" data-deck="04_delivery_elt" data-prep-theme="04_delivery_elt">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
     <nav class="header-actions" aria-label="Navigation principale">
-      <a class="back-link" href="index.html#parcours">Le cours</a>
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
       <a class="back-link" href="index.html#atelier">Bac à sable</a>
     </nav>
   </header>
   <main class="learning-main" id="contenu">
     <div class="page-heading">
-      <div><p class="eyebrow">Fil rouge · Genève</p><h1>Du registre au bilan du matin</h1><p>Construire et tester un bilan par tournée en 12 exercices, de pandas à l’ELT dans DuckDB.</p></div>
-      <span class="chapter-count">41 slides</span>
+      <div><p class="eyebrow">Support préparatoire</p><h1>ETL et ELT · Du registre au bilan du matin</h1><p>Construire et tester un bilan par tournée en 12 exercices, de pandas à l’ELT dans DuckDB.</p></div>
+      <span class="chapter-count">36 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 41</span><span id="progress-label">2 %</span></div>
-    <progress id="progress" max="41" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 36</span><span id="progress-label">3 %</span></div>
+    <progress id="progress" max="36" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -80,20 +80,16 @@
               <a class="slide-link" href="#slide-34" data-slide-link="34"><small>34</small><span>Ordonner le traitement du matin</span></a>
               <a class="slide-link" href="#slide-35" data-slide-link="35"><small>35</small><span>Vérifier les dépendances avant la restitution</span></a>
               <a class="slide-link" href="#slide-36" data-slide-link="36"><small>36</small><span>Exercice 12 — Rejouer le bilan du matin</span></a>
-              <a class="slide-link" href="#slide-37" data-slide-link="37"><small>37</small><span>QCM — ETL et ELT</span></a>
-              <a class="slide-link" href="#slide-38" data-slide-link="38"><small>38</small><span>QCM — Versions</span></a>
-              <a class="slide-link" href="#slide-39" data-slide-link="39"><small>39</small><span>QCM — Annulations</span></a>
-              <a class="slide-link" href="#slide-40" data-slide-link="40"><small>40</small><span>QCM — GPS</span></a>
-              <a class="slide-link" href="#slide-41" data-slide-link="41"><small>41</small><span>QCM — Orchestration</span></a>
         </nav>
         <a class="source-link" href="supports/04_delivery_elt.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Fil rouge · Genève <span class="pill">1 / 41</span></p>
+            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 36</span></p>
             <div class="prose">
 <h1 id="du-registre-au-bilan-du-matin">Du registre au bilan du matin</h1>
+<p>Dans l’atelier PostgreSQL, vous avez déjà réalisé un <strong>ETL</strong> (extraire, transformer, charger). pandas lit les ventes du CSV et calcule les montants nets. Les lignes préparées sont ensuite chargées dans PostgreSQL. Vous allez reprendre ces étapes sur les livraisons, puis essayer un <strong>ELT</strong> (extraire, charger, transformer) sur le lot complet dans DuckDB.</p>
 <p>À 7 h, l’exploitation de Genève doit choisir une tournée à examiner. Le dispatch a corrigé une heure après le premier export. Une trace GPS manque. Le responsable vous demande quel chiffre il peut communiquer et comment le retrouver demain.</p>
 <p><strong>Votre mission.</strong> Partez de quatre livraisons, puis traitez le lot complet. Remettez un bilan par tournée, un registre des anomalies et un avis justifié en trois phrases.</p>
 <p><strong>Démarrer dans JupyterLab.</strong> Ouvrez un terminal à la racine de l’atelier. Tapez <code>cd exercices/parcours</code>. Dans chaque dossier, lisez <code>README.md</code> et complétez le fichier indiqué. Exécutez ensuite <code>python run.py 01</code> depuis <code>parcours</code>, en changeant le numéro. Dans un notebook ouvert à cet endroit, utilisez <code>%run run.py 01</code>.</p>
@@ -145,7 +141,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Fil rouge · Genève <span class="pill">2 / 41</span></p>
+            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 36</span></p>
             <div class="prose">
 <h2 id="mesurer-le-retard-avec-pandas">Mesurer le retard avec pandas</h2>
 <p>Retrouvez le <a href="01_besoin_metier.html#quelle-tourn%C3%A9e-examiner-en-premier">registre de départ</a>. Les quatre lignes de l’exercice sont déjà sélectionnées. Ici les heures appartiennent au même jour. À 8 h 55, il s’est écoulé 8 × 60 + 55 = 535 minutes depuis minuit.</p>
@@ -154,7 +150,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Fil rouge · Genève <span class="pill">3 / 41</span></p>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-01--une-avance-peut-elle-effacer-un-retard">Exercice 01 — Une avance peut-elle effacer un retard ?</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/01_delivery_delay/</code></p>
@@ -177,7 +173,7 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Fil rouge · Genève <span class="pill">4 / 41</span></p>
+            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 36</span></p>
             <div class="prose">
 <h2 id="calculer-une-p%C3%A9nalit%C3%A9-par-livraison">Calculer une pénalité par livraison</h2>
 <p>L’exploitation simule la règle <code>P(r) = 0,04 × r²</code> pour donner davantage de poids aux grands retards. Pour un retard de 3, le montant vaut <code>0,04 × 3² = 0,36 CHF</code>.</p>
@@ -185,7 +181,7 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Fil rouge · Genève <span class="pill">5 / 41</span></p>
+            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 36</span></p>
             <div class="prose">
 <h2 id="additionner-des-montants-ligne-par-ligne">Additionner des montants ligne par ligne</h2>
 <p>Avec une formule au carré, calculez le montant de chaque livraison avant de sommer la colonne. Comparer les retards totaux ne suffit pas pour retrouver leur pénalité.</p>
@@ -193,7 +189,7 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Fil rouge · Genève <span class="pill">6 / 41</span></p>
+            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-02--un-grand-retard-ou-deux-petits">Exercice 02 — Un grand retard ou deux petits ?</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/02_delay_penalty/</code></p>
@@ -216,7 +212,7 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Fil rouge · Genève <span class="pill">7 / 41</span></p>
+            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 36</span></p>
             <div class="prose">
 <h2 id="passer-des-observations-au-taux-global">Passer des observations au taux global</h2>
 <p>Une agence honore 3 promesses sur 4. Une autre en honore 1 sur 1. Quelle question posez-vous ?</p>
@@ -245,7 +241,7 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Fil rouge · Genève <span class="pill">8 / 41</span></p>
+            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 36</span></p>
             <div class="prose">
 <h2 id="compter-les-observations-en-sql">Compter les observations en SQL</h2>
 <p>En SQL, <code>NULLIF(n, 0)</code> renvoie <code>NULL</code> pour un effectif nul. Une requête avec <code>GROUP BY</code> produit une ligne par groupe. Une seconde requête peut reprendre ces résultats depuis une vue.</p>
@@ -253,7 +249,7 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Fil rouge · Genève <span class="pill">9 / 41</span></p>
+            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-03--pourquoi-les-deux-moyennes-divergent-elles">Exercice 03 — Pourquoi les deux moyennes divergent-elles ?</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/03_weighted_rate/</code></p>
@@ -273,7 +269,7 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Fil rouge · Genève <span class="pill">10 / 41</span></p>
+            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 36</span></p>
             <div class="prose">
 <h2 id="etl-ou-elt-o%C3%B9-a-lieu-le-calcul">ETL ou ELT, où a lieu le calcul ?</h2>
 <p>Le dispatch envoie le coût <code>&quot;12,40&quot;</code>. L’exploitation veut additionner des montants numériques. Dans les deux approches, la règle est la même. Le moment du chargement change.</p>
@@ -308,15 +304,15 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Fil rouge · Genève <span class="pill">11 / 41</span></p>
+            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 36</span></p>
             <div class="prose">
 <h2 id="repartir-des-quinze-lignes-brutes">Repartir des quinze lignes brutes</h2>
-<p>Le prototype a utilisé un extrait déjà arbitré. Pour reproduire le bilan, repartez du <a href="03_preparer_donnees.html#profiler-le-csv-de-livraison">fichier complet et des référentiels</a>. Le lanceur ouvre <code>transport.duckdb</code> à chaque exercice. Chaque script SQL se termine par un <code>SELECT</code> de contrôle.</p>
+<p>Le prototype a utilisé un extrait déjà arbitré. Pour reproduire le bilan, repartez du fichier <code>data/deliveries.csv</code> et des référentiels PostgreSQL, dans le schéma <code>sources</code>. Le lanceur ouvre <code>transport.duckdb</code> à chaque exercice. Chaque script SQL se termine par un <code>SELECT</code> de contrôle.</p>
 <p><strong>Limite du TP.</strong> On remplace un même instantané à chaque exécution. Pour analyser l’historique de plusieurs exports, on conserverait chaque lot avec sa date et son identifiant, en évitant de charger deux fois le même lot.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Fil rouge · Genève <span class="pill">12 / 41</span></p>
+            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-04--conserver-une-preuve-de-lexport">Exercice 04 — Conserver une preuve de l’export</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/04_raw_load/</code></p>
@@ -340,7 +336,7 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Fil rouge · Genève <span class="pill">13 / 41</span></p>
+            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 36</span></p>
             <div class="prose">
 <h2 id="suivre-une-livraison-dans-duckdb">Suivre une livraison dans DuckDB</h2>
 <figure class="course-diagram warehouse-flow">
@@ -364,18 +360,19 @@ deliveries[<span class="hljs-string">&quot;delay_min&quot;</span>] = deliveries[
             </div>
           </article>
           <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Fil rouge · Genève <span class="pill">14 / 41</span></p>
+            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 36</span></p>
             <div class="prose">
 <h2 id="normaliser-les-textes-avant-les-calculs">Normaliser les textes avant les calculs</h2>
-<pre tabindex="0"><code class="language-sqlSELECT">       try_cast(replace(cout_chf, ',', '.') AS DECIMAL(9,2)) AS amount
-FROM raw.deliveries WHERE livraison_id = 'L001';
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> livraison_id, cout_chf,
+       try_cast(replace(cout_chf, <span class="hljs-string">&#x27;,&#x27;</span>, <span class="hljs-string">&#x27;.&#x27;</span>) <span class="hljs-keyword">AS</span> <span class="hljs-type">DECIMAL</span>(<span class="hljs-number">9</span>,<span class="hljs-number">2</span>)) <span class="hljs-keyword">AS</span> amount
+<span class="hljs-keyword">FROM</span> raw.deliveries <span class="hljs-keyword">WHERE</span> livraison_id <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;L001&#x27;</span>;
 </code></pre>
 <p>Après l’exercice 04, cette lecture affiche le texte d’origine et le montant 12,40 CHF sous forme numérique. Une conversion impossible donne <code>NULL</code>. Garder la valeur brute permet d’expliquer l’échec.</p>
 <p><code>upper(trim(...))</code> rend les codes comparables. La macro <code>as_instant</code> contrôle la présence du fuseau avant la conversion. Gardez <code>source_line</code> pour relier chaque résultat à RAW.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Fil rouge · Genève <span class="pill">15 / 41</span></p>
+            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-05--rendre-les-valeurs-comparables">Exercice 05 — Rendre les valeurs comparables</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/05_normalize/</code></p>
@@ -395,7 +392,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Fil rouge · Genève <span class="pill">16 / 41</span></p>
+            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 36</span></p>
             <div class="prose">
 <h2 id="d%C3%A9partager-les-versions-sans-perdre-les-preuves">Départager les versions sans perdre les preuves</h2>
 <p>Imaginons trois exports d’une même livraison, à 8 h, 9 h et 9 h. Si les deux derniers indiquent des coûts différents, le fichier ne dit pas lequel est correct.</p>
@@ -407,7 +404,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-17" aria-labelledby="slide-label-17" hidden>
-            <p class="question-kicker" id="slide-label-17">Fil rouge · Genève <span class="pill">17 / 41</span></p>
+            <p class="question-kicker" id="slide-label-17">Support préparatoire <span class="pill">17 / 36</span></p>
             <div class="prose">
 <h2 id="distinguer-une-version-ancienne-dune-%C3%A9galit%C3%A9">Distinguer une version ancienne d’une égalité</h2>
 <p>Une ligne dont l’instant est inférieur au maximum est ancienne. Au dernier instant, comptez les lignes qui restent. Un seul export est candidat au chargement. Plusieurs exports au même instant sont mis de côté pour vérification.</p>
@@ -415,7 +412,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card exercise" id="slide-18" aria-labelledby="slide-label-18" hidden>
-            <p class="question-kicker" id="slide-label-18">Fil rouge · Genève <span class="pill">18 / 41</span></p>
+            <p class="question-kicker" id="slide-label-18">Support préparatoire <span class="pill">18 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-06--quelle-version-fait-foi">Exercice 06 — Quelle version fait foi ?</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/06_latest_export/</code></p>
@@ -435,7 +432,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
-            <p class="question-kicker" id="slide-label-19">Fil rouge · Genève <span class="pill">19 / 41</span></p>
+            <p class="question-kicker" id="slide-label-19">Support préparatoire <span class="pill">19 / 36</span></p>
             <div class="prose">
 <h2 id="contr%C3%B4ler-le-contenu-de-la-derni%C3%A8re-version">Contrôler le contenu de la dernière version</h2>
 <p>Dans ce fichier, chaque export a un identifiant et un instant d’export lisibles. La promesse et la remise, elles, demandent des contrôles séparés. Une jointure gauche préserve une livraison dont la trace GPS manque.</p>
@@ -443,7 +440,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-20" aria-labelledby="slide-label-20" hidden>
-            <p class="question-kicker" id="slide-label-20">Fil rouge · Genève <span class="pill">20 / 41</span></p>
+            <p class="question-kicker" id="slide-label-20">Support préparatoire <span class="pill">20 / 36</span></p>
             <div class="prose">
 <h2 id="conserver-une-d%C3%A9cision-dans-laudit">Conserver une décision dans l’audit</h2>
 <p>La table <code>staging.audit</code> a le même grain que RAW. Elle conserve une décision par ligne. Un <code>CASE</code> retient la première règle qui échoue, en commençant par celle sur les versions.</p>
@@ -451,7 +448,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card exercise" id="slide-21" aria-labelledby="slide-label-21" hidden>
-            <p class="question-kicker" id="slide-label-21">Fil rouge · Genève <span class="pill">21 / 41</span></p>
+            <p class="question-kicker" id="slide-label-21">Support préparatoire <span class="pill">21 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-07--retrouver-chaque-ligne-re%C3%A7ue">Exercice 07 — Retrouver chaque ligne reçue</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/07_rejects/</code></p>
@@ -471,7 +468,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-22" aria-labelledby="slide-label-22" hidden>
-            <p class="question-kicker" id="slide-label-22">Fil rouge · Genève <span class="pill">22 / 41</span></p>
+            <p class="question-kicker" id="slide-label-22">Support préparatoire <span class="pill">22 / 36</span></p>
             <div class="prose">
 <h2 id="du-d%C3%A9tail-au-bilan">Du détail au bilan</h2>
 <p>Le <a href="02_modeliser.html#lire-une-%C3%A9toile">schéma en étoile</a> de l’atelier relie deux dimensions au fait. Le grain répond à la question « Que représente une ligne ? ».</p>
@@ -490,7 +487,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-23" aria-labelledby="slide-label-23" hidden>
-            <p class="question-kicker" id="slide-label-23">Fil rouge · Genève <span class="pill">23 / 41</span></p>
+            <p class="question-kicker" id="slide-label-23">Support préparatoire <span class="pill">23 / 36</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-le-grain-apr%C3%A8s-une-jointure">Vérifier le grain après une jointure</h2>
 <p>Une dimension avec deux lignes pour une même clé peut doubler un coût lors de la jointure. Contrôlez à la fois les clés, l’effectif et la somme. Pour suivre les annulations, gardez-les dans le fait avant de filtrer le bilan.</p>
@@ -498,7 +495,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card exercise" id="slide-24" aria-labelledby="slide-label-24" hidden>
-            <p class="question-kicker" id="slide-label-24">Fil rouge · Genève <span class="pill">24 / 41</span></p>
+            <p class="question-kicker" id="slide-label-24">Support préparatoire <span class="pill">24 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-08--construire-une-%C3%A9toile-sans-multiplier-les-co%C3%BBts">Exercice 08 — Construire une étoile sans multiplier les coûts</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/08_star_schema/</code></p>
@@ -518,14 +515,14 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-25" aria-labelledby="slide-label-25" hidden>
-            <p class="question-kicker" id="slide-label-25">Fil rouge · Genève <span class="pill">25 / 41</span></p>
+            <p class="question-kicker" id="slide-label-25">Support préparatoire <span class="pill">25 / 36</span></p>
             <div class="prose">
 <h2 id="construire-le-bilan-des-tourn%C3%A9es">Construire le bilan des tournées</h2>
 <p>Dans le fait, une livraison garde son statut. Le bilan de ponctualité filtre les livraisons effectuées, puis regroupe les lignes par tournée. Les colonnes <code>n</code> et <code>ok</code> permettent de lire le volume derrière chaque taux.</p>
             </div>
           </article>
           <article class="slide-card" id="slide-26" aria-labelledby="slide-label-26" hidden>
-            <p class="question-kicker" id="slide-label-26">Fil rouge · Genève <span class="pill">26 / 41</span></p>
+            <p class="question-kicker" id="slide-label-26">Support préparatoire <span class="pill">26 / 36</span></p>
             <div class="prose">
 <h2 id="relier-un-taux-%C3%A0-une-d%C3%A9cision">Relier un taux à une décision</h2>
 <p>Un taux faible peut orienter l’enquête. Vérifiez son effectif avant de conclure. Une tournée avec un seul cas mérite une vérification complémentaire.</p>
@@ -533,7 +530,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card exercise" id="slide-27" aria-labelledby="slide-label-27" hidden>
-            <p class="question-kicker" id="slide-label-27">Fil rouge · Genève <span class="pill">27 / 41</span></p>
+            <p class="question-kicker" id="slide-label-27">Support préparatoire <span class="pill">27 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-09--quelle-tourn%C3%A9e-examiner-demain">Exercice 09 — Quelle tournée examiner demain ?</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/09_route_mart/</code></p>
@@ -553,7 +550,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-28" aria-labelledby="slide-label-28" hidden>
-            <p class="question-kicker" id="slide-label-28">Fil rouge · Genève <span class="pill">28 / 41</span></p>
+            <p class="question-kicker" id="slide-label-28">Support préparatoire <span class="pill">28 / 36</span></p>
             <div class="prose">
 <h2 id="mesurer-la-couverture-gps">Mesurer la couverture GPS</h2>
 <p>Deux livraisons effectuées coûtent 6 et 9 CHF. La première a parcouru 3 000 m. La trace de la seconde est absente.</p>
@@ -564,7 +561,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-29" aria-labelledby="slide-label-29" hidden>
-            <p class="question-kicker" id="slide-label-29">Fil rouge · Genève <span class="pill">29 / 41</span></p>
+            <p class="question-kicker" id="slide-label-29">Support préparatoire <span class="pill">29 / 36</span></p>
             <div class="prose">
 <h2 id="comparer-des-grandeurs-sur-le-m%C3%AAme-p%C3%A9rim%C3%A8tre">Comparer des grandeurs sur le même périmètre</h2>
 <ul>
@@ -575,7 +572,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card exercise" id="slide-30" aria-labelledby="slide-label-30" hidden>
-            <p class="question-kicker" id="slide-label-30">Fil rouge · Genève <span class="pill">30 / 41</span></p>
+            <p class="question-kicker" id="slide-label-30">Support préparatoire <span class="pill">30 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-10--combien-co%C3%BBte-un-kilom%C3%A8tre-observ%C3%A9">Exercice 10 — Combien coûte un kilomètre observé ?</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/10_gps_coverage/</code></p>
@@ -595,7 +592,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-31" aria-labelledby="slide-label-31" hidden>
-            <p class="question-kicker" id="slide-label-31">Fil rouge · Genève <span class="pill">31 / 41</span></p>
+            <p class="question-kicker" id="slide-label-31">Support préparatoire <span class="pill">31 / 36</span></p>
             <div class="prose">
 <h2 id="prot%C3%A9ger-le-bilan-avec-des-tests">Protéger le bilan avec des tests</h2>
 <p>Un test unitaire isole un calcul. Un test d’intégration vérifie ici l’accord entre plusieurs tables du fichier construit par le pipeline.</p>
@@ -606,7 +603,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-32" aria-labelledby="slide-label-32" hidden>
-            <p class="question-kicker" id="slide-label-32">Fil rouge · Genève <span class="pill">32 / 41</span></p>
+            <p class="question-kicker" id="slide-label-32">Support préparatoire <span class="pill">32 / 36</span></p>
             <div class="prose">
 <h2 id="choisir-un-contr%C3%B4le-v%C3%A9rifiable">Choisir un contrôle vérifiable</h2>
 <p><code>source_line</code> permet de rapprocher RAW et l’audit. La clé du fait doit rester unique et les effectifs du mart doivent retrouver ceux du fait.</p>
@@ -614,7 +611,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card exercise" id="slide-33" aria-labelledby="slide-label-33" hidden>
-            <p class="question-kicker" id="slide-label-33">Fil rouge · Genève <span class="pill">33 / 41</span></p>
+            <p class="question-kicker" id="slide-label-33">Support préparatoire <span class="pill">33 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-11--un-total-juste-suffit-il">Exercice 11 — Un total juste suffit-il ?</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/11_pipeline_tests/</code></p>
@@ -634,7 +631,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-34" aria-labelledby="slide-label-34" hidden>
-            <p class="question-kicker" id="slide-label-34">Fil rouge · Genève <span class="pill">34 / 41</span></p>
+            <p class="question-kicker" id="slide-label-34">Support préparatoire <span class="pill">34 / 36</span></p>
             <div class="prose">
 <h2 id="ordonner-le-traitement-du-matin">Ordonner le traitement du matin</h2>
 <p>Le lanceur fournit une fonction <code>run_step</code>. Chaque appel exécute un dossier, ferme sa connexion et rend la main. Si les tests échouent, le lanceur lève une exception. Le bilan ne doit alors pas être annoncé comme valide.</p>
@@ -647,7 +644,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card" id="slide-35" aria-labelledby="slide-label-35" hidden>
-            <p class="question-kicker" id="slide-label-35">Fil rouge · Genève <span class="pill">35 / 41</span></p>
+            <p class="question-kicker" id="slide-label-35">Support préparatoire <span class="pill">35 / 36</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-les-d%C3%A9pendances-avant-la-restitution">Vérifier les dépendances avant la restitution</h2>
 <p><strong>Du fichier au bilan.</strong> RAW permet de retrouver l’original. STAGING explique chaque décision. WAREHOUSE relie les mesures aux dimensions. Le DATA MART fournit les compteurs nécessaires à l’exploitation.</p>
@@ -729,7 +726,7 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
             </div>
           </article>
           <article class="slide-card exercise" id="slide-36" aria-labelledby="slide-label-36" hidden>
-            <p class="question-kicker" id="slide-label-36">Fil rouge · Genève <span class="pill">36 / 41</span></p>
+            <p class="question-kicker" id="slide-label-36">Support préparatoire <span class="pill">36 / 36</span></p>
             <div class="prose">
 <h2 id="exercice-12--rejouer-le-bilan-du-matin">Exercice 12 — Rejouer le bilan du matin</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/parcours/12_daily_flow/</code></p>
@@ -753,112 +750,12 @@ FROM raw.deliveries WHERE livraison_id = 'L001';
 <p>Le message suit les contrôles. Une exception à l’étape 11 interrompt la boucle avant son affichage. Deux passages valides retrouvent <strong>15 lignes brutes</strong>, <strong>7 faits</strong> et <strong>6 livraisons évaluables</strong>.</p>
 </details>
             </div>
-          </article>
-          <article class="slide-card qcm" id="slide-37" aria-labelledby="slide-label-37" hidden>
-            <p class="question-kicker" id="slide-label-37">Fil rouge · Genève <span class="pill">37 / 41</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--etl-et-elt">QCM — ETL et ELT</h2>
-<p>Dans le traitement ELT de l’atelier, où le coût brut est-il converti ?</p>
-<ul>
-<li><strong>A.</strong> Dans DuckDB après chargement dans RAW</li>
-<li><strong>B.</strong> Dans pandas avant toute écriture</li>
-<li><strong>C.</strong> Dans le logiciel de dispatch</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-37">
-                <h3 id="qcm-feedback-37">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> Le lot brut est d’abord chargé, puis transformé en SQL.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-38" aria-labelledby="slide-label-38" hidden>
-            <p class="question-kicker" id="slide-label-38">Fil rouge · Genève <span class="pill">38 / 41</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--versions">QCM — Versions</h2>
-<p>Deux versions de L011 partagent la date d’export la plus récente. Où vérifier leurs coûts d’origine ?</p>
-<ul>
-<li><strong>A.</strong> Dans le mart des tournées</li>
-<li><strong>B.</strong> Dans RAW</li>
-<li><strong>C.</strong> Dans la dimension des zones</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-38">
-                <h3 id="qcm-feedback-38">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> RAW garde les deux lignes et leurs valeurs d’origine.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-39" aria-labelledby="slide-label-39" hidden>
-            <p class="question-kicker" id="slide-label-39">Fil rouge · Genève <span class="pill">39 / 41</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--annulations">QCM — Annulations</h2>
-<p>Quelle table conserve L004 pour permettre le suivi des annulations ?</p>
-<ul>
-<li><strong>A.</strong> Le bilan de ponctualité filtré sur les livraisons effectuées</li>
-<li><strong>B.</strong> La dimension des zones</li>
-<li><strong>C.</strong> La table de faits</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-39">
-                <h3 id="qcm-feedback-39">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> Le statut d’annulation reste dans le fait, avec une ponctualité inconnue.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-40" aria-labelledby="slide-label-40" hidden>
-            <p class="question-kicker" id="slide-label-40">Fil rouge · Genève <span class="pill">40 / 41</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--gps">QCM — GPS</h2>
-<p>Si L006 disparaît à la jointure alors qu’elle a été livrée sans trace, que devient le dénominateur de couverture de T-B ?</p>
-<ul>
-<li><strong>A.</strong> Il passe de deux livraisons à une</li>
-<li><strong>B.</strong> Il passe de deux à trois</li>
-<li><strong>C.</strong> Il reste à deux</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-40">
-                <h3 id="qcm-feedback-40">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> La couverture serait artificiellement de 100 % au lieu de 50 %.</p>
-</details>
-              </aside>
-            </div>
-          </article>
-          <article class="slide-card qcm" id="slide-41" aria-labelledby="slide-label-41" hidden>
-            <p class="question-kicker" id="slide-label-41">Fil rouge · Genève <span class="pill">41 / 41</span></p>
-            <div class="qcm-layout">
-              <div class="prose qcm-prompt">
-<h2 id="qcm--orchestration">QCM — Orchestration</h2>
-<p>Quand afficher « Bilan validé » ?</p>
-<ul>
-<li><strong>A.</strong> Dès que RAW est chargé</li>
-<li><strong>B.</strong> Après l’agrégation, avant les tests</li>
-<li><strong>C.</strong> Après la réussite des contrôles</li>
-</ul>
-              </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-41">
-                <h3 id="qcm-feedback-41">Retour sur votre réponse</h3>
-<details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> Un échec de test interrompt l’exécution avant le message de succès.</p>
-</details>
-              </aside>
-            </div>
-            <div class="chapter-end"><a class="button primary" href="index.html">Revenir au parcours →</a></div>
+            <div class="chapter-end"><a class="button primary" href="index.html#supports-preparatoires">Revenir aux supports préparatoires →</a></div>
           </article>
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 41</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 36</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

@@ -5,6 +5,8 @@ html: true
 
 # Du registre au bilan du matin
 
+Dans l’atelier PostgreSQL, vous avez déjà réalisé un **ETL** (extraire, transformer, charger). pandas lit les ventes du CSV et calcule les montants nets. Les lignes préparées sont ensuite chargées dans PostgreSQL. Vous allez reprendre ces étapes sur les livraisons, puis essayer un **ELT** (extraire, charger, transformer) sur le lot complet dans DuckDB.
+
 À 7 h, l’exploitation de Genève doit choisir une tournée à examiner. Le dispatch a corrigé une heure après le premier export. Une trace GPS manque. Le responsable vous demande quel chiffre il peut communiquer et comment le retrouver demain.
 
 **Votre mission.** Partez de quatre livraisons, puis traitez le lot complet. Remettez un bilan par tournée, un registre des anomalies et un avis justifié en trois phrases.
@@ -113,7 +115,7 @@ En ELT, si la règle change, on peut recalculer à partir de la copie brute cons
 
 ## Repartir des quinze lignes brutes
 
-Le prototype a utilisé un extrait déjà arbitré. Pour reproduire le bilan, repartez du [fichier complet et des référentiels](../03_preparer_donnees.html#profiler-le-csv-de-livraison). Le lanceur ouvre `transport.duckdb` à chaque exercice. Chaque script SQL se termine par un `SELECT` de contrôle.
+Le prototype a utilisé un extrait déjà arbitré. Pour reproduire le bilan, repartez du fichier `data/deliveries.csv` et des référentiels PostgreSQL, dans le schéma `sources`. Le lanceur ouvre `transport.duckdb` à chaque exercice. Chaque script SQL se termine par un `SELECT` de contrôle.
 
 **Limite du TP.** On remplace un même instantané à chaque exécution. Pour analyser l’historique de plusieurs exports, on conserverait chaque lot avec sa date et son identifiant, en évitant de charger deux fois le même lot.
 
@@ -150,7 +152,8 @@ Le prototype a utilisé un extrait déjà arbitré. Pour reproduire le bilan, re
 
 ## Normaliser les textes avant les calculs
 
-```sqlSELECT livraison_id, cout_chf,
+```sql
+SELECT livraison_id, cout_chf,
        try_cast(replace(cout_chf, ',', '.') AS DECIMAL(9,2)) AS amount
 FROM raw.deliveries WHERE livraison_id = 'L001';
 ```
@@ -219,7 +222,7 @@ Comptez les lignes par motif et comptez aussi celles dont le motif est `NULL`. L
 
 ## Du détail au bilan
 
-Le [schéma en étoile](../02_modeliser.html#lire-une-étoile) de l’atelier relie deux dimensions au fait. Le grain répond à la question « Que représente une ligne ? ».
+Le [schéma en étoile](../02_modeliser.html#lire-une-%C3%A9toile) de l’atelier relie deux dimensions au fait. Le grain répond à la question « Que représente une ligne ? ».
 
 <figure class="course-diagram warehouse-flow">
 <div class="diagram-pipeline">
@@ -378,83 +381,3 @@ Une requête de test qui cherche les lignes en infraction doit renvoyer zéro li
 ## Exercice 12 — Rejouer le bilan du matin
 
 [Énoncé de l’exercice](../../sandbox/exercices/parcours/12_daily_flow/README.md)
-
----
-
-## QCM — ETL et ELT
-
-Dans le traitement ELT de l’atelier, où le coût brut est-il converti ?
-
-- **A.** Dans DuckDB après chargement dans RAW
-- **B.** Dans pandas avant toute écriture
-- **C.** Dans le logiciel de dispatch
-
-<details><summary>Réponse expliquée</summary>
-
-**A.** Le lot brut est d’abord chargé, puis transformé en SQL.
-
-</details>
-
----
-
-## QCM — Versions
-
-Deux versions de L011 partagent la date d’export la plus récente. Où vérifier leurs coûts d’origine ?
-
-- **A.** Dans le mart des tournées
-- **B.** Dans RAW
-- **C.** Dans la dimension des zones
-
-<details><summary>Réponse expliquée</summary>
-
-**B.** RAW garde les deux lignes et leurs valeurs d’origine.
-
-</details>
-
----
-
-## QCM — Annulations
-
-Quelle table conserve L004 pour permettre le suivi des annulations ?
-
-- **A.** Le bilan de ponctualité filtré sur les livraisons effectuées
-- **B.** La dimension des zones
-- **C.** La table de faits
-
-<details><summary>Réponse expliquée</summary>
-
-**C.** Le statut d’annulation reste dans le fait, avec une ponctualité inconnue.
-
-</details>
-
----
-
-## QCM — GPS
-
-Si L006 disparaît à la jointure alors qu’elle a été livrée sans trace, que devient le dénominateur de couverture de T-B ?
-
-- **A.** Il passe de deux livraisons à une
-- **B.** Il passe de deux à trois
-- **C.** Il reste à deux
-
-<details><summary>Réponse expliquée</summary>
-
-**A.** La couverture serait artificiellement de 100 % au lieu de 50 %.
-
-</details>
-
----
-
-## QCM — Orchestration
-
-Quand afficher « Bilan validé » ?
-
-- **A.** Dès que RAW est chargé
-- **B.** Après l’agrégation, avant les tests
-- **C.** Après la réussite des contrôles
-
-<details><summary>Réponse expliquée</summary>
-
-**C.** Un échec de test interrompt l’exécution avant le message de succès.
-
-</details>
