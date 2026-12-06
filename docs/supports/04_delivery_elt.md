@@ -381,3 +381,5 @@ Une requête de test qui cherche les lignes en infraction doit renvoyer zéro li
 ## Exercice 12 — Rejouer le bilan du matin
 
 [Énoncé de l’exercice](../../sandbox/exercices/parcours/12_daily_flow/README.md)
+
+[Faire le QCM du pipeline](../qcm_04_delivery_elt.html)

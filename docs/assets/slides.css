@@ -8,7 +8,7 @@ body{min-width:320px}
 .home-path-section{margin:0 0 48px}
 .home-path-section .section-heading{align-items:center}
 .section-heading>p{max-width:380px;line-height:1.65}
-.home-path-section .path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-path-section .path-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .path-card{min-width:0}
 .card-top{align-items:flex-start;flex-wrap:wrap}
 .pill{white-space:normal}
@@ -33,6 +33,10 @@ body{min-width:320px}
 .project-banner .eyebrow{margin-bottom:10px}
 .project-banner h3{font-size:clamp(1.3rem,2.4vw,1.65rem);margin-bottom:10px}
 .project-banner p:last-child{font-size:.9rem;color:var(--muted);max-width:70ch;margin-bottom:0}
+.course-opening{margin:clamp(24px,4vw,48px) 0 42px;padding:clamp(24px,4vw,48px)}
+.course-opening h1{font-size:clamp(2rem,4.4vw,4rem);margin-bottom:.8rem}
+.course-opening p{max-width:66ch;color:var(--muted)}
+.case-project{margin:1.5rem 0 0}
 @media(max-width:760px){.project-banner{padding:20px}}
 .site-footer{max-width:1224px;width:90%}
 .hero h1{font-size:clamp(2.5rem,4.8vw,4.5rem)}

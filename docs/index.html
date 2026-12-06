@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f2">
-  <title>Data Warehouse · Transport et logistique</title>
+  <title>Data Warehouse · Formation</title>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/slides.css">
 </head>
@@ -14,29 +14,17 @@
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
     <nav class="header-actions" aria-label="Navigation principale">
       <a class="back-link" href="#supports-preparatoires">Supports préparatoires</a>
-      <a class="back-link" href="#parcours">Le cours</a>
+      <a class="back-link" href="#parcours">Cas pratique</a>
       <a class="back-link" href="#atelier">Bac à sable</a>
     </nav>
   </header>
   <main class="home" id="contenu">
-    <section class="hero" aria-labelledby="titre">
-      <div>
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Satom IT &amp; Learning Solutions</p>
-        <h1 id="titre">Data Warehouse.<br><span>Transport et logistique.</span></h1>
-        <p class="hero-description">À partir de données de livraison, concevoir un entrepôt qui permette de suivre les coûts, les retards et les tournées à examiner.</p>
-        <div class="actions">
-          <a class="button primary" href="#supports-preparatoires">Ouvrir les supports préparatoires →</a>
-          <a class="button" href="#atelier">Préparer l’atelier</a>
-        </div>
-        <p class="hero-note">Genève · 7 au 11 décembre 2026</p>
-      </div>
-      <div class="hero-illustration">
-        <div class="diagram-heading"><span class="mini-label">Le cas fil rouge</span><span class="pill">Genève et alentours</span></div>
-        <div class="flow-step"><div><small>CIBLER</small><strong>Quelles tournées faut-il examiner&nbsp;?</strong></div></div>
-        <div class="flow-connector" aria-hidden="true">↓</div>
-        <div class="flow-step treatment"><div><small>MODÉLISER</small><strong>Une ligne par livraison</strong></div></div>
-        <div class="flow-connector" aria-hidden="true">↓</div>
-        <div class="flow-step"><div><small>PRÉPARER</small><strong>Livraisons, référentiels et distances</strong></div></div>
+    <section class="home-path-section project-banner course-opening" id="introduction" aria-labelledby="titre">
+      <h1 id="titre">Introduction au Data Warehouse</h1>
+      <p>Suivez le trajet des données, des sources jusqu’au tableau de bord. Quatre slides présentent le schéma général, le vocabulaire, l’infrastructure et le plan du cours.</p>
+      <div class="actions">
+        <a class="button primary" href="introduction.html">Ouvrir l’introduction →</a>
+        <a class="button" href="introduction.html#plan-du-cours">Voir le plan du cours</a>
       </div>
     </section>
 
@@ -96,18 +84,18 @@
         </a>
       </div>
       <div class="prep-unit">
-        <a class="prep-card" href="04_delivery_elt.html">
+        <a class="prep-card" href="etl_elt.html">
           <div>
             <p class="eyebrow">pandas, DuckDB et SQL</p>
-            <h3>ETL et ELT · Du registre au bilan du matin</h3>
-            <p>Calculez les retards avec pandas, puis chargez le lot brut dans DuckDB pour construire et tester un bilan par tournée.</p>
+            <h3>ETL et ELT · Repérer les étapes d’un pipeline</h3>
+            <p>Repérez l’extraction, le chargement et la transformation à partir d’un exercice sur des relevés de compteur.</p>
           </div>
           <span class="button primary">Ouvrir le support →</span>
         </a>
-        <a class="prep-quiz-card" href="qcm_04_delivery_elt.html">
+        <a class="prep-quiz-card" href="qcm_etl_elt.html">
           <div>
             <h4>QCM ETL et ELT</h4>
-            <p>5 questions avec réponses expliquées</p>
+            <p>2 questions avec réponses expliquées</p>
           </div>
           <span class="button">Faire le QCM →</span>
         </a>
@@ -218,21 +206,21 @@ python -m pytest -v</code></pre>
               <p>Informatique doit totaliser 430&nbsp;€ et Maison 80&nbsp;€, soit <strong>510&nbsp;€</strong> au total. Rapprochez ces deux lignes de votre résultat SQL de l’exercice 7.</p>
             </details>
             <p><strong>Prolongement.</strong> Créez une table de rejets qui conserve l’identifiant de chaque vente écartée et son motif. Comment vérifieriez-vous qu’aucune vente n’a disparu sans explication&nbsp;?</p>
-            <p><a class="button" href="#parcours">Revenir au parcours →</a></p>
+            <p><a class="button" href="#parcours">Passer au cas pratique →</a></p>
           </article>
         </details>
       </div>
     </section>
 
     <section class="home-path-section" id="parcours" aria-labelledby="chapitres">
-      <div class="section-heading"><h2 id="chapitres">Le parcours</h2></div>
-      <p class="atelier-intro">Le parcours part d’une décision métier pour définir les indicateurs, bâtir le modèle et préparer les données. Après les deux cartes d’introduction, chaque bloc propose au maximum deux cartes de théorie, puis un exercice dans son propre dossier.</p>
+      <div class="section-heading"><h2 id="chapitres">Cas pratique</h2></div>
+      <p class="atelier-intro">Partez d’une décision métier, construisez l’entrepôt et automatisez le pipeline jusqu’au dashboard. Chaque bloc propose au maximum deux cartes de théorie, puis un exercice dans son propre dossier.</p>
       <section class="project-banner" aria-labelledby="projet">
         <p class="eyebrow">Projet fil rouge · Genève</p>
         <h3 id="projet">Comment construire un bilan fiable des tournées&nbsp;?</h3>
         <p>Suivez les données de livraison du registre brut jusqu’au data mart pour expliquer les coûts, les retards et les anomalies qui influencent la décision.</p>
       </section>
-      <nav class="path-grid" aria-label="Chapitres du cours">
+      <nav class="path-grid" aria-label="Chapitres du cas pratique">
         <a class="path-card course-card" href="01_besoin_metier.html">
           <span class="card-top"><span class="step-number">01</span><span class="pill">Indicateurs</span></span>
           <h3>Le besoin métier</h3>
@@ -251,14 +239,20 @@ python -m pytest -v</code></pre>
           <p>Comment rendre les sources comparables et expliquer les rejets&nbsp;?</p>
           <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
         </a>
+        <a class="path-card course-card" href="04_delivery_elt.html">
+          <span class="card-top"><span class="step-number">04</span><span class="pill">Pipeline</span></span>
+          <h3>Du registre au bilan du matin</h3>
+          <p>Comment construire, vérifier et relancer un bilan par tournée&nbsp;?</p>
+          <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
+        </a>
       </nav>
-    </section>
 
-    <section class="home-path-section project-banner" id="projet-dashboard" aria-labelledby="titre-projet-dashboard">
-      <div class="section-heading"><h2 id="titre-projet-dashboard">Projet de synthèse · Dashboard des tournées</h2></div>
-      <p>Construisez en React et TypeScript trois vues métier pour l’exploitation, la flotte et le pilotage. Automatisez l’ingestion par API, les transformations dans DuckDB et la publication du bilan dans PostgreSQL.</p>
-      <p><strong>Une journée de réalisation</strong> suivie d’une <strong>demi-journée de soutenance</strong>.</p>
-      <a class="button primary" href="assets/projet-dashboard-transport.pdf">Ouvrir le sujet du projet (PDF) →</a>
+      <section class="project-banner case-project" id="projet-dashboard" aria-labelledby="titre-projet-dashboard">
+        <h3 id="titre-projet-dashboard">Projet de synthèse · Dashboard des tournées</h3>
+        <p>Construisez en React et TypeScript trois vues métier pour l’exploitation, la flotte et le pilotage. Automatisez l’ingestion par API, les transformations dans DuckDB et la publication du bilan dans PostgreSQL.</p>
+        <p><strong>Une journée de réalisation</strong> suivie d’une <strong>demi-journée de soutenance</strong>.</p>
+        <a class="button primary" href="assets/projet-dashboard-transport.pdf">Ouvrir le sujet du projet (PDF) →</a>
+      </section>
     </section>
 
     <section class="home-path-section" id="atelier" aria-labelledby="titre-atelier">

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>ETL et ELT · Repérer les étapes d’un pipeline · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="etl_elt" data-prep-theme="etl_elt">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">Support préparatoire</p><h1>ETL et ELT · Repérer les étapes d’un pipeline</h1><p>Identifier où les données sont chargées et transformées dans un pipeline.</p></div>
+      <span class="chapter-count">3 slides</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label">33 %</span></div>
+    <progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>ETL · Calculer avant le chargement</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>ELT · Calculer après le chargement</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Repérer les étapes d’un pipeline</span></a>
+        </nav>
+        <a class="source-link" href="supports/etl_elt.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 3</span></p>
+            <div class="prose">
+<h1 id="etl--calculer-avant-le-chargement">ETL · Calculer avant le chargement</h1>
+<p>Un ETL extrait les données, les transforme, puis charge le résultat. Un script peut lire les relevés d’un compteur avec pandas, calculer la consommation entre chaque paire de relevés et charger les intervalles obtenus dans DuckDB.</p>
+<figure class="course-diagram prep-flow" aria-label="Ordre des opérations dans un ETL">
+  <div class="prep-output"><strong>Extraire</strong><span>Lire le fichier de relevés</span></div>
+  <span aria-hidden="true">→</span>
+  <div class="prep-output"><strong>Transformer</strong><span>Calculer les intervalles avec pandas</span></div>
+  <span aria-hidden="true">→</span>
+  <div class="prep-output"><strong>Charger</strong><span>Écrire la table des intervalles</span></div>
+</figure>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 3</span></p>
+            <div class="prose">
+<h2 id="elt--calculer-apr%C3%A8s-le-chargement">ELT · Calculer après le chargement</h2>
+<p>Un ELT extrait les données et charge les relevés d’origine dans une table brute. Une requête SQL lit ensuite cette table pour calculer les intervalles et produit une table de résultats.</p>
+<figure class="course-diagram prep-flow" aria-label="Ordre des opérations dans un ELT">
+  <div class="prep-output"><strong>Extraire</strong><span>Lire le fichier de relevés</span></div>
+  <span aria-hidden="true">→</span>
+  <div class="prep-output"><strong>Charger</strong><span>Créer la table brute dans DuckDB</span></div>
+  <span aria-hidden="true">→</span>
+  <div class="prep-output"><strong>Transformer</strong><span>Calculer les intervalles en SQL</span></div>
+</figure>
+<p>Conservez un identifiant de lot pour retrouver les relevés qui ont servi au calcul. Si une règle de calcul évolue, vous pouvez repartir du lot brut.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 3</span></p>
+            <div class="prose">
+<h2 id="exercice--rep%C3%A9rer-les-%C3%A9tapes-dun-pipeline">Exercice — Repérer les étapes d’un pipeline</h2>
+<p>Dans le script fourni, repérez la lecture du fichier, le calcul du débit et la création de la table. Dessinez l’ordre des opérations puis indiquez où aurait lieu le calcul dans la variante ELT.</p>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/mise_en_route/01_water_meter/</code></p>
+<p>Les relevés sont dans <code>data/water_readings.csv</code>. Calculez la consommation et le débit entre deux relevés, puis le débit global sur toute la période. Comparez au résultat de la moyenne des deux débits.</p>
+<p>Dans <code>pipeline.py</code>, interrogez la table <code>water_intervals</code>. Ajoutez un test avec deux index identiques.</p>
+<p><strong>À rendre.</strong> L’ordre des opérations ETL, la requête du débit global et le test.</p>
+<p>Depuis ce dossier, lancez <code>python pipeline.py</code> et <code>python -m pytest -q</code>.</p>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="index.html#supports-preparatoires">Revenir aux supports préparatoires →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 3</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

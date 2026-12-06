@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Introduction au Data Warehouse · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="introduction">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#introduction">Introduction</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">Présentation du cours</p><h1>Introduction au Data Warehouse</h1><p>Situer les composants d’une architecture data et repérer les étapes du cours.</p></div>
+      <span class="chapter-count">4 slides</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label">25 %</span></div>
+    <progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Des données sources à la décision</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Les termes à repérer</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Où s’exécute le traitement ?</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Plan du cours</span></a>
+        </nav>
+        <a class="source-link" href="supports/introduction.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Présentation du cours <span class="pill">1 / 4</span></p>
+            <div class="prose">
+<h1 id="des-donn%C3%A9es-sources-%C3%A0-la-d%C3%A9cision">Des données sources à la décision</h1>
+<p>Une question métier détermine quelles données réunir et quels indicateurs préparer. Le pipeline collecte les données d’origine et applique les règles qui les rendent comparables.</p>
+<figure class="course-diagram warehouse-flow" aria-labelledby="introduction-flux">
+  <div class="introduction-flow">
+    <div class="diagram-node"><strong>Sources</strong><span>Bases SQL, fichiers CSV, API</span></div>
+    <span aria-hidden="true">→</span>
+    <div class="diagram-node"><strong>Data lake</strong><span>Zone RAW, lots bruts datés</span></div>
+    <span aria-hidden="true">→</span>
+    <div class="diagram-node warehouse-store"><strong>Data warehouse</strong><span>Données harmonisées et historique structuré</span></div>
+    <span aria-hidden="true">→</span>
+    <div class="diagram-node"><strong>Data marts</strong><span>Indicateurs préparés par besoin métier</span></div>
+    <span aria-hidden="true">→</span>
+    <div class="diagram-node"><strong>Tableaux de bord</strong><span>Filtres et comparaisons pour décider</span></div>
+  </div>
+  <figcaption id="introduction-flux">La zone RAW peut aussi être aménagée dans la base de traitement. Un data mart peut être une vue ou une table de l’entrepôt.</figcaption>
+</figure>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Présentation du cours <span class="pill">2 / 4</span></p>
+            <div class="prose">
+<h2 id="les-termes-%C3%A0-rep%C3%A9rer">Les termes à repérer</h2>
+<dl class="course-concepts">
+  <div>
+    <dt>OLTP et OLAP</dt>
+    <dd>L’OLTP enregistre les opérations courantes. L’OLAP sert aux analyses et aux agrégations.</dd>
+  </div>
+  <div>
+    <dt>RAW et staging</dt>
+    <dd>RAW garde les valeurs reçues. Le staging prépare les formats et contrôle la qualité.</dd>
+  </div>
+  <div>
+    <dt>ETL et ELT</dt>
+    <dd>ETL signifie extraire, transformer, charger. ELT signifie extraire, charger, transformer.</dd>
+  </div>
+  <div>
+    <dt>Grain, faits et dimensions</dt>
+    <dd>Le grain définit ce que représente une ligne. Les faits portent des mesures et les dimensions donnent les axes d’analyse.</dd>
+  </div>
+  <div>
+    <dt>Historique</dt>
+    <dd>Les dates des événements et les versions utiles permettent de reconstituer une situation passée.</dd>
+  </div>
+  <div>
+    <dt>Tests et orchestration</dt>
+    <dd>Les tests vérifient les données et les résultats. L’orchestration enchaîne les étapes du traitement.</dd>
+  </div>
+</dl>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Présentation du cours <span class="pill">3 / 4</span></p>
+            <div class="prose">
+<h2 id="o%C3%B9-sex%C3%A9cute-le-traitement">Où s’exécute le traitement ?</h2>
+<p>L’infrastructure réunit les moyens de stocker, de calculer et de rendre les résultats accessibles. Ces composants peuvent fonctionner sur un poste, sur des serveurs ou dans le cloud.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stockage de fichiers ou stockage objet</strong></td>
+<td>Conserver les fichiers d’origine et retrouver les lots par source et par date.</td>
+</tr>
+<tr>
+<td><strong>Base analytique</strong></td>
+<td>Stocker et interroger les tables de l’entrepôt et les data marts.</td>
+</tr>
+<tr>
+<td><strong>Moteur SQL et scripts Python</strong></td>
+<td>Extraire les données, appliquer les règles métier, calculer les indicateurs et lancer les contrôles.</td>
+</tr>
+<tr>
+<td><strong>API et interface</strong></td>
+<td>Mettre les résultats à disposition d’une application, puis les présenter dans un tableau de bord.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Une API peut servir à <strong>collecter</strong> les données à l’entrée du pipeline ou à <strong>diffuser</strong> les résultats en sortie.</p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Présentation du cours <span class="pill">4 / 4</span></p>
+            <div class="prose">
+<h2 id="plan-du-cours">Plan du cours</h2>
+<ol>
+<li><strong>Prendre en main les outils.</strong> Interroger des données avec DuckDB, tester avec Pytest, travailler avec pandas et PostgreSQL, puis repérer les étapes d’un ETL ou d’un ELT.</li>
+<li><strong>Cadrer et modéliser.</strong> Définir la décision à éclairer, les indicateurs, le grain des faits et les dimensions.</li>
+<li><strong>Préparer et automatiser.</strong> Nettoyer les sources, contrôler la qualité, tracer les rejets et rendre le pipeline relançable.</li>
+<li><strong>Restituer et présenter.</strong> Construire les data marts et le dashboard, puis justifier une décision à partir d’un indicateur.</li>
+</ol>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="index.html#supports-preparatoires">Ouvrir les supports préparatoires →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 4</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

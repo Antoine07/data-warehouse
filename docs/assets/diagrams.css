@@ -284,6 +284,21 @@
   font-size: .9em;
 }
 .warehouse-load span { font-size: 1.5em; }
+.introduction-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(4, auto minmax(0, 1fr));
+  gap: .45rem;
+}
+.introduction-flow > span {
+  align-self: center;
+  justify-self: center;
+  color: var(--green);
+  font-weight: 650;
+}
+@media (max-width: 960px) {
+  .introduction-flow { grid-template-columns: minmax(0, 1fr); max-width: 25rem; margin-inline: auto; }
+  .introduction-flow > span { transform: rotate(90deg); }
+}
 @media print {
   .warehouse-flow .warehouse-store { print-color-adjust: exact; }
 }

@@ -5,6 +5,20 @@ const { Marp } = require('@marp-team/marp-core');
 const docs = path.join(__dirname, '..', 'docs');
 const sandbox = path.join(__dirname, '..', 'sandbox');
 const marp = new Marp({ html: true, inlineSVG: false });
+const sectionLinks = {
+  introduction: { title: 'Introduction', href: 'index.html#introduction' },
+  preparatory: { title: 'Supports préparatoires', href: 'index.html#supports-preparatoires' },
+  chapter: { title: 'Cas pratique', href: 'index.html#parcours' },
+};
+
+const introduction = {
+  id: 'introduction',
+  title: 'Introduction au Data Warehouse',
+  label: 'Présentation du cours',
+  objective: 'Situer les composants d’une architecture data et repérer les étapes du cours.',
+  introductionSlides: 4,
+};
+
 const preparatory = [
   {
     id: 'duckdb',
@@ -32,14 +46,14 @@ const preparatory = [
     objective: 'Charger six ventes dans PostgreSQL et construire des indicateurs par produit.',
     introductionSlides: 1,
     slidesPerExercise: 2,
-    next: { title: 'Passer au support ETL et ELT', href: '04_delivery_elt.html' },
+    next: { title: 'Passer au support ETL et ELT', href: 'etl_elt.html' },
   },
   {
-    id: '04_delivery_elt',
-    title: 'ETL et ELT · Du registre au bilan du matin',
+    id: 'etl_elt',
+    title: 'ETL et ELT · Repérer les étapes d’un pipeline',
     quizTitle: 'ETL et ELT',
     label: 'Support préparatoire',
-    objective: 'Construire et tester un bilan par tournée en 12 exercices, de pandas à l’ELT dans DuckDB.',
+    objective: 'Identifier où les données sont chargées et transformées dans un pipeline.',
     next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
   },
 ];
@@ -48,8 +62,7 @@ const chapters = [
   {
     id: '01_besoin_metier',
     title: 'Le besoin métier',
-    label: 'Jour 1 · Transport et logistique',
-    introductionSlides: 2,
+    label: 'Cas pratique · Transport et logistique',
     objective: 'Comparer quatre livraisons à la main, puis retrouver les coûts et la ponctualité en SQL.',
   },
   {
@@ -63,6 +76,13 @@ const chapters = [
     title: 'Nettoyer et préparer les données',
     label: 'Préparation des données',
     objective: 'Transformer un lot multisource en livraisons préparées et en rejets justifiés.',
+  },
+  {
+    id: '04_delivery_elt',
+    title: 'Du registre au bilan du matin',
+    quizTitle: 'Le bilan des tournées',
+    label: 'Cas pratique · Pipeline des livraisons',
+    objective: 'Construire et tester un bilan par tournée en 12 exercices, de pandas à l’ELT dans DuckDB.',
   },
 ];
 
@@ -94,10 +114,17 @@ function includeExercises(markdown) {
   });
 }
 
-function checkChapterRhythm(titles, source, { introductionSlides = 0, slidesPerExercise = 3 }, kind) {
+function checkChapterRhythm(titles, source, { introductionSlides = 0, slidesPerExercise = 3, quizTitle }, kind) {
   const isQuiz = title => /^QCM\b/.test(title);
   if (kind === 'quiz') {
     if (!titles.every(isQuiz)) throw new Error(`Seules les questions du QCM sont attendues dans ${source}.`);
+    return;
+  }
+
+  if (kind === 'introduction') {
+    if (titles.length !== introductionSlides || titles.some(title => /^(Exercice|QCM)\b/.test(title))) {
+      throw new Error(`${introductionSlides} cartes de présentation sont attendues dans ${source}.`);
+    }
     return;
   }
 
@@ -107,7 +134,7 @@ function checkChapterRhythm(titles, source, { introductionSlides = 0, slidesPerE
   const hasQuiz = firstQuiz >= 0;
   const practice = hasQuiz ? lessons.slice(0, firstQuiz) : lessons;
   if (introduction.some(title => /^(Exercice|QCM)\b/.test(title)) ||
-      hasQuiz !== (kind === 'chapter') ||
+      hasQuiz !== (kind === 'chapter' && !quizTitle) ||
       practice.length < slidesPerExercise || practice.length % slidesPerExercise !== 0 ||
       practice.some((title, index) =>
         /^Exercice\b/.test(title) !== ((index + 1) % slidesPerExercise === 0)) ||
@@ -142,14 +169,16 @@ function renderChapter(chapter, nextChapter, kind = 'chapter') {
   });
   checkChapterRhythm(titles, source, chapter, kind);
   const count = sections.length;
-  const isPreparatory = kind !== 'chapter';
   const isQuiz = kind === 'quiz';
+  const section = isQuiz ? chapter.section : kind;
+  const sectionLink = sectionLinks[section];
+  const isPreparatory = section === 'preparatory';
   const theme = isPreparatory ? ` data-prep-theme="${chapter.theme ?? chapter.id}"` : '';
   const itemLabel = isQuiz ? 'Question' : 'Slide';
   const itemsLabel = isQuiz ? 'questions' : 'slides';
   const title = escapeHtml(chapter.title);
   const label = escapeHtml(chapter.label);
-  const nextTitle = nextChapter ? escapeHtml(nextChapter.title) : 'Revenir au parcours';
+  const nextTitle = nextChapter ? escapeHtml(nextChapter.title) : 'Revenir au cas pratique';
   const nextLink = nextChapter?.href ?? (nextChapter ? `${nextChapter.id}.html` : 'index.html#parcours');
 
   const outline = titles.map((slideTitle, index) => {
@@ -200,9 +229,7 @@ ${body}${nextAction}
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
     <nav class="header-actions" aria-label="Navigation principale">
-      ${isPreparatory
-        ? '<a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>'
-        : '<a class="back-link" href="index.html#parcours">Le cours</a>'}
+      <a class="back-link" href="${sectionLink.href}">${sectionLink.title}</a>
       <a class="back-link" href="index.html#atelier">Bac à sable</a>
     </nav>
   </header>
@@ -255,15 +282,26 @@ ${slides}
   console.log(`${chapter.title} — ${count} ${itemsLabel}`);
 }
 
-preparatory.forEach(chapter => {
-  renderChapter(chapter, chapter.next, 'preparatory');
+function renderSeparateQuiz(chapter, section) {
   renderChapter({
     id: `qcm_${chapter.id}`,
     title: `QCM · ${chapter.quizTitle}`,
-    label: 'QCM préparatoire',
+    label: section === 'preparatory' ? 'QCM préparatoire' : 'QCM du cas pratique',
     objective: 'Choisissez une réponse par question, puis lisez l’explication après validation.',
+    section,
     theme: chapter.id,
   }, { title: 'Revenir au support', href: `${chapter.id}.html` }, 'quiz');
+}
+
+renderChapter(introduction, { title: 'Ouvrir les supports préparatoires', href: sectionLinks.preparatory.href }, 'introduction');
+
+preparatory.forEach(chapter => {
+  renderChapter(chapter, chapter.next, 'preparatory');
+  renderSeparateQuiz(chapter, 'preparatory');
 });
+
 const project = { title: 'Ouvrir le projet de synthèse', href: 'index.html#projet-dashboard' };
-chapters.forEach((chapter, index) => renderChapter(chapter, chapters[index + 1] ?? project));
+chapters.forEach((chapter, index) => {
+  renderChapter(chapter, chapters[index + 1] ?? project);
+  if (chapter.quizTitle) renderSeparateQuiz(chapter, 'chapter');
+});
