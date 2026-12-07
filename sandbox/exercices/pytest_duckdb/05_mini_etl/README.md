@@ -8,4 +8,4 @@ Vérifiez qu’il reste **une vente** et que le total vaut `Decimal("200.00")`. 
 
 **À rendre.** Le test qui passe, avec sa docstring et les étapes AAA.
 
-Une fois les cinq exercices complétés, exécutez-les ensemble avec `python -m pytest -v exercices/pytest_duckdb`.
+Une fois les exercices du support complétés, exécutez-les ensemble avec `python -m pytest -v exercices/pytest_duckdb`.

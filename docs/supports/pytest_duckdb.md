@@ -5,20 +5,20 @@ html: true
 
 # Préparer les tests dans JupyterLab
 
-Ouvrez un terminal à la racine de l’atelier. Pytest et DuckDB sont disponibles dans l’image du cours.
+Ouvrez un terminal à la racine de l’atelier. NumPy, Pytest et DuckDB sont disponibles dans l’image du cours.
 
 ```sh
 cd /atelier
 python -m pytest --version
 ```
 
-Pytest découvre les fonctions `test_…` dans les fichiers `test_*.py`. Dans ces exercices, chaque test ouvre sa propre base DuckDB en mémoire.
+Pytest découvre les fonctions `test_…` dans les fichiers `test_*.py`. Dans les exercices DuckDB, chaque test ouvre sa propre base en mémoire.
 
 - **Arrange** — Préparer les données et le résultat attendu.
 - **Act** — Exécuter le traitement à tester.
 - **Assert** — Comparer le résultat obtenu au résultat attendu.
 
-Les fichiers à compléter contiennent un appel à `pytest.fail` comme repère. Retirez-le une fois la requête et l’assertion écrites.
+Les fichiers à compléter contiennent un appel à `pytest.fail` comme repère. Remplacez-le par vos assertions.
 
 ---
 
@@ -27,24 +27,32 @@ Les fichiers à compléter contiennent un appel à `pytest.fail` comme repère. 
 Copiez cet exemple dans un fichier `test_exemple.py` et lancez `python -m pytest -v test_exemple.py` depuis son dossier.
 
 ```python
-import duckdb
+def metres_to_kilometres(metres):
+    return metres / 1_000
 
 
-def test_addition():
-    """Vérifie une addition dans DuckDB."""
+def test_metres_to_kilometres():
+    """Vérifie la conversion d’une distance."""
 
     # Arrange
-    with duckdb.connect(":memory:") as db:
-        quantities = [2, 3]
+    metres = 1250
 
-        # Act
-        result = db.execute("SELECT ? + ?", quantities).fetchone()[0]
+    # Act
+    result = metres_to_kilometres(metres)
 
-        # Assert
-        assert result == 5
+    # Assert
+    assert result == 1.25
 ```
 
-Remplacez temporairement le résultat attendu par `6`. Lisez le message d’échec, puis rétablissez `5`.
+Remplacez temporairement le résultat attendu par `1.5`. Lisez le message d’échec, puis rétablissez `1.25`.
+
+Un **test unitaire** vérifie une fonction isolée. Un **test fonctionnel** vérifie le comportement attendu du point de vue du métier. Un **test d’intégration** vérifie que plusieurs composants fonctionnent ensemble, par exemple Python et DuckDB.
+
+---
+
+## Exercice 00 — Tester le nettoyage des températures
+
+[Énoncé de l’exercice](../../sandbox/exercices/pytest_duckdb/00_temperatures/README.md)
 
 ---
 
