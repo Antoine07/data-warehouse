@@ -35,7 +35,7 @@ const preparatory = [
     label: 'Support préparatoire',
     objective: 'Écrire des tests courts et vérifier les opérations d’un nettoyage de données.',
     introductionSlides: 2,
-    slidesPerExercise: 1,
+    maxTheorySlides: 0,
     next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
   },
   {
@@ -45,7 +45,7 @@ const preparatory = [
     label: 'Support préparatoire',
     objective: 'Charger six ventes dans PostgreSQL et construire des indicateurs par produit.',
     introductionSlides: 1,
-    slidesPerExercise: 2,
+    maxTheorySlides: 1,
     next: { title: 'Passer au support ETL et ELT', href: 'etl_elt.html' },
   },
   {
@@ -102,7 +102,8 @@ function includeExercises(markdown) {
   });
 }
 
-function checkChapterRhythm(titles, source, { introductionSlides = 0, slidesPerExercise = 3, quizTitle }, kind) {
+function checkChapterRhythm(titles, source, { introductionSlides = 0, maxTheorySlides = 2, quizTitle }, kind) {
+  const isExercise = title => /^Exercice\b/.test(title);
   const isQuiz = title => /^QCM\b/.test(title);
   if (kind === 'quiz') {
     if (!titles.every(isQuiz)) throw new Error(`Seules les questions du QCM sont attendues dans ${source}.`);
@@ -123,11 +124,17 @@ function checkChapterRhythm(titles, source, { introductionSlides = 0, slidesPerE
   const practice = hasQuiz ? lessons.slice(0, firstQuiz) : lessons;
   if (introduction.some(title => /^(Exercice|QCM)\b/.test(title)) ||
       hasQuiz !== (kind === 'chapter' && !quizTitle) ||
-      practice.length < slidesPerExercise || practice.length % slidesPerExercise !== 0 ||
-      practice.some((title, index) =>
-        /^Exercice\b/.test(title) !== ((index + 1) % slidesPerExercise === 0)) ||
+      !isExercise(practice.at(-1) ?? '') ||
       (hasQuiz && !lessons.slice(firstQuiz).every(isQuiz))) {
-    throw new Error(`Rythme incorrect dans ${source} (introduction éventuelle et ${slidesPerExercise} carte(s) par exercice). Vérifiez la place des QCM.`);
+    throw new Error(`Vérifiez la place des exercices et des QCM dans ${source}.`);
+  }
+
+  let theorySlides = 0;
+  for (const title of practice) {
+    theorySlides = isExercise(title) ? 0 : theorySlides + 1;
+    if (theorySlides > maxTheorySlides) {
+      throw new Error(`Au plus ${maxTheorySlides} carte(s) de théorie avant chaque exercice dans ${source}.`);
+    }
   }
 }
 

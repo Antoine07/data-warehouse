@@ -287,35 +287,27 @@ db.sql("""
 
 ---
 
-## Garder le résultat après la séance
+## Exercice — Afficher les ventes avec leur fiche produit
 
-La connexion `db` est ouverte sur `shop.duckdb`. Enregistrez le catalogue dans la même base que les ventes.
-
-```python
-db.execute("CREATE OR REPLACE TABLE catalog AS SELECT * FROM products")
-db.sql("SELECT COUNT(*) FROM catalog").show()
-```
-
-**Contrôle.** La table `catalog` contient **12 lignes**. Elle est enregistrée dans `shop.duckdb` avec `sales_clean`.
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/07_jointure_produits/README.md)
 
 ---
 
-## Retrouver une vente demain
+## Exercice — Compter les ventes avec et sans fiche produit
 
-Après redémarrage du noyau, rouvrez la base en lecture seule. La cellule suivante retrouve les lignes du catalogue déjà enregistrées.
-
-```python
-import duckdb
-
-with duckdb.connect("shop.duckdb", read_only=True) as shop:
-    shop.sql("SELECT * FROM catalog ORDER BY product_id").show()
-```
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/08_jointure_effectifs/README.md)
 
 ---
 
-## Exercice — Vérifier la persistance des données après un pipeline ETL
+## Exercice — Totaliser les quantités par catégorie
 
-[Énoncé de l’exercice](../../sandbox/exercices/duckdb/06_rouvrir_base/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/09_jointure_categories/README.md)
+
+---
+
+## Exercice — Retrouver les produits sans vente dans un extrait
+
+[Énoncé de l’exercice](../../sandbox/exercices/duckdb/10_jointure_droite/README.md)
 
 ---
 
