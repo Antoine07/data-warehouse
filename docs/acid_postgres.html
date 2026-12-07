@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Les transactions ACID dans PostgreSQL · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="acid_postgres">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#rappels-sql">Rappels SQL</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">Rappel SQL · Bases relationnelles</p><h1>Les transactions ACID dans PostgreSQL</h1><p>Valider ou annuler un transfert de stock, puis observer le résultat depuis deux sessions.</p></div>
+      <span class="chapter-count">6 slides</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label">17 %</span></div>
+    <progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Atomicité · Valider une opération entière</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Cohérence · Faire respecter une règle</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Vérifier un transfert et son annulation</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Isolation · Observer deux sessions</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Durabilité · Retrouver un résultat validé</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Exercice — Suivre un transfert depuis deux sessions</span></a>
+        </nav>
+        <a class="source-link" href="supports/acid_postgres.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Rappel SQL · Bases relationnelles <span class="pill">1 / 6</span></p>
+            <div class="prose">
+<h1 id="atomicit%C3%A9--valider-une-op%C3%A9ration-enti%C3%A8re">Atomicité · Valider une opération entière</h1>
+<p>Le sigle <strong>ACID</strong> réunit l’<strong>atomicité</strong>, la <strong>cohérence</strong>, l’<strong>isolation</strong> et la <strong>durabilité</strong>. L’atomicité regroupe plusieurs écritures dans une même opération. Ici, transférer du stock revient à retirer des unités du dépôt A et à ajouter la même quantité au dépôt B.</p>
+<p>Ouvrez la console PostgreSQL depuis la racine du dépôt.</p>
+<pre tabindex="0"><code class="language-sh">docker compose -f docker/compose.yaml <span class="hljs-built_in">exec</span> postgres psql -U student -d formation
+</code></pre>
+<details><summary>Initialiser le stock de l’exercice</summary>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">CREATE</span> SCHEMA IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> atelier_acid;
+
+<span class="hljs-keyword">CREATE TABLE</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> atelier_acid.stock (
+    depot text <span class="hljs-keyword">PRIMARY KEY</span>,
+    quantite <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (quantite <span class="hljs-operator">&gt;=</span> <span class="hljs-number">0</span>)
+);
+
+<span class="hljs-keyword">INSERT INTO</span> atelier_acid.stock (depot, quantite)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;A&#x27;</span>, <span class="hljs-number">10</span>), (<span class="hljs-string">&#x27;B&#x27;</span>, <span class="hljs-number">5</span>)
+<span class="hljs-keyword">ON</span> CONFLICT (depot) DO <span class="hljs-keyword">UPDATE</span> <span class="hljs-keyword">SET</span> quantite <span class="hljs-operator">=</span> EXCLUDED.quantite;
+</code></pre>
+</details>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">UPDATE</span> atelier_acid.stock <span class="hljs-keyword">SET</span> quantite <span class="hljs-operator">=</span> quantite <span class="hljs-operator">-</span> <span class="hljs-number">3</span> <span class="hljs-keyword">WHERE</span> depot <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span>;
+<span class="hljs-keyword">UPDATE</span> atelier_acid.stock <span class="hljs-keyword">SET</span> quantite <span class="hljs-operator">=</span> quantite <span class="hljs-operator">+</span> <span class="hljs-number">3</span> <span class="hljs-keyword">WHERE</span> depot <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;B&#x27;</span>;
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<p><code>BEGIN</code> ouvre la transaction. <code>COMMIT</code> valide les deux écritures ensemble. A possède 7 unités et B en possède 8. <a href="https://www.postgresql.org/docs/17/tutorial-transactions.html">Transactions dans PostgreSQL</a></p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Rappel SQL · Bases relationnelles <span class="pill">2 / 6</span></p>
+            <div class="prose">
+<h2 id="coh%C3%A9rence--faire-respecter-une-r%C3%A8gle">Cohérence · Faire respecter une règle</h2>
+<p>La <strong>cohérence</strong> signifie que les données validées respectent les règles du modèle. Par exemple, <code>CHECK (quantite &gt;= 0)</code> impose un stock positif ou nul. Exécutez les instructions une à une dans <code>psql</code>.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">UPDATE</span> atelier_acid.stock <span class="hljs-keyword">SET</span> quantite <span class="hljs-operator">=</span> quantite <span class="hljs-operator">+</span> <span class="hljs-number">12</span> <span class="hljs-keyword">WHERE</span> depot <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;B&#x27;</span>;
+
+<span class="hljs-comment">-- Ce débit dépasse le stock disponible. Le CHECK provoque une erreur.</span>
+<span class="hljs-keyword">UPDATE</span> atelier_acid.stock <span class="hljs-keyword">SET</span> quantite <span class="hljs-operator">=</span> quantite <span class="hljs-operator">-</span> <span class="hljs-number">12</span> <span class="hljs-keyword">WHERE</span> depot <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span>;
+
+<span class="hljs-keyword">ROLLBACK</span>;
+<span class="hljs-keyword">SELECT</span> depot, quantite <span class="hljs-keyword">FROM</span> atelier_acid.stock <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> depot;
+</code></pre>
+<p>L’erreur met la transaction en échec. <code>ROLLBACK</code> annule aussi le crédit passé sur B. Les stocks retrouvent leur état juste avant le <code>BEGIN</code>.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Rappel SQL · Bases relationnelles <span class="pill">3 / 6</span></p>
+            <div class="prose">
+<h2 id="exercice--v%C3%A9rifier-un-transfert-et-son-annulation">Exercice — Vérifier un transfert et son annulation</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/acid_postgres/01_transfert_stock/</code></p>
+<p>Réinitialisez le stock avec la première slide. Le dépôt A contient 10 unités et B en contient 5.</p>
+<ol>
+<li>Transférez 4 unités de A vers B dans une transaction. Validez puis affichez les deux stocks.</li>
+<li>Tentez ensuite de transférer 20 unités de A vers B. Commencez par créditer B pour observer ce que devient cette écriture lorsque le débit échoue. Exécutez les requêtes une à une, puis saisissez <code>ROLLBACK;</code>.</li>
+<li>Relisez les deux stocks et comparez la somme des quantités avant le premier transfert, après la validation et après l’annulation.</li>
+</ol>
+<p><strong>À rendre.</strong> Les trois relevés de stock et une phrase qui explique la contrainte déclenchée et l’effet du <code>ROLLBACK</code>.</p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Rappel SQL · Bases relationnelles <span class="pill">4 / 6</span></p>
+            <div class="prose">
+<h2 id="isolation--observer-deux-sessions">Isolation · Observer deux sessions</h2>
+<p>L’<strong>isolation</strong> règle ce qu’une session peut voir pendant qu’une autre modifie les données. Au niveau <code>READ COMMITTED</code>, une lecture dans B utilise l’état validé au début de sa requête.</p>
+<p>Dans la console A, ajoutez une unité au stock et laissez la transaction ouverte.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">UPDATE</span> atelier_acid.stock <span class="hljs-keyword">SET</span> quantite <span class="hljs-operator">=</span> quantite <span class="hljs-operator">+</span> <span class="hljs-number">1</span> <span class="hljs-keyword">WHERE</span> depot <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span>;
+</code></pre>
+<p>Ouvrez une deuxième console avec la commande du début du chapitre. Exécutez ces requêtes dans la session B.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">BEGIN</span> ISOLATION LEVEL READ COMMITTED;
+<span class="hljs-keyword">SELECT</span> quantite <span class="hljs-keyword">FROM</span> atelier_acid.stock <span class="hljs-keyword">WHERE</span> depot <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span>;
+</code></pre>
+<p>B lit le stock du dernier état validé. Dans A, exécutez <code>COMMIT;</code>. Dans B, relancez le même <code>SELECT</code> pour voir la nouvelle quantité, puis terminez par <code>COMMIT;</code>. <a href="https://www.postgresql.org/docs/17/transaction-iso.html#XACT-READ-COMMITTED">Isolation READ COMMITTED</a></p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Rappel SQL · Bases relationnelles <span class="pill">5 / 6</span></p>
+            <div class="prose">
+<h2 id="durabilit%C3%A9--retrouver-un-r%C3%A9sultat-valid%C3%A9">Durabilité · Retrouver un résultat validé</h2>
+<p>Avec les réglages de l’atelier, un <code>COMMIT</code> confirmé rend les écritures <strong>durables</strong>. PostgreSQL utilise un journal appelé <strong>WAL</strong> pour récupérer les écritures validées après une interruption. Le volume Docker conserve les fichiers de la base sur le disque.</p>
+<p>Quittez <code>psql</code> avec <code>\q</code>. Ouvrez une nouvelle connexion à la base <code>formation</code>, puis relisez le stock.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> depot, quantite <span class="hljs-keyword">FROM</span> atelier_acid.stock <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> depot;
+</code></pre>
+<p>La nouvelle connexion retrouve les écritures validées. <a href="https://www.postgresql.org/docs/17/wal-intro.html">Journal WAL et reprise</a></p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">Rappel SQL · Bases relationnelles <span class="pill">6 / 6</span></p>
+            <div class="prose">
+<h2 id="exercice--suivre-un-transfert-depuis-deux-sessions">Exercice — Suivre un transfert depuis deux sessions</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/acid_postgres/02_deux_sessions/</code></p>
+<p>Réinitialisez le stock avec la première slide. Ouvrez deux consoles <code>psql</code> sur la base <code>formation</code>.</p>
+<ol>
+<li>Dans A, transférez 2 unités du dépôt A vers le dépôt B. Laissez la transaction ouverte.</li>
+<li>Dans B, commencez une transaction en <code>READ COMMITTED</code> et affichez les deux stocks. Validez le transfert dans A, puis relancez la lecture dans B.</li>
+<li>Terminez la transaction de B. Fermez puis rouvrez la console et relisez les stocks.</li>
+</ol>
+<p><strong>À rendre.</strong> Les trois lectures et une explication de ce que chacune permet d’observer sur l’isolation ou la persistance.</p>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="qcm_acid_postgres.html">Faire le QCM ACID →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 6</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

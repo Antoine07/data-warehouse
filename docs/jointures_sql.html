@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Les jointures en SQL · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="jointures_sql">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#rappels-sql">Rappels SQL</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">Rappel SQL · Bases relationnelles</p><h1>Les jointures en SQL</h1><p>Relier des articles à leurs catégories et choisir les lignes à conserver.</p></div>
+      <span class="chapter-count">3 slides</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label">33 %</span></div>
+    <progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Relier un article à sa catégorie</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Choisir les lignes à conserver</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Trouver les catégories sans article</span></a>
+        </nav>
+        <a class="source-link" href="supports/jointures_sql.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Rappel SQL · Bases relationnelles <span class="pill">1 / 3</span></p>
+            <div class="prose">
+<h1 id="relier-un-article-%C3%A0-sa-cat%C3%A9gorie">Relier un article à sa catégorie</h1>
+<p>La table <code>posts</code> contient les articles. La table <code>categories</code> contient les catégories. La condition <code>ON p.category_id = c.id</code> relie les deux tables par leur clé de rapprochement.</p>
+<figure class="course-diagram prep-flow" aria-label="Le code de catégorie de l’article correspond à l’identifiant de la catégorie">
+  <div class="prep-output"><strong><code>posts.category_id</code></strong><span>Catégorie indiquée sur l’article</span></div>
+  <span aria-hidden="true">→</span>
+  <div class="prep-output"><strong><code>categories.id</code></strong><span>Identifiant de la catégorie</span></div>
+</figure>
+<h3 id="articles-posts">Articles (<code>posts</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>titre</th>
+<th>category_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bienvenue</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Notes de version</td>
+<td><code>NULL</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cat%C3%A9gories-categories">Catégories (<code>categories</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>nom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Actualités</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Tutoriels</td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Rappel SQL · Bases relationnelles <span class="pill">2 / 3</span></p>
+            <div class="prose">
+<h2 id="choisir-les-lignes-%C3%A0-conserver">Choisir les lignes à conserver</h2>
+<p>Dans la requête, <code>posts</code> est à gauche et <code>categories</code> est à droite.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Jointure</th>
+<th>Résultat dans cet exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INNER JOIN</code></td>
+<td>Une ligne pour <strong>Bienvenue</strong>, qui a une catégorie.</td>
+</tr>
+<tr>
+<td><code>LEFT JOIN</code></td>
+<td>Tous les articles. <strong>Notes de version</strong> reste avec une catégorie à <code>NULL</code>.</td>
+</tr>
+<tr>
+<td><code>RIGHT JOIN</code></td>
+<td>Toutes les catégories. <strong>Tutoriels</strong> reste avec un article à <code>NULL</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> p.titre, c.nom <span class="hljs-keyword">AS</span> categorie
+<span class="hljs-keyword">FROM</span> posts <span class="hljs-keyword">AS</span> p
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> categories <span class="hljs-keyword">AS</span> c <span class="hljs-keyword">ON</span> p.category_id <span class="hljs-operator">=</span> c.id
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> p.id;
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>titre</th>
+<th>categorie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bienvenue</td>
+<td>Actualités</td>
+</tr>
+<tr>
+<td>Notes de version</td>
+<td><code>NULL</code></td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Rappel SQL · Bases relationnelles <span class="pill">3 / 3</span></p>
+            <div class="prose">
+<h2 id="exercice--trouver-les-cat%C3%A9gories-sans-article">Exercice — Trouver les catégories sans article</h2>
+<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/jointures_sql/01_categories_sans_article/</code></p>
+<p>Créez les deux tables de l’exemple dans une connexion DuckDB en mémoire.</p>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+<span class="hljs-keyword">import</span> duckdb
+
+db = duckdb.connect()
+sql = Path(<span class="hljs-string">&quot;/atelier/exercices/jointures_sql/01_categories_sans_article/donnees.sql&quot;</span>)
+db.execute(sql.read_text())
+</code></pre>
+<ol>
+<li>Joignez <code>posts AS p</code> à <code>categories AS c</code> avec <code>RIGHT JOIN</code>. Affichez le nom des catégories et le titre des articles associés.</li>
+<li>Filtrez le résultat pour afficher uniquement les catégories sans article. Que vaut <code>p.id</code> sur ces lignes ?</li>
+</ol>
+<p>Rendez la requête et le résultat.</p>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="duckdb.html#que-devient-un-produit-inconnu">Pratiquer les jointures avec DuckDB →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 3</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

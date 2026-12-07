@@ -9,6 +9,7 @@ const sectionLinks = {
   introduction: { title: 'Introduction', href: 'index.html#introduction' },
   preparatory: { title: 'Supports préparatoires', href: 'index.html#supports-preparatoires' },
   chapter: { title: 'Cas pratique', href: 'index.html#parcours' },
+  reminder: { title: 'Rappels SQL', href: 'index.html#rappels-sql' },
 };
 
 const introduction = {
@@ -17,6 +18,22 @@ const introduction = {
   label: 'Présentation du cours',
   objective: 'Situer les composants d’une architecture data et repérer les étapes du cours.',
   introductionSlides: 4,
+};
+
+const acid = {
+  id: 'acid_postgres',
+  title: 'Les transactions ACID dans PostgreSQL',
+  label: 'Rappel SQL · Bases relationnelles',
+  objective: 'Valider ou annuler un transfert de stock, puis observer le résultat depuis deux sessions.',
+  quizTitle: 'ACID et PostgreSQL',
+  quizLabel: 'QCM SQL',
+};
+
+const joins = {
+  id: 'jointures_sql',
+  title: 'Les jointures en SQL',
+  label: 'Rappel SQL · Bases relationnelles',
+  objective: 'Relier des articles à leurs catégories et choisir les lignes à conserver.',
 };
 
 const preparatory = [
@@ -170,7 +187,7 @@ function renderChapter(chapter, nextChapter, kind = 'chapter') {
   checkChapterRhythm(titles, source, chapter, kind);
   const count = sections.length;
   const isQuiz = kind === 'quiz';
-  const section = isQuiz ? chapter.section : kind;
+  const section = chapter.section ?? kind;
   const sectionLink = sectionLinks[section];
   const isPreparatory = section === 'preparatory';
   const theme = isPreparatory ? ` data-prep-theme="${chapter.theme ?? chapter.id}"` : '';
@@ -286,7 +303,7 @@ function renderSeparateQuiz(chapter, section) {
   renderChapter({
     id: `qcm_${chapter.id}`,
     title: `QCM · ${chapter.quizTitle}`,
-    label: section === 'preparatory' ? 'QCM préparatoire' : 'QCM du cas pratique',
+    label: chapter.quizLabel ?? (section === 'preparatory' ? 'QCM préparatoire' : 'QCM du cas pratique'),
     objective: 'Choisissez une réponse par question, puis lisez l’explication après validation.',
     section,
     theme: chapter.id,
@@ -305,3 +322,7 @@ chapters.forEach((chapter, index) => {
   renderChapter(chapter, chapters[index + 1] ?? project);
   if (chapter.quizTitle) renderSeparateQuiz(chapter, 'chapter');
 });
+
+renderChapter(acid, { title: 'Faire le QCM ACID', href: 'qcm_acid_postgres.html' }, 'reminder');
+renderSeparateQuiz(acid, 'reminder');
+renderChapter(joins, { title: 'Pratiquer les jointures avec DuckDB', href: 'duckdb.html#que-devient-un-produit-inconnu' }, 'reminder');
