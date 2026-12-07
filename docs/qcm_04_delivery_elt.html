@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">QCM du cas pratique</p><h1>QCM · Le bilan des tournées</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
-      <span class="chapter-count">5 questions</span>
+      <span class="chapter-count">15 questions</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,118 +38,328 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 5</span><span id="progress-label">20 %</span></div>
-    <progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 15</span><span id="progress-label">7 %</span></div>
+    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — ETL et ELT</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Versions</span></a>
-              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Annulations</span></a>
-              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — GPS</span></a>
-              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Orchestration</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Transformation en amont</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Traçabilité du lot</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Fenêtre par identifiant</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Versions et audit</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Grain de l’audit</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>QCM — Jointure et contrôle</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>QCM — Du fait au data mart</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>QCM — Cas sans observation</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>QCM — Consolider des taux</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>QCM — Couverture d’une mesure</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>QCM — Périmètre d’un coût par km</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>QCM — Tests d’intégration</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>QCM — Contrôle indépendant du lot</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>QCM — Orchestration et contrôle</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>QCM — Relancer un lot</span></a>
         </nav>
         <a class="source-link" href="supports/qcm_04_delivery_elt.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">QCM du cas pratique <span class="pill">1 / 5</span></p>
+            <p class="question-kicker" id="slide-label-1">QCM du cas pratique <span class="pill">1 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--etl-et-elt">QCM — ETL et ELT</h2>
-<p>Dans le traitement ELT de l’atelier, où le coût brut est-il converti ?</p>
+<h2 id="qcm--transformation-en-amont">QCM — Transformation en amont</h2>
+<p>Une règle impose de masquer un champ sensible avant qu’il entre dans l’entrepôt. À quel moment appliquer cette transformation ?</p>
 <ul>
-<li><strong>A.</strong> Dans DuckDB après chargement dans RAW</li>
-<li><strong>B.</strong> Dans pandas avant toute écriture</li>
-<li><strong>C.</strong> Dans le logiciel de dispatch</li>
+<li><strong>A.</strong> Après le chargement de toutes les valeurs brutes dans l’entrepôt.</li>
+<li><strong>B.</strong> Avant le chargement dans l’entrepôt, dans le flux ETL.</li>
+<li><strong>C.</strong> Au moment de l’affichage du dashboard.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
                 <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> Le lot brut est d’abord chargé, puis transformé en SQL.</p>
+<p><strong>B.</strong> La contrainte porte sur les données qui entrent dans l’entrepôt. Le flux ETL permet de transformer en amont.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">QCM du cas pratique <span class="pill">2 / 5</span></p>
+            <p class="question-kicker" id="slide-label-2">QCM du cas pratique <span class="pill">2 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--versions">QCM — Versions</h2>
-<p>Deux versions de L011 partagent la date d’export la plus récente. Où vérifier leurs coûts d’origine ?</p>
+<h2 id="qcm--tra%C3%A7abilit%C3%A9-du-lot">QCM — Traçabilité du lot</h2>
+<p>Une équipe veut vérifier la valeur exacte reçue avant toute conversion. À quel niveau du pipeline peut-elle la retrouver ?</p>
 <ul>
-<li><strong>A.</strong> Dans le mart des tournées</li>
-<li><strong>B.</strong> Dans RAW</li>
-<li><strong>C.</strong> Dans la dimension des zones</li>
+<li><strong>A.</strong> Dans le data mart qui diffuse les moyennes.</li>
+<li><strong>B.</strong> Dans la dimension qui décrit le type d’événement.</li>
+<li><strong>C.</strong> Dans le lot RAW d’origine.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
                 <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> RAW garde les deux lignes et leurs valeurs d’origine.</p>
+<p><strong>C.</strong> RAW garde les valeurs reçues. On peut les comparer aux valeurs préparées quand un contrôle soulève une question.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">QCM du cas pratique <span class="pill">3 / 5</span></p>
+            <p class="question-kicker" id="slide-label-3">QCM du cas pratique <span class="pill">3 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--annulations">QCM — Annulations</h2>
-<p>Quelle table conserve L004 pour permettre le suivi des annulations ?</p>
+<h2 id="qcm--fen%C3%AAtre-par-identifiant">QCM — Fenêtre par identifiant</h2>
+<p>Que produit <code>MAX(date_export) OVER (PARTITION BY identifiant)</code> sur un historique de versions ?</p>
 <ul>
-<li><strong>A.</strong> Le bilan de ponctualité filtré sur les livraisons effectuées</li>
-<li><strong>B.</strong> La dimension des zones</li>
-<li><strong>C.</strong> La table de faits</li>
+<li><strong>A.</strong> Une seule ligne par identifiant avec la date la plus récente.</li>
+<li><strong>B.</strong> La date la plus récente de tout le lot, identique pour tous les identifiants.</li>
+<li><strong>C.</strong> La date d’export la plus récente pour chaque identifiant, affichée à côté de toutes ses lignes.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
                 <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> Le statut d’annulation reste dans le fait, avec une ponctualité inconnue.</p>
+<p><strong>C.</strong> <code>PARTITION BY</code> limite le calcul au groupe de l’identifiant. La fenêtre conserve les lignes détaillées.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">QCM du cas pratique <span class="pill">4 / 5</span></p>
+            <p class="question-kicker" id="slide-label-4">QCM du cas pratique <span class="pill">4 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--gps">QCM — GPS</h2>
-<p>Si L006 disparaît à la jointure alors qu’elle a été livrée sans trace, que devient le dénominateur de couverture de T-B ?</p>
+<h2 id="qcm--versions-et-audit">QCM — Versions et audit</h2>
+<p>Pourquoi conserver les versions écartées dans le journal d’audit ?</p>
 <ul>
-<li><strong>A.</strong> Il passe de deux livraisons à une</li>
-<li><strong>B.</strong> Il passe de deux à trois</li>
-<li><strong>C.</strong> Il reste à deux</li>
+<li><strong>A.</strong> Pour les inclure dans les totaux du fait avec la version retenue.</li>
+<li><strong>B.</strong> Pour prendre chaque version comme une nouvelle opération métier.</li>
+<li><strong>C.</strong> Pour expliquer les décisions du pipeline à partir des enregistrements reçus.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
                 <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> La couverture serait artificiellement de 100 % au lieu de 50 %.</p>
+<p><strong>C.</strong> Un audit retrace la décision pour chaque version et permet de refaire le lien avec le lot brut.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">QCM du cas pratique <span class="pill">5 / 5</span></p>
+            <p class="question-kicker" id="slide-label-5">QCM du cas pratique <span class="pill">5 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--orchestration">QCM — Orchestration</h2>
-<p>Quand afficher « Bilan validé » ?</p>
+<h2 id="qcm--grain-de-laudit">QCM — Grain de l’audit</h2>
+<p>Un fichier contient trois versions d’une même observation. Combien de lignes un audit au grain d’une ligne source doit-il conserver pour cette observation ?</p>
 <ul>
-<li><strong>A.</strong> Dès que RAW est chargé</li>
-<li><strong>B.</strong> Après l’agrégation, avant les tests</li>
-<li><strong>C.</strong> Après la réussite des contrôles</li>
+<li><strong>A.</strong> Une ligne, au grain de l’observation.</li>
+<li><strong>B.</strong> Trois lignes, une par version reçue.</li>
+<li><strong>C.</strong> Deux lignes, pour exclure la version retenue.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
                 <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> Un échec de test interrompt l’exécution avant le message de succès.</p>
+<p><strong>B.</strong> L’audit couvre toutes les lignes de la source. Il indique la décision prise pour chacune.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">QCM du cas pratique <span class="pill">6 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--jointure-et-contr%C3%B4le">QCM — Jointure et contrôle</h2>
+<p>Après l’enrichissement du fait avec une dimension, le total des coûts augmente alors que la requête ajoute uniquement un libellé. Quel contrôle faire en premier ?</p>
+<ul>
+<li><strong>A.</strong> Vérifier si des clés répétées dans la dimension ont multiplié les lignes du fait.</li>
+<li><strong>B.</strong> Vérifier si les libellés sont classés par ordre alphabétique.</li>
+<li><strong>C.</strong> Vérifier si la dimension contient des descriptions plus longues.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-6">
+                <h3 id="qcm-feedback-6">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Une correspondance multiple à la jointure répète des lignes de fait et peut gonfler les sommes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">QCM du cas pratique <span class="pill">7 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--du-fait-au-data-mart">QCM — Du fait au data mart</h2>
+<p>Où placer une synthèse avec une ligne par site et les indicateurs destinés à son responsable ?</p>
+<ul>
+<li><strong>A.</strong> Dans RAW, au grain des lignes d’entrée.</li>
+<li><strong>B.</strong> Dans un data mart au grain d’une ligne par site.</li>
+<li><strong>C.</strong> Dans la dimension site, qui porte la description du site.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-7">
+                <h3 id="qcm-feedback-7">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Le data mart résume les mesures pour un besoin de pilotage. La table de faits garde les observations détaillées.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">QCM du cas pratique <span class="pill">8 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--cas-sans-observation">QCM — Cas sans observation</h2>
+<p>Dans le calcul d’un taux, que permet <code>NULLIF(effectif, 0)</code> au dénominateur ?</p>
+<ul>
+<li><strong>A.</strong> Attribuer un taux de 0 % quand l’effectif vaut zéro.</li>
+<li><strong>B.</strong> Compter au moins une observation quand l’effectif vaut zéro.</li>
+<li><strong>C.</strong> Représenter un taux indéfini par <code>NULL</code> quand l’effectif vaut zéro.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-8">
+                <h3 id="qcm-feedback-8">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> <code>NULLIF</code> transforme un effectif nul en <code>NULL</code>. Le rapport exprime alors une absence d’observation plutôt qu’un taux mesuré.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">QCM du cas pratique <span class="pill">9 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--consolider-des-taux">QCM — Consolider des taux</h2>
+<p>Quel calcul donne un taux global quand chaque groupe stocke le nombre de succès et le nombre de cas évaluables ?</p>
+<ul>
+<li><strong>A.</strong> Moyenne des taux affichés par groupe.</li>
+<li><strong>B.</strong> Somme des succès divisée par la somme des cas évaluables.</li>
+<li><strong>C.</strong> Somme des taux divisée par le nombre total de cas.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-9">
+                <h3 id="qcm-feedback-9">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Les compteurs permettent de donner le même poids à chaque observation, y compris quand les groupes ont des tailles différentes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">QCM du cas pratique <span class="pill">10 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--couverture-dune-mesure">QCM — Couverture d’une mesure</h2>
+<p>Une livraison a une distance observée de zéro et une autre a une distance à <code>NULL</code>. Laquelle contribue au nombre de distances connues ?</p>
+<ul>
+<li><strong>A.</strong> Celle dont la distance observée vaut zéro.</li>
+<li><strong>B.</strong> Celle dont la distance vaut <code>NULL</code>.</li>
+<li><strong>C.</strong> Les deux.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-10">
+                <h3 id="qcm-feedback-10">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Zéro est une distance mesurée. <code>NULL</code> marque une distance inconnue.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">QCM du cas pratique <span class="pill">11 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--p%C3%A9rim%C3%A8tre-dun-co%C3%BBt-par-km">QCM — Périmètre d’un coût par km</h2>
+<p>On calcule un coût par kilomètre sur les trajets dont le coût est connu et la distance strictement positive. Quels coûts additionner ?</p>
+<ul>
+<li><strong>A.</strong> Les coûts des trajets dont les kilomètres sont comptés au dénominateur.</li>
+<li><strong>B.</strong> Les coûts de toutes les opérations de la période, même sans distance.</li>
+<li><strong>C.</strong> Les coûts des trajets les plus longs seulement.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-11">
+                <h3 id="qcm-feedback-11">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le numérateur et le dénominateur doivent porter sur les mêmes trajets pour que le ratio soit interprétable.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">QCM du cas pratique <span class="pill">12 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--tests-dint%C3%A9gration">QCM — Tests d’intégration</h2>
+<p>Quel contrôle vérifie l’accord entre les tables produites par un pipeline ?</p>
+<ul>
+<li><strong>A.</strong> Comparer le nombre d’observations du fait aux effectifs qui alimentent le mart sur le même périmètre.</li>
+<li><strong>B.</strong> Vérifier une formule sur une seule valeur sans lire les tables.</li>
+<li><strong>C.</strong> Vérifier que le fichier source porte la bonne extension.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-12">
+                <h3 id="qcm-feedback-12">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Un test d’intégration contrôle ici la cohérence des résultats entre les tables construites.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">QCM du cas pratique <span class="pill">13 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--contr%C3%B4le-ind%C3%A9pendant-du-lot">QCM — Contrôle indépendant du lot</h2>
+<p>Quel contrôle doit rester valable lorsque le pipeline reçoit des lots de tailles différentes ?</p>
+<ul>
+<li><strong>A.</strong> Le lot préparé comporte le même nombre de lignes que le fichier témoin de référence.</li>
+<li><strong>B.</strong> Le total des coûts est égal à celui observé la veille.</li>
+<li><strong>C.</strong> Chaque identifiant du fait est unique au grain choisi.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-13">
+                <h3 id="qcm-feedback-13">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> L’unicité dépend du modèle et du grain. Un effectif exact de référence dépend du lot qui a servi au test.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">QCM du cas pratique <span class="pill">14 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--orchestration-et-contr%C3%B4le">QCM — Orchestration et contrôle</h2>
+<p>Le chargement et les calculs se sont terminés, mais un contrôle de cohérence échoue. Que doit faire le pipeline ?</p>
+<ul>
+<li><strong>A.</strong> Annoncer le bilan comme valide avant d’envoyer le rapport de test.</li>
+<li><strong>B.</strong> Signaler l’échec et empêcher la validation du bilan.</li>
+<li><strong>C.</strong> Relancer uniquement l’affichage avec une nouvelle présentation.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-14">
+                <h3 id="qcm-feedback-14">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> L’orchestration fait dépendre la restitution de contrôles réussis, pour éviter de diffuser des résultats non vérifiés.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">QCM du cas pratique <span class="pill">15 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--relancer-un-lot">QCM — Relancer un lot</h2>
+<p>Pour construire l’historique de plusieurs exports, comment éviter de compter un lot deux fois après une relance ?</p>
+<ul>
+<li><strong>A.</strong> Identifier chaque lot et contrôler s’il a déjà été chargé.</li>
+<li><strong>B.</strong> Attribuer un nouvel identifiant à chaque relance du même lot.</li>
+<li><strong>C.</strong> Ajouter de nouveau toutes les lignes de la source à chaque exécution.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-15">
+                <h3 id="qcm-feedback-15">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Un identifiant stable permet de reconnaître un lot déjà traité et de protéger l’historique contre les doublons.</p>
 </details>
               </aside>
             </div>
@@ -158,7 +368,7 @@
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 5</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Modélisation dimensionnelle</p><h1>Le schéma en étoile</h1><p>Organiser les faits et les dimensions autour d’une ligne par livraison.</p></div>
-      <span class="chapter-count">20 slides</span>
+      <span class="chapter-count">30 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 20</span><span id="progress-label">5 %</span></div>
-    <progress id="progress" max="20" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 30</span><span id="progress-label">3 %</span></div>
+    <progress id="progress" max="30" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -59,18 +59,28 @@
               <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Projet fil rouge — La cible de l’entrepôt</span></a>
               <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Vérifier le modèle avant le chargement</span></a>
               <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Exercice — Dessiner le modèle et vérifier son grain</span></a>
-              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>QCM — Question 1</span></a>
-              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>QCM — Question 2</span></a>
-              <a class="slide-link" href="#slide-18" data-slide-link="18"><small>18</small><span>QCM — Question 3</span></a>
-              <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>QCM — Question 4</span></a>
-              <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>QCM — Question 5</span></a>
+              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>QCM — Intérêt du schéma en étoile</span></a>
+              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>QCM — Grain</span></a>
+              <a class="slide-link" href="#slide-18" data-slide-link="18"><small>18</small><span>QCM — Table de faits</span></a>
+              <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>QCM — Dimension</span></a>
+              <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>QCM — Mesure</span></a>
+              <a class="slide-link" href="#slide-21" data-slide-link="21"><small>21</small><span>QCM — Clé étrangère</span></a>
+              <a class="slide-link" href="#slide-22" data-slide-link="22"><small>22</small><span>QCM — Clé métier et clé technique</span></a>
+              <a class="slide-link" href="#slide-23" data-slide-link="23"><small>23</small><span>QCM — Clé primaire</span></a>
+              <a class="slide-link" href="#slide-24" data-slide-link="24"><small>24</small><span>QCM — Deux rôles d’une date</span></a>
+              <a class="slide-link" href="#slide-25" data-slide-link="25"><small>25</small><span>QCM — Mesure absente</span></a>
+              <a class="slide-link" href="#slide-26" data-slide-link="26"><small>26</small><span>QCM — Cardinalité du fait vers la dimension</span></a>
+              <a class="slide-link" href="#slide-27" data-slide-link="27"><small>27</small><span>QCM — Effet d’une clé dupliquée</span></a>
+              <a class="slide-link" href="#slide-28" data-slide-link="28"><small>28</small><span>QCM — Grain d’une mesure</span></a>
+              <a class="slide-link" href="#slide-29" data-slide-link="29"><small>29</small><span>QCM — Analyser selon une dimension</span></a>
+              <a class="slide-link" href="#slide-30" data-slide-link="30"><small>30</small><span>QCM — Agréger un ratio</span></a>
         </nav>
         <a class="source-link" href="supports/02_modeliser.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Modélisation dimensionnelle <span class="pill">1 / 20</span></p>
+            <p class="question-kicker" id="slide-label-1">Modélisation dimensionnelle <span class="pill">1 / 30</span></p>
             <div class="prose">
 <h1 id="une-ligne-par-livraison">Une ligne par livraison</h1>
 <p>Le responsable d’exploitation veut filtrer la ponctualité par semaine, zone, véhicule et chauffeur. Le modèle doit conserver chaque livraison et permettre ces regroupements.</p>
@@ -80,7 +90,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Modélisation dimensionnelle <span class="pill">2 / 20</span></p>
+            <p class="question-kicker" id="slide-label-2">Modélisation dimensionnelle <span class="pill">2 / 30</span></p>
             <div class="prose">
 <h2 id="faits-mesures-et-dimensions">Faits, mesures et dimensions</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -118,7 +128,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Modélisation dimensionnelle <span class="pill">3 / 20</span></p>
+            <p class="question-kicker" id="slide-label-3">Modélisation dimensionnelle <span class="pill">3 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--fixer-le-grain-du-fait">Exercice — Fixer le grain du fait</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/01_grain/</code></p>
@@ -127,7 +137,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Modélisation dimensionnelle <span class="pill">4 / 20</span></p>
+            <p class="question-kicker" id="slide-label-4">Modélisation dimensionnelle <span class="pill">4 / 30</span></p>
             <div class="prose">
 <h2 id="lire-une-%C3%A9toile">Lire une étoile</h2>
 <figure class="course-diagram diagram-star" aria-labelledby="etoile-legende">
@@ -143,7 +153,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Modélisation dimensionnelle <span class="pill">5 / 20</span></p>
+            <p class="question-kicker" id="slide-label-5">Modélisation dimensionnelle <span class="pill">5 / 30</span></p>
             <div class="prose">
 <h2 id="relier-les-cl%C3%A9s-et-traiter-les-absences">Relier les clés et traiter les absences</h2>
 <p><code>vehicule_id</code> est la <strong>clé métier</strong> fournie par le dispatch, par exemple <code>V01</code>. <code>vehicule_sk</code> est une <strong>clé technique</strong> attribuée dans l’entrepôt. Le chargement cherchera la clé technique à partir du code métier. Le chauffeur et la zone suivent la même règle.</p>
@@ -172,7 +182,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Modélisation dimensionnelle <span class="pill">6 / 20</span></p>
+            <p class="question-kicker" id="slide-label-6">Modélisation dimensionnelle <span class="pill">6 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--choisir-o%C3%B9-ranger-les-champs">Exercice — Choisir où ranger les champs</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/02_champs/</code></p>
@@ -188,7 +198,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Modélisation dimensionnelle <span class="pill">7 / 20</span></p>
+            <p class="question-kicker" id="slide-label-7">Modélisation dimensionnelle <span class="pill">7 / 30</span></p>
             <div class="prose">
 <h2 id="lire-les-contraintes-postgresql">Lire les contraintes PostgreSQL</h2>
 <pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">CREATE TABLE</span> exemple_livraison (
@@ -202,7 +212,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Modélisation dimensionnelle <span class="pill">8 / 20</span></p>
+            <p class="question-kicker" id="slide-label-8">Modélisation dimensionnelle <span class="pill">8 / 30</span></p>
             <div class="prose">
 <h2 id="contr%C3%B4ler-une-ligne-avant-son-chargement">Contrôler une ligne avant son chargement</h2>
 <p>Vérifiez la présence de l’identifiant de livraison, puis son unicité dans le fait. Vérifiez ensuite que la clé du véhicule désigne une ligne de la dimension.</p>
@@ -210,7 +220,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Modélisation dimensionnelle <span class="pill">9 / 20</span></p>
+            <p class="question-kicker" id="slide-label-9">Modélisation dimensionnelle <span class="pill">9 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--reconna%C3%AEtre-la-contrainte-en-cause">Exercice — Reconnaître la contrainte en cause</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/03_contraintes/</code></p>
@@ -250,7 +260,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Modélisation dimensionnelle <span class="pill">10 / 20</span></p>
+            <p class="question-kicker" id="slide-label-10">Modélisation dimensionnelle <span class="pill">10 / 30</span></p>
             <div class="prose">
 <h2 id="d%C3%A9finir-la-fronti%C3%A8re-du-mod%C3%A8le">Définir la frontière du modèle</h2>
 <p>Le fait décrit les livraisons. Si l’on reçoit plus tard le coût total d’une tournée, on peut étudier un fait au grain <strong>une ligne par tournée</strong> ou une règle d’allocation explicite.</p>
@@ -259,7 +269,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Modélisation dimensionnelle <span class="pill">11 / 20</span></p>
+            <p class="question-kicker" id="slide-label-11">Modélisation dimensionnelle <span class="pill">11 / 30</span></p>
             <div class="prose">
 <h2 id="erreurs-fr%C3%A9quentes">Erreurs fréquentes</h2>
 <ul>
@@ -272,7 +282,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Modélisation dimensionnelle <span class="pill">12 / 20</span></p>
+            <p class="question-kicker" id="slide-label-12">Modélisation dimensionnelle <span class="pill">12 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--corriger-un-co%C3%BBt-multipli%C3%A9-apr%C3%A8s-une-jointure">Exercice — Corriger un coût multiplié après une jointure</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/04_cout_multiplie/</code></p>
@@ -288,7 +298,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Modélisation dimensionnelle <span class="pill">13 / 20</span></p>
+            <p class="question-kicker" id="slide-label-13">Modélisation dimensionnelle <span class="pill">13 / 30</span></p>
             <div class="prose">
 <h2 id="projet-fil-rouge--la-cible-de-lentrep%C3%B4t">Projet fil rouge — La cible de l’entrepôt</h2>
 <p>Le schéma part de la fiche métier. La livraison est le fait central. Les dates, véhicules, chauffeurs et zones rendent les indicateurs comparables.</p>
@@ -297,7 +307,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Modélisation dimensionnelle <span class="pill">14 / 20</span></p>
+            <p class="question-kicker" id="slide-label-14">Modélisation dimensionnelle <span class="pill">14 / 30</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-le-mod%C3%A8le-avant-le-chargement">Vérifier le modèle avant le chargement</h2>
 <ul>
@@ -319,7 +329,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Modélisation dimensionnelle <span class="pill">15 / 20</span></p>
+            <p class="question-kicker" id="slide-label-15">Modélisation dimensionnelle <span class="pill">15 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--dessiner-le-mod%C3%A8le-et-v%C3%A9rifier-son-grain">Exercice — Dessiner le modèle et vérifier son grain</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/05_modele_livraisons/</code></p>
@@ -335,101 +345,301 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Modélisation dimensionnelle <span class="pill">16 / 20</span></p>
+            <p class="question-kicker" id="slide-label-16">Modélisation dimensionnelle <span class="pill">16 / 30</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-1">QCM — Question 1</h2>
-<p>Quelle est la clé primaire du fait ?</p>
+<h2 id="qcm--int%C3%A9r%C3%AAt-du-sch%C3%A9ma-en-%C3%A9toile">QCM — Intérêt du schéma en étoile</h2>
+<p>Que permet un schéma en étoile pour les analyses ?</p>
 <ul>
-<li><strong>A.</strong> <code>tournee_id</code></li>
-<li><strong>B.</strong> <code>vehicule_sk</code></li>
-<li><strong>C.</strong> <code>livraison_id</code></li>
+<li><strong>A.</strong> Créer une copie de chaque vente pour chaque rapport.</li>
+<li><strong>B.</strong> Étudier les mêmes mesures selon plusieurs axes comme le mois, la ville et le produit.</li>
+<li><strong>C.</strong> Partager les opérations de saisie entre plusieurs écrans.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-16">
                 <h3 id="qcm-feedback-16">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> L’identifiant est unique au grain d’une livraison.</p>
+<p><strong>B.</strong> Les dimensions fournissent plusieurs axes de regroupement autour d’une même table de faits.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-17" aria-labelledby="slide-label-17" hidden>
-            <p class="question-kicker" id="slide-label-17">Modélisation dimensionnelle <span class="pill">17 / 20</span></p>
+            <p class="question-kicker" id="slide-label-17">Modélisation dimensionnelle <span class="pill">17 / 30</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-2">QCM — Question 2</h2>
-<p>Où stocker le type de véhicule ?</p>
+<h2 id="qcm--grain">QCM — Grain</h2>
+<p>Quel choix définit le grain d’une table de faits ?</p>
 <ul>
-<li><strong>A.</strong> <code>dim_vehicule</code></li>
-<li><strong>B.</strong> <code>dim_jour</code></li>
-<li><strong>C.</strong> <code>dim_zone</code></li>
+<li><strong>A.</strong> Préciser ce que représente une ligne.</li>
+<li><strong>B.</strong> Choisir l’ordre des colonnes à l’écran.</li>
+<li><strong>C.</strong> Fixer la fréquence de rafraîchissement du dashboard.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-17">
                 <h3 id="qcm-feedback-17">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> Le type décrit le véhicule et permet de regrouper les faits.</p>
+<p><strong>A.</strong> Le grain indique si une ligne représente, par exemple, une commande entière ou un article d’une commande.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-18" aria-labelledby="slide-label-18" hidden>
-            <p class="question-kicker" id="slide-label-18">Modélisation dimensionnelle <span class="pill">18 / 20</span></p>
+            <p class="question-kicker" id="slide-label-18">Modélisation dimensionnelle <span class="pill">18 / 30</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-3">QCM — Question 3</h2>
-<p>Quelle date groupe les indicateurs par jour dans le cas fil rouge ?</p>
+<h2 id="qcm--table-de-faits">QCM — Table de faits</h2>
+<p>Quel contenu correspond à une table de faits au grain d’une ligne de commande ?</p>
 <ul>
-<li><strong>A.</strong> Le jour livré</li>
-<li><strong>B.</strong> Le jour promis</li>
-<li><strong>C.</strong> Le jour de génération du rapport</li>
+<li><strong>A.</strong> Les produits du catalogue et leurs descriptions.</li>
+<li><strong>B.</strong> Les quantités et montants de chaque ligne, avec les clés vers les dimensions.</li>
+<li><strong>C.</strong> Les dates du calendrier avec leurs mois et années.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-18">
                 <h3 id="qcm-feedback-18">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> La règle métier est fixée sur la date promise locale.</p>
+<p><strong>B.</strong> Le fait conserve l’événement mesuré au grain choisi. Ses clés permettent de relier les mesures à leur contexte.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-19" aria-labelledby="slide-label-19" hidden>
-            <p class="question-kicker" id="slide-label-19">Modélisation dimensionnelle <span class="pill">19 / 20</span></p>
+            <p class="question-kicker" id="slide-label-19">Modélisation dimensionnelle <span class="pill">19 / 30</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-4">QCM — Question 4</h2>
-<p>Un trajet manque. Quelle valeur donner à <code>distance_m</code> ?</p>
+<h2 id="qcm--dimension">QCM — Dimension</h2>
+<p>Où placer le nom et la région des magasins pour filtrer les mesures par région ?</p>
 <ul>
-<li><strong>A.</strong> <code>NULL</code></li>
-<li><strong>B.</strong> <code>0</code></li>
-<li><strong>C.</strong> La moyenne de la tournée</li>
+<li><strong>A.</strong> Dans une mesure de la table de faits.</li>
+<li><strong>B.</strong> Dans une dimension magasin.</li>
+<li><strong>C.</strong> Dans une dimension calendrier.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-19">
                 <h3 id="qcm-feedback-19">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> Une absence de mesure est représentée explicitement.</p>
+<p><strong>B.</strong> La région décrit le magasin. Elle devient un axe d’analyse en joignant la dimension au fait.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-20" aria-labelledby="slide-label-20" hidden>
-            <p class="question-kicker" id="slide-label-20">Modélisation dimensionnelle <span class="pill">20 / 20</span></p>
+            <p class="question-kicker" id="slide-label-20">Modélisation dimensionnelle <span class="pill">20 / 30</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-5">QCM — Question 5</h2>
-<p>Que garantit <code>REFERENCES entrepot.dim_vehicule</code> ?</p>
+<h2 id="qcm--mesure">QCM — Mesure</h2>
+<p>Pour analyser des mouvements de stock, quel champ est une mesure à agréger ?</p>
 <ul>
-<li><strong>A.</strong> Le tri des faits</li>
-<li><strong>B.</strong> L’unicité de la tournée</li>
-<li><strong>C.</strong> L’existence du véhicule référencé</li>
+<li><strong>A.</strong> La quantité déplacée.</li>
+<li><strong>B.</strong> Le nom du dépôt.</li>
+<li><strong>C.</strong> Le code du produit.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-20">
                 <h3 id="qcm-feedback-20">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> La clé est recherchée dans la table référencée.</p>
+<p><strong>A.</strong> Une quantité décrit ce qui est mesuré pendant le mouvement. Les codes et les libellés identifient ou décrivent son contexte.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-21" aria-labelledby="slide-label-21" hidden>
+            <p class="question-kicker" id="slide-label-21">Modélisation dimensionnelle <span class="pill">21 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--cl%C3%A9-%C3%A9trang%C3%A8re">QCM — Clé étrangère</h2>
+<p>À quoi sert une clé étrangère dans une table de faits ?</p>
+<ul>
+<li><strong>A.</strong> À fixer le nombre de décimales d’une mesure.</li>
+<li><strong>B.</strong> À référencer la ligne de dimension associée au fait.</li>
+<li><strong>C.</strong> À fusionner les faits d’un même groupe en une seule ligne.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-21">
+                <h3 id="qcm-feedback-21">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La clé étrangère relie le fait à une ligne de la dimension, par exemple le magasin où l’événement s’est produit.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-22" aria-labelledby="slide-label-22" hidden>
+            <p class="question-kicker" id="slide-label-22">Modélisation dimensionnelle <span class="pill">22 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--cl%C3%A9-m%C3%A9tier-et-cl%C3%A9-technique">QCM — Clé métier et clé technique</h2>
+<p>Une source fournit un code magasin. L’entrepôt attribue un identifiant interne à chaque ligne de sa dimension magasin. Comment s’appelle cet identifiant interne ?</p>
+<ul>
+<li><strong>A.</strong> Une clé technique.</li>
+<li><strong>B.</strong> Une mesure.</li>
+<li><strong>C.</strong> Un code métier fourni par la source.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-22">
+                <h3 id="qcm-feedback-22">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> La clé technique est attribuée dans l’entrepôt. Le code métier sert à retrouver la dimension lors du chargement.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-23" aria-labelledby="slide-label-23" hidden>
+            <p class="question-kicker" id="slide-label-23">Modélisation dimensionnelle <span class="pill">23 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--cl%C3%A9-primaire">QCM — Clé primaire</h2>
+<p>Qu’impose <code>PRIMARY KEY</code> aux valeurs de la clé d’une table ?</p>
+<ul>
+<li><strong>A.</strong> Elles peuvent se répéter si les autres colonnes changent.</li>
+<li><strong>B.</strong> Elles sont uniques quand elles sont renseignées, avec possibilité de <code>NULL</code>.</li>
+<li><strong>C.</strong> Elles sont uniques et renseignées.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-23">
+                <h3 id="qcm-feedback-23">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La clé primaire doit identifier chaque ligne sans ambiguïté. Elle impose l’unicité et l’absence de <code>NULL</code>.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-24" aria-labelledby="slide-label-24" hidden>
+            <p class="question-kicker" id="slide-label-24">Modélisation dimensionnelle <span class="pill">24 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--deux-r%C3%B4les-dune-date">QCM — Deux rôles d’une date</h2>
+<p>Pourquoi un fait peut-il référencer deux fois une même dimension calendrier ?</p>
+<ul>
+<li><strong>A.</strong> Pour additionner deux fois la même mesure quand les dates coïncident.</li>
+<li><strong>B.</strong> Pour enregistrer chaque événement deux fois à des grains différents.</li>
+<li><strong>C.</strong> Pour relier deux événements distincts à leurs dates, comme la commande et son expédition.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-24">
+                <h3 id="qcm-feedback-24">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La même dimension fournit les attributs du calendrier à plusieurs clés de date qui jouent chacune un rôle.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-25" aria-labelledby="slide-label-25" hidden>
+            <p class="question-kicker" id="slide-label-25">Modélisation dimensionnelle <span class="pill">25 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--mesure-absente">QCM — Mesure absente</h2>
+<p>Une consommation n’a pas été mesurée et la règle prévoit de garder l’événement. Quelle valeur décrit cette absence ?</p>
+<ul>
+<li><strong>A.</strong> <code>0</code></li>
+<li><strong>B.</strong> La moyenne des consommations connues.</li>
+<li><strong>C.</strong> <code>NULL</code></li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-25">
+                <h3 id="qcm-feedback-25">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> <code>NULL</code> signale une mesure inconnue. Zéro représente une mesure connue dont la valeur est nulle.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-26" aria-labelledby="slide-label-26" hidden>
+            <p class="question-kicker" id="slide-label-26">Modélisation dimensionnelle <span class="pill">26 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--cardinalit%C3%A9-du-fait-vers-la-dimension">QCM — Cardinalité du fait vers la dimension</h2>
+<p>Plusieurs ventes portent la même clé de magasin. Combien de lignes cette clé doit-elle identifier dans la dimension magasin ?</p>
+<ul>
+<li><strong>A.</strong> Autant de lignes que de ventes.</li>
+<li><strong>B.</strong> Une ligne par produit vendu.</li>
+<li><strong>C.</strong> Une seule ligne.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-26">
+                <h3 id="qcm-feedback-26">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Plusieurs faits peuvent partager une dimension. Une correspondance unique garantit que chaque fait est enrichi une seule fois.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-27" aria-labelledby="slide-label-27" hidden>
+            <p class="question-kicker" id="slide-label-27">Modélisation dimensionnelle <span class="pill">27 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--effet-dune-cl%C3%A9-dupliqu%C3%A9e">QCM — Effet d’une clé dupliquée</h2>
+<p>Après une jointure, une ligne de fait de 48 € apparaît deux fois parce que sa clé correspond à deux lignes d’une dimension. Quel montant cette ligne apporte-t-elle au <code>SUM</code> du résultat ?</p>
+<ul>
+<li><strong>A.</strong> 96 €</li>
+<li><strong>B.</strong> 48 €</li>
+<li><strong>C.</strong> 24 €</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-27">
+                <h3 id="qcm-feedback-27">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Les deux lignes de la jointure portent chacune 48 €. Il faut rétablir la correspondance unique pour conserver la somme du fait.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-28" aria-labelledby="slide-label-28" hidden>
+            <p class="question-kicker" id="slide-label-28">Modélisation dimensionnelle <span class="pill">28 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--grain-dune-mesure">QCM — Grain d’une mesure</h2>
+<p>Un coût est fourni par facture, alors que le fait a une ligne par article facturé. Comment le modéliser pour éviter de multiplier ce coût ?</p>
+<ul>
+<li><strong>A.</strong> Le conserver dans un fait au grain de la facture ou définir une règle d’allocation entre articles.</li>
+<li><strong>B.</strong> Copier le montant complet sur chaque article et sommer ces valeurs.</li>
+<li><strong>C.</strong> Attribuer le coût à chaque produit de la facture comme attribut descriptif.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-28">
+                <h3 id="qcm-feedback-28">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le grain de la mesure doit correspondre au grain de sa table, sauf si une règle explicite répartit la mesure entre les lignes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-29" aria-labelledby="slide-label-29" hidden>
+            <p class="question-kicker" id="slide-label-29">Modélisation dimensionnelle <span class="pill">29 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--analyser-selon-une-dimension">QCM — Analyser selon une dimension</h2>
+<p>Pour calculer le chiffre d’affaires total par région de magasin, quel enchaînement correspond au schéma en étoile ?</p>
+<ul>
+<li><strong>A.</strong> Sommer les montants du fait, puis chercher la région de ce total.</li>
+<li><strong>B.</strong> Joindre le fait à la dimension magasin, regrouper par région et sommer les montants.</li>
+<li><strong>C.</strong> Compter les lignes de la dimension magasin pour chaque région.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-29">
+                <h3 id="qcm-feedback-29">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La jointure rattache chaque montant à une région. L’agrégation additionne ensuite les montants d’une même région.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-30" aria-labelledby="slide-label-30" hidden>
+            <p class="question-kicker" id="slide-label-30">Modélisation dimensionnelle <span class="pill">30 / 30</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--agr%C3%A9ger-un-ratio">QCM — Agréger un ratio</h2>
+<p>Quelles mesures faut-il conserver pour recalculer un taux de réussite à plusieurs niveaux d’agrégation ?</p>
+<ul>
+<li><strong>A.</strong> Le taux arrondi pour chaque groupe.</li>
+<li><strong>B.</strong> Le nombre de groupes et le meilleur taux.</li>
+<li><strong>C.</strong> Le nombre de réussites et le nombre d’observations évaluables.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-30">
+                <h3 id="qcm-feedback-30">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Les deux effectifs s’additionnent. Le ratio peut ensuite être recalculé au niveau de regroupement choisi.</p>
 </details>
               </aside>
             </div>
@@ -438,7 +648,7 @@
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 20</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 30</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

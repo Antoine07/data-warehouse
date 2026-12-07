@@ -105,6 +105,11 @@ function includeExercises(markdown) {
 function checkChapterRhythm(titles, source, { introductionSlides = 0, maxTheorySlides = 2, quizTitle }, kind) {
   const isExercise = title => /^Exercice\b/.test(title);
   const isQuiz = title => /^QCM\b/.test(title);
+  const questionCount = titles.filter(isQuiz).length;
+  const minimumQuestions = 15;
+  if (questionCount > 0 && questionCount < minimumQuestions) {
+    throw new Error(`Le QCM de ${source} doit comporter au moins ${minimumQuestions} questions.`);
+  }
   if (kind === 'quiz') {
     if (!titles.every(isQuiz)) throw new Error(`Seules les questions du QCM sont attendues dans ${source}.`);
     return;

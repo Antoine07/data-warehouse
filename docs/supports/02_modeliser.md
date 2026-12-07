@@ -162,80 +162,240 @@ Le schéma en étoile fixe le grain et les relations. Les clés, types et règle
 
 ---
 
-## QCM — Question 1
+## QCM — Intérêt du schéma en étoile
 
-Quelle est la clé primaire du fait ?
+Que permet un schéma en étoile pour les analyses ?
 
-- **A.** `tournee_id`
-- **B.** `vehicule_sk`
-- **C.** `livraison_id`
+- **A.** Créer une copie de chaque vente pour chaque rapport.
+- **B.** Étudier les mêmes mesures selon plusieurs axes comme le mois, la ville et le produit.
+- **C.** Partager les opérations de saisie entre plusieurs écrans.
 
 <details><summary>Réponse expliquée</summary>
 
-**C.** L’identifiant est unique au grain d’une livraison.
+**B.** Les dimensions fournissent plusieurs axes de regroupement autour d’une même table de faits.
 
 </details>
 
 ---
 
-## QCM — Question 2
+## QCM — Grain
 
-Où stocker le type de véhicule ?
+Quel choix définit le grain d’une table de faits ?
 
-- **A.** `dim_vehicule`
-- **B.** `dim_jour`
-- **C.** `dim_zone`
+- **A.** Préciser ce que représente une ligne.
+- **B.** Choisir l’ordre des colonnes à l’écran.
+- **C.** Fixer la fréquence de rafraîchissement du dashboard.
 
 <details><summary>Réponse expliquée</summary>
 
-**A.** Le type décrit le véhicule et permet de regrouper les faits.
+**A.** Le grain indique si une ligne représente, par exemple, une commande entière ou un article d’une commande.
 
 </details>
 
 ---
 
-## QCM — Question 3
+## QCM — Table de faits
 
-Quelle date groupe les indicateurs par jour dans le cas fil rouge ?
+Quel contenu correspond à une table de faits au grain d’une ligne de commande ?
 
-- **A.** Le jour livré
-- **B.** Le jour promis
-- **C.** Le jour de génération du rapport
+- **A.** Les produits du catalogue et leurs descriptions.
+- **B.** Les quantités et montants de chaque ligne, avec les clés vers les dimensions.
+- **C.** Les dates du calendrier avec leurs mois et années.
 
 <details><summary>Réponse expliquée</summary>
 
-**B.** La règle métier est fixée sur la date promise locale.
+**B.** Le fait conserve l’événement mesuré au grain choisi. Ses clés permettent de relier les mesures à leur contexte.
 
 </details>
 
 ---
 
-## QCM — Question 4
+## QCM — Dimension
 
-Un trajet manque. Quelle valeur donner à `distance_m` ?
+Où placer le nom et la région des magasins pour filtrer les mesures par région ?
 
-- **A.** `NULL`
-- **B.** `0`
-- **C.** La moyenne de la tournée
+- **A.** Dans une mesure de la table de faits.
+- **B.** Dans une dimension magasin.
+- **C.** Dans une dimension calendrier.
 
 <details><summary>Réponse expliquée</summary>
 
-**A.** Une absence de mesure est représentée explicitement.
+**B.** La région décrit le magasin. Elle devient un axe d’analyse en joignant la dimension au fait.
 
 </details>
 
 ---
 
-## QCM — Question 5
+## QCM — Mesure
 
-Que garantit `REFERENCES entrepot.dim_vehicule` ?
+Pour analyser des mouvements de stock, quel champ est une mesure à agréger ?
 
-- **A.** Le tri des faits
-- **B.** L’unicité de la tournée
-- **C.** L’existence du véhicule référencé
+- **A.** La quantité déplacée.
+- **B.** Le nom du dépôt.
+- **C.** Le code du produit.
 
 <details><summary>Réponse expliquée</summary>
 
-**C.** La clé est recherchée dans la table référencée.
+**A.** Une quantité décrit ce qui est mesuré pendant le mouvement. Les codes et les libellés identifient ou décrivent son contexte.
+
+</details>
+
+---
+
+## QCM — Clé étrangère
+
+À quoi sert une clé étrangère dans une table de faits ?
+
+- **A.** À fixer le nombre de décimales d’une mesure.
+- **B.** À référencer la ligne de dimension associée au fait.
+- **C.** À fusionner les faits d’un même groupe en une seule ligne.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** La clé étrangère relie le fait à une ligne de la dimension, par exemple le magasin où l’événement s’est produit.
+
+</details>
+
+---
+
+## QCM — Clé métier et clé technique
+
+Une source fournit un code magasin. L’entrepôt attribue un identifiant interne à chaque ligne de sa dimension magasin. Comment s’appelle cet identifiant interne ?
+
+- **A.** Une clé technique.
+- **B.** Une mesure.
+- **C.** Un code métier fourni par la source.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** La clé technique est attribuée dans l’entrepôt. Le code métier sert à retrouver la dimension lors du chargement.
+
+</details>
+
+---
+
+## QCM — Clé primaire
+
+Qu’impose `PRIMARY KEY` aux valeurs de la clé d’une table ?
+
+- **A.** Elles peuvent se répéter si les autres colonnes changent.
+- **B.** Elles sont uniques quand elles sont renseignées, avec possibilité de `NULL`.
+- **C.** Elles sont uniques et renseignées.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** La clé primaire doit identifier chaque ligne sans ambiguïté. Elle impose l’unicité et l’absence de `NULL`.
+
+</details>
+
+---
+
+## QCM — Deux rôles d’une date
+
+Pourquoi un fait peut-il référencer deux fois une même dimension calendrier ?
+
+- **A.** Pour additionner deux fois la même mesure quand les dates coïncident.
+- **B.** Pour enregistrer chaque événement deux fois à des grains différents.
+- **C.** Pour relier deux événements distincts à leurs dates, comme la commande et son expédition.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** La même dimension fournit les attributs du calendrier à plusieurs clés de date qui jouent chacune un rôle.
+
+</details>
+
+---
+
+## QCM — Mesure absente
+
+Une consommation n’a pas été mesurée et la règle prévoit de garder l’événement. Quelle valeur décrit cette absence ?
+
+- **A.** `0`
+- **B.** La moyenne des consommations connues.
+- **C.** `NULL`
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** `NULL` signale une mesure inconnue. Zéro représente une mesure connue dont la valeur est nulle.
+
+</details>
+
+---
+
+## QCM — Cardinalité du fait vers la dimension
+
+Plusieurs ventes portent la même clé de magasin. Combien de lignes cette clé doit-elle identifier dans la dimension magasin ?
+
+- **A.** Autant de lignes que de ventes.
+- **B.** Une ligne par produit vendu.
+- **C.** Une seule ligne.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** Plusieurs faits peuvent partager une dimension. Une correspondance unique garantit que chaque fait est enrichi une seule fois.
+
+</details>
+
+---
+
+## QCM — Effet d’une clé dupliquée
+
+Après une jointure, une ligne de fait de 48 € apparaît deux fois parce que sa clé correspond à deux lignes d’une dimension. Quel montant cette ligne apporte-t-elle au `SUM` du résultat ?
+
+- **A.** 96 €
+- **B.** 48 €
+- **C.** 24 €
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Les deux lignes de la jointure portent chacune 48 €. Il faut rétablir la correspondance unique pour conserver la somme du fait.
+
+</details>
+
+---
+
+## QCM — Grain d’une mesure
+
+Un coût est fourni par facture, alors que le fait a une ligne par article facturé. Comment le modéliser pour éviter de multiplier ce coût ?
+
+- **A.** Le conserver dans un fait au grain de la facture ou définir une règle d’allocation entre articles.
+- **B.** Copier le montant complet sur chaque article et sommer ces valeurs.
+- **C.** Attribuer le coût à chaque produit de la facture comme attribut descriptif.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Le grain de la mesure doit correspondre au grain de sa table, sauf si une règle explicite répartit la mesure entre les lignes.
+
+</details>
+
+---
+
+## QCM — Analyser selon une dimension
+
+Pour calculer le chiffre d’affaires total par région de magasin, quel enchaînement correspond au schéma en étoile ?
+
+- **A.** Sommer les montants du fait, puis chercher la région de ce total.
+- **B.** Joindre le fait à la dimension magasin, regrouper par région et sommer les montants.
+- **C.** Compter les lignes de la dimension magasin pour chaque région.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** La jointure rattache chaque montant à une région. L’agrégation additionne ensuite les montants d’une même région.
+
+</details>
+
+---
+
+## QCM — Agréger un ratio
+
+Quelles mesures faut-il conserver pour recalculer un taux de réussite à plusieurs niveaux d’agrégation ?
+
+- **A.** Le taux arrondi pour chaque groupe.
+- **B.** Le nombre de groupes et le meilleur taux.
+- **C.** Le nombre de réussites et le nombre d’observations évaluables.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** Les deux effectifs s’additionnent. Le ratio peut ensuite être recalculé au niveau de regroupement choisi.
 
 </details>

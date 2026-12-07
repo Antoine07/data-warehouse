@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · pandas et PostgreSQL</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
-      <span class="chapter-count">2 questions</span>
+      <span class="chapter-count">15 questions</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,55 +38,328 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 2</span><span id="progress-label">50 %</span></div>
-    <progress id="progress" max="2" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 15</span><span id="progress-label">7 %</span></div>
+    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Choisir une moyenne</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Interpréter une seule observation</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Pilote PostgreSQL</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Rôle de SQLAlchemy</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Lire avec pandas</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Chargement vers PostgreSQL</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Montant net</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>QCM — Tracer une imputation</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>QCM — Moyenne pondérée</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>QCM — Part du chiffre d’affaires</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>QCM — Rôle d’un data mart</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>QCM — Grain après agrégation</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>QCM — Montant moyen par vente</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>QCM — Écart-type</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>QCM — Z-score</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>QCM — Franchir le seuil de Pareto</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>QCM — Dispersion relative</span></a>
         </nav>
         <a class="source-link" href="supports/qcm_ventes_postgres.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 2</span></p>
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--choisir-une-moyenne">QCM — Choisir une moyenne</h2>
-<p>Quel calcul donne le prix moyen d’une unité vendue avant remise ?</p>
+<h2 id="qcm--pilote-postgresql">QCM — Pilote PostgreSQL</h2>
+<p>Quel outil transmet les requêtes Python au serveur PostgreSQL dans la pile du cours ?</p>
 <ul>
-<li><strong>A.</strong> La moyenne simple des prix par ligne</li>
-<li><strong>B.</strong> La somme des produits quantité × prix divisée par le nombre total d’unités</li>
-<li><strong>C.</strong> Le chiffre d’affaires net divisé par le nombre de ventes</li>
+<li><strong>A.</strong> pandas.</li>
+<li><strong>B.</strong> Psycopg.</li>
+<li><strong>C.</strong> Matplotlib.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
                 <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> La quantité donne son poids à chaque prix et le dénominateur compte les unités vendues.</p>
+<p><strong>B.</strong> Psycopg est le pilote PostgreSQL. Il prend en charge les échanges entre le programme Python et le serveur.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 2</span></p>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--interpr%C3%A9ter-une-seule-observation">QCM — Interpréter une seule observation</h2>
-<p>Comment lire le coefficient de variation du Casque ?</p>
+<h2 id="qcm--r%C3%B4le-de-sqlalchemy">QCM — Rôle de SQLAlchemy</h2>
+<p>Quel rôle joue un moteur créé avec <code>create_engine</code> ?</p>
 <ul>
-<li><strong>A.</strong> Sa valeur est zéro</li>
-<li><strong>B.</strong> Sa valeur vaut le montant de sa seule vente</li>
-<li><strong>C.</strong> Il est indéfini avec l’écart-type échantillonnal</li>
+<li><strong>A.</strong> Il calcule les indicateurs avant que la base reçoive les données.</li>
+<li><strong>B.</strong> Il représente les résultats de la base sous forme de graphique.</li>
+<li><strong>C.</strong> Il fournit une interface de connexion à la base en s’appuyant sur le pilote.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
                 <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> L’écart-type échantillonnal demande au moins deux observations. pandas renvoie <code>NaN</code> et le chargement enregistre un <code>NULL</code> dans le data mart.</p>
+<p><strong>C.</strong> SQLAlchemy gère l’accès à la base et s’appuie ici sur Psycopg pour communiquer avec PostgreSQL.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--lire-avec-pandas">QCM — Lire avec pandas</h2>
+<p>Que retourne <code>pd.read_sql</code> lorsqu’on lui passe une requête <code>SELECT</code> et une connexion utilisable ?</p>
+<ul>
+<li><strong>A.</strong> Un moteur SQLAlchemy qui décrit la connexion.</li>
+<li><strong>B.</strong> Un DataFrame qui contient les lignes du résultat.</li>
+<li><strong>C.</strong> Le nombre de lignes qu’une instruction <code>INSERT</code> a ajoutées.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
+                <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> <code>read_sql</code> exécute la lecture et place le résultat dans une structure tabulaire que pandas peut manipuler.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--chargement-vers-postgresql">QCM — Chargement vers PostgreSQL</h2>
+<p>Une fois un DataFrame préparé avec pandas, quelle méthode permet d’écrire ses lignes dans une table SQL ?</p>
+<ul>
+<li><strong>A.</strong> <code>read_sql</code></li>
+<li><strong>B.</strong> <code>to_sql</code></li>
+<li><strong>C.</strong> <code>sort_values</code></li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
+                <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> <code>to_sql</code> écrit les données tabulaires via une connexion. <code>read_sql</code> sert à les lire.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--montant-net">QCM — Montant net</h2>
+<p>On vend 3 unités à 20 € chacune avec une remise de 25 %. Quel est le montant net ?</p>
+<ul>
+<li><strong>A.</strong> 15 €</li>
+<li><strong>B.</strong> 60 €</li>
+<li><strong>C.</strong> 45 €</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
+                <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le montant brut vaut 60 €. Après la remise, la vente conserve 75 % de ce montant, soit 45 €.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">QCM préparatoire <span class="pill">6 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--tracer-une-imputation">QCM — Tracer une imputation</h2>
+<p>Une règle remplace une remise absente par zéro. Comment distingue-t-on ensuite un zéro saisi d’un zéro appliqué par cette règle ?</p>
+<ul>
+<li><strong>A.</strong> On arrondit les taux à deux décimales avant le chargement.</li>
+<li><strong>B.</strong> On identifie les remises appliquées en filtrant sur le taux zéro.</li>
+<li><strong>C.</strong> On conserve un indicateur signalant que la remise était absente.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-6">
+                <h3 id="qcm-feedback-6">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Les deux cas ont le même taux appliqué. Un indicateur d’origine permet de les distinguer.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">QCM préparatoire <span class="pill">7 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--moyenne-pond%C3%A9r%C3%A9e">QCM — Moyenne pondérée</h2>
+<p>Quelle formule donne le prix moyen d’une unité vendue avant remise ?</p>
+<ul>
+<li><strong>A.</strong> Somme des quantités multipliées par leur prix unitaire, divisée par la quantité totale.</li>
+<li><strong>B.</strong> Somme des prix unitaires, divisée par le nombre de ventes.</li>
+<li><strong>C.</strong> Somme des montants nets, divisée par le nombre de ventes.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-7">
+                <h3 id="qcm-feedback-7">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le poids de chaque prix est la quantité vendue à ce prix. Le calcul porte ainsi sur l’ensemble des unités.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">QCM préparatoire <span class="pill">8 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--part-du-chiffre-daffaires">QCM — Part du chiffre d’affaires</h2>
+<p>Un produit génère 90 € sur un chiffre d’affaires total de 450 €. Quelle est sa contribution ?</p>
+<ul>
+<li><strong>A.</strong> 25 %</li>
+<li><strong>B.</strong> 80 %</li>
+<li><strong>C.</strong> 20 %</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-8">
+                <h3 id="qcm-feedback-8">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La contribution est la part du total attribuable au produit. On calcule 90 ÷ 450 = 0,20.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">QCM préparatoire <span class="pill">9 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--r%C3%B4le-dun-data-mart">QCM — Rôle d’un data mart</h2>
+<p>Pourquoi construire un data mart à partir d’une table de faits ?</p>
+<ul>
+<li><strong>A.</strong> Pour préparer des données adaptées aux analyses d’un métier ou d’une équipe.</li>
+<li><strong>B.</strong> Pour recueillir tous les fichiers sources dans leur format d’origine.</li>
+<li><strong>C.</strong> Pour saisir les opérations courantes des utilisateurs.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-9">
+                <h3 id="qcm-feedback-9">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Un data mart cible des usages analytiques précis. Il peut, par exemple, exposer des indicateurs par produit à l’équipe commerciale.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">QCM préparatoire <span class="pill">10 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--grain-apr%C3%A8s-agr%C3%A9gation">QCM — Grain après agrégation</h2>
+<p>Un data mart regroupe des lignes de vente par famille de produits et par mois. Que représente une ligne ?</p>
+<ul>
+<li><strong>A.</strong> Une famille de produits pour un mois donné.</li>
+<li><strong>B.</strong> Une vente individuelle appartenant à une famille.</li>
+<li><strong>C.</strong> Un mois pour l’ensemble des familles.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-10">
+                <h3 id="qcm-feedback-10">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Les deux axes de regroupement définissent ensemble le grain du résultat.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">QCM préparatoire <span class="pill">11 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--montant-moyen-par-vente">QCM — Montant moyen par vente</h2>
+<p>Une table contient une ligne par vente, avec le montant net et la quantité. Comment calculer le montant net moyen par vente ?</p>
+<ul>
+<li><strong>A.</strong> Diviser la somme des montants nets par le nombre d’unités.</li>
+<li><strong>B.</strong> Diviser la somme des montants nets par le nombre de lignes.</li>
+<li><strong>C.</strong> Diviser la somme des quantités par le nombre de lignes.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-11">
+                <h3 id="qcm-feedback-11">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Le dénominateur compte les ventes puisque chaque ligne représente une vente.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">QCM préparatoire <span class="pill">12 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--%C3%A9cart-type">QCM — Écart-type</h2>
+<p>Que mesure l’écart-type d’une série de montants ?</p>
+<ul>
+<li><strong>A.</strong> La dispersion des montants autour de leur moyenne, dans la même unité que les montants.</li>
+<li><strong>B.</strong> La part du plus grand montant dans le total.</li>
+<li><strong>C.</strong> La distance entre le montant minimum et le montant maximum.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-12">
+                <h3 id="qcm-feedback-12">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> L’écart-type est la racine carrée de la variance. Pour des montants en euros, il s’exprime aussi en euros.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">QCM préparatoire <span class="pill">13 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--z-score">QCM — Z-score</h2>
+<p>Un montant a un Z-score de <code>−2</code>. Comment lire ce résultat ?</p>
+<ul>
+<li><strong>A.</strong> Le montant vaut deux unités de moins que la moyenne.</li>
+<li><strong>B.</strong> Le montant est à deux écarts-types au-dessus de la moyenne.</li>
+<li><strong>C.</strong> Le montant est à deux écarts-types sous la moyenne.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-13">
+                <h3 id="qcm-feedback-13">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le signe indique le côté de la moyenne. La valeur absolue indique une distance mesurée en écarts-types.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">QCM préparatoire <span class="pill">14 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--franchir-le-seuil-de-pareto">QCM — Franchir le seuil de Pareto</h2>
+<p>Les parts cumulées d’un classement décroissant sont 52 %, 77 %, 91 % et 100 %. Combien d’éléments faut-il garder pour atteindre au moins 80 % ?</p>
+<ul>
+<li><strong>A.</strong> 2</li>
+<li><strong>B.</strong> 3</li>
+<li><strong>C.</strong> 4</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-14">
+                <h3 id="qcm-feedback-14">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Le troisième rang est le premier où le cumul atteint ou dépasse 80 %.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">QCM préparatoire <span class="pill">15 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--dispersion-relative">QCM — Dispersion relative</h2>
+<p>Pour deux groupes de montants dont les moyennes positives diffèrent, quel indicateur compare la dispersion relativement à ces moyennes ?</p>
+<ul>
+<li><strong>A.</strong> Le coefficient de variation.</li>
+<li><strong>B.</strong> La somme des montants.</li>
+<li><strong>C.</strong> L’écart-type seul.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-15">
+                <h3 id="qcm-feedback-15">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le coefficient de variation divise l’écart-type par la moyenne du groupe.</p>
 </details>
               </aside>
             </div>
@@ -95,7 +368,7 @@
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 2</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

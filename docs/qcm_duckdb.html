@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · DuckDB</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
-      <span class="chapter-count">5 questions</span>
+      <span class="chapter-count">15 questions</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,118 +38,328 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 5</span><span id="progress-label">20 %</span></div>
-    <progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 15</span><span id="progress-label">7 %</span></div>
+    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Grain</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Persistance</span></a>
-              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Remises</span></a>
-              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Jointure</span></a>
-              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Cumul</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Moteur et entrepôt</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Moteur embarqué</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Stockage en colonnes</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Profilage avec DESCRIBE</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Compter les valeurs renseignées</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>QCM — Conversion tolérante</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>QCM — Valeur de remplacement</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>QCM — Jointure interne</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>QCM — Jointure gauche</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>QCM — Jointure droite</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>QCM — Condition de jointure</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>QCM — Agrégation et grain</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>QCM — Filtrer un groupe</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>QCM — Fonction de fenêtre</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>QCM — Lire un Pareto</span></a>
         </nav>
         <a class="source-link" href="supports/qcm_duckdb.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 5</span></p>
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--grain">QCM — Grain</h2>
-<p>Quel grain conserve <code>sales_clean</code> ?</p>
+<h2 id="qcm--moteur-et-entrep%C3%B4t">QCM — Moteur et entrepôt</h2>
+<p>Une équipe stocke dans DuckDB des tables harmonisées issues de plusieurs sources. Quel est le rôle de DuckDB dans cette architecture ?</p>
 <ul>
-<li><strong>A.</strong> Une ligne par produit</li>
-<li><strong>B.</strong> Une ligne par vente retenue</li>
-<li><strong>C.</strong> Une ligne par catégorie</li>
+<li><strong>A.</strong> Il définit les indicateurs métier utilisés dans les rapports.</li>
+<li><strong>B.</strong> Il affiche les tableaux de bord aux utilisateurs.</li>
+<li><strong>C.</strong> Il exécute les requêtes SQL sur les tables analytiques.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
                 <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> Les ventes restent disponibles avant leur agrégation.</p>
+<p><strong>C.</strong> DuckDB est le moteur de base de données. Les tables organisées pour l’analyse et leur historique constituent l’entrepôt.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 5</span></p>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--persistance">QCM — Persistance</h2>
-<p>Quelle table peut être retrouvée après fermeture de la connexion ?</p>
+<h2 id="qcm--moteur-embarqu%C3%A9">QCM — Moteur embarqué</h2>
+<p>Où le moteur DuckDB s’exécute-t-il quand un notebook Python ouvre une connexion locale ?</p>
 <ul>
-<li><strong>A.</strong> Une table de <code>:memory:</code></li>
-<li><strong>B.</strong> Un DataFrame non sauvegardé</li>
-<li><strong>C.</strong> Une table créée dans <code>shop.duckdb</code></li>
+<li><strong>A.</strong> Dans le processus Python du notebook.</li>
+<li><strong>B.</strong> Dans le processus du serveur PostgreSQL.</li>
+<li><strong>C.</strong> Dans un serveur DuckDB distant.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
                 <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> Le fichier stocke les tables persistantes.</p>
+<p><strong>A.</strong> DuckDB est embarqué dans l’application qui l’utilise. Dans ce cas, Python lance le moteur localement.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 5</span></p>
+            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--remises">QCM — Remises</h2>
-<p>Que signifie <code>discount_missing = TRUE</code> quand <code>discount = 0</code> ?</p>
+<h2 id="qcm--stockage-en-colonnes">QCM — Stockage en colonnes</h2>
+<p>Quel intérêt présente le stockage en colonnes pour une requête qui additionne une seule mesure ?</p>
 <ul>
-<li><strong>A.</strong> La remise était absente dans l’export</li>
-<li><strong>B.</strong> Le zéro était saisi dans l’export</li>
-<li><strong>C.</strong> Le prix a échoué au contrôle</li>
+<li><strong>A.</strong> Le moteur prépare une copie de chaque ligne complète.</li>
+<li><strong>B.</strong> Le moteur regroupe automatiquement les données par date.</li>
+<li><strong>C.</strong> Le moteur peut lire surtout la colonne utilisée.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
                 <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> Le taux appliqué est celui de la règle métier et le booléen conserve son origine.</p>
+<p><strong>C.</strong> Une agrégation peut lire les valeurs de la colonne utile. Le travail de lecture dépend des colonnes sollicitées et du format des données.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 5</span></p>
+            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--jointure">QCM — Jointure</h2>
-<p>Quelle jointure garde une vente qui n’a aucune fiche produit ?</p>
+<h2 id="qcm--profilage-avec-describe">QCM — Profilage avec DESCRIBE</h2>
+<p>Avant une conversion, que permet de vérifier <code>DESCRIBE</code> sur le résultat d’une lecture de fichier ?</p>
 <ul>
-<li><strong>A.</strong> Une jointure interne</li>
-<li><strong>B.</strong> Une jointure gauche depuis les ventes</li>
-<li><strong>C.</strong> Une jointure croisée</li>
+<li><strong>A.</strong> Les identifiants qui apparaissent plusieurs fois.</li>
+<li><strong>B.</strong> Les noms des colonnes et leurs types.</li>
+<li><strong>C.</strong> Les clés qui correspondent dans un autre fichier.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
                 <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> La vente de gauche reste visible avec des attributs de catalogue à NULL.</p>
+<p><strong>B.</strong> <code>DESCRIBE</code> décrit la structure du résultat. Les doublons et les correspondances demandent des requêtes sur les valeurs.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 5</span></p>
+            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--cumul">QCM — Cumul</h2>
-<p>Quel ordre utiliser pour le diagramme de Pareto ?</p>
+<h2 id="qcm--compter-les-valeurs-renseign%C3%A9es">QCM — Compter les valeurs renseignées</h2>
+<p>Une colonne <code>montant</code> contient <code>12</code>, <code>NULL</code> et <code>0</code>. Que renvoie <code>COUNT(montant)</code> ?</p>
 <ul>
-<li><strong>A.</strong> Par identifiant de vente</li>
-<li><strong>B.</strong> Dans l’ordre du CSV</li>
-<li><strong>C.</strong> Par chiffre d’affaires décroissant, puis par code produit en cas d’égalité</li>
+<li><strong>A.</strong> 2</li>
+<li><strong>B.</strong> 3</li>
+<li><strong>C.</strong> 1</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
                 <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> Le cumul doit commencer par les produits qui contribuent le plus.</p>
+<p><strong>A.</strong> <code>COUNT(montant)</code> ignore <code>NULL</code>. Zéro est une valeur renseignée, donc deux valeurs sont comptées.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">QCM préparatoire <span class="pill">6 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--conversion-tol%C3%A9rante">QCM — Conversion tolérante</h2>
+<p>Que renvoie <code>TRY_CAST('inconnu' AS INTEGER)</code> dans DuckDB ?</p>
+<ul>
+<li><strong>A.</strong> <code>NULL</code></li>
+<li><strong>B.</strong> <code>0</code></li>
+<li><strong>C.</strong> Une erreur de conversion qui interrompt la requête.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-6">
+                <h3 id="qcm-feedback-6">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> <code>TRY_CAST</code> renvoie <code>NULL</code> lorsqu’il échoue. On peut ensuite contrôler les lignes concernées.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">QCM préparatoire <span class="pill">7 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--valeur-de-remplacement">QCM — Valeur de remplacement</h2>
+<p>Quel est le résultat de <code>COALESCE(NULL, 4, 8)</code> ?</p>
+<ul>
+<li><strong>A.</strong> <code>4</code></li>
+<li><strong>B.</strong> <code>8</code></li>
+<li><strong>C.</strong> <code>NULL</code></li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-7">
+                <h3 id="qcm-feedback-7">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> <code>COALESCE</code> renvoie la première valeur renseignée dans l’ordre des arguments.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">QCM préparatoire <span class="pill">8 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--jointure-interne">QCM — Jointure interne</h2>
+<p>On relie des commandes à des clients avec un <code>INNER JOIN</code> sur l’identifiant du client. Quelles commandes apparaissent ?</p>
+<ul>
+<li><strong>A.</strong> Toutes les commandes, avec un nom vide en cas d’absence.</li>
+<li><strong>B.</strong> Celles qui ont une correspondance dans la table des clients.</li>
+<li><strong>C.</strong> Les commandes sans correspondance dans la table des clients.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-8">
+                <h3 id="qcm-feedback-8">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Une jointure interne produit les lignes pour lesquelles la condition de jointure trouve une correspondance dans les deux tables.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">QCM préparatoire <span class="pill">9 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--jointure-gauche">QCM — Jointure gauche</h2>
+<p>Dans <code>articles LEFT JOIN categories</code>, que devient un article dont le code de catégorie ne correspond à aucune ligne ?</p>
+<ul>
+<li><strong>A.</strong> Il reste dans le résultat avec la première catégorie disponible.</li>
+<li><strong>B.</strong> Il disparaît du résultat lorsque la jointure ne trouve aucune catégorie.</li>
+<li><strong>C.</strong> Il reste dans le résultat et les champs de la catégorie valent <code>NULL</code>.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-9">
+                <h3 id="qcm-feedback-9">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> <code>LEFT JOIN</code> conserve les lignes de la table placée à gauche. Les colonnes de droite sont à <code>NULL</code> pour ces lignes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">QCM préparatoire <span class="pill">10 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--jointure-droite">QCM — Jointure droite</h2>
+<p>Dans <code>reservations RIGHT JOIN salles</code>, que devient une salle qui n’a aucune réservation ?</p>
+<ul>
+<li><strong>A.</strong> Elle reste visible avec des champs de réservation à <code>NULL</code>.</li>
+<li><strong>B.</strong> Elle apparaît avec les valeurs de sa dernière réservation.</li>
+<li><strong>C.</strong> Elle disparaît puisque la table des réservations est à gauche.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-10">
+                <h3 id="qcm-feedback-10">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> <code>RIGHT JOIN</code> conserve les lignes de la table de droite. Ici, cette table contient les salles.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">QCM préparatoire <span class="pill">11 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--condition-de-jointure">QCM — Condition de jointure</h2>
+<p>Une table <code>commandes</code> contient <code>client_id</code>. La table <code>clients</code> contient un identifiant unique <code>id</code>. Quelle condition rattache chaque commande à son client ?</p>
+<ul>
+<li><strong>A.</strong> <code>ON commandes.id = clients.id</code></li>
+<li><strong>B.</strong> <code>ON commandes.client_id IS NOT NULL</code></li>
+<li><strong>C.</strong> <code>ON commandes.client_id = clients.id</code></li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-11">
+                <h3 id="qcm-feedback-11">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La condition <code>ON</code> compare la référence portée par la commande avec la clé du client.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">QCM préparatoire <span class="pill">12 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--agr%C3%A9gation-et-grain">QCM — Agrégation et grain</h2>
+<p>Une table contient une ligne par paiement. Quel est le grain du résultat de <code>SELECT agence, SUM(montant) FROM paiements GROUP BY agence</code> ?</p>
+<ul>
+<li><strong>A.</strong> Une ligne par paiement, avec le montant de son agence.</li>
+<li><strong>B.</strong> Une ligne pour l’ensemble des agences.</li>
+<li><strong>C.</strong> Une ligne par agence présente dans les paiements.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-12">
+                <h3 id="qcm-feedback-12">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> <code>GROUP BY agence</code> forme un groupe par agence. <code>SUM</code> calcule un total pour chacun de ces groupes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">QCM préparatoire <span class="pill">13 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--filtrer-un-groupe">QCM — Filtrer un groupe</h2>
+<p>Quelle clause permet de garder les catégories qui comptent au moins trois lignes après un <code>GROUP BY</code> ?</p>
+<ul>
+<li><strong>A.</strong> <code>WHERE COUNT(*) &gt;= 3</code></li>
+<li><strong>B.</strong> <code>HAVING COUNT(*) &gt;= 3</code></li>
+<li><strong>C.</strong> <code>LIMIT 3</code></li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-13">
+                <h3 id="qcm-feedback-13">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> <code>HAVING</code> filtre les groupes après le calcul des agrégats. <code>WHERE</code> agit sur les lignes en entrée.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">QCM préparatoire <span class="pill">14 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--fonction-de-fen%C3%AAtre">QCM — Fonction de fenêtre</h2>
+<p>Que produit <code>SUM(montant) OVER ()</code> à côté du montant de chaque ligne ?</p>
+<ul>
+<li><strong>A.</strong> Un seul total qui remplace toutes les lignes.</li>
+<li><strong>B.</strong> Le total général, affiché sur chaque ligne.</li>
+<li><strong>C.</strong> Un cumul qui dépend de l’ordre des lignes.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-14">
+                <h3 id="qcm-feedback-14">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> <code>OVER ()</code> utilise l’ensemble des lignes du résultat pour le calcul et conserve chaque ligne.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">QCM préparatoire <span class="pill">15 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--lire-un-pareto">QCM — Lire un Pareto</h2>
+<p>Que représente la courbe d’un diagramme de Pareto du chiffre d’affaires ?</p>
+<ul>
+<li><strong>A.</strong> Le montant de chaque élément sur le même axe que les barres.</li>
+<li><strong>B.</strong> La part cumulée du chiffre d’affaires quand les éléments sont classés du plus fort au plus faible.</li>
+<li><strong>C.</strong> L’évolution chronologique des ventes.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-15">
+                <h3 id="qcm-feedback-15">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Les barres montrent les montants individuels. La courbe additionne leurs contributions dans l’ordre décroissant.</p>
 </details>
               </aside>
             </div>
@@ -158,7 +368,7 @@
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 5</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

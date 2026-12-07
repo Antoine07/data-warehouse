@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · ETL et ELT</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
-      <span class="chapter-count">2 questions</span>
+      <span class="chapter-count">15 questions</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,55 +38,328 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 2</span><span id="progress-label">50 %</span></div>
-    <progress id="progress" max="2" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 15</span><span id="progress-label">7 %</span></div>
+    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Repérer un ETL</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Rejouer une transformation</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Ordre d’un ETL</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Ordre d’un ELT</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Extraction par API</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Transformation de formats</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Chargement d’un résultat</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>QCM — Classer un pipeline</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>QCM — Lieu du calcul</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>QCM — Rôle de RAW</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>QCM — Rôle du staging</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>QCM — Identifier un lot</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>QCM — Rejouer une règle</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>QCM — Garder le détail</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>QCM — Choisir un flux</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>QCM — Ordonner les étapes</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>QCM — Restitution métier</span></a>
         </nav>
         <a class="source-link" href="supports/qcm_etl_elt.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 2</span></p>
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--rep%C3%A9rer-un-etl">QCM — Repérer un ETL</h2>
-<p>Un script lit un CSV. pandas calcule les valeurs dérivées, puis le script écrit le résultat dans DuckDB. Quel enchaînement met-il en œuvre ?</p>
+<h2 id="qcm--ordre-dun-etl">QCM — Ordre d’un ETL</h2>
+<p>Quel enchaînement correspond à un ETL ?</p>
 <ul>
-<li><strong>A.</strong> Un ELT</li>
-<li><strong>B.</strong> Un ETL</li>
-<li><strong>C.</strong> Une consultation de données déjà préparées</li>
+<li><strong>A.</strong> Extraire, charger, puis transformer.</li>
+<li><strong>B.</strong> Extraire, transformer, puis charger.</li>
+<li><strong>C.</strong> Transformer, extraire, puis charger.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
                 <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> Le script extrait le fichier, transforme les données avec pandas et charge ensuite le résultat.</p>
+<p><strong>B.</strong> Dans un ETL, les valeurs sont préparées avant que le résultat soit chargé dans la base cible.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 2</span></p>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 15</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--rejouer-une-transformation">QCM — Rejouer une transformation</h2>
-<p>Une règle de calcul change après le chargement du lot brut dans DuckDB. Que faut-il reprendre pour recalculer la table de résultats ?</p>
+<h2 id="qcm--ordre-dun-elt">QCM — Ordre d’un ELT</h2>
+<p>Quel enchaînement correspond à un ELT ?</p>
 <ul>
-<li><strong>A.</strong> Les données publiées dans le dashboard</li>
-<li><strong>B.</strong> Les seuls indicateurs qui changent</li>
-<li><strong>C.</strong> Le lot brut et la règle de calcul mise à jour</li>
+<li><strong>A.</strong> Extraire, charger, puis transformer.</li>
+<li><strong>B.</strong> Extraire, transformer, puis charger.</li>
+<li><strong>C.</strong> Charger, transformer, puis extraire.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
                 <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> La table brute fournit les données du calcul. On peut relancer la transformation avec la nouvelle règle sur le même lot.</p>
+<p><strong>A.</strong> Dans un ELT, le lot d’origine est chargé avant que le moteur transforme les données.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--extraction-par-api">QCM — Extraction par API</h2>
+<p>Un service renvoie les nouvelles factures via une API. Quelle opération correspond à l’extraction ?</p>
+<ul>
+<li><strong>A.</strong> Lire la réponse de l’API pour récupérer les factures.</li>
+<li><strong>B.</strong> Calculer le montant hors taxes de chaque facture.</li>
+<li><strong>C.</strong> Insérer les factures dans une table analytique.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
+                <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> L’extraction récupère les valeurs à la source. Le calcul et l’écriture relèvent des étapes suivantes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--transformation-de-formats">QCM — Transformation de formats</h2>
+<p>Un pipeline reçoit des poids en grammes et en kilogrammes. Quelle action est une transformation ?</p>
+<ul>
+<li><strong>A.</strong> Télécharger les fichiers contenant les poids.</li>
+<li><strong>B.</strong> Exprimer tous les poids en kilogrammes.</li>
+<li><strong>C.</strong> Enregistrer les lignes dans une table.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
+                <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La transformation applique une règle qui rend les valeurs comparables.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--chargement-dun-r%C3%A9sultat">QCM — Chargement d’un résultat</h2>
+<p>Un script a déjà nettoyé un lot. Quelle opération correspond au chargement du résultat ?</p>
+<ul>
+<li><strong>A.</strong> Relire les données reçues depuis leur source.</li>
+<li><strong>B.</strong> Recalculer les valeurs absentes dans le lot.</li>
+<li><strong>C.</strong> Écrire les lignes préparées dans une table de destination.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
+                <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Charger consiste à écrire les données dans la destination prévue par le pipeline.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">QCM préparatoire <span class="pill">6 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--classer-un-pipeline">QCM — Classer un pipeline</h2>
+<p>Un script Python lit des événements, les insère tels quels dans une base, puis déclenche leur normalisation en SQL dans cette base. Quel flux suit-il ?</p>
+<ul>
+<li><strong>A.</strong> Un ELT.</li>
+<li><strong>B.</strong> Un ETL.</li>
+<li><strong>C.</strong> Une consultation de la table des résultats.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-6">
+                <h3 id="qcm-feedback-6">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le chargement précède la normalisation. L’ordre des opérations détermine le type de flux, quel que soit le langage du lanceur.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">QCM préparatoire <span class="pill">7 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--lieu-du-calcul">QCM — Lieu du calcul</h2>
+<p>Que faut-il pour transformer des données en ELT après leur chargement ?</p>
+<ul>
+<li><strong>A.</strong> Un export du tableau de bord vers la source.</li>
+<li><strong>B.</strong> Une transformation préalable complète du lot dans le script d’extraction.</li>
+<li><strong>C.</strong> Un moteur qui peut traiter le lot présent dans la destination.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-7">
+                <h3 id="qcm-feedback-7">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le moteur cible travaille sur les données qui ont été chargées dans la base.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">QCM préparatoire <span class="pill">8 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--r%C3%B4le-de-raw">QCM — Rôle de RAW</h2>
+<p>Quel est le rôle d’une zone RAW ?</p>
+<ul>
+<li><strong>A.</strong> Garder uniquement les agrégats destinés au reporting.</li>
+<li><strong>B.</strong> Conserver les données reçues en gardant leurs valeurs d’origine.</li>
+<li><strong>C.</strong> Stocker les résultats après toutes les règles de qualité.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-8">
+                <h3 id="qcm-feedback-8">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> RAW fournit une référence au format reçu, utile pour vérifier et rejouer les traitements.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">QCM préparatoire <span class="pill">9 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--r%C3%B4le-du-staging">QCM — Rôle du staging</h2>
+<p>Où préparer les types et contrôler les anomalies avant d’alimenter les tables analytiques ?</p>
+<ul>
+<li><strong>A.</strong> Dans le dashboard.</li>
+<li><strong>B.</strong> Dans une zone de staging.</li>
+<li><strong>C.</strong> Dans le référentiel d’indicateurs du data mart.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-9">
+                <h3 id="qcm-feedback-9">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Le staging accueille les données en préparation et les résultats des contrôles avant leur utilisation analytique.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">QCM préparatoire <span class="pill">10 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--identifier-un-lot">QCM — Identifier un lot</h2>
+<p>Quelle information rattache un résultat aux données exactes utilisées pour le produire ?</p>
+<ul>
+<li><strong>A.</strong> L’identifiant du lot d’entrée.</li>
+<li><strong>B.</strong> Le nom du graphique qui affiche le résultat.</li>
+<li><strong>C.</strong> Le nombre de colonnes de la table de restitution.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-10">
+                <h3 id="qcm-feedback-10">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> L’identifiant du lot permet de retrouver les données chargées lors d’une exécution donnée.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">QCM préparatoire <span class="pill">11 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--rejouer-une-r%C3%A8gle">QCM — Rejouer une règle</h2>
+<p>Une règle de calcul change. Quel point de départ permet de recalculer la même période en ELT ?</p>
+<ul>
+<li><strong>A.</strong> Le tableau de bord de cette période et la nouvelle règle de calcul.</li>
+<li><strong>B.</strong> Le lot brut le plus récent, quelle que soit sa période.</li>
+<li><strong>C.</strong> Le lot brut de cette période et la nouvelle règle de calcul.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-11">
+                <h3 id="qcm-feedback-11">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Repartir du lot brut de la période applique la nouvelle règle aux mêmes observations.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">QCM préparatoire <span class="pill">12 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--garder-le-d%C3%A9tail">QCM — Garder le détail</h2>
+<p>Pourquoi conserver les événements qui ont produit un total quotidien ?</p>
+<ul>
+<li><strong>A.</strong> Pour reconstruire le détail en divisant le total par le nombre d’événements.</li>
+<li><strong>B.</strong> Pour traiter chaque total comme s’il décrivait un événement.</li>
+<li><strong>C.</strong> Pour refaire l’agrégation avec une nouvelle règle ou un autre regroupement.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-12">
+                <h3 id="qcm-feedback-12">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Un total résume les observations. Le détail reste nécessaire pour changer la règle ou l’axe d’analyse.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">QCM préparatoire <span class="pill">13 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--choisir-un-flux">QCM — Choisir un flux</h2>
+<p>Une base analytique doit recevoir uniquement des lignes déjà normalisées. Les calculs sont faits dans le script avant l’écriture. Quel flux correspond à cette contrainte ?</p>
+<ul>
+<li><strong>A.</strong> ETL, avec transformation avant le chargement.</li>
+<li><strong>B.</strong> ELT, avec transformation après le chargement.</li>
+<li><strong>C.</strong> Chargement brut suivi d’une lecture du dashboard.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-13">
+                <h3 id="qcm-feedback-13">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> La base reçoit le résultat préparé. L’extraction et la transformation précèdent donc le chargement.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">QCM préparatoire <span class="pill">14 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--ordonner-les-%C3%A9tapes">QCM — Ordonner les étapes</h2>
+<p>Dans un ELT, quand lancer la requête qui normalise un nouveau lot ?</p>
+<ul>
+<li><strong>A.</strong> Pendant la lecture de la source, avant que le lot soit présent dans la base.</li>
+<li><strong>B.</strong> Après la publication des indicateurs de ce lot.</li>
+<li><strong>C.</strong> Après la réussite du chargement de ce lot.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-14">
+                <h3 id="qcm-feedback-14">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La transformation dépend de la présence du lot dans la base. L’orchestration respecte cet ordre.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">QCM préparatoire <span class="pill">15 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--restitution-m%C3%A9tier">QCM — Restitution métier</h2>
+<p>Quelle destination sert à exposer des indicateurs préparés pour une équipe en sortie du pipeline ?</p>
+<ul>
+<li><strong>A.</strong> La zone RAW.</li>
+<li><strong>B.</strong> Un data mart.</li>
+<li><strong>C.</strong> L’API source qui fournit les événements.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-15">
+                <h3 id="qcm-feedback-15">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Le data mart présente les données utiles à une analyse métier. Le dashboard peut s’appuyer sur ces tables ou vues.</p>
 </details>
               </aside>
             </div>
@@ -95,7 +368,7 @@
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 2</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

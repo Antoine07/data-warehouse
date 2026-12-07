@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Préparation des données</p><h1>Nettoyer et préparer les données</h1><p>Transformer un lot multisource en livraisons préparées et en rejets justifiés.</p></div>
-      <span class="chapter-count">26 slides</span>
+      <span class="chapter-count">36 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 26</span><span id="progress-label">4 %</span></div>
-    <progress id="progress" max="26" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 36</span><span id="progress-label">3 %</span></div>
+    <progress id="progress" max="36" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -65,18 +65,28 @@
               <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>Projet fil rouge — Livrer un lot vérifiable</span></a>
               <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>Contrôler le lot avant le chargement de l’entrepôt</span></a>
               <a class="slide-link" href="#slide-21" data-slide-link="21"><small>21</small><span>Exercice — Contrôler le bilan sur le lot complet</span></a>
-              <a class="slide-link" href="#slide-22" data-slide-link="22"><small>22</small><span>QCM — Question 1</span></a>
-              <a class="slide-link" href="#slide-23" data-slide-link="23"><small>23</small><span>QCM — Question 2</span></a>
-              <a class="slide-link" href="#slide-24" data-slide-link="24"><small>24</small><span>QCM — Question 3</span></a>
-              <a class="slide-link" href="#slide-25" data-slide-link="25"><small>25</small><span>QCM — Question 4</span></a>
-              <a class="slide-link" href="#slide-26" data-slide-link="26"><small>26</small><span>QCM — Question 5</span></a>
+              <a class="slide-link" href="#slide-22" data-slide-link="22"><small>22</small><span>QCM — Profilage</span></a>
+              <a class="slide-link" href="#slide-23" data-slide-link="23"><small>23</small><span>QCM — Zone de préparation</span></a>
+              <a class="slide-link" href="#slide-24" data-slide-link="24"><small>24</small><span>QCM — Codes lus en texte</span></a>
+              <a class="slide-link" href="#slide-25" data-slide-link="25"><small>25</small><span>QCM — Normaliser une clé</span></a>
+              <a class="slide-link" href="#slide-26" data-slide-link="26"><small>26</small><span>QCM — Valeur inconnue</span></a>
+              <a class="slide-link" href="#slide-27" data-slide-link="27"><small>27</small><span>QCM — Motif de rejet</span></a>
+              <a class="slide-link" href="#slide-28" data-slide-link="28"><small>28</small><span>QCM — Accès à PostgreSQL</span></a>
+              <a class="slide-link" href="#slide-29" data-slide-link="29"><small>29</small><span>QCM — Comparer des horaires</span></a>
+              <a class="slide-link" href="#slide-30" data-slide-link="30"><small>30</small><span>QCM — Jour métier</span></a>
+              <a class="slide-link" href="#slide-31" data-slide-link="31"><small>31</small><span>QCM — Version récente</span></a>
+              <a class="slide-link" href="#slide-32" data-slide-link="32"><small>32</small><span>QCM — Versions à départager</span></a>
+              <a class="slide-link" href="#slide-33" data-slide-link="33"><small>33</small><span>QCM — Enrichissement facultatif</span></a>
+              <a class="slide-link" href="#slide-34" data-slide-link="34"><small>34</small><span>QCM — Contrôle many-to-one</span></a>
+              <a class="slide-link" href="#slide-35" data-slide-link="35"><small>35</small><span>QCM — Écriture du lot</span></a>
+              <a class="slide-link" href="#slide-36" data-slide-link="36"><small>36</small><span>QCM — Bilan des volumes</span></a>
         </nav>
         <a class="source-link" href="supports/03_preparer_donnees.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Préparation des données <span class="pill">1 / 26</span></p>
+            <p class="question-kicker" id="slide-label-1">Préparation des données <span class="pill">1 / 36</span></p>
             <div class="prose">
 <h1 id="pr%C3%A9parer-les-livraisons-pour-lentrep%C3%B4t">Préparer les livraisons pour l’entrepôt</h1>
 <p>Le modèle attend une ligne par livraison. L’export terrain contient plusieurs versions, des heures écrites dans différents fuseaux et des valeurs à vérifier. Le lot préparé doit pouvoir être contrôlé ligne par ligne.</p>
@@ -110,7 +120,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Préparation des données <span class="pill">2 / 26</span></p>
+            <p class="question-kicker" id="slide-label-2">Préparation des données <span class="pill">2 / 36</span></p>
             <div class="prose">
 <h2 id="suivre-une-ligne-de-la-source-au-lot-pr%C3%A9par%C3%A9">Suivre une ligne de la source au lot préparé</h2>
 <figure class="course-diagram diagram-pipeline" aria-labelledby="flux-legende">
@@ -130,7 +140,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Préparation des données <span class="pill">3 / 26</span></p>
+            <p class="question-kicker" id="slide-label-3">Préparation des données <span class="pill">3 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--choisir-o%C3%B9-va-chaque-ligne">Exercice — Choisir où va chaque ligne</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/01_decisions_qualite/</code></p>
@@ -139,7 +149,7 @@
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Préparation des données <span class="pill">4 / 26</span></p>
+            <p class="question-kicker" id="slide-label-4">Préparation des données <span class="pill">4 / 36</span></p>
             <div class="prose">
 <h2 id="profiler-le-csv-de-livraison">Profiler le CSV de livraison</h2>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
@@ -155,7 +165,7 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
             </div>
           </article>
           <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Préparation des données <span class="pill">5 / 26</span></p>
+            <p class="question-kicker" id="slide-label-5">Préparation des données <span class="pill">5 / 36</span></p>
             <div class="prose">
 <h2 id="normaliser-les-formats-puis-appliquer-les-r%C3%A8gles">Normaliser les formats, puis appliquer les règles</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -198,7 +208,7 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Préparation des données <span class="pill">6 / 26</span></p>
+            <p class="question-kicker" id="slide-label-6">Préparation des données <span class="pill">6 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--mesurer-leffet-de-la-normalisation">Exercice — Mesurer l’effet de la normalisation</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/02_profiler_codes/</code></p>
@@ -208,7 +218,7 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
             </div>
           </article>
           <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Préparation des données <span class="pill">7 / 26</span></p>
+            <p class="question-kicker" id="slide-label-7">Préparation des données <span class="pill">7 / 36</span></p>
             <div class="prose">
 <h2 id="lire-postgresql-avec-pandas-et-sqlalchemy">Lire PostgreSQL avec pandas et SQLAlchemy</h2>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
@@ -229,7 +239,7 @@ trajets = pd.read_sql(
             </div>
           </article>
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Préparation des données <span class="pill">8 / 26</span></p>
+            <p class="question-kicker" id="slide-label-8">Préparation des données <span class="pill">8 / 36</span></p>
             <div class="prose">
 <h2 id="sqlalchemy-et-psycopg-ont-des-r%C3%B4les-distincts">SQLAlchemy et Psycopg ont des rôles distincts</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -277,7 +287,7 @@ trajets = pd.read_sql(
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Préparation des données <span class="pill">9 / 26</span></p>
+            <p class="question-kicker" id="slide-label-9">Préparation des données <span class="pill">9 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--rep%C3%A9rer-les-distances-n%C3%A9gatives">Exercice — Repérer les distances négatives</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/03_filtrer_trajets/</code></p>
@@ -286,7 +296,7 @@ trajets = pd.read_sql(
             </div>
           </article>
           <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Préparation des données <span class="pill">10 / 26</span></p>
+            <p class="question-kicker" id="slide-label-10">Préparation des données <span class="pill">10 / 36</span></p>
             <div class="prose">
 <h2 id="comparer-deux-heures-sur-la-m%C3%AAme-%C3%A9chelle">Comparer deux heures sur la même échelle</h2>
 <p>Pour <code>L002</code>, la promesse est à <code>09:30+01:00</code> et la livraison réelle à <code>08:40Z</code>. <code>Z</code> indique UTC.</p>
@@ -300,7 +310,7 @@ ecart = (utc.iloc[<span class="hljs-number">1</span>] - utc.iloc[<span class="hl
             </div>
           </article>
           <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Préparation des données <span class="pill">11 / 26</span></p>
+            <p class="question-kicker" id="slide-label-11">Préparation des données <span class="pill">11 / 36</span></p>
             <div class="prose">
 <h2 id="d%C3%A9partager-les-versions-dune-livraison">Départager les versions d’une livraison</h2>
 <ol>
@@ -313,7 +323,7 @@ ecart = (utc.iloc[<span class="hljs-number">1</span>] - utc.iloc[<span class="hl
             </div>
           </article>
           <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Préparation des données <span class="pill">12 / 26</span></p>
+            <p class="question-kicker" id="slide-label-12">Préparation des données <span class="pill">12 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--pr%C3%A9voir-le-r%C3%A9sultat-de-la-pr%C3%A9paration">Exercice — Prévoir le résultat de la préparation</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/04_fuseaux_versions/</code></p>
@@ -329,7 +339,7 @@ ecart = (utc.iloc[<span class="hljs-number">1</span>] - utc.iloc[<span class="hl
             </div>
           </article>
           <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Préparation des données <span class="pill">13 / 26</span></p>
+            <p class="question-kicker" id="slide-label-13">Préparation des données <span class="pill">13 / 36</span></p>
             <div class="prose">
 <h2 id="contr%C3%B4ler-la-cardinalit%C3%A9-de-la-jointure">Contrôler la cardinalité de la jointure</h2>
 <pre tabindex="0"><code class="language-python">livraisons = brutes.assign(livraison_id=cles)
@@ -343,7 +353,7 @@ enrichies = livraisons.merge(
             </div>
           </article>
           <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Préparation des données <span class="pill">14 / 26</span></p>
+            <p class="question-kicker" id="slide-label-14">Préparation des données <span class="pill">14 / 36</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-le-volume-apr%C3%A8s-enrichissement">Vérifier le volume après enrichissement</h2>
 <p>Comparez les effectifs avant et après l’ajout des traces. Une ligne en moins peut signaler une jointure interne qui a retiré une livraison sans trajet. Une ligne en plus peut signaler plusieurs correspondances pour le même identifiant.</p>
@@ -351,7 +361,7 @@ enrichies = livraisons.merge(
             </div>
           </article>
           <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Préparation des données <span class="pill">15 / 26</span></p>
+            <p class="question-kicker" id="slide-label-15">Préparation des données <span class="pill">15 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--corriger-une-jointure-qui-perd-des-livraisons">Exercice — Corriger une jointure qui perd des livraisons</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/05_jointure/</code></p>
@@ -367,7 +377,7 @@ enrichies = livraisons.merge(
             </div>
           </article>
           <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Préparation des données <span class="pill">16 / 26</span></p>
+            <p class="question-kicker" id="slide-label-16">Préparation des données <span class="pill">16 / 36</span></p>
             <div class="prose">
 <h2 id="%C3%A9crire-le-lot-dans-une-transaction">Écrire le lot dans une transaction</h2>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> Date, Numeric
@@ -391,7 +401,7 @@ types_sql = {
             </div>
           </article>
           <article class="slide-card" id="slide-17" aria-labelledby="slide-label-17" hidden>
-            <p class="question-kicker" id="slide-label-17">Préparation des données <span class="pill">17 / 26</span></p>
+            <p class="question-kicker" id="slide-label-17">Préparation des données <span class="pill">17 / 36</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-le-r%C3%A9sultat-du-traitement">Vérifier le résultat du traitement</h2>
 <p>Une fois le lot chargé depuis votre notebook, exécutez cette requête dans la console PostgreSQL.</p>
@@ -405,7 +415,7 @@ types_sql = {
             </div>
           </article>
           <article class="slide-card exercise" id="slide-18" aria-labelledby="slide-label-18" hidden>
-            <p class="question-kicker" id="slide-label-18">Préparation des données <span class="pill">18 / 26</span></p>
+            <p class="question-kicker" id="slide-label-18">Préparation des données <span class="pill">18 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--auditer-le-lot-pr%C3%A9par%C3%A9">Exercice — Auditer le lot préparé</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/06_audit/</code></p>
@@ -421,7 +431,7 @@ types_sql = {
             </div>
           </article>
           <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
-            <p class="question-kicker" id="slide-label-19">Préparation des données <span class="pill">19 / 26</span></p>
+            <p class="question-kicker" id="slide-label-19">Préparation des données <span class="pill">19 / 36</span></p>
             <div class="prose">
 <h2 id="projet-fil-rouge--livrer-un-lot-v%C3%A9rifiable">Projet fil rouge — Livrer un lot vérifiable</h2>
 <p><strong>Livrables</strong> — Une table de livraisons préparées, un registre de rejets avec numéro de ligne et motif, et une requête qui rapproche les volumes et les coûts avec le lot de départ.</p>
@@ -429,7 +439,7 @@ types_sql = {
             </div>
           </article>
           <article class="slide-card" id="slide-20" aria-labelledby="slide-label-20" hidden>
-            <p class="question-kicker" id="slide-label-20">Préparation des données <span class="pill">20 / 26</span></p>
+            <p class="question-kicker" id="slide-label-20">Préparation des données <span class="pill">20 / 36</span></p>
             <div class="prose">
 <h2 id="contr%C3%B4ler-le-lot-avant-le-chargement-de-lentrep%C3%B4t">Contrôler le lot avant le chargement de l’entrepôt</h2>
 <ul>
@@ -460,7 +470,7 @@ types_sql = {
             </div>
           </article>
           <article class="slide-card exercise" id="slide-21" aria-labelledby="slide-label-21" hidden>
-            <p class="question-kicker" id="slide-label-21">Préparation des données <span class="pill">21 / 26</span></p>
+            <p class="question-kicker" id="slide-label-21">Préparation des données <span class="pill">21 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--contr%C3%B4ler-le-bilan-sur-le-lot-complet">Exercice — Contrôler le bilan sur le lot complet</h2>
 <p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/03_preparer_donnees/07_bilan_complet/</code></p>
@@ -470,101 +480,301 @@ types_sql = {
             </div>
           </article>
           <article class="slide-card qcm" id="slide-22" aria-labelledby="slide-label-22" hidden>
-            <p class="question-kicker" id="slide-label-22">Préparation des données <span class="pill">22 / 26</span></p>
+            <p class="question-kicker" id="slide-label-22">Préparation des données <span class="pill">22 / 36</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-1">QCM — Question 1</h2>
-<p>Quel outil est le pilote PostgreSQL ?</p>
+<h2 id="qcm--profilage">QCM — Profilage</h2>
+<p>Que cherche-t-on pendant le profilage, avant de transformer un lot ?</p>
 <ul>
-<li><strong>A.</strong> pandas</li>
-<li><strong>B.</strong> SQLAlchemy</li>
-<li><strong>C.</strong> Psycopg</li>
+<li><strong>A.</strong> Les couleurs et le format du tableau de bord.</li>
+<li><strong>B.</strong> Le total publié après application des règles métier.</li>
+<li><strong>C.</strong> La structure des données, les absences, les valeurs atypiques et les clés répétées.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-22">
                 <h3 id="qcm-feedback-22">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>C.</strong> L’URL SQLAlchemy désigne explicitement le pilote Psycopg.</p>
+<p><strong>C.</strong> Le profilage décrit les données reçues. Il aide à choisir les conversions et les contrôles à appliquer.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-23" aria-labelledby="slide-label-23" hidden>
-            <p class="question-kicker" id="slide-label-23">Préparation des données <span class="pill">23 / 26</span></p>
+            <p class="question-kicker" id="slide-label-23">Préparation des données <span class="pill">23 / 36</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-2">QCM — Question 2</h2>
-<p>Quelle jointure conserve le dispatch si une trace est absente ?</p>
+<h2 id="qcm--zone-de-pr%C3%A9paration">QCM — Zone de préparation</h2>
+<p>Quel rôle joue une zone de staging dans le traitement d’un lot ?</p>
 <ul>
-<li><strong>A.</strong> Interne</li>
-<li><strong>B.</strong> Gauche</li>
-<li><strong>C.</strong> Croisée</li>
+<li><strong>A.</strong> Présenter les indicateurs finaux aux responsables.</li>
+<li><strong>B.</strong> Préparer les formats et tracer les contrôles avant le chargement analytique.</li>
+<li><strong>C.</strong> Enregistrer les opérations dans le logiciel source.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-23">
                 <h3 id="qcm-feedback-23">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> Les lignes de gauche sont conservées, y compris quand la mesure manque.</p>
+<p><strong>B.</strong> Le staging accueille les données en cours de préparation, ainsi que les décisions sur les anomalies détectées.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-24" aria-labelledby="slide-label-24" hidden>
-            <p class="question-kicker" id="slide-label-24">Préparation des données <span class="pill">24 / 26</span></p>
+            <p class="question-kicker" id="slide-label-24">Préparation des données <span class="pill">24 / 36</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-3">QCM — Question 3</h2>
-<p>Quelle date locale correspond à <code>2026-11-30T23:20:00Z</code> à Genève ?</p>
+<h2 id="qcm--codes-lus-en-texte">QCM — Codes lus en texte</h2>
+<p>Pourquoi lire un code comme <code>0042</code> avec un type texte lors de l’import initial d’un CSV ?</p>
 <ul>
-<li><strong>A.</strong> 30 novembre</li>
-<li><strong>B.</strong> 1er décembre</li>
-<li><strong>C.</strong> 2 décembre</li>
+<li><strong>A.</strong> Pour calculer la moyenne des codes comme des nombres.</li>
+<li><strong>B.</strong> Pour remplacer automatiquement les codes en double.</li>
+<li><strong>C.</strong> Pour conserver ses caractères, y compris les zéros en tête.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-24">
                 <h3 id="qcm-feedback-24">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> À cette date, l’heure locale est <code>00:20</code> le lendemain de la date UTC affichée.</p>
+<p><strong>C.</strong> Un identifiant désigne un objet. Une conversion en nombre peut en modifier la représentation et gêner le rapprochement avec le référentiel.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-25" aria-labelledby="slide-label-25" hidden>
-            <p class="question-kicker" id="slide-label-25">Préparation des données <span class="pill">25 / 26</span></p>
+            <p class="question-kicker" id="slide-label-25">Préparation des données <span class="pill">25 / 36</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-4">QCM — Question 4</h2>
-<p>Deux versions différentes partagent l’heure d’export la plus récente. Quelle règle suit le TP ?</p>
+<h2 id="qcm--normaliser-une-cl%C3%A9">QCM — Normaliser une clé</h2>
+<p>Une règle ignore les espaces en bordure et la casse d’un code. Quelle valeur obtient-on à partir de <code>ab007</code> après <code>strip</code> et <code>upper</code> ?</p>
 <ul>
-<li><strong>A.</strong> Isoler les deux</li>
-<li><strong>B.</strong> Prendre le coût le plus faible</li>
-<li><strong>C.</strong> Additionner les coûts</li>
+<li><strong>A.</strong> <code>AB007</code></li>
+<li><strong>B.</strong> <code>ab007</code></li>
+<li><strong>C.</strong> <code>AB7</code></li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-25">
                 <h3 id="qcm-feedback-25">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>A.</strong> Il faut faire vérifier la version et la valeur de référence.</p>
+<p><strong>A.</strong> <code>strip</code> retire les espaces externes et <code>upper</code> met les lettres en majuscules. Le reste du code est conservé.</p>
 </details>
               </aside>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-26" aria-labelledby="slide-label-26" hidden>
-            <p class="question-kicker" id="slide-label-26">Préparation des données <span class="pill">26 / 26</span></p>
+            <p class="question-kicker" id="slide-label-26">Préparation des données <span class="pill">26 / 36</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
-<h2 id="qcm--question-5">QCM — Question 5</h2>
-<p>Une insertion échoue dans la transaction de remplacement. Qu’arrive-t-il au lot précédent ?</p>
+<h2 id="qcm--valeur-inconnue">QCM — Valeur inconnue</h2>
+<p>Une mesure facultative manque mais toutes les autres règles sont satisfaites. Comment garder l’observation utilisable et l’absence visible ?</p>
 <ul>
-<li><strong>A.</strong> Ses lignes doublent</li>
-<li><strong>B.</strong> Il est conservé</li>
-<li><strong>C.</strong> Seuls ses rejets disparaissent</li>
+<li><strong>A.</strong> Conserver la ligne et remplacer la mesure par zéro.</li>
+<li><strong>B.</strong> Conserver la ligne et laisser la mesure à <code>NULL</code>.</li>
+<li><strong>C.</strong> Écarter la ligne entière dès qu’une mesure facultative manque.</li>
 </ul>
               </div>
               <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-26">
                 <h3 id="qcm-feedback-26">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
-<p><strong>B.</strong> La transaction annule à la fois le remplacement et les insertions du lot en échec.</p>
+<p><strong>B.</strong> La ligne reste disponible pour les autres analyses. La valeur <code>NULL</code> permet de mesurer la couverture des observations.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-27" aria-labelledby="slide-label-27" hidden>
+            <p class="question-kicker" id="slide-label-27">Préparation des données <span class="pill">27 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--motif-de-rejet">QCM — Motif de rejet</h2>
+<p>Que doit contenir un rejet pour que l’équipe puisse vérifier la ligne dans son export d’origine ?</p>
+<ul>
+<li><strong>A.</strong> Le nombre total de rejets et la moyenne du lot.</li>
+<li><strong>B.</strong> Le nouveau total après suppression des anomalies.</li>
+<li><strong>C.</strong> Une référence à la ligne source et le motif du rejet.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-27">
+                <h3 id="qcm-feedback-27">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La référence permet de retrouver la valeur reçue. Le motif indique quelle règle a conduit à écarter la ligne.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-28" aria-labelledby="slide-label-28" hidden>
+            <p class="question-kicker" id="slide-label-28">Préparation des données <span class="pill">28 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--acc%C3%A8s-%C3%A0-postgresql">QCM — Accès à PostgreSQL</h2>
+<p>Quel rôle joue Psycopg lorsqu’une application crée une connexion PostgreSQL avec SQLAlchemy ?</p>
+<ul>
+<li><strong>A.</strong> Psycopg choisit les règles métier que pandas doit appliquer.</li>
+<li><strong>B.</strong> Psycopg transforme les lignes du résultat en graphiques.</li>
+<li><strong>C.</strong> Psycopg est le pilote utilisé pour communiquer avec PostgreSQL.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-28">
+                <h3 id="qcm-feedback-28">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> SQLAlchemy fournit l’interface de connexion. Psycopg prend en charge les échanges avec PostgreSQL.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-29" aria-labelledby="slide-label-29" hidden>
+            <p class="question-kicker" id="slide-label-29">Préparation des données <span class="pill">29 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--comparer-des-horaires">QCM — Comparer des horaires</h2>
+<p>Deux horodatages portent des décalages différents. Quelle préparation permet de calculer correctement leur écart ?</p>
+<ul>
+<li><strong>A.</strong> Comparer les heures affichées après avoir supprimé les décalages.</li>
+<li><strong>B.</strong> Transformer d’abord les deux horaires en dates sans heure.</li>
+<li><strong>C.</strong> Convertir les deux instants sur la même échelle, par exemple en UTC.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-29">
+                <h3 id="qcm-feedback-29">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La conversion vers une échelle commune tient compte du décalage d’origine et conserve l’instant représenté.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-30" aria-labelledby="slide-label-30" hidden>
+            <p class="question-kicker" id="slide-label-30">Préparation des données <span class="pill">30 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--jour-m%C3%A9tier">QCM — Jour métier</h2>
+<p>Des événements sont stockés en UTC. Comment les regrouper selon le jour civil d’une équipe située dans un autre fuseau ?</p>
+<ul>
+<li><strong>A.</strong> Convertir les horaires vers le fuseau métier avant d’en extraire la date.</li>
+<li><strong>B.</strong> Extraire d’abord la date UTC et lui associer ensuite le nom du fuseau.</li>
+<li><strong>C.</strong> Regrouper d’après l’heure à laquelle le fichier a été chargé.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-30">
+                <h3 id="qcm-feedback-30">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Un même instant peut tomber sur deux dates différentes selon le fuseau. Le jour métier se lit après conversion.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-31" aria-labelledby="slide-label-31" hidden>
+            <p class="question-kicker" id="slide-label-31">Préparation des données <span class="pill">31 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--version-r%C3%A9cente">QCM — Version récente</h2>
+<p>Selon une règle qui retient la dernière version, comment choisir entre deux exports d’un même événement horodatés à des instants distincts ?</p>
+<ul>
+<li><strong>A.</strong> Retenir la ligne qui apparaît en premier dans le fichier.</li>
+<li><strong>B.</strong> Comparer leurs instants d’export et prendre le plus récent.</li>
+<li><strong>C.</strong> Retenir la ligne qui contient la mesure la plus élevée.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-31">
+                <h3 id="qcm-feedback-31">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> L’horodatage d’export sert à établir l’ordre des versions d’un même événement.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-32" aria-labelledby="slide-label-32" hidden>
+            <p class="question-kicker" id="slide-label-32">Préparation des données <span class="pill">32 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--versions-%C3%A0-d%C3%A9partager">QCM — Versions à départager</h2>
+<p>Deux versions différentes d’un événement partagent l’instant d’export le plus récent. La règle n’a pas de critère supplémentaire. Que faire ?</p>
+<ul>
+<li><strong>A.</strong> Retenir la première ligne dans l’ordre du fichier.</li>
+<li><strong>B.</strong> Isoler les deux lignes pour examen et conserver leur motif.</li>
+<li><strong>C.</strong> Fabriquer une version en prenant la moyenne de leurs mesures.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-32">
+                <h3 id="qcm-feedback-32">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> L’horodatage ne permet pas de départager ces versions. L’examen doit pouvoir s’appuyer sur les deux lignes d’origine.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-33" aria-labelledby="slide-label-33" hidden>
+            <p class="question-kicker" id="slide-label-33">Préparation des données <span class="pill">33 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--enrichissement-facultatif">QCM — Enrichissement facultatif</h2>
+<p>On veut ajouter des coordonnées à des adresses en conservant toutes les adresses. Quelle jointure utiliser quand les adresses sont à gauche ?</p>
+<ul>
+<li><strong>A.</strong> Une jointure gauche.</li>
+<li><strong>B.</strong> Une jointure interne.</li>
+<li><strong>C.</strong> Une jointure droite qui conserve les coordonnées.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-33">
+                <h3 id="qcm-feedback-33">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> La jointure gauche garde les adresses et laisse à <code>NULL</code> les colonnes de coordonnées absentes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-34" aria-labelledby="slide-label-34" hidden>
+            <p class="question-kicker" id="slide-label-34">Préparation des données <span class="pill">34 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--contr%C3%B4le-many-to-one">QCM — Contrôle many-to-one</h2>
+<p>Que vérifie <code>validate=&quot;many_to_one&quot;</code> lorsque pandas joint plusieurs observations à un référentiel placé à droite ?</p>
+<ul>
+<li><strong>A.</strong> La clé doit être unique seulement dans les observations à gauche.</li>
+<li><strong>B.</strong> La clé de jointure est unique dans le référentiel.</li>
+<li><strong>C.</strong> Chaque observation provenant de gauche possède une correspondance.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-34">
+                <h3 id="qcm-feedback-34">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La validation porte sur la cardinalité. Elle évite qu’une clé répétée à droite multiplie les observations.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-35" aria-labelledby="slide-label-35" hidden>
+            <p class="question-kicker" id="slide-label-35">Préparation des données <span class="pill">35 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--%C3%A9criture-du-lot">QCM — Écriture du lot</h2>
+<p>Pourquoi écrire les lignes préparées et les rejets du même lot dans une transaction commune ?</p>
+<ul>
+<li><strong>A.</strong> Pour que les deux résultats soient validés ou annulés ensemble.</li>
+<li><strong>B.</strong> Pour réécrire les lignes du fichier reçu avant son archivage.</li>
+<li><strong>C.</strong> Pour créer automatiquement un index pour chaque colonne.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-35">
+                <h3 id="qcm-feedback-35">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Un échec peut annuler les deux écritures. Les tables continuent ainsi de représenter le même lot.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-36" aria-labelledby="slide-label-36" hidden>
+            <p class="question-kicker" id="slide-label-36">Préparation des données <span class="pill">36 / 36</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--bilan-des-volumes">QCM — Bilan des volumes</h2>
+<p>Un lot attribue à chaque ligne source une seule issue, « retenue » ou « rejetée ». Quel contrôle permet de rapprocher les volumes ?</p>
+<ul>
+<li><strong>A.</strong> Additionner le nombre de lignes retenues et de lignes rejetées, puis comparer au volume reçu.</li>
+<li><strong>B.</strong> Comparer le nombre de lignes retenues au nombre de colonnes du fichier.</li>
+<li><strong>C.</strong> Comparer uniquement les totaux de mesures des lignes retenues.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-36">
+                <h3 id="qcm-feedback-36">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Les deux issues couvrent ensemble le lot. Un écart de volume révèle une ligne perdue ou comptée plusieurs fois.</p>
 </details>
               </aside>
             </div>
@@ -573,7 +783,7 @@ types_sql = {
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 26</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 36</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

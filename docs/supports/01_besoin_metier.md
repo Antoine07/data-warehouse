@@ -287,128 +287,240 @@ Les décisions d’exploitation déterminent les indicateurs. Leurs règles de c
 
 ---
 
-## QCM — Question 1
+## QCM — Cadrer une décision
 
-Quel niveau d’observation choisit-on ?
+Par quoi commencer pour construire un indicateur qui aide un responsable à agir ?
 
-- **A.** Le chauffeur
-- **B.** La livraison
-- **C.** Le véhicule
+- **A.** Définir la décision à éclairer et la population concernée.
+- **B.** Choisir les couleurs et les axes d’un graphique.
+- **C.** Sélectionner toutes les colonnes disponibles dans les sources.
 
 <details><summary>Réponse expliquée</summary>
 
-**B.** Chaque livraison est un événement qui peut être relié à une tournée.
+**A.** La décision fixe les observations utiles et la façon de calculer l’indicateur.
 
 </details>
 
 ---
 
-## QCM — Question 2
+## QCM — Périmètre d’un indicateur
 
-Une livraison effectuée exactement à l’heure promise est-elle à l’heure ?
+Quelles informations rendent un taux comparable entre deux équipes ?
 
-- **A.** Oui
-- **B.** Non
-- **C.** Cela dépend de la zone
+- **A.** La même règle de calcul, une période définie et un périmètre comparable.
+- **B.** Le même nombre de décimales et le même ordre de présentation.
+- **C.** Deux volumes identiques, même si les critères d’inclusion changent.
 
 <details><summary>Réponse expliquée</summary>
 
-**A.** La règle inclut l’égalité avec l’heure promise.
+**A.** Un taux décrit ses observations. La période et les critères d’inclusion donnent un sens à la comparaison.
 
 </details>
 
 ---
 
-## QCM — Question 3
+## QCM — Data Warehouse
 
-Quelle unité utilise le champ `distance_m` ?
+Quel besoin justifie de construire un Data Warehouse ?
 
-- **A.** Le kilomètre
-- **B.** Le centimètre
-- **C.** Le mètre
+- **A.** Saisir les opérations quotidiennes au moment où elles ont lieu.
+- **B.** Conserver des fichiers de types variés dans leur forme brute.
+- **C.** Réunir des données harmonisées de plusieurs sources et analyser leur historique.
 
 <details><summary>Réponse expliquée</summary>
 
-**C.** On divise la distance par `1 000` pour l’afficher en kilomètres.
+**C.** Un entrepôt structure les données pour que des analyses comparables soient possibles sur plusieurs sources et périodes.
 
 </details>
 
 ---
 
-## QCM — Question 4
+## QCM — Historique analytique
 
-Quel champ rapproche les trajets et le dispatch ?
+Que doit-on conserver pour recalculer un indicateur sur une période passée ?
 
-- **A.** Le coût
-- **B.** Le jour
-- **C.** L’identifiant de livraison
+- **A.** La dernière valeur de l’indicateur et le titre du tableau de bord.
+- **B.** Les observations datées et les versions utiles pour la période.
+- **C.** La dernière version de chaque ligne, avec la date de sa dernière lecture.
 
 <details><summary>Réponse expliquée</summary>
 
-**C.** L’identifiant désigne le même événement dans les deux sources.
+**B.** Les dates et les versions utiles permettent de retrouver les observations valables pour la période analysée.
 
 </details>
 
 ---
 
-## QCM — Question 5
+## QCM — OLTP
 
-Une tournée a zéro livraison évaluable. Quelle ponctualité afficher ?
+Parmi ces opérations, laquelle relève d’un usage OLTP ?
 
-- **A.** 0 %
-- **B.** Sans observation
-- **C.** 100 %
+- **A.** Comparer les volumes de réservation par mois sur deux ans.
+- **B.** Enregistrer une réservation au moment où elle est faite.
+- **C.** Calculer le taux de remplissage moyen de chaque agence.
 
 <details><summary>Réponse expliquée</summary>
 
-**B.** Le rapport est indéfini lorsque son dénominateur vaut zéro.
+**B.** Un système transactionnel enregistre les opérations courantes, telles que la création ou la modification d’une réservation.
 
 </details>
 
 ---
 
-## QCM — Question 6
+## QCM — OLAP
 
-Où comparer la ponctualité par zone sur plusieurs mois ?
+Quel besoin correspond à un usage OLAP ?
 
-- **A.** Dans l’entrepôt
-- **B.** Dans l’écran de saisie de tournée
-- **C.** Dans un seul événement GPS
+- **A.** Modifier les coordonnées d’un client.
+- **B.** Enregistrer un paiement à la caisse.
+- **C.** Comparer des volumes historiques par mois et par région.
 
 <details><summary>Réponse expliquée</summary>
 
-**A.** L’entrepôt rassemble un historique adapté aux comparaisons sur plusieurs périodes.
+**C.** L’OLAP utilise les données structurées pour analyser et agréger des volumes selon différents axes.
 
 </details>
 
 ---
 
-## QCM — Question 7
+## QCM — Data lake
 
-Comment qualifier un événement GPS envoyé sous forme d’objet JSON à champs facultatifs ?
+Où peut-on conserver des fichiers CSV, des photos et des événements JSON dans leurs formats d’origine ?
 
-- **A.** Structuré en tableau
-- **B.** Semi-structuré
-- **C.** Non structuré
+- **A.** Dans un data mart d’indicateurs.
+- **B.** Dans un data lake.
+- **C.** Dans une table de faits déjà agrégée.
 
 <details><summary>Réponse expliquée</summary>
 
-**B.** Les clés décrivent les champs, qui peuvent être imbriqués ou facultatifs.
+**B.** Un data lake peut accueillir des données de formats variés, y compris les fichiers bruts.
 
 </details>
 
 ---
 
-## QCM — Question 8
+## QCM — Data mart
 
-Que lance Docker Compose pendant cet atelier ?
+Une équipe veut consulter un ensemble de données préparées pour ses seules questions de pilotage. Quel composant répond à ce besoin ?
 
-- **A.** Les calculs métier
-- **B.** Les corrections du cours
-- **C.** PostgreSQL et JupyterLab
+- **A.** Un lac qui rassemble tous les fichiers reçus.
+- **B.** Un data mart ciblé sur son métier.
+- **C.** La base transactionnelle qui enregistre les opérations courantes.
 
 <details><summary>Réponse expliquée</summary>
 
-**C.** Le fichier Compose déclare les deux services de l’atelier.
+**B.** Un data mart regroupe des données destinées à un usage analytique précis. Il peut prendre la forme de tables ou de vues de l’entrepôt.
+
+</details>
+
+---
+
+## QCM — Lakehouse
+
+Qu’apporte un lakehouse au stockage d’un data lake ?
+
+- **A.** Des tables gérées sur le stockage du lac et interrogeables en SQL.
+- **B.** L’obligation de conserver uniquement des images et des documents.
+- **C.** Un tableau de bord dédié à un seul service.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** L’architecture lakehouse permet de gérer et d’analyser des tables directement sur le stockage du lac.
+
+</details>
+
+---
+
+## QCM — Clé de rapprochement
+
+Deux sources décrivent les mêmes événements. Qu’est-ce qui permet de rapprocher leurs lignes de façon fiable ?
+
+- **A.** La position de chaque ligne dans son export.
+- **B.** Une date commune à plusieurs événements.
+- **C.** Un identifiant d’événement commun, après harmonisation si besoin.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** La clé de rapprochement désigne la même observation dans les deux sources, indépendamment de l’ordre des lignes.
+
+</details>
+
+---
+
+## QCM — Unité de comparaison
+
+Deux sources expriment une distance en kilomètres et en mètres. Quelle préparation permet de comparer ces distances ?
+
+- **A.** Convertir les valeurs vers une unité commune.
+- **B.** Conserver les nombres reçus et renommer les deux colonnes `distance`.
+- **C.** Arrondir les nombres sans modifier leur unité.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Une comparaison numérique a un sens lorsque les mesures sont exprimées dans la même unité.
+
+</details>
+
+---
+
+## QCM — Écart et retard
+
+Une livraison arrive sept minutes avant l’heure promise. Quelles valeurs prennent l’écart signé et le retard selon les définitions du cours ?
+
+- **A.** Écart de 0 minute et retard de −7 minutes.
+- **B.** Écart de 7 minutes et retard de 7 minutes.
+- **C.** Écart de −7 minutes et retard de 0 minute.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** L’écart signé soustrait l’heure promise de l’heure réelle. Le retard retient la partie positive de cet écart.
+
+</details>
+
+---
+
+## QCM — Dénominateur de ponctualité
+
+Pour mesurer la ponctualité des livraisons, quelles lignes faut-il compter au dénominateur ?
+
+- **A.** Les livraisons effectuées dont les deux horaires sont connus.
+- **B.** Uniquement les livraisons déclarées à l’heure.
+- **C.** Toutes les livraisons prévues, y compris celles dont on ne peut évaluer la ponctualité.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Le taux rapporte les livraisons à l’heure au total des livraisons dont la ponctualité est évaluable.
+
+</details>
+
+---
+
+## QCM — Taux global
+
+Deux sites ont des effectifs très différents. Comment reconstruire le taux global à partir de leurs numérateurs et dénominateurs ?
+
+- **A.** Faire la moyenne simple des pourcentages des deux sites.
+- **B.** Additionner les numérateurs et les dénominateurs, puis faire le rapport.
+- **C.** Additionner les pourcentages des deux sites.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** Le rapport des sommes donne le même poids à chaque observation évaluable.
+
+</details>
+
+---
+
+## QCM — Couverture d’une mesure
+
+Quand on compare les distances observées, pourquoi afficher également la couverture des mesures ?
+
+- **A.** Pour remplacer les distances manquantes par la distance moyenne.
+- **B.** Pour connaître la part des opérations qui ont une distance supérieure à la moyenne.
+- **C.** Pour savoir quelle part des opérations a effectivement été mesurée.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** La couverture indique la proportion d’observations pour lesquelles la mesure est disponible et valide.
 
 </details>

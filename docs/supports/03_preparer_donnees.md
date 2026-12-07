@@ -299,80 +299,240 @@ Le modèle fixe ce qu’une livraison valide doit contenir. Le traitement prépa
 
 ---
 
-## QCM — Question 1
+## QCM — Profilage
 
-Quel outil est le pilote PostgreSQL ?
+Que cherche-t-on pendant le profilage, avant de transformer un lot ?
 
-- **A.** pandas
-- **B.** SQLAlchemy
-- **C.** Psycopg
+- **A.** Les couleurs et le format du tableau de bord.
+- **B.** Le total publié après application des règles métier.
+- **C.** La structure des données, les absences, les valeurs atypiques et les clés répétées.
 
 <details><summary>Réponse expliquée</summary>
 
-**C.** L’URL SQLAlchemy désigne explicitement le pilote Psycopg.
+**C.** Le profilage décrit les données reçues. Il aide à choisir les conversions et les contrôles à appliquer.
 
 </details>
 
 ---
 
-## QCM — Question 2
+## QCM — Zone de préparation
 
-Quelle jointure conserve le dispatch si une trace est absente ?
+Quel rôle joue une zone de staging dans le traitement d’un lot ?
 
-- **A.** Interne
-- **B.** Gauche
-- **C.** Croisée
+- **A.** Présenter les indicateurs finaux aux responsables.
+- **B.** Préparer les formats et tracer les contrôles avant le chargement analytique.
+- **C.** Enregistrer les opérations dans le logiciel source.
 
 <details><summary>Réponse expliquée</summary>
 
-**B.** Les lignes de gauche sont conservées, y compris quand la mesure manque.
+**B.** Le staging accueille les données en cours de préparation, ainsi que les décisions sur les anomalies détectées.
 
 </details>
 
 ---
 
-## QCM — Question 3
+## QCM — Codes lus en texte
 
-Quelle date locale correspond à `2026-11-30T23:20:00Z` à Genève ?
+Pourquoi lire un code comme `0042` avec un type texte lors de l’import initial d’un CSV ?
 
-- **A.** 30 novembre
-- **B.** 1er décembre
-- **C.** 2 décembre
+- **A.** Pour calculer la moyenne des codes comme des nombres.
+- **B.** Pour remplacer automatiquement les codes en double.
+- **C.** Pour conserver ses caractères, y compris les zéros en tête.
 
 <details><summary>Réponse expliquée</summary>
 
-**B.** À cette date, l’heure locale est `00:20` le lendemain de la date UTC affichée.
+**C.** Un identifiant désigne un objet. Une conversion en nombre peut en modifier la représentation et gêner le rapprochement avec le référentiel.
 
 </details>
 
 ---
 
-## QCM — Question 4
+## QCM — Normaliser une clé
 
-Deux versions différentes partagent l’heure d’export la plus récente. Quelle règle suit le TP ?
+Une règle ignore les espaces en bordure et la casse d’un code. Quelle valeur obtient-on à partir de ` ab007 ` après `strip` et `upper` ?
 
-- **A.** Isoler les deux
-- **B.** Prendre le coût le plus faible
-- **C.** Additionner les coûts
+- **A.** `AB007`
+- **B.** `ab007`
+- **C.** `AB7`
 
 <details><summary>Réponse expliquée</summary>
 
-**A.** Il faut faire vérifier la version et la valeur de référence.
+**A.** `strip` retire les espaces externes et `upper` met les lettres en majuscules. Le reste du code est conservé.
 
 </details>
 
 ---
 
-## QCM — Question 5
+## QCM — Valeur inconnue
 
-Une insertion échoue dans la transaction de remplacement. Qu’arrive-t-il au lot précédent ?
+Une mesure facultative manque mais toutes les autres règles sont satisfaites. Comment garder l’observation utilisable et l’absence visible ?
 
-- **A.** Ses lignes doublent
-- **B.** Il est conservé
-- **C.** Seuls ses rejets disparaissent
+- **A.** Conserver la ligne et remplacer la mesure par zéro.
+- **B.** Conserver la ligne et laisser la mesure à `NULL`.
+- **C.** Écarter la ligne entière dès qu’une mesure facultative manque.
 
 <details><summary>Réponse expliquée</summary>
 
-**B.** La transaction annule à la fois le remplacement et les insertions du lot en échec.
+**B.** La ligne reste disponible pour les autres analyses. La valeur `NULL` permet de mesurer la couverture des observations.
+
+</details>
+
+---
+
+## QCM — Motif de rejet
+
+Que doit contenir un rejet pour que l’équipe puisse vérifier la ligne dans son export d’origine ?
+
+- **A.** Le nombre total de rejets et la moyenne du lot.
+- **B.** Le nouveau total après suppression des anomalies.
+- **C.** Une référence à la ligne source et le motif du rejet.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** La référence permet de retrouver la valeur reçue. Le motif indique quelle règle a conduit à écarter la ligne.
+
+</details>
+
+---
+
+## QCM — Accès à PostgreSQL
+
+Quel rôle joue Psycopg lorsqu’une application crée une connexion PostgreSQL avec SQLAlchemy ?
+
+- **A.** Psycopg choisit les règles métier que pandas doit appliquer.
+- **B.** Psycopg transforme les lignes du résultat en graphiques.
+- **C.** Psycopg est le pilote utilisé pour communiquer avec PostgreSQL.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** SQLAlchemy fournit l’interface de connexion. Psycopg prend en charge les échanges avec PostgreSQL.
+
+</details>
+
+---
+
+## QCM — Comparer des horaires
+
+Deux horodatages portent des décalages différents. Quelle préparation permet de calculer correctement leur écart ?
+
+- **A.** Comparer les heures affichées après avoir supprimé les décalages.
+- **B.** Transformer d’abord les deux horaires en dates sans heure.
+- **C.** Convertir les deux instants sur la même échelle, par exemple en UTC.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** La conversion vers une échelle commune tient compte du décalage d’origine et conserve l’instant représenté.
+
+</details>
+
+---
+
+## QCM — Jour métier
+
+Des événements sont stockés en UTC. Comment les regrouper selon le jour civil d’une équipe située dans un autre fuseau ?
+
+- **A.** Convertir les horaires vers le fuseau métier avant d’en extraire la date.
+- **B.** Extraire d’abord la date UTC et lui associer ensuite le nom du fuseau.
+- **C.** Regrouper d’après l’heure à laquelle le fichier a été chargé.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Un même instant peut tomber sur deux dates différentes selon le fuseau. Le jour métier se lit après conversion.
+
+</details>
+
+---
+
+## QCM — Version récente
+
+Selon une règle qui retient la dernière version, comment choisir entre deux exports d’un même événement horodatés à des instants distincts ?
+
+- **A.** Retenir la ligne qui apparaît en premier dans le fichier.
+- **B.** Comparer leurs instants d’export et prendre le plus récent.
+- **C.** Retenir la ligne qui contient la mesure la plus élevée.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** L’horodatage d’export sert à établir l’ordre des versions d’un même événement.
+
+</details>
+
+---
+
+## QCM — Versions à départager
+
+Deux versions différentes d’un événement partagent l’instant d’export le plus récent. La règle n’a pas de critère supplémentaire. Que faire ?
+
+- **A.** Retenir la première ligne dans l’ordre du fichier.
+- **B.** Isoler les deux lignes pour examen et conserver leur motif.
+- **C.** Fabriquer une version en prenant la moyenne de leurs mesures.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** L’horodatage ne permet pas de départager ces versions. L’examen doit pouvoir s’appuyer sur les deux lignes d’origine.
+
+</details>
+
+---
+
+## QCM — Enrichissement facultatif
+
+On veut ajouter des coordonnées à des adresses en conservant toutes les adresses. Quelle jointure utiliser quand les adresses sont à gauche ?
+
+- **A.** Une jointure gauche.
+- **B.** Une jointure interne.
+- **C.** Une jointure droite qui conserve les coordonnées.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** La jointure gauche garde les adresses et laisse à `NULL` les colonnes de coordonnées absentes.
+
+</details>
+
+---
+
+## QCM — Contrôle many-to-one
+
+Que vérifie `validate="many_to_one"` lorsque pandas joint plusieurs observations à un référentiel placé à droite ?
+
+- **A.** La clé doit être unique seulement dans les observations à gauche.
+- **B.** La clé de jointure est unique dans le référentiel.
+- **C.** Chaque observation provenant de gauche possède une correspondance.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** La validation porte sur la cardinalité. Elle évite qu’une clé répétée à droite multiplie les observations.
+
+</details>
+
+---
+
+## QCM — Écriture du lot
+
+Pourquoi écrire les lignes préparées et les rejets du même lot dans une transaction commune ?
+
+- **A.** Pour que les deux résultats soient validés ou annulés ensemble.
+- **B.** Pour réécrire les lignes du fichier reçu avant son archivage.
+- **C.** Pour créer automatiquement un index pour chaque colonne.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Un échec peut annuler les deux écritures. Les tables continuent ainsi de représenter le même lot.
+
+</details>
+
+---
+
+## QCM — Bilan des volumes
+
+Un lot attribue à chaque ligne source une seule issue, « retenue » ou « rejetée ». Quel contrôle permet de rapprocher les volumes ?
+
+- **A.** Additionner le nombre de lignes retenues et de lignes rejetées, puis comparer au volume reçu.
+- **B.** Comparer le nombre de lignes retenues au nombre de colonnes du fichier.
+- **C.** Comparer uniquement les totaux de mesures des lignes retenues.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Les deux issues couvrent ensemble le lot. Un écart de volume révèle une ligne perdue ou comptée plusieurs fois.
 
 </details>
