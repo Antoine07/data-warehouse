@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · DuckDB</h1><p>Choisissez une réponse par question, puis lisez l’explication après validation.</p></div>
-      <span class="chapter-count">15 questions</span>
+      <span class="chapter-count">23 questions</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 15</span><span id="progress-label">7 %</span></div>
-    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 23</span><span id="progress-label">4 %</span></div>
+    <progress id="progress" max="23" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -59,13 +59,21 @@
               <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>QCM — Filtrer un groupe</span></a>
               <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>QCM — Fonction de fenêtre</span></a>
               <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>QCM — Lire un Pareto</span></a>
+              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>QCM — Plusieurs correspondances à la jointure</span></a>
+              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>QCM — Lignes sans correspondance</span></a>
+              <a class="slide-link" href="#slide-18" data-slide-link="18"><small>18</small><span>QCM — Lire une moyenne mobile</span></a>
+              <a class="slide-link" href="#slide-19" data-slide-link="19"><small>19</small><span>QCM — Moyenne mobile au début du tableau</span></a>
+              <a class="slide-link" href="#slide-20" data-slide-link="20"><small>20</small><span>QCM — Deux axes du diagramme de Pareto</span></a>
+              <a class="slide-link" href="#slide-21" data-slide-link="21"><small>21</small><span>QCM — Premier rang qui atteint le seuil</span></a>
+              <a class="slide-link" href="#slide-22" data-slide-link="22"><small>22</small><span>QCM — Lire une CTE</span></a>
+              <a class="slide-link" href="#slide-23" data-slide-link="23"><small>23</small><span>QCM — Nettoyer puis convertir une remise</span></a>
         </nav>
         <a class="source-link" href="supports/qcm_duckdb.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 15</span></p>
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--moteur-et-entrep%C3%B4t">QCM — Moteur et entrepôt</h2>
@@ -85,7 +93,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 15</span></p>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--moteur-embarqu%C3%A9">QCM — Moteur embarqué</h2>
@@ -105,7 +113,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 15</span></p>
+            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--stockage-en-colonnes">QCM — Stockage en colonnes</h2>
@@ -125,7 +133,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 15</span></p>
+            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--profilage-avec-describe">QCM — Profilage avec DESCRIBE</h2>
@@ -145,7 +153,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 15</span></p>
+            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--compter-les-valeurs-renseign%C3%A9es">QCM — Compter les valeurs renseignées</h2>
@@ -165,7 +173,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">QCM préparatoire <span class="pill">6 / 15</span></p>
+            <p class="question-kicker" id="slide-label-6">QCM préparatoire <span class="pill">6 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--conversion-tol%C3%A9rante">QCM — Conversion tolérante</h2>
@@ -185,7 +193,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">QCM préparatoire <span class="pill">7 / 15</span></p>
+            <p class="question-kicker" id="slide-label-7">QCM préparatoire <span class="pill">7 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--valeur-de-remplacement">QCM — Valeur de remplacement</h2>
@@ -205,7 +213,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">QCM préparatoire <span class="pill">8 / 15</span></p>
+            <p class="question-kicker" id="slide-label-8">QCM préparatoire <span class="pill">8 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--jointure-interne">QCM — Jointure interne</h2>
@@ -225,7 +233,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">QCM préparatoire <span class="pill">9 / 15</span></p>
+            <p class="question-kicker" id="slide-label-9">QCM préparatoire <span class="pill">9 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--jointure-gauche">QCM — Jointure gauche</h2>
@@ -245,7 +253,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">QCM préparatoire <span class="pill">10 / 15</span></p>
+            <p class="question-kicker" id="slide-label-10">QCM préparatoire <span class="pill">10 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--jointure-droite">QCM — Jointure droite</h2>
@@ -265,7 +273,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">QCM préparatoire <span class="pill">11 / 15</span></p>
+            <p class="question-kicker" id="slide-label-11">QCM préparatoire <span class="pill">11 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--condition-de-jointure">QCM — Condition de jointure</h2>
@@ -285,7 +293,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">QCM préparatoire <span class="pill">12 / 15</span></p>
+            <p class="question-kicker" id="slide-label-12">QCM préparatoire <span class="pill">12 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--agr%C3%A9gation-et-grain">QCM — Agrégation et grain</h2>
@@ -305,7 +313,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">QCM préparatoire <span class="pill">13 / 15</span></p>
+            <p class="question-kicker" id="slide-label-13">QCM préparatoire <span class="pill">13 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--filtrer-un-groupe">QCM — Filtrer un groupe</h2>
@@ -325,7 +333,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">QCM préparatoire <span class="pill">14 / 15</span></p>
+            <p class="question-kicker" id="slide-label-14">QCM préparatoire <span class="pill">14 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--fonction-de-fen%C3%AAtre">QCM — Fonction de fenêtre</h2>
@@ -345,7 +353,7 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">QCM préparatoire <span class="pill">15 / 15</span></p>
+            <p class="question-kicker" id="slide-label-15">QCM préparatoire <span class="pill">15 / 23</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--lire-un-pareto">QCM — Lire un Pareto</h2>
@@ -363,12 +371,191 @@
 </details>
               </aside>
             </div>
+          </article>
+          <article class="slide-card qcm" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">QCM préparatoire <span class="pill">16 / 23</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--plusieurs-correspondances-%C3%A0-la-jointure">QCM — Plusieurs correspondances à la jointure</h2>
+<p>Une table contient deux commandes. La première a deux lignes de détail. La deuxième n’en a aucune. Combien de lignes donne un <code>LEFT JOIN</code> avec les commandes à gauche et leurs détails à droite ?</p>
+<ul>
+<li><strong>A.</strong> Deux lignes.</li>
+<li><strong>B.</strong> Trois lignes.</li>
+<li><strong>C.</strong> Quatre lignes.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-16">
+                <h3 id="qcm-feedback-16">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La première commande apparaît deux fois, une fois par détail. La deuxième reste visible sur une ligne avec des colonnes de détail à <code>NULL</code>.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-17" aria-labelledby="slide-label-17" hidden>
+            <p class="question-kicker" id="slide-label-17">QCM préparatoire <span class="pill">17 / 23</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--lignes-sans-correspondance">QCM — Lignes sans correspondance</h2>
+<p>On relie des clients à leurs commandes avec un <code>LEFT JOIN</code> depuis <code>clients</code>. Les commandes ont l’alias <code>c</code> et leur identifiant <code>c.id</code> est renseigné dans la table. Quel filtre garde les clients sans commande ?</p>
+<ul>
+<li><strong>A.</strong> <code>WHERE c.id IS NULL</code></li>
+<li><strong>B.</strong> <code>WHERE clients.id IS NULL</code></li>
+<li><strong>C.</strong> <code>WHERE c.id IS NOT NULL</code></li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-17">
+                <h3 id="qcm-feedback-17">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Pour un client sans commande, la jointure conserve sa ligne et les champs issus de <code>c</code> valent <code>NULL</code>. Le filtre teste l’identifiant du côté des commandes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-18" aria-labelledby="slide-label-18" hidden>
+            <p class="question-kicker" id="slide-label-18">QCM préparatoire <span class="pill">18 / 23</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--lire-une-moyenne-mobile">QCM — Lire une moyenne mobile</h2>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">day</span>, temperature,
+       <span class="hljs-built_in">AVG</span>(temperature) <span class="hljs-keyword">OVER</span> (
+           <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span>
+           <span class="hljs-keyword">ROWS</span> <span class="hljs-keyword">BETWEEN</span> <span class="hljs-number">2</span> PRECEDING <span class="hljs-keyword">AND</span> <span class="hljs-keyword">CURRENT</span> <span class="hljs-type">ROW</span>
+       ) <span class="hljs-keyword">AS</span> moving_average
+<span class="hljs-keyword">FROM</span> temperatures;
+</code></pre>
+<p>Il y a une mesure par jour du jour 1 au jour 6. Pour le jour 4, quelles mesures entrent dans le calcul ?</p>
+<ul>
+<li><strong>A.</strong> Celles des jours 1, 2 et 3.</li>
+<li><strong>B.</strong> Celles des jours 4, 5 et 6.</li>
+<li><strong>C.</strong> Celles des jours 2, 3 et 4.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-18">
+                <h3 id="qcm-feedback-18">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> <code>2 PRECEDING</code> prend les deux lignes précédentes dans l’ordre des jours. <code>CURRENT ROW</code> inclut la ligne du jour 4.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-19" aria-labelledby="slide-label-19" hidden>
+            <p class="question-kicker" id="slide-label-19">QCM préparatoire <span class="pill">19 / 23</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--moyenne-mobile-au-d%C3%A9but-du-tableau">QCM — Moyenne mobile au début du tableau</h2>
+<p>On calcule la moyenne de la ligne courante et des deux lignes précédentes. Les deux premières températures valent 4 et 8 °C. Quelle moyenne apparaît sur la deuxième ligne ?</p>
+<ul>
+<li><strong>A.</strong> 6 °C.</li>
+<li><strong>B.</strong> 8 °C.</li>
+<li><strong>C.</strong> <code>NULL</code>.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-19">
+                <h3 id="qcm-feedback-19">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> À la deuxième ligne, la fenêtre contient les deux mesures disponibles. La moyenne vaut (4 + 8) ÷ 2, soit 6 °C.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-20" aria-labelledby="slide-label-20" hidden>
+            <p class="question-kicker" id="slide-label-20">QCM préparatoire <span class="pill">20 / 23</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--deux-axes-du-diagramme-de-pareto">QCM — Deux axes du diagramme de Pareto</h2>
+<p>Dans un Pareto des coûts par cause de retour, la deuxième barre vaut 30 € et le point de la courbe au même rang vaut 75 %. Comment lire ces valeurs ?</p>
+<ul>
+<li><strong>A.</strong> Les deux premières causes coûtent ensemble 30 €. La deuxième représente 75 % du coût total.</li>
+<li><strong>B.</strong> La deuxième cause coûte 30 €. Les deux premières représentent ensemble 75 % du coût total.</li>
+<li><strong>C.</strong> Le coût total vaut 30 €. La première cause représente 75 % de ce coût.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-20">
+                <h3 id="qcm-feedback-20">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La barre donne le montant de la cause au rang considéré. La courbe donne la part du total représentée par toutes les causes jusqu’à ce rang.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-21" aria-labelledby="slide-label-21" hidden>
+            <p class="question-kicker" id="slide-label-21">QCM préparatoire <span class="pill">21 / 23</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--premier-rang-qui-atteint-le-seuil">QCM — Premier rang qui atteint le seuil</h2>
+<p>Dans un diagramme de Pareto, la part cumulée atteint 53 %, 78 % et 92 % aux trois premiers rangs. Quels éléments faut-il retenir pour atteindre au moins 80 % du total ?</p>
+<ul>
+<li><strong>A.</strong> Le premier élément.</li>
+<li><strong>B.</strong> Les deux premiers éléments.</li>
+<li><strong>C.</strong> Les trois premiers éléments.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-21">
+                <h3 id="qcm-feedback-21">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le cumul atteint seulement 78 % avec les deux premiers éléments. Le troisième le fait passer à 92 % et fait donc partie de la sélection.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-22" aria-labelledby="slide-label-22" hidden>
+            <p class="question-kicker" id="slide-label-22">QCM préparatoire <span class="pill">22 / 23</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--lire-une-cte">QCM — Lire une CTE</h2>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">WITH</span> revenus <span class="hljs-keyword">AS</span> (
+    <span class="hljs-keyword">SELECT</span> categorie, <span class="hljs-built_in">SUM</span>(montant) <span class="hljs-keyword">AS</span> ca
+    <span class="hljs-keyword">FROM</span> ventes
+    <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> categorie
+)
+<span class="hljs-keyword">SELECT</span> categorie, ca <span class="hljs-keyword">FROM</span> revenus;
+</code></pre>
+<p>Que désigne <code>revenus</code> dans cette requête ?</p>
+<ul>
+<li><strong>A.</strong> Le résultat intermédiaire nommé que le dernier <code>SELECT</code> utilise.</li>
+<li><strong>B.</strong> Une table enregistrée dans la base après la requête.</li>
+<li><strong>C.</strong> Une colonne ajoutée à <code>ventes</code>.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-22">
+                <h3 id="qcm-feedback-22">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Une CTE, ou expression de table commune, donne un nom à un résultat intermédiaire avec <code>WITH</code>. Ici, la suite de la requête utilise ce résultat avec <code>FROM revenus</code>.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-23" aria-labelledby="slide-label-23" hidden>
+            <p class="question-kicker" id="slide-label-23">QCM préparatoire <span class="pill">23 / 23</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--nettoyer-puis-convertir-une-remise">QCM — Nettoyer puis convertir une remise</h2>
+<pre tabindex="0"><code class="language-sql">TRY_CAST(
+    <span class="hljs-built_in">COALESCE</span>(<span class="hljs-built_in">NULLIF</span>(<span class="hljs-built_in">TRIM</span>(discount), <span class="hljs-string">&#x27;&#x27;</span>), <span class="hljs-string">&#x27;0&#x27;</span>)
+    <span class="hljs-keyword">AS</span> <span class="hljs-type">DECIMAL</span>(<span class="hljs-number">9</span>, <span class="hljs-number">6</span>)
+)
+</code></pre>
+<p>Que renvoie cette expression pour un champ qui contient seulement des espaces, puis pour un champ qui contient <code>abc</code> ?</p>
+<ul>
+<li><strong>A.</strong> <code>0</code> dans les deux cas.</li>
+<li><strong>B.</strong> <code>0</code> pour les espaces, <code>NULL</code> pour <code>abc</code>.</li>
+<li><strong>C.</strong> <code>NULL</code> dans les deux cas.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-23">
+                <h3 id="qcm-feedback-23">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> <code>TRIM</code> retire les espaces et <code>NULLIF</code> transforme la chaîne vide en <code>NULL</code>. <code>COALESCE</code> fournit alors le texte <code>'0'</code>, que <code>TRY_CAST</code> convertit en décimal. Le texte <code>'abc'</code> arrive jusqu’à <code>TRY_CAST</code>, qui renvoie <code>NULL</code> à l’échec de la conversion.</p>
+</details>
+              </aside>
+            </div>
             <div class="chapter-end"><a class="button primary" href="duckdb.html">Revenir au support →</a></div>
           </article>
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 23</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

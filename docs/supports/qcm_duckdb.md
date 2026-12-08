@@ -240,3 +240,156 @@ Que représente la courbe d’un diagramme de Pareto du chiffre d’affaires ?
 **B.** Les barres montrent les montants individuels. La courbe additionne leurs contributions dans l’ordre décroissant.
 
 </details>
+
+---
+
+## QCM — Plusieurs correspondances à la jointure
+
+Une table contient deux commandes. La première a deux lignes de détail. La deuxième n’en a aucune. Combien de lignes donne un `LEFT JOIN` avec les commandes à gauche et leurs détails à droite ?
+
+- **A.** Deux lignes.
+- **B.** Trois lignes.
+- **C.** Quatre lignes.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** La première commande apparaît deux fois, une fois par détail. La deuxième reste visible sur une ligne avec des colonnes de détail à `NULL`.
+
+</details>
+
+---
+
+## QCM — Lignes sans correspondance
+
+On relie des clients à leurs commandes avec un `LEFT JOIN` depuis `clients`. Les commandes ont l’alias `c` et leur identifiant `c.id` est renseigné dans la table. Quel filtre garde les clients sans commande ?
+
+- **A.** `WHERE c.id IS NULL`
+- **B.** `WHERE clients.id IS NULL`
+- **C.** `WHERE c.id IS NOT NULL`
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Pour un client sans commande, la jointure conserve sa ligne et les champs issus de `c` valent `NULL`. Le filtre teste l’identifiant du côté des commandes.
+
+</details>
+
+---
+
+## QCM — Lire une moyenne mobile
+
+```sql
+SELECT day, temperature,
+       AVG(temperature) OVER (
+           ORDER BY day
+           ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ) AS moving_average
+FROM temperatures;
+```
+
+Il y a une mesure par jour du jour 1 au jour 6. Pour le jour 4, quelles mesures entrent dans le calcul ?
+
+- **A.** Celles des jours 1, 2 et 3.
+- **B.** Celles des jours 4, 5 et 6.
+- **C.** Celles des jours 2, 3 et 4.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** `2 PRECEDING` prend les deux lignes précédentes dans l’ordre des jours. `CURRENT ROW` inclut la ligne du jour 4.
+
+</details>
+
+---
+
+## QCM — Moyenne mobile au début du tableau
+
+On calcule la moyenne de la ligne courante et des deux lignes précédentes. Les deux premières températures valent 4 et 8 °C. Quelle moyenne apparaît sur la deuxième ligne ?
+
+- **A.** 6 °C.
+- **B.** 8 °C.
+- **C.** `NULL`.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** À la deuxième ligne, la fenêtre contient les deux mesures disponibles. La moyenne vaut (4 + 8) ÷ 2, soit 6 °C.
+
+</details>
+
+---
+
+## QCM — Deux axes du diagramme de Pareto
+
+Dans un Pareto des coûts par cause de retour, la deuxième barre vaut 30 € et le point de la courbe au même rang vaut 75 %. Comment lire ces valeurs ?
+
+- **A.** Les deux premières causes coûtent ensemble 30 €. La deuxième représente 75 % du coût total.
+- **B.** La deuxième cause coûte 30 €. Les deux premières représentent ensemble 75 % du coût total.
+- **C.** Le coût total vaut 30 €. La première cause représente 75 % de ce coût.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** La barre donne le montant de la cause au rang considéré. La courbe donne la part du total représentée par toutes les causes jusqu’à ce rang.
+
+</details>
+
+---
+
+## QCM — Premier rang qui atteint le seuil
+
+Dans un diagramme de Pareto, la part cumulée atteint 53 %, 78 % et 92 % aux trois premiers rangs. Quels éléments faut-il retenir pour atteindre au moins 80 % du total ?
+
+- **A.** Le premier élément.
+- **B.** Les deux premiers éléments.
+- **C.** Les trois premiers éléments.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** Le cumul atteint seulement 78 % avec les deux premiers éléments. Le troisième le fait passer à 92 % et fait donc partie de la sélection.
+
+</details>
+
+---
+
+## QCM — Lire une CTE
+
+```sql
+WITH revenus AS (
+    SELECT categorie, SUM(montant) AS ca
+    FROM ventes
+    GROUP BY categorie
+)
+SELECT categorie, ca FROM revenus;
+```
+
+Que désigne `revenus` dans cette requête ?
+
+- **A.** Le résultat intermédiaire nommé que le dernier `SELECT` utilise.
+- **B.** Une table enregistrée dans la base après la requête.
+- **C.** Une colonne ajoutée à `ventes`.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Une CTE, ou expression de table commune, donne un nom à un résultat intermédiaire avec `WITH`. Ici, la suite de la requête utilise ce résultat avec `FROM revenus`.
+
+</details>
+
+---
+
+## QCM — Nettoyer puis convertir une remise
+
+```sql
+TRY_CAST(
+    COALESCE(NULLIF(TRIM(discount), ''), '0')
+    AS DECIMAL(9, 6)
+)
+```
+
+Que renvoie cette expression pour un champ qui contient seulement des espaces, puis pour un champ qui contient `abc` ?
+
+- **A.** `0` dans les deux cas.
+- **B.** `0` pour les espaces, `NULL` pour `abc`.
+- **C.** `NULL` dans les deux cas.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** `TRIM` retire les espaces et `NULLIF` transforme la chaîne vide en `NULL`. `COALESCE` fournit alors le texte `'0'`, que `TRY_CAST` convertit en décimal. Le texte `'abc'` arrive jusqu’à `TRY_CAST`, qui renvoie `NULL` à l’échec de la conversion.
+
+</details>
