@@ -1,3 +1,25 @@
+const qcmScore = document.createElement('p');
+qcmScore.className = 'qcm-score';
+const qcmScoreSummary = document.createElement('span');
+qcmScoreSummary.setAttribute('role', 'status');
+qcmScoreSummary.setAttribute('aria-atomic', 'true');
+const qcmScoreRule = document.createElement('small');
+qcmScoreRule.textContent = 'La première réponse à chaque question compte pour le score.';
+qcmScore.append(qcmScoreSummary, qcmScoreRule);
+
+let questionCount = 0;
+let answeredCount = 0;
+let correctCount = 0;
+
+function updateQcmScore() {
+  const complete = answeredCount === questionCount;
+  qcmScore.dataset.complete = String(complete);
+  qcmScoreSummary.textContent = complete
+    ? `Score final ${correctCount} / ${questionCount} (${Math.round(100 * correctCount / questionCount)} %)`
+    : `Score ${correctCount} / ${questionCount} · ${answeredCount} / ${questionCount} questions traitées`;
+  return complete;
+}
+
 document.querySelectorAll('.qcm-layout').forEach(quiz => {
   const prompt = quiz.querySelector('.qcm-prompt');
   const question = prompt.querySelector('p');
@@ -9,54 +31,61 @@ document.querySelectorAll('.qcm-layout').forEach(quiz => {
   const solution = correction?.querySelector('p');
   const answer = solution?.querySelector('strong')?.textContent.trim();
   if (!question || !answer || !letters.includes(answer)) return;
+  questionCount += 1;
 
-  const form = document.createElement('form');
-  form.className = 'qcm-form';
-  const fieldset = document.createElement('fieldset');
-  const legend = document.createElement('legend');
-  legend.append(...question.childNodes);
+  const article = quiz.closest('article');
+  const group = document.createElement('div');
+  group.className = 'qcm-choices';
+  question.id ||= `${article.id}-prompt`;
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-labelledby', question.id);
 
-  const choices = options.map((option, index) => {
-    const label = document.createElement('label');
-    label.className = 'qcm-choice';
-    const radio = document.createElement('input');
-    radio.type = 'radio';
-    radio.name = 'reponse';
-    radio.value = letters[index];
-    radio.required = true;
+  const choices = options.map(option => {
+    const choice = document.createElement('button');
+    choice.type = 'button';
+    choice.className = 'qcm-choice';
+    choice.setAttribute('aria-pressed', 'false');
     const text = document.createElement('span');
     text.append(...option.childNodes);
-    label.append(radio, text);
-    return label;
+    choice.append(text);
+    return choice;
   });
-  fieldset.append(legend, ...choices);
-
-  const button = document.createElement('button');
-  button.type = 'submit';
-  button.className = 'button primary qcm-check';
-  button.textContent = 'Vérifier la réponse';
-  form.append(fieldset, button);
-  question.replaceWith(form);
-  list.remove();
+  group.append(...choices);
+  list.replaceWith(group);
 
   const result = document.createElement('div');
   result.className = 'qcm-result';
   result.setAttribute('role', 'status');
   result.setAttribute('aria-atomic', 'true');
-  const instruction = 'Choisissez une réponse, puis validez-la pour lire l’explication.';
-  result.textContent = instruction;
+  result.tabIndex = -1;
+  result.textContent = 'Cliquez sur une réponse pour lire l’explication.';
   correction.hidden = true;
   correction.before(result);
 
-  const correctChoice = choices[letters.indexOf(answer)];
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const selected = form.querySelector('input:checked');
-    if (!selected) return;
+  const nextArticle = article.nextElementSibling;
+  const nextLink = nextArticle?.classList.contains('qcm')
+    ? document.querySelector(`[data-slide-link][href="#${nextArticle.id}"]`)
+    : null;
+  let nextButton;
+  if (nextLink) {
+    nextButton = document.createElement('button');
+    nextButton.type = 'button';
+    nextButton.className = 'button primary qcm-next';
+    nextButton.textContent = 'Question suivante →';
+    nextButton.hidden = true;
+    nextButton.addEventListener('click', () => nextLink.click());
+    correction.before(nextButton);
+  }
 
-    const isCorrect = selected.value === answer;
+  const correctChoice = choices[letters.indexOf(answer)];
+  let counted = false;
+  choices.forEach(choice => choice.addEventListener('click', () => {
+    const isCorrect = choice === correctChoice;
     correctChoice.classList.add('is-correct');
-    selected.closest('label').classList.toggle('is-incorrect', !isCorrect);
+    choices.forEach(option => {
+      option.classList.toggle('is-incorrect', option === choice && !isCorrect);
+      option.setAttribute('aria-pressed', String(option === choice));
+    });
     panel.dataset.result = isCorrect ? 'correct' : 'incorrect';
 
     const verdict = document.createElement('p');
@@ -68,13 +97,21 @@ document.querySelectorAll('.qcm-layout').forEach(quiz => {
     const explanation = solution.cloneNode(true);
     explanation.querySelector('strong').remove();
     result.replaceChildren(verdict, expected, explanation);
-    panel.scrollIntoView({ block: 'nearest' });
-  });
+    if (nextButton) nextButton.hidden = false;
 
-  form.addEventListener('change', () => {
-    if (!panel.dataset.result) return;
-    delete panel.dataset.result;
-    choices.forEach(choice => choice.classList.remove('is-correct', 'is-incorrect'));
-    result.textContent = instruction;
-  });
+    let target = panel;
+    if (!counted) {
+      counted = true;
+      answeredCount += 1;
+      correctCount += Number(isCorrect);
+      if (updateQcmScore()) target = qcmScore;
+    }
+    result.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'nearest' });
+  }));
 });
+
+if (questionCount > 0) {
+  updateQcmScore();
+  document.getElementById('slides').after(qcmScore);
+}

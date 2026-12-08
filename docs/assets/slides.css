@@ -152,6 +152,8 @@ body{min-width:320px}
 .qcm-feedback[hidden]{display:none}
 .qcm-score{margin:16px 0 0!important;padding:12px 14px;border:1px solid #c9d4ee;border-radius:10px;background:#eef2fb;color:#303c61;font-size:.82rem;font-weight:700}
 .qcm-score[data-complete="true"]{border-color:#8db59a;background:#edf8ef;color:#28583b}
+.qcm-score small { display: block; margin-top: 4px; font-size: .9em; font-weight: 400; }
+#slides:not(:has(> .qcm:not([hidden]))) + .qcm-score { display: none; }
 @media(max-width:700px){.qcm-options{grid-template-columns:1fr}.qcm-review{padding:12px}.qcm-question{padding:10px}}
 
 .slide-card.qcm {
@@ -174,33 +176,21 @@ body{min-width:320px}
   margin: 0 0 16px;
   font-size: clamp(1.35rem, 2.8vw, 2.05rem);
 }
-.qcm-form fieldset {
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-.qcm-form legend {
-  padding: 0;
-  margin: 0 0 15px;
-}
-.qcm-form .qcm-choice {
+.qcm-choices .qcm-choice {
+  width: 100%;
   align-items: center;
   margin: 0 0 8px;
   padding: 10px 12px;
+  text-align: left;
+  font: inherit;
   font-size: .92em;
   line-height: 1.5;
 }
-.qcm-form .qcm-choice input {
-  margin: 0;
-}
-.qcm-form .qcm-choice:has(input:checked):not(.is-correct, .is-incorrect) {
-  border-color: #6478b5;
-}
-.qcm-form .qcm-check {
-  margin-top: 6px;
+.qcm-answer-card .qcm-next {
+  margin-top: 14px;
   font-size: .86rem;
 }
+.qcm-next[hidden] { display: none; }
 .slide-card .qcm-answer-card {
   border-color: #d3dded;
   background: #f3f6fb;
@@ -244,7 +234,7 @@ body{min-width:320px}
 @media print {
   .qcm-layout { display: block; }
   .qcm-answer-card { margin-top: 12px; break-inside: avoid; }
-  .qcm-check, .qcm-result { display: none !important; }
+  .qcm-next, .qcm-result, .qcm-score { display: none !important; }
   .qcm-answer-card details[hidden] { display: block !important; }
 }
 
@@ -518,6 +508,17 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   background: var(--prep-slide-bg);
   border-color: var(--line);
 }
+.slide-card.recap {
+  --ink: #23442e;
+  --muted: #46614d;
+  --green: #316642;
+  --line: #bad8be;
+  --soft: #dceee0;
+  --prep-slide-bg: #edf7ed;
+  --prep-code-ink: #2c5c3a;
+  --prep-code-bg: #203b2c;
+}
+.slide-card.recap .question-kicker { color: var(--green); }
 [data-prep-theme] :is(.mode-switch, .slide-link[aria-current="step"], .pill) {
   background: var(--soft);
   color: var(--ink);

@@ -63,6 +63,7 @@ const preparatory = [
     objective: 'Charger six ventes dans PostgreSQL et construire des indicateurs par produit.',
     introductionSlides: 1,
     maxTheorySlides: 1,
+    recapSlides: 2,
     next: { title: 'Passer au support ETL et ELT', href: 'etl_elt.html' },
   },
   {
@@ -205,6 +206,7 @@ function renderChapter(chapter, nextChapter, kind = 'chapter') {
 
   const slides = sections.map((section, index) => {
     const number = index + 1;
+    const recap = index < (chapter.recapSlides ?? 0);
     const cardType = /^Exercice\b/.test(titles[index]) ? ' exercise' : /^QCM\b/.test(titles[index]) ? ' qcm' : '';
     const content = section
       .replace(/\b(href|src)="([^"]+)"/g, (attribute, name, url) => {
@@ -219,8 +221,8 @@ ${content.trim()}
             </div>`;
     const nextAction = number === count ? `
             <div class="chapter-end"><a class="button primary" href="${nextLink}">${nextTitle} →</a></div>` : '';
-    return `          <article class="slide-card${cardType}" id="slide-${number}" aria-labelledby="slide-label-${number}"${index > 0 ? ' hidden' : ''}>
-            <p class="question-kicker" id="slide-label-${number}">${label} <span class="pill">${number} / ${count}</span></p>
+    return `          <article class="slide-card${cardType}${recap ? ' recap' : ''}" id="slide-${number}" aria-labelledby="slide-label-${number}"${index > 0 ? ' hidden' : ''}>
+            <p class="question-kicker" id="slide-label-${number}">${recap ? 'Rappel' : label} <span class="pill">${number} / ${count}</span></p>
 ${body}${nextAction}
           </article>`;
   }).join('\n');
@@ -303,7 +305,7 @@ function renderSeparateQuiz(chapter, section) {
     id: `qcm_${chapter.id}`,
     title: `QCM · ${chapter.quizTitle}`,
     label: chapter.quizLabel ?? (section === 'preparatory' ? 'QCM préparatoire' : 'QCM du cas pratique'),
-    objective: 'Choisissez une réponse par question, puis lisez l’explication après validation.',
+    objective: 'Cliquez sur une réponse pour lire l’explication et suivre votre score.',
     section,
     theme: chapter.id,
   }, { title: 'Revenir au support', href: `${chapter.id}.html` }, 'quiz');

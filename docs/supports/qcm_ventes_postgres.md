@@ -211,6 +211,22 @@ Un montant a un Z-score de `−2`. Comment lire ce résultat ?
 
 ---
 
+## QCM — Trier avant le cumul
+
+Pour tracer un Pareto par catégorie, dans quel ordre faut-il calculer le chiffre d’affaires cumulé ?
+
+- **A.** Dans l’ordre alphabétique des catégories.
+- **B.** Du chiffre d’affaires le plus élevé au plus faible.
+- **C.** Du chiffre d’affaires le plus faible au plus élevé.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** Le classement décroissant place les plus fortes contributions en premier. `cumsum()` additionne ensuite les montants dans cet ordre.
+
+</details>
+
+---
+
 ## QCM — Franchir le seuil de Pareto
 
 Les parts cumulées d’un classement décroissant sont 52 %, 77 %, 91 % et 100 %. Combien d’éléments faut-il garder pour atteindre au moins 80 % ?
@@ -238,5 +254,21 @@ Pour deux groupes de montants dont les moyennes positives diffèrent, quel indic
 <details><summary>Réponse expliquée</summary>
 
 **A.** Le coefficient de variation divise l’écart-type par la moyenne du groupe.
+
+</details>
+
+---
+
+## QCM — Une seule observation
+
+Un produit a une seule vente de montant positif. Quel résultat obtient-on pour son coefficient de variation avec l’écart-type échantillonnal ?
+
+- **A.** Le coefficient vaut zéro.
+- **B.** Le coefficient vaut un.
+- **C.** Le coefficient est indéfini.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** Avec `ddof=1`, il faut au moins deux valeurs pour calculer l’écart-type. Pandas renvoie `NaN` pour une seule observation et le coefficient reste manquant.
 
 </details>

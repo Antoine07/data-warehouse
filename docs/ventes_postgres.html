@@ -44,8 +44,8 @@
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Préparer l’analyse des ventes</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Du registre brut à la table de faits</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Relier pandas à PostgreSQL</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Écrire et relire une table</span></a>
               <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice 01 — Nettoyer et charger les ventes</span></a>
               <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Calculer le prix moyen d’une unité</span></a>
               <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Exercice 02 — Comparer deux prix moyens</span></a>
@@ -64,21 +64,41 @@
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 15</span></p>
+          <article class="slide-card recap" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 15</span></p>
             <div class="prose">
-<h1 id="pr%C3%A9parer-lanalyse-des-ventes">Préparer l’analyse des ventes</h1>
-<p>Dans JupyterLab, placez le terminal à la racine <code>/atelier</code>. pandas, SQLAlchemy, Psycopg et Matplotlib sont disponibles dans l’image du cours. Dans un notebook ouvert à cette racine, vérifiez la connexion.</p>
+<h1 id="relier-pandas-%C3%A0-postgresql">Relier pandas à PostgreSQL</h1>
+<p><strong>pandas</strong> prépare les données dans un DataFrame. <strong>SQLAlchemy</strong> fournit le moteur de connexion. <strong>Psycopg</strong> est le pilote qui communique avec PostgreSQL.</p>
+<p>Dans un notebook JupyterLab, préparez un DataFrame de deux articles. Docker fournit l’adresse de connexion dans <code>DATABASE_URL</code>.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
-<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine, text
+
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
 
 engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
 
-<span class="hljs-keyword">with</span> engine.connect() <span class="hljs-keyword">as</span> connection:
-    <span class="hljs-built_in">print</span>(connection.execute(text(<span class="hljs-string">&quot;SELECT current_database()&quot;</span>)).scalar_one())
+articles = pd.DataFrame({
+    <span class="hljs-string">&quot;article&quot;</span>: [<span class="hljs-string">&quot;Stylo&quot;</span>, <span class="hljs-string">&quot;Cahier&quot;</span>],
+    <span class="hljs-string">&quot;stock&quot;</span>: [<span class="hljs-number">12</span>, <span class="hljs-number">5</span>],
+})
+display(articles)
 </code></pre>
-<p>La connexion doit afficher <code>formation</code>. <strong>SQLAlchemy</strong> fournit l’interface utilisée par pandas. <strong>Psycopg</strong> est le pilote PostgreSQL.</p>
-<p>Ouvrez les exercices dans l’ordre. Le premier charge les six lignes de <code>data/ventes_atelier_postgres.csv</code> dans le schéma <code>atelier_ventes</code>. Pour afficher les graphiques, lancez le fichier indiqué avec <code>%run</code> depuis un notebook.</p>
+            </div>
+          </article>
+          <article class="slide-card recap" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 15</span></p>
+            <div class="prose">
+<h2 id="%C3%A9crire-et-relire-une-table">Écrire et relire une table</h2>
+<p>Dans une deuxième cellule du même notebook, écrivez les deux articles dans PostgreSQL, puis relisez la table.</p>
+<pre tabindex="0"><code class="language-python">articles.to_sql(
+    <span class="hljs-string">&quot;exemple_articles&quot;</span>, engine,
+    schema=<span class="hljs-string">&quot;public&quot;</span>, index=<span class="hljs-literal">False</span>, if_exists=<span class="hljs-string">&quot;replace&quot;</span>,
+)
+
+loaded = pd.read_sql(<span class="hljs-string">&quot;SELECT * FROM public.exemple_articles&quot;</span>, engine)
+display(loaded)
+</code></pre>
+<p><code>public.exemple_articles</code> indique le schéma et le nom de la table. Avec <code>index=False</code>, pandas écrit les colonnes <code>article</code> et <code>stock</code>. L’option <code>replace</code> recrée la table d’exemple à chaque passage.</p>
 <details><summary>Voir les six ventes</summary>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -136,12 +156,7 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
 </tbody>
 </table></div>
 </details>
-            </div>
-          </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 15</span></p>
-            <div class="prose">
-<h2 id="du-registre-brut-%C3%A0-la-table-de-faits">Du registre brut à la table de faits</h2>
+<details><summary>Voir le parcours des ventes dans l’atelier</summary>
 <figure class="course-diagram warehouse-flow" aria-labelledby="ventes-architecture-legende">
   <div class="diagram-node diagram-center"><strong>CSV des ventes</strong><span>Quantités, prix, remises</span></div>
   <div class="warehouse-load" aria-hidden="true"><span>↓</span></div>
@@ -158,18 +173,24 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
   </div>
   <figcaption id="ventes-architecture-legende">La table de faits conserve une ligne par vente. Les data marts et les graphiques résument les ventes par produit.</figcaption>
 </figure>
-<p>Pour une vente, le <strong>montant net</strong> est <var>m</var><sub>i</sub> = <var>q</var><sub>i</sub> × <var>p</var><sub>i</sub> × (1 − <var>r</var><sub>i</sub>). Une remise de 20 % laisse 80 % du montant. Pour l’atelier, une remise absente vaut zéro et une colonne séparée garde la trace de cette absence.</p>
+</details>
+<p>Pour afficher les graphiques des exercices, lancez leurs scripts avec <code>%run</code> dans un notebook.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
             <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-01--nettoyer-et-charger-les-ventes">Exercice 01 — Nettoyer et charger les ventes</h2>
+<p>Le <strong>montant net</strong> d’une vente vaut quantité × prix unitaire × (1 − taux de remise).</p>
 <ol>
 <li>Dans <code>nettoyer.py</code>, recherchez les lignes où <code>discount</code> est manquante et affichez les identifiants trouvés.</li>
 <li>Enregistrez le masque dans <code>discount_missing</code>, puis remplacez les remises absentes par zéro.</li>
-<li>Calculez <code>net_amount</code>, arrondi à deux décimales, puis chargez <code>fact_sales</code> dans le schéma <code>atelier_ventes</code>. Utilisez <code>to_sql</code> avec <code>index=False</code> et relisez la table pour vérifier le chargement.</li>
+<li>Calculez <code>net_amount</code>, arrondi à deux décimales. Affichez les identifiants et les montants nets dans pandas.</li>
+<li>Chargez <code>atelier_ventes.fact_sales</code> avec <code>to_sql</code>. Relisez la table avec <code>pd.read_sql</code> et vérifiez que le nombre de ventes et le total net correspondent à ceux du DataFrame.</li>
 </ol>
+<details><summary>Indice · Adapter l’exemple aux ventes</summary>
+<p>Reprenez l’appel à <code>to_sql</code> vu dans le rappel. Le bloc <code>with engine.begin()</code> du fichier de départ fournit la connexion à passer pour le chargement.</p>
+</details>
 <p><strong>Question.</strong> Pourquoi une remise de 20 % multiplie-t-elle le montant brut par 0,8 ?</p>
 <p><strong>Exécution.</strong> Depuis <code>/atelier</code>, lancez <code>python exercices/ventes_postgres/01_nettoyer/nettoyer.py</code>.</p>
 <p><strong>À rendre.</strong> Le script, les identifiants des remises absentes et le total net des six ventes.</p>
@@ -312,6 +333,7 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
   <figcaption>Clavier présente la plus grande dispersion relative parmi les produits évaluables. Casque a une seule vente et son coefficient est indéfini.</figcaption>
 </figure>
 </details>
+<p><a href="qcm_ventes_postgres.html">Faire le QCM sur le data mart</a></p>
             </div>
             <div class="chapter-end"><a class="button primary" href="etl_elt.html">Passer au support ETL et ELT →</a></div>
           </article>

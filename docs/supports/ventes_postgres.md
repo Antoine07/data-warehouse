@@ -3,23 +3,44 @@ marp: true
 html: true
 ---
 
-# Préparer l’analyse des ventes
+# Relier pandas à PostgreSQL
 
-Dans JupyterLab, placez le terminal à la racine `/atelier`. pandas, SQLAlchemy, Psycopg et Matplotlib sont disponibles dans l’image du cours. Dans un notebook ouvert à cette racine, vérifiez la connexion.
+**pandas** prépare les données dans un DataFrame. **SQLAlchemy** fournit le moteur de connexion. **Psycopg** est le pilote qui communique avec PostgreSQL.
+
+Dans un notebook JupyterLab, préparez un DataFrame de deux articles. Docker fournit l’adresse de connexion dans `DATABASE_URL`.
 
 ```python
 from os import environ
-from sqlalchemy import create_engine, text
+
+import pandas as pd
+from sqlalchemy import create_engine
 
 engine = create_engine(environ["DATABASE_URL"])
 
-with engine.connect() as connection:
-    print(connection.execute(text("SELECT current_database()")).scalar_one())
+articles = pd.DataFrame({
+    "article": ["Stylo", "Cahier"],
+    "stock": [12, 5],
+})
+display(articles)
 ```
 
-La connexion doit afficher `formation`. **SQLAlchemy** fournit l’interface utilisée par pandas. **Psycopg** est le pilote PostgreSQL.
+---
 
-Ouvrez les exercices dans l’ordre. Le premier charge les six lignes de `data/ventes_atelier_postgres.csv` dans le schéma `atelier_ventes`. Pour afficher les graphiques, lancez le fichier indiqué avec `%run` depuis un notebook.
+## Écrire et relire une table
+
+Dans une deuxième cellule du même notebook, écrivez les deux articles dans PostgreSQL, puis relisez la table.
+
+```python
+articles.to_sql(
+    "exemple_articles", engine,
+    schema="public", index=False, if_exists="replace",
+)
+
+loaded = pd.read_sql("SELECT * FROM public.exemple_articles", engine)
+display(loaded)
+```
+
+`public.exemple_articles` indique le schéma et le nom de la table. Avec `index=False`, pandas écrit les colonnes `article` et `stock`. L’option `replace` recrée la table d’exemple à chaque passage.
 
 <details><summary>Voir les six ventes</summary>
 
@@ -34,9 +55,7 @@ Ouvrez les exercices dans l’ordre. Le premier charge les six lignes de `data/v
 
 </details>
 
----
-
-## Du registre brut à la table de faits
+<details><summary>Voir le parcours des ventes dans l’atelier</summary>
 
 <figure class="course-diagram warehouse-flow" aria-labelledby="ventes-architecture-legende">
   <div class="diagram-node diagram-center"><strong>CSV des ventes</strong><span>Quantités, prix, remises</span></div>
@@ -55,7 +74,9 @@ Ouvrez les exercices dans l’ordre. Le premier charge les six lignes de `data/v
   <figcaption id="ventes-architecture-legende">La table de faits conserve une ligne par vente. Les data marts et les graphiques résument les ventes par produit.</figcaption>
 </figure>
 
-Pour une vente, le **montant net** est <var>m</var><sub>i</sub> = <var>q</var><sub>i</sub> × <var>p</var><sub>i</sub> × (1 − <var>r</var><sub>i</sub>). Une remise de 20 % laisse 80 % du montant. Pour l’atelier, une remise absente vaut zéro et une colonne séparée garde la trace de cette absence.
+</details>
+
+Pour afficher les graphiques des exercices, lancez leurs scripts avec `%run` dans un notebook.
 
 ---
 
@@ -183,3 +204,5 @@ Pour chaque produit, pandas calcule ici l’écart-type échantillonnal avec `st
   <figcaption>Clavier présente la plus grande dispersion relative parmi les produits évaluables. Casque a une seule vente et son coefficient est indéfini.</figcaption>
 </figure>
 </details>
+
+[Faire le QCM sur le data mart](../qcm_ventes_postgres.html)
