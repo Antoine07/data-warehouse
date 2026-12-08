@@ -1,4 +1,8 @@
 
 
 def positive_temperatures(temperatures):
-    return [5, 8]
+
+    # utilise un mask pour filtrer les températures positives 
+    mask = temperatures > 0
+    
+    return temperatures[mask]
