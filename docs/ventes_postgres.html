@@ -165,7 +165,6 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-01--nettoyer-et-charger-les-ventes">Exercice 01 — Nettoyer et charger les ventes</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/01_nettoyer/</code></p>
 <ol>
 <li>Dans <code>nettoyer.py</code>, recherchez les lignes où <code>discount</code> est manquante et affichez les identifiants trouvés.</li>
 <li>Enregistrez le masque dans <code>discount_missing</code>, puis remplacez les remises absentes par zéro.</li>
@@ -191,7 +190,6 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-02--comparer-deux-prix-moyens">Exercice 02 — Comparer deux prix moyens</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/02_moyennes/</code></p>
 <p>Complétez <code>moyennes.py</code> à partir de <code>fact_sales</code>. Calculez d’abord la moyenne de <code>price</code> par ligne. Calculez ensuite le prix moyen pondéré par les quantités. Affichez les deux valeurs arrondies à deux décimales.</p>
 <p><strong>Question.</strong> Quelle moyenne décrit le prix d’une unité vendue avant remise et pourquoi ?</p>
 <p><strong>À rendre.</strong> Le script, les deux moyennes et une phrase d’interprétation.</p>
@@ -209,7 +207,6 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-03--mesurer-la-contribution-des-produits">Exercice 03 — Mesurer la contribution des produits</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/03_contributions/</code></p>
 <p>Dans <code>contributions.py</code>, regroupez <code>fact_sales</code> par produit. Calculez le chiffre d’affaires net de chaque groupe et divisez-le par le total. Triez les contributions par ordre décroissant et représentez-les en pourcentage sur un graphique en barres.</p>
 <p><strong>Question.</strong> Quelle valeur doit donner la somme des contributions ?</p>
 <p><strong>À rendre.</strong> Le script, les trois contributions et le graphique légendé.</p>
@@ -234,7 +231,6 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-04--rep%C3%A9rer-les-ventes-atypiques">Exercice 04 — Repérer les ventes atypiques</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/04_zscore/</code></p>
 <p>Dans <code>zscore.py</code>, standardisez les montants nets des six ventes avec <code>std(ddof=0)</code>. Ajoutez <code>z_score</code> et une colonne booléenne qui signale les scores dont la valeur absolue dépasse strictement 2. Comparez au seuil avant d’arrondir.</p>
 <p>Tracez les scores par vente avec les deux seuils et recommencez avec un seuil de 1,5.</p>
 <p><strong>À rendre.</strong> Le script, le graphique et les identifiants signalés pour chaque seuil.</p>
@@ -264,7 +260,6 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-05--construire-le-data-mart-des-produits">Exercice 05 — Construire le data mart des produits</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/05_data_mart/</code></p>
 <p>Un <strong>data mart</strong> rassemble les données utiles à un métier ou à une équipe, souvent à partir d’un entrepôt de données. Ici, <code>mart_products</code> résume les données de <code>fact_sales</code> pour suivre les ventes par produit.</p>
 <p>Complétez <code>data_mart.py</code>. Regroupez les ventes par produit pour obtenir <code>revenue</code> (chiffre d’affaires net), <code>sales_count</code> (nombre de ventes) et <code>units</code> (nombre d’unités). Ajoutez le montant moyen par vente <code>average_sale</code>.</p>
 <p>Créez <code>atelier_ventes.mart_products</code> avec une ligne par produit. Ce data mart sert à l’exercice 06.</p>
@@ -283,7 +278,6 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-06--calculer-le-chiffre-daffaires-cumul%C3%A9">Exercice 06 — Calculer le chiffre d’affaires cumulé</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/06_pareto/</code></p>
 <p>Complétez <code>pareto.py</code> à partir de <code>mart_products</code>. Triez les produits par chiffre d’affaires décroissant, calculez le cumul avec <code>cumsum()</code> et exprimez-le en pourcentage du total.</p>
 <p>Tracez un diagramme de Pareto avec le chiffre d’affaires en barres, le cumul en courbe et le seuil à 80 %.</p>
 <p><strong>Question.</strong> Quels produits faut-il prendre, dans l’ordre, pour atteindre au moins 80 % du chiffre d’affaires ?</p>
@@ -308,7 +302,6 @@ engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot
             <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 15</span></p>
             <div class="prose">
 <h2 id="exercice-07--comparer-les-coefficients-de-variation">Exercice 07 — Comparer les coefficients de variation</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/ventes_postgres/07_variabilite/</code></p>
 <p>Complétez <code>variabilite.py</code>. Pour chaque produit, calculez la moyenne, l’écart-type échantillonnal et le nombre de ventes. Divisez l’écart-type par la moyenne pour obtenir le coefficient de variation. Conservez la valeur manquante quand le coefficient est indéfini.</p>
 <p>Chargez <code>atelier_ventes.mart_variability</code> et tracez les coefficients calculables. Indiquez le nombre de ventes pour chaque produit.</p>
 <p><strong>Questions.</strong> Quel produit a la dispersion relative la plus élevée ? Pourquoi le Casque a-t-il un coefficient indéfini ?</p>

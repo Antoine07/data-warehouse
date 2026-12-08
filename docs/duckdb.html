@@ -144,7 +144,6 @@
             <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--compter-chaque-vente-une-fois">Exercice — Compter chaque vente une fois</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/01_granularite/</code></p>
 <p>Sur les trois lignes du tableau, calculez le chiffre d’affaires net affiché si vous les additionnez toutes. Refaites le calcul avec une seule occurrence de V02. Indiquez quelles valeurs conserver pour retrouver la remise de V01 ultérieurement.</p>
 <p><strong>À rendre.</strong> Deux montants, leur différence et les champs utiles.</p>
             </div>
@@ -202,7 +201,6 @@
             <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--comparer-m%C3%A9moire-et-fichier">Exercice — Comparer mémoire et fichier</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/02_mode_connexion/</code></p>
 <p>Importez <code>duckdb</code> dans le notebook. Dans une connexion <code>duckdb.connect()</code>, créez une table <code>exemple</code> contenant un nombre. Créez la même table dans <code>persistance.duckdb</code>. Fermez les connexions, puis rouvrez le fichier pour retrouver le nombre.</p>
 <p><strong>À rendre.</strong> Le résultat après réouverture et l’explication de la différence entre les deux connexions.</p>
             </div>
@@ -253,7 +251,6 @@ db.sql(<span class="hljs-string">&quot;&quot;&quot;
             <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--profiler-les-ventes-brutes">Exercice — Profiler les ventes brutes</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/03_profiler_ventes/</code></p>
 <p>À partir de <code>sales_raw</code>, trouvez les identifiants répétés et affichez les lignes qui ont au moins un champ vide. Comparez le nombre de lignes au nombre d’identifiants distincts.</p>
 <p><strong>À rendre.</strong> Les deux requêtes de diagnostic et les lignes trouvées.</p>
             </div>
@@ -350,7 +347,6 @@ display(home_items)
             <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--cr%C3%A9er-sales_clean-et-sales_rejected">Exercice — Créer sales_clean et sales_rejected</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/04_nettoyer_ventes/</code></p>
 <figure class="course-diagram warehouse-flow sales-cleaning" aria-label="Les étapes du nettoyage des ventes et le chemin des copies retirées">
 <div class="sales-cleaning-steps">
 <div class="diagram-node sales-flow-step"><strong><code>sales_raw</code></strong><span>Vue des ventes brutes en texte</span></div>
@@ -452,7 +448,6 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
             <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--retrouver-les-ventes-sans-fiche-produit">Exercice — Retrouver les ventes sans fiche produit</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/05_catalogue/</code></p>
 <p>Interrogez toute la table <code>sales_clean</code> avec le catalogue <code>products</code>. Renvoyez l’identifiant de vente et le code produit des lignes sans correspondance. Comparez votre résultat à celui d’une jointure interne.</p>
 <p><strong>À rendre.</strong> La requête de diagnostic et une phrase expliquant le résultat de la jointure interne.</p>
             </div>
@@ -461,7 +456,6 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
             <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--afficher-les-ventes-avec-leur-fiche-produit">Exercice — Afficher les ventes avec leur fiche produit</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/07_jointure_produits/</code></p>
 <p>Dans la même connexion <code>db</code>, reliez <code>sales_clean</code> (alias <code>s</code>) et <code>products</code> (alias <code>p</code>) avec un <code>INNER JOIN</code> sur <code>product_id</code>.</p>
 <p>Affichez <code>s.sale_id</code>, <code>s.product_id</code> et <code>p.product_name</code>. Triez par <code>s.sale_id</code> et gardez les six premières lignes avec <code>LIMIT</code>.</p>
 <p>Rendez la requête et vérifiez le nom du produit associé à V04 dans le catalogue.</p>
@@ -471,7 +465,6 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
             <p class="question-kicker" id="slide-label-17">Support préparatoire <span class="pill">17 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--compter-les-ventes-avec-et-sans-fiche-produit">Exercice — Compter les ventes avec et sans fiche produit</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/08_jointure_effectifs/</code></p>
 <p>Reliez <code>sales_clean</code> à <code>products</code> avec un <code>LEFT JOIN</code> sur <code>product_id</code>.</p>
 <ol>
 <li>Comptez toutes les ventes avec <code>COUNT(*)</code>.</li>
@@ -485,7 +478,6 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
             <p class="question-kicker" id="slide-label-18">Support préparatoire <span class="pill">18 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--totaliser-les-quantit%C3%A9s-par-cat%C3%A9gorie">Exercice — Totaliser les quantités par catégorie</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/09_jointure_categories/</code></p>
 <p>Reprenez le <code>LEFT JOIN</code> entre <code>sales_clean</code> et <code>products</code>. Donnez le libellé <code>Sans catégorie</code> aux ventes dont la catégorie est à <code>NULL</code> avec <code>COALESCE</code>.</p>
 <p>Regroupez les ventes par catégorie et calculez le nombre d’articles vendus avec <code>SUM(quantity)</code>.</p>
 <p>Rendez la requête et le résultat. Vérifiez que la somme des quantités par catégorie retrouve le total de <code>sales_clean</code>.</p>
@@ -495,7 +487,6 @@ db.execute(<span class="hljs-string">&quot;&quot;&quot;
             <p class="question-kicker" id="slide-label-19">Support préparatoire <span class="pill">19 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--retrouver-les-produits-sans-vente-dans-un-extrait">Exercice — Retrouver les produits sans vente dans un extrait</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/duckdb/10_jointure_droite/</code></p>
 <p>Quels produits du catalogue n’apparaissent dans aucune des ventes V01 à V06 ? Créez la vue de l’extrait dans votre connexion <code>db</code>.</p>
 <pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">OR</span> REPLACE TEMP <span class="hljs-keyword">VIEW</span> sales_sample <span class="hljs-keyword">AS</span>
 <span class="hljs-keyword">SELECT</span> sale_id, product_id
@@ -560,7 +551,6 @@ ax2 = ax.twinx()
             <p class="question-kicker" id="slide-label-22">Support préparatoire <span class="pill">22 / 22</span></p>
             <div class="prose">
 <h2 id="exercice--construire-et-interpr%C3%A9ter-un-diagramme-de-pareto">Exercice — Construire et interpréter un diagramme de Pareto</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/mise_en_route/09_sales_pareto/</code></p>
 <p>Reprenez <code>sales_clean</code> dans <code>shop.duckdb</code>. Avant de coder, calculez à la main les contributions de deux produits qui génèrent 60 € et 40 €.</p>
 <p>Calculez ensuite le chiffre d’affaires et les contributions de chaque produit dans DuckDB. Tracez les montants en barres, le cumul en pourcentage sur le second axe et la ligne du seuil de 80 %.</p>
 <p><strong>À rendre.</strong> Les requêtes SQL, les deux graphiques et des réponses justifiées.</p>

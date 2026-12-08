@@ -131,7 +131,6 @@
             <p class="question-kicker" id="slide-label-3">Modélisation dimensionnelle <span class="pill">3 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--fixer-le-grain-du-fait">Exercice — Fixer le grain du fait</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/01_grain/</code></p>
 <p>Le dispatch a transmis une ligne pour L001 et deux versions de L002. Après préparation, une seule version de L002 est retenue. Combien de lignes conservez-vous dans la copie source puis dans <code>fait_livraison</code> ? Indiquez la clé du fait et expliquez ce qu’une ligne par tournée ferait perdre.</p>
 <p><strong>À rendre.</strong> Les deux effectifs, la clé et un exemple de détail perdu.</p>
             </div>
@@ -185,7 +184,6 @@
             <p class="question-kicker" id="slide-label-6">Modélisation dimensionnelle <span class="pill">6 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--choisir-o%C3%B9-ranger-les-champs">Exercice — Choisir où ranger les champs</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/02_champs/</code></p>
 <p><strong>Objectif</strong> — Relier chaque champ à son rôle. <strong>Prérequis</strong> — Lecture du schéma en étoile.</p>
 <p>Classer <code>distance_m</code>, <code>type_vehicule</code>, <code>agence</code>, <code>zone_id</code>, <code>cout_chf</code> et <code>jour_promis</code>. Indiquer la table et expliquer comment afficher le coût par type de véhicule.</p>
 <p><strong>Livrable et réussite</strong> — Un tableau des champs et le chemin de jointure utilisé pour le regroupement.</p>
@@ -223,7 +221,6 @@
             <p class="question-kicker" id="slide-label-9">Modélisation dimensionnelle <span class="pill">9 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--reconna%C3%AEtre-la-contrainte-en-cause">Exercice — Reconnaître la contrainte en cause</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/03_contraintes/</code></p>
 <p>Dans <code>exemple_livraison</code>, L001 existe déjà et la dimension contient le véhicule 1. Le véhicule 99 est absent. Pour chaque ligne, dites si elle serait acceptée et nommez la contrainte qui explique un refus.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -285,7 +282,6 @@
             <p class="question-kicker" id="slide-label-12">Modélisation dimensionnelle <span class="pill">12 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--corriger-un-co%C3%BBt-multipli%C3%A9-apr%C3%A8s-une-jointure">Exercice — Corriger un coût multiplié après une jointure</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/04_cout_multiplie/</code></p>
 <p><strong>Objectif</strong> — Repérer une incohérence de grains. <strong>Prérequis</strong> — Grain de livraison et cardinalité.</p>
 <p>La tournée <code>T-A</code> a trois livraisons. Une nouvelle table de préparation contient deux mesures pour cette tournée, une par rapport transmis. Une jointure par <code>tournee_id</code> produit six lignes. Expliquez le problème et proposez une règle qui préserve le grain de la mesure que vous voulez agréger.</p>
 <p><strong>Livrable et réussite</strong> — Le nombre de lignes attendu, le niveau de regroupement retenu et un contrôle avant et après la jointure.</p>
@@ -332,7 +328,6 @@
             <p class="question-kicker" id="slide-label-15">Modélisation dimensionnelle <span class="pill">15 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--dessiner-le-mod%C3%A8le-et-v%C3%A9rifier-son-grain">Exercice — Dessiner le modèle et vérifier son grain</h2>
-<p><strong>Dossier de l’exercice</strong> · <code>sandbox/exercices/02_modeliser/05_modele_livraisons/</code></p>
 <p><strong>Objectif</strong> — Proposer une étoile exploitable. <strong>Prérequis</strong> — Grain, clé primaire et clé étrangère.</p>
 <p>Dessiner le modèle nécessaire pour suivre le coût et les retards par semaine, véhicule et zone. Prévoir les dates promise et livrée, le lien avec le chauffeur et le traitement des annulations. Étiqueter chaque clé et sa cardinalité.</p>
 <p><strong>Livrable et réussite</strong> — Un schéma avec une ligne par livraison et des clés qui permettent de retrouver chaque axe de l’indicateur.</p>

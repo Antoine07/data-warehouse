@@ -12,7 +12,7 @@ cd /atelier
 python -m pytest --version
 ```
 
-Pytest découvre les fonctions `test_…` dans les fichiers `test_*.py`. Dans les exercices DuckDB, chaque test ouvre sa propre base en mémoire.
+Pytest découvre les fonctions `test_…` dans les fichiers `test_*.py`.
 
 - **Arrange** — Préparer les données et le résultat attendu.
 - **Act** — Exécuter le traitement à tester.
@@ -53,6 +53,36 @@ Un **test unitaire** vérifie une fonction isolée. Un **test fonctionnel** vér
 ## Exercice 00 — Tester le nettoyage des températures
 
 [Énoncé de l’exercice](../../sandbox/exercices/pytest_duckdb/00_temperatures/README.md)
+
+---
+
+## Tester avec une base DuckDB en mémoire
+
+Avec `duckdb.connect(":memory:")`, le test utilise une base vide indépendante de la base de l’atelier. Créez les données d’exemple, puis passez cette connexion à la fonction testée.
+
+```python
+import duckdb
+
+
+def count_sales(db):
+    return db.execute("SELECT COUNT(*) FROM sales").fetchone()[0]
+
+
+def test_count_sales():
+    """Compte les deux ventes du jeu de test."""
+    with duckdb.connect(":memory:") as db:
+        # Arrange
+        db.execute("CREATE TABLE sales (sale_id VARCHAR)")
+        db.execute("INSERT INTO sales VALUES ('V01'), ('V02')")
+
+        # Act
+        result = count_sales(db)
+
+    # Assert
+    assert result == 2
+```
+
+À la sortie de `with`, la connexion se ferme et ses données disparaissent.
 
 ---
 

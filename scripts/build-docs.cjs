@@ -52,7 +52,7 @@ const preparatory = [
     label: 'Support préparatoire',
     objective: 'Écrire des tests courts et vérifier les opérations d’un nettoyage de données.',
     introductionSlides: 2,
-    maxTheorySlides: 0,
+    maxTheorySlides: 1,
     next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
   },
   {
@@ -113,9 +113,8 @@ function includeExercises(markdown) {
   const links = /^\[Énoncé de l’exercice\]\(\.\.\/\.\.\/sandbox\/exercices\/([a-z0-9_/-]+)\/README\.md\)$/gm;
   return markdown.replace(links, (_, directory) => {
     const folder = path.join(sandbox, 'exercices', directory);
-    const instructions = fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
+    return fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
       .replace(/^#{1,2} [^\n]+\n+/, '').trim();
-    return `**Dossier de l’exercice** · \`sandbox/exercices/${directory}/\`\n\n${instructions}`;
   });
 }
 
