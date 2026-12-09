@@ -1,5 +1,9 @@
 # Exercice — Comparer mémoire et fichier
 
-Importez `duckdb` dans le notebook. Dans une connexion `duckdb.connect()`, créez une table `exemple` contenant un nombre. Créez la même table dans `persistance.duckdb`. Fermez les connexions, puis rouvrez le fichier pour retrouver le nombre.
+Dans votre notebook Python, ouvrez deux connexions DuckDB. La première utilise `:memory:` et la seconde le fichier `/atelier/duckdb/persistance.duckdb`.
 
-**À rendre.** Le résultat après réouverture et l’explication de la différence entre les deux connexions.
+1. Créez dans chacune une table `exemple` avec une colonne `valeur` et un nombre de votre choix.
+2. Fermez les connexions, puis ouvrez une nouvelle connexion du même type pour chacune. Lancez `SHOW TABLES` dans les deux connexions.
+3. Relisez la valeur depuis la connexion où la table est disponible. Expliquez ce que chaque mode a conservé.
+
+**À rendre.** Les commandes et les observations après réouverture.

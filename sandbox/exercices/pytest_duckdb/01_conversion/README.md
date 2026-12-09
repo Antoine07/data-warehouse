@@ -1,6 +1,6 @@
 # Exercice 01 — Convertir une quantité
 
-Complétez `test_conversion.py`. Convertissez la quantité textuelle `"12"` avec `TRY_CAST` et vérifiez que le résultat est l’entier `12`. Récupérez une seule valeur avec `fetchone()[0]`.
+Complétez `test_conversion.py`. Convertissez la quantité textuelle `"12"` en `INTEGER` avec `TRY_CAST`. Récupérez une seule valeur avec `fetchone()[0]`, puis vérifiez qu’elle est de type entier et qu’elle représente la même quantité.
 
 Dans la requête, `?` représente le paramètre. Passez `[quantity]` comme second argument de `db.execute`.
 

@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Support préparatoire</p><h1>pandas et PostgreSQL · Du registre de ventes au data mart</h1><p>Charger six ventes dans PostgreSQL et construire des indicateurs par produit.</p></div>
-      <span class="chapter-count">16 slides</span>
+      <span class="chapter-count">17 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 16</span><span id="progress-label">6 %</span></div>
-    <progress id="progress" max="16" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 17</span><span id="progress-label">6 %</span></div>
+    <progress id="progress" max="17" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -59,14 +59,15 @@
               <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Lire une contribution cumulée</span></a>
               <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Exercice 06 — Calculer le chiffre d’affaires cumulé</span></a>
               <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Comparer la dispersion relative</span></a>
-              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>Exercice 07 — Comparer les coefficients de variation</span></a>
+              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>Pourquoi diviser par la moyenne ?</span></a>
+              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>Exercice 07 — Comparer les coefficients de variation</span></a>
         </nav>
         <a class="source-link" href="supports/ventes_postgres.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card recap" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 16</span></p>
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 17</span></p>
             <div class="prose">
 <h1 id="relier-pandas-%C3%A0-postgresql">Relier pandas à PostgreSQL</h1>
 <p><strong>pandas</strong> prépare les données dans un DataFrame. <strong>SQLAlchemy</strong> fournit le moteur de connexion. <strong>Psycopg</strong> est le pilote qui communique avec PostgreSQL.</p>
@@ -86,8 +87,8 @@ display(articles)
 </code></pre>
             </div>
           </article>
-          <article class="slide-card recap" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 16</span></p>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 17</span></p>
             <div class="prose">
 <h2 id="%C3%A9crire-et-relire-une-table">Écrire et relire une table</h2>
 <p>Dans une deuxième cellule du même notebook, créez le schéma <code>exemple</code>, écrivez les deux articles, puis relisez la table.</p>
@@ -178,11 +179,11 @@ display(loaded)
   <figcaption id="ventes-architecture-legende">La table de faits conserve une ligne par vente. Les data marts et les graphiques résument les ventes par produit.</figcaption>
 </figure>
 </details>
-<p>Pour afficher les graphiques des exercices, lancez leurs scripts avec <code>%run</code> dans un notebook.</p>
+<p>Le CSV de cet atelier est <code>data/ventes_atelier_postgres.csv</code>. Les scripts reprennent la connexion créée avec <code>DATABASE_URL</code>. Commencez par l’exercice 01, qui crée <code>atelier_ventes.fact_sales</code>. Pour lancer un exercice dans un notebook et voir ses graphiques, placez-vous dans <code>/atelier</code> avec <code>%cd /atelier</code>, puis utilisez <code>%run</code> suivi du chemin sous <code>exercices/ventes_postgres/</code>.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 16</span></p>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 17</span></p>
             <div class="prose">
 <h2 id="exercice-01--nettoyer-et-charger-les-ventes">Exercice 01 — Nettoyer et charger les ventes</h2>
 <p>Le <strong>montant net</strong> d’une vente vaut quantité × prix unitaire × (1 − taux de remise).</p>
@@ -200,8 +201,8 @@ display(loaded)
 <p><strong>À rendre.</strong> Le script, les identifiants des remises absentes et le total net des six ventes.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 16</span></p>
+          <article class="slide-card theory" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Cours <span class="pill">4 / 17</span></p>
             <div class="prose">
 <h2 id="calculer-le-prix-moyen-dune-unit%C3%A9">Calculer le prix moyen d’une unité</h2>
 <ul>
@@ -212,16 +213,16 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 16</span></p>
+            <p class="question-kicker" id="slide-label-5">Exercice <span class="pill">5 / 17</span></p>
             <div class="prose">
 <h2 id="exercice-02--comparer-deux-prix-moyens">Exercice 02 — Comparer deux prix moyens</h2>
-<p>Complétez <code>moyennes.py</code> à partir de <code>fact_sales</code>. Calculez d’abord la moyenne de <code>price</code> par ligne. Calculez ensuite le prix moyen pondéré par les quantités. Affichez les deux valeurs arrondies à deux décimales.</p>
+<p>Complétez <code>moyennes.py</code> à partir de <code>atelier_ventes.fact_sales</code>, chargée à l’exercice 01. Calculez d’abord la moyenne arithmétique de la colonne <code>price</code>. Calculez ensuite la moyenne de ce même prix en donnant à chaque ligne un poids égal à <code>quantity</code>. Affichez les deux valeurs en euros à deux décimales et indiquez le dénominateur de chaque calcul.</p>
 <p><strong>Question.</strong> Quelle moyenne décrit le prix d’une unité vendue avant remise et pourquoi ?</p>
-<p><strong>À rendre.</strong> Le script, les deux moyennes et une phrase d’interprétation.</p>
+<p><strong>À rendre.</strong> Le script, les deux moyennes avec leurs dénominateurs et une phrase d’interprétation.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 16</span></p>
+          <article class="slide-card theory" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">Cours <span class="pill">6 / 17</span></p>
             <div class="prose">
 <h2 id="mesurer-le-poids-dun-produit">Mesurer le poids d’un produit</h2>
 <p>Additionnez les montants nets des lignes d’un même produit. Vous obtenez son chiffre d’affaires <var>CA</var><sub>j</sub>. Sa contribution <var>w</var><sub>j</sub> vaut <var>CA</var><sub>j</sub> ÷ <var>CA</var><sub>total</sub>.</p>
@@ -229,13 +230,13 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 16</span></p>
+            <p class="question-kicker" id="slide-label-7">Exercice <span class="pill">7 / 17</span></p>
             <div class="prose">
 <h2 id="exercice-03--mesurer-la-contribution-des-produits">Exercice 03 — Mesurer la contribution des produits</h2>
-<p>Dans <code>contributions.py</code>, regroupez <code>fact_sales</code> par produit. Calculez le chiffre d’affaires net de chaque groupe et divisez-le par le total. Triez les contributions par ordre décroissant et représentez-les en pourcentage sur un graphique en barres.</p>
+<p>Dans <code>contributions.py</code>, partez de <code>atelier_ventes.fact_sales</code>. Regroupez les lignes par <code>product</code> et additionnez <code>net_amount</code> dans chaque groupe. Rapportez chaque montant au total de toutes les ventes. Préparez un tableau avec le produit, son chiffre d’affaires net en euros et sa contribution en pourcentage. Triez par contribution décroissante et tracez les pourcentages en barres.</p>
 <p><strong>Question.</strong> Quelle valeur doit donner la somme des contributions ?</p>
-<p><strong>À rendre.</strong> Le script, les trois contributions et le graphique légendé.</p>
-<details><summary>Graphique de référence</summary>
+<p><strong>À rendre.</strong> Le script, le tableau et le graphique avec la vérification de la somme des contributions.</p>
+<details><summary>Correction — graphique et lecture</summary>
 <figure class="course-diagram sales-reference">
   <a href="assets/ventes_postgres/contributions.png"><img src="assets/ventes_postgres/contributions.png" alt="Contribution au chiffre d’affaires. Écran 60,90 %, Clavier 20,00 % et Casque 19,10 %." loading="lazy" /></a>
   <figcaption>Le chiffre d’affaires total vaut 1 675 €. Les trois contributions totalisent 100 %, aux arrondis près.</figcaption>
@@ -243,8 +244,8 @@ display(loaded)
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 16</span></p>
+          <article class="slide-card theory" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">Cours <span class="pill">8 / 17</span></p>
             <div class="prose">
 <h2 id="lire-un-z-score">Lire un Z-score</h2>
 <p>Le <strong>Z-score</strong> indique à combien d’<strong>écarts-types</strong> une vente se trouve de la moyenne. L’écart-type mesure la dispersion des montants autour de cette moyenne. Il s’exprime ici en euros.</p>
@@ -274,8 +275,8 @@ display(loaded)
 <p>Un Z-score négatif situe la vente sous la moyenne. À zéro, le montant est égal à la moyenne. Un score positif situe la vente au-dessus.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 16</span></p>
+          <article class="slide-card theory" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">Cours <span class="pill">9 / 17</span></p>
             <div class="prose">
 <h2 id="calculer-un-z-score-et-appliquer-un-seuil">Calculer un Z-score et appliquer un seuil</h2>
 <p>Pour un montant <var>x</var>, soustrayez la moyenne <var>μ</var>, puis divisez par l’écart-type <var>σ</var>.</p>
@@ -286,13 +287,17 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 16</span></p>
+            <p class="question-kicker" id="slide-label-10">Exercice <span class="pill">10 / 17</span></p>
             <div class="prose">
 <h2 id="exercice-04--rep%C3%A9rer-les-ventes-atypiques">Exercice 04 — Repérer les ventes atypiques</h2>
-<p>Dans <code>zscore.py</code>, standardisez les montants nets des six ventes avec <code>std(ddof=0)</code>. Ajoutez <code>z_score</code> et une colonne booléenne qui signale les scores dont la valeur absolue dépasse strictement 2. Comparez au seuil avant d’arrondir.</p>
-<p>Tracez les scores par vente avec les deux seuils et recommencez avec un seuil de 1,5.</p>
-<p><strong>À rendre.</strong> Le script, le graphique et les identifiants signalés pour chaque seuil.</p>
-<details><summary>Graphique de référence</summary>
+<p>Dans <code>zscore.py</code>, reprenez <code>sale_id</code> et <code>net_amount</code> de <code>atelier_ventes.fact_sales</code>. Calculez la moyenne et l’écart-type de population du lot avec <code>std(ddof=0)</code>. Ajoutez une colonne <code>z_score</code> contenant le score de chaque vente.</p>
+<ol>
+<li>Ajoutez une colonne booléenne qui indique si <code>abs(z_score) &gt; 2</code>. Comparez les scores avant leur arrondi d’affichage.</li>
+<li>Refaites le repérage avec <code>abs(z_score) &gt; 1.5</code>. Affichez la liste des <code>sale_id</code> signalés pour chaque seuil.</li>
+<li>Tracez un point par vente avec le Z-score en ordonnée et les quatre lignes de seuil à −2, +2, −1,5 et +1,5.</li>
+</ol>
+<p><strong>À rendre.</strong> Le script, le tableau des scores, le graphique et les deux listes d’identifiants. Expliquez l’effet du changement de seuil.</p>
+<details><summary>Correction — graphique et lecture</summary>
 <figure class="course-diagram sales-reference">
   <a href="assets/ventes_postgres/zscore.png"><img src="assets/ventes_postgres/zscore.png" alt="Scores standardisés des six ventes avec les seuils −2 et 2. V06 atteint environ 1,9992." loading="lazy" /></a>
   <figcaption>Au seuil strict de 2, aucune vente n’est signalée. Avec un seuil de 1,5, seule V06 est signalée.</figcaption>
@@ -300,8 +305,8 @@ display(loaded)
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 16</span></p>
+          <article class="slide-card theory" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">Cours <span class="pill">11 / 17</span></p>
             <div class="prose">
 <h2 id="agr%C3%A9ger-les-faits-dans-un-data-mart">Agréger les faits dans un data mart</h2>
 <figure class="course-diagram prep-flow" aria-label="Des lignes de vente au bilan par produit">
@@ -315,17 +320,17 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 16</span></p>
+            <p class="question-kicker" id="slide-label-12">Exercice <span class="pill">12 / 17</span></p>
             <div class="prose">
 <h2 id="exercice-05--construire-le-data-mart-des-produits">Exercice 05 — Construire le data mart des produits</h2>
 <p>Un <strong>data mart</strong> rassemble les données utiles à un métier ou à une équipe, souvent à partir d’un entrepôt de données. Ici, <code>mart_products</code> résume les données de <code>fact_sales</code> pour suivre les ventes par produit.</p>
-<p>Complétez <code>data_mart.py</code>. Regroupez les ventes par produit pour obtenir <code>revenue</code> (chiffre d’affaires net), <code>sales_count</code> (nombre de ventes) et <code>units</code> (nombre d’unités). Ajoutez le montant moyen par vente <code>average_sale</code>.</p>
-<p>Créez <code>atelier_ventes.mart_products</code> avec une ligne par produit. Ce data mart sert à l’exercice 06.</p>
-<p><strong>À rendre.</strong> Le script et la table de synthèse par produit.</p>
+<p>Complétez <code>data_mart.py</code> en regroupant les lignes de <code>atelier_ventes.fact_sales</code> par <code>product</code>. Calculez <code>revenue</code> en euros nets, <code>sales_count</code> en lignes de vente et <code>units</code> en unités vendues. Ajoutez le montant moyen par vente <code>average_sale</code> en euros.</p>
+<p>Écrivez ces colonnes et le nom du produit dans <code>atelier_ventes.mart_products</code>, avec une ligne par produit. Relisez la table et vérifiez que les sommes de <code>sales_count</code> et de <code>revenue</code> retrouvent l’effectif et le total net de <code>fact_sales</code>. Ce data mart sert à l’exercice 06.</p>
+<p><strong>À rendre.</strong> Le script, le tableau issu de PostgreSQL et les deux contrôles.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 16</span></p>
+          <article class="slide-card theory" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">Cours <span class="pill">13 / 17</span></p>
             <div class="prose">
 <h2 id="lire-une-contribution-cumul%C3%A9e">Lire une contribution cumulée</h2>
 <p>Classez les produits par chiffre d’affaires décroissant. Au rang <var>k</var>, la part cumulée <var>F</var><sub>k</sub> vaut Σ<sub>i ≤ k</sub> <var>CA</var><sub>i</sub> ÷ <var>CA</var><sub>total</sub>.</p>
@@ -333,14 +338,14 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 16</span></p>
+            <p class="question-kicker" id="slide-label-14">Exercice <span class="pill">14 / 17</span></p>
             <div class="prose">
 <h2 id="exercice-06--calculer-le-chiffre-daffaires-cumul%C3%A9">Exercice 06 — Calculer le chiffre d’affaires cumulé</h2>
-<p>Complétez <code>pareto.py</code> à partir de <code>mart_products</code>. Triez les produits par chiffre d’affaires décroissant, calculez le cumul avec <code>cumsum()</code> et exprimez-le en pourcentage du total.</p>
-<p>Tracez un diagramme de Pareto avec le chiffre d’affaires en barres, le cumul en courbe et le seuil à 80 %.</p>
+<p>Complétez <code>pareto.py</code> à partir de <code>atelier_ventes.mart_products</code>, créé à l’exercice 05. Le chiffre d’affaires par produit est déjà dans <code>revenue</code>. Triez les lignes par montant décroissant, calculez le chiffre d’affaires cumulé avec <code>cumsum()</code> et exprimez-le en pourcentage du total.</p>
+<p>Tracez un diagramme de Pareto avec le chiffre d’affaires en barres sur l’axe en euros, le cumul en courbe sur l’axe en pourcentage et le seuil à 80 %.</p>
 <p><strong>Question.</strong> Quels produits faut-il prendre, dans l’ordre, pour atteindre au moins 80 % du chiffre d’affaires ?</p>
-<p><strong>À rendre.</strong> Le script, le diagramme et la liste des produits retenus.</p>
-<details><summary>Graphique de référence</summary>
+<p><strong>À rendre.</strong> Le script, le tableau ordonné, le diagramme et la liste des produits retenus avec leur part cumulée.</p>
+<details><summary>Correction — graphique et lecture</summary>
 <figure class="course-diagram sales-reference">
   <a href="assets/ventes_postgres/pareto.png"><img src="assets/ventes_postgres/pareto.png" alt="Diagramme de Pareto. Le cumul atteint 60,90 % après Écran, 80,90 % après Clavier et 100 % après Casque." loading="lazy" /></a>
   <figcaption>Écran et Clavier suffisent pour atteindre le seuil de 80 %. Leur cumul est de 80,90 %.</figcaption>
@@ -348,23 +353,60 @@ display(loaded)
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 16</span></p>
+          <article class="slide-card theory" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">Cours <span class="pill">15 / 17</span></p>
             <div class="prose">
 <h2 id="comparer-la-dispersion-relative">Comparer la dispersion relative</h2>
-<p>Le <strong>coefficient de variation</strong> rapporte l’écart-type <var>s</var> à la moyenne <var>x̄</var> · <var>CV</var> = <var>s</var> ÷ <var>x̄</var>. Il compare la dispersion de produits dont les ventes ont des montants moyens différents.</p>
-<p>Pour chaque produit, pandas calcule ici l’écart-type échantillonnal avec <code>std(ddof=1)</code>. Il faut au moins deux ventes et une moyenne positive pour calculer le coefficient dans cet exercice.</p>
+<p>L’<strong>écart-type</strong> mesure la dispersion absolue. Pour des montants de vente, il s’exprime en euros. Le <strong>coefficient de variation</strong> mesure cette dispersion relativement au montant moyen. On le calcule avec <strong><var>CV</var> = <var>s</var> ÷ <var>x̄</var></strong>, où <var>s</var> désigne l’écart-type et <var>x̄</var> la moyenne.</p>
+<p>Dans cet exemple de cours, les deux écarts-types sont en euros. Les moyennes donnent deux échelles de grandeur différentes.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Indicateur</th>
+<th style="text-align:right">Clavier</th>
+<th style="text-align:right">Ordinateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Montant moyen d’une vente</td>
+<td style="text-align:right">50 €</td>
+<td style="text-align:right">1 000 €</td>
+</tr>
+<tr>
+<td>Écart-type</td>
+<td style="text-align:right">10 €</td>
+<td style="text-align:right">100 €</td>
+</tr>
+<tr>
+<td>Coefficient de variation</td>
+<td style="text-align:right">20 %</td>
+<td style="text-align:right">10 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les ventes de l’ordinateur ont une dispersion plus élevée en euros. Rapportées à leur montant moyen, les ventes du clavier sont plus dispersées.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 16</span></p>
+          <article class="slide-card theory" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">Cours <span class="pill">16 / 17</span></p>
+            <div class="prose">
+<h2 id="pourquoi-diviser-par-la-moyenne">Pourquoi diviser par la moyenne ?</h2>
+<p>L’écart-type et la moyenne s’expriment dans la même unité. Leur rapport est <strong>sans dimension</strong> et peut se lire en pourcentage.</p>
+<p>Pour le clavier, passer des euros aux centimes multiplie les deux nombres par 100. Le coefficient reste identique.</p>
+<p><strong>10 € ÷ 50 € = 1 000 centimes ÷ 5 000 centimes = 0,20 = 20 %</strong></p>
+<p>Dans le data mart, ce rapport permet de comparer la variabilité des montants de vente entre produits. Pour chaque produit, utilisez l’écart-type échantillonnal <code>std(ddof=1)</code>. Dans l’exercice, le coefficient est défini lorsque le produit a au moins deux ventes et une moyenne strictement positive.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-17" aria-labelledby="slide-label-17" hidden>
+            <p class="question-kicker" id="slide-label-17">Exercice <span class="pill">17 / 17</span></p>
             <div class="prose">
 <h2 id="exercice-07--comparer-les-coefficients-de-variation">Exercice 07 — Comparer les coefficients de variation</h2>
-<p>Complétez <code>variabilite.py</code>. Pour chaque produit, calculez la moyenne, l’écart-type échantillonnal et le nombre de ventes. Divisez l’écart-type par la moyenne pour obtenir le coefficient de variation. Conservez la valeur manquante quand le coefficient est indéfini.</p>
-<p>Chargez <code>atelier_ventes.mart_variability</code> et tracez les coefficients calculables. Indiquez le nombre de ventes pour chaque produit.</p>
-<p><strong>Questions.</strong> Quel produit a la dispersion relative la plus élevée ? Pourquoi le Casque a-t-il un coefficient indéfini ?</p>
+<p>Complétez <code>variabilite.py</code> à partir de <code>atelier_ventes.fact_sales</code>. Pour chaque produit, calculez la moyenne et l’écart-type échantillonnal de <code>net_amount</code>, ainsi que le nombre de ventes. Divisez l’écart-type par la moyenne pour obtenir le coefficient de variation lorsque vous avez au moins deux ventes et une moyenne positive. Gardez une valeur manquante pour un coefficient indéfini.</p>
+<p>Écrivez une ligne par produit dans <code>atelier_ventes.mart_variability</code>. Tracez les coefficients calculables en pourcentage. Affichez les effectifs dans le tableau et pour les produits présents sur le graphique.</p>
+<p><strong>Questions.</strong> Quel produit a la dispersion relative la plus élevée ? Repérez les coefficients indéfinis et expliquez-les à partir des effectifs et des moyennes.</p>
 <p><strong>À rendre.</strong> Le script, le graphique et la table de dispersion.</p>
-<details><summary>Graphique de référence</summary>
+<details><summary>Correction — graphique et lecture</summary>
 <figure class="course-diagram sales-reference">
   <a href="assets/ventes_postgres/variabilite.png"><img src="assets/ventes_postgres/variabilite.png" alt="Coefficients de variation. Clavier 69,66 %, Écran 66,81 % et Casque indéfini pour une seule vente." loading="lazy" /></a>
   <figcaption>Clavier présente la plus grande dispersion relative parmi les produits évaluables. Casque a une seule vente et son coefficient est indéfini.</figcaption>
@@ -377,7 +419,7 @@ display(loaded)
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 16</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 17</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

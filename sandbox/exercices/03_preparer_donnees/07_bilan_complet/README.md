@@ -1,7 +1,9 @@
 # Exercice — Contrôler le bilan sur le lot complet
 
-Reproduire le tableau du premier chapitre, cette fois sur les **15 lignes source**. Réconcilier d’abord le nombre de lignes entre versions écartées, anomalies et livraisons préparées. Regrouper ensuite les livraisons effectuées par tournée pour calculer la ponctualité, le coût et la couverture GPS.
+Reprenez les deux tables `staging` de l’exercice précédent dans PostgreSQL. Comparez le volume du CSV à la somme du lot préparé et des rejets. Distinguez les rejets liés aux versions de ceux liés aux autres anomalies.
 
-Reconstituez aussi le coût total, la ponctualité globale et la couverture GPS. Donnez le retard moyen de toutes les livraisons effectuées, puis celui des seules livraisons en retard.
+Sur `staging.livraisons_preparees`, gardez les livraisons effectuées. Produisez un tableau par `tournee_id` avec l’effectif, le taux de ponctualité, le coût total en CHF et la couverture GPS. Affichez les numérateurs et dénominateurs qui servent aux taux.
 
-**À rendre.** Une requête et un tableau des résultats par tournée.
+Recalculez ces indicateurs pour l’ensemble du lot à partir des effectifs et des coûts. Comparez le retard moyen des livraisons évaluables à celui des seules livraisons en retard, en minutes.
+
+**À rendre.** Les requêtes, le contrôle du volume, le tableau par tournée et le bilan global avec les deux moyennes.

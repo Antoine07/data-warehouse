@@ -2,7 +2,7 @@
 
 `06_latest_export/task.sql` · `python run.py 06`
 
-Dans `staging.versions`, conservez toutes les lignes typées. Ajoutez `version_issue`. Une ligne plus ancienne vaut `version_ancienne`. Si plusieurs lignes partagent le dernier instant, marquez-les toutes `version_ambigue`. Une dernière version unique garde `NULL`.
+À partir de `staging.typed`, créez `staging.versions` avec toutes les lignes et la colonne `version_issue`. Pour chaque `delivery_id`, comparez `exported_at` au dernier instant d’export. Une ligne plus ancienne reçoit `version_ancienne`. Si plusieurs lignes partagent le dernier instant, marquez-les toutes `version_ambigue`. Une dernière version unique garde `NULL`.
 
 Affichez les lignes de L002 et L011 avec les instants, les coûts et la décision. Expliquez le risque d’un choix arbitraire.
 

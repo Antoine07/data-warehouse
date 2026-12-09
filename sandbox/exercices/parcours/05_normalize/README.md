@@ -2,7 +2,7 @@
 
 `05_normalize/task.sql` · `python run.py 05`
 
-Complétez `staging.typed` sans perdre de ligne. Normalisez les codes (espaces de bord et casse), les trois instants et le coût en CHF à deux décimales. Une date sans fuseau, une heure absente ou un montant illisible reste `NULL`.
+Reprenez `raw.deliveries` de l’étape 04. Complétez `staging.typed` en gardant `source_line` et une ligne par export. Retirez les espaces de bord des codes et du statut, puis passez-les en majuscules. Convertissez `promised_at`, `delivered_at` et `exported_at` en instants et `cost_chf` en décimal à deux chiffres après la virgule. Utilisez `NULL` pour un horaire absent, un instant sans fuseau ou un montant illisible.
 
 Montrez les valeurs de L005, L008 et L009 avant et après typage. Retrouvez le jour local de remise de L005 à Genève.
 

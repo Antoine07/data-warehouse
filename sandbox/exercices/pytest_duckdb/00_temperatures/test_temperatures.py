@@ -14,13 +14,13 @@ def test_positive_temperatures():
     """Vérifie le filtrage des températures strictement positives."""
     # Arrange
     temperatures = np.array([-2, 0, 5, 8])
-    expected = np.array([5, 8])
+    # Déduisez le tableau attendu à partir de la règle de filtrage.
 
     # Act
     result = positive_temperatures(temperatures)
 
     # Assert
-    pytest.fail("Comparez result et expected.")
+    pytest.fail("Comparez result au tableau attendu.")
 
 
 def test_january_data_quality():

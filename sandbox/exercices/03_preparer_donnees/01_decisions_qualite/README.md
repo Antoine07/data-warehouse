@@ -1,5 +1,11 @@
 # Exercice — Choisir où va chaque ligne
 
-Un lot contient L004, annulée sans heure réelle, L006, livrée sans trace GPS, et une ligne livrée dont le chauffeur est inconnu. Indiquez pour chaque cas si la ligne doit aller dans le lot préparé ou dans les rejets. Précisez le champ manquant ou le motif à conserver.
+Classez trois enregistrements en supposant que les autres champs sont valides.
+
+1. Une livraison annulée sans heure réelle.
+2. Une livraison effectuée sans trace GPS.
+3. Une livraison effectuée dont le code chauffeur est absent du référentiel.
+
+Pour chaque cas, choisissez entre le lot préparé et les rejets. Indiquez le champ à laisser vide ou le motif à tracer, selon votre décision.
 
 **À rendre.** Trois décisions avec la règle qui les justifie.

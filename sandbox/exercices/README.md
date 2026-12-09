@@ -2,10 +2,12 @@
 
 Ouvrez le dossier indiqué dans le cours, puis son `README.md`.
 
-- [Exercices complémentaires et mini-TP Pareto](mise_en_route/)
 - [Support DuckDB](duckdb/)
+- [Mini-TP Pareto avec DuckDB](mise_en_route/09_sales_pareto/README.md)
 - [Support Pytest et DuckDB](pytest_duckdb/)
 - [Support pandas et PostgreSQL](ventes_postgres/)
+- [Support ETL et ELT](mise_en_route/01_water_meter/README.md)
+- [Support sur l’étoile des ventes](schema_etoile/01_ventes/README.md)
 - [Cadrage métier](01_besoin_metier/)
 - [Modélisation en étoile](02_modeliser/)
 - [Préparation des données](03_preparer_donnees/)

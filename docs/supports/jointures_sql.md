@@ -17,15 +17,15 @@ La table `posts` contient les articles. La table `categories` contient les caté
 
 | id | titre | category_id |
 | --- | --- | --- |
-| 1 | Bienvenue | 10 |
-| 2 | Notes de version | `NULL` |
+| 101 | Carnet de voyage | 11 |
+| 102 | Notes internes | `NULL` |
 
 ### Catégories (`categories`)
 
 | id | nom |
 | --- | --- |
-| 10 | Actualités |
-| 20 | Tutoriels |
+| 11 | Journal |
+| 21 | Conseils |
 
 ---
 
@@ -35,9 +35,9 @@ Dans la requête, `posts` est à gauche et `categories` est à droite.
 
 | Jointure | Résultat dans cet exemple |
 | --- | --- |
-| `INNER JOIN` | Une ligne pour **Bienvenue**, qui a une catégorie. |
-| `LEFT JOIN` | Tous les articles. **Notes de version** reste avec une catégorie à `NULL`. |
-| `RIGHT JOIN` | Toutes les catégories. **Tutoriels** reste avec un article à `NULL`. |
+| `INNER JOIN` | Une ligne pour **Carnet de voyage**, qui a une catégorie. |
+| `LEFT JOIN` | Tous les articles. **Notes internes** reste avec une catégorie à `NULL`. |
+| `RIGHT JOIN` | Toutes les catégories. **Conseils** reste avec un article à `NULL`. |
 
 ```sql
 SELECT p.titre, c.nom AS categorie
@@ -48,8 +48,8 @@ ORDER BY p.id;
 
 | titre | categorie |
 | --- | --- |
-| Bienvenue | Actualités |
-| Notes de version | `NULL` |
+| Carnet de voyage | Journal |
+| Notes internes | `NULL` |
 
 ---
 

@@ -1,6 +1,6 @@
 # Exercice — Trouver les catégories sans article
 
-Créez les deux tables de l’exemple dans une connexion DuckDB en mémoire.
+Dans JupyterLab, chargez le jeu de l’exercice dans une connexion DuckDB en mémoire. Le script crée `posts` et `categories`.
 
 ```python
 from pathlib import Path
@@ -12,6 +12,6 @@ db.execute(sql.read_text())
 ```
 
 1. Joignez `posts AS p` à `categories AS c` avec `RIGHT JOIN`. Affichez le nom des catégories et le titre des articles associés.
-2. Filtrez le résultat pour afficher uniquement les catégories sans article. Que vaut `p.id` sur ces lignes ?
+2. Examinez `p.id`, puis utilisez-le pour isoler les catégories sans article. Affichez leur identifiant `c.id` et leur nom `c.nom`.
 
-Rendez la requête et le résultat.
+**À rendre.** Les deux requêtes, leurs résultats et une phrase qui explique la valeur de `p.id` quand aucun article ne correspond.

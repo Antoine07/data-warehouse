@@ -55,8 +55,8 @@
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Rappel SQL · Bases relationnelles <span class="pill">1 / 6</span></p>
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Cours <span class="pill">1 / 6</span></p>
             <div class="prose">
 <h1 id="atomicit%C3%A9--valider-une-op%C3%A9ration-enti%C3%A8re">Atomicité · Valider une opération entière</h1>
 <p>Le sigle <strong>ACID</strong> réunit l’<strong>atomicité</strong>, la <strong>cohérence</strong>, l’<strong>isolation</strong> et la <strong>durabilité</strong>. L’atomicité regroupe plusieurs écritures dans une même opération. Ici, transférer du stock revient à retirer des unités du dépôt A et à ajouter la même quantité au dépôt B.</p>
@@ -84,8 +84,8 @@
 <p><code>BEGIN</code> ouvre la transaction. <code>COMMIT</code> valide les deux écritures ensemble. A possède 7 unités et B en possède 8. <a href="https://www.postgresql.org/docs/17/tutorial-transactions.html">Transactions dans PostgreSQL</a></p>
             </div>
           </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Rappel SQL · Bases relationnelles <span class="pill">2 / 6</span></p>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 6</span></p>
             <div class="prose">
 <h2 id="coh%C3%A9rence--faire-respecter-une-r%C3%A8gle">Cohérence · Faire respecter une règle</h2>
 <p>La <strong>cohérence</strong> signifie que les données validées respectent les règles du modèle. Par exemple, <code>CHECK (quantite &gt;= 0)</code> impose un stock positif ou nul. Exécutez les instructions une à une dans <code>psql</code>.</p>
@@ -102,7 +102,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Rappel SQL · Bases relationnelles <span class="pill">3 / 6</span></p>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 6</span></p>
             <div class="prose">
 <h2 id="exercice--v%C3%A9rifier-un-transfert-et-son-annulation">Exercice — Vérifier un transfert et son annulation</h2>
 <p>Réinitialisez le stock avec la première slide. Le dépôt A contient 10 unités et B en contient 5.</p>
@@ -114,8 +114,8 @@
 <p><strong>À rendre.</strong> Les trois relevés de stock et une phrase qui explique la contrainte déclenchée et l’effet du <code>ROLLBACK</code>.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Rappel SQL · Bases relationnelles <span class="pill">4 / 6</span></p>
+          <article class="slide-card theory" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Cours <span class="pill">4 / 6</span></p>
             <div class="prose">
 <h2 id="isolation--observer-deux-sessions">Isolation · Observer deux sessions</h2>
 <p>L’<strong>isolation</strong> règle ce qu’une session peut voir pendant qu’une autre modifie les données. Au niveau <code>READ COMMITTED</code>, une lecture dans B utilise l’état validé au début de sa requête.</p>
@@ -130,8 +130,8 @@
 <p>B lit le stock du dernier état validé. Dans A, exécutez <code>COMMIT;</code>. Dans B, relancez le même <code>SELECT</code> pour voir la nouvelle quantité, puis terminez par <code>COMMIT;</code>. <a href="https://www.postgresql.org/docs/17/transaction-iso.html#XACT-READ-COMMITTED">Isolation READ COMMITTED</a></p>
             </div>
           </article>
-          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Rappel SQL · Bases relationnelles <span class="pill">5 / 6</span></p>
+          <article class="slide-card theory" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Cours <span class="pill">5 / 6</span></p>
             <div class="prose">
 <h2 id="durabilit%C3%A9--retrouver-un-r%C3%A9sultat-valid%C3%A9">Durabilité · Retrouver un résultat validé</h2>
 <p>Avec les réglages de l’atelier, un <code>COMMIT</code> confirmé rend les écritures <strong>durables</strong>. PostgreSQL utilise un journal appelé <strong>WAL</strong> pour récupérer les écritures validées après une interruption. Le volume Docker conserve les fichiers de la base sur le disque.</p>
@@ -142,14 +142,14 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Rappel SQL · Bases relationnelles <span class="pill">6 / 6</span></p>
+            <p class="question-kicker" id="slide-label-6">Exercice <span class="pill">6 / 6</span></p>
             <div class="prose">
 <h2 id="exercice--suivre-un-transfert-depuis-deux-sessions">Exercice — Suivre un transfert depuis deux sessions</h2>
-<p>Réinitialisez le stock avec la première slide. Ouvrez deux consoles <code>psql</code> sur la base <code>formation</code>.</p>
+<p>Réinitialisez le stock avec le bloc « Initialiser le stock » de la première slide. Ouvrez deux consoles <code>psql</code> sur la base <code>formation</code>. La console 1 réalise les écritures. La console 2 observe le stock.</p>
 <ol>
-<li>Dans A, transférez 2 unités du dépôt A vers le dépôt B. Laissez la transaction ouverte.</li>
-<li>Dans B, commencez une transaction en <code>READ COMMITTED</code> et affichez les deux stocks. Validez le transfert dans A, puis relancez la lecture dans B.</li>
-<li>Terminez la transaction de B. Fermez puis rouvrez la console et relisez les stocks.</li>
+<li>Dans la console 1, démarrez une transaction et transférez 2 unités du dépôt A vers le dépôt B. Laissez cette transaction ouverte.</li>
+<li>Dans la console 2, démarrez une transaction en <code>READ COMMITTED</code> et affichez les deux stocks. Validez ensuite le transfert dans la console 1. En restant dans la transaction de la console 2, relancez le même <code>SELECT</code>.</li>
+<li>Terminez la transaction de la console 2. Fermez-la, ouvrez une nouvelle console sur <code>formation</code> et relisez les stocks.</li>
 </ol>
 <p><strong>À rendre.</strong> Les trois lectures et une explication de ce que chacune permet d’observer sur l’isolation ou la persistance.</p>
             </div>

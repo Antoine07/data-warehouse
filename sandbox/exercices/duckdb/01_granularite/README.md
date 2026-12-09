@@ -1,5 +1,9 @@
 # Exercice — Compter chaque vente une fois
 
-Sur les trois lignes du tableau, calculez le chiffre d’affaires net affiché si vous les additionnez toutes. Refaites le calcul avec une seule occurrence de V02. Indiquez quelles valeurs conserver pour retrouver la remise de V01 ultérieurement.
+Travaillez à la main sur les trois lignes du tableau d’ouverture. Pour chaque ligne, calculez `quantité × prix unitaire × (1 − taux de remise)`.
 
-**À rendre.** Deux montants, leur différence et les champs utiles.
+1. Additionnez les trois montants nets.
+2. Refaites le total avec une seule occurrence de `V02` et mesurez l’écart en euros.
+3. Indiquez quel identifiant et quelle valeur de remise garder pour retrouver la remise de `V01`.
+
+**À rendre.** Les calculs ligne par ligne, les deux totaux, leur différence et les champs à conserver.

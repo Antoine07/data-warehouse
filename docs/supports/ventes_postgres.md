@@ -80,7 +80,7 @@ display(loaded)
 
 </details>
 
-Pour afficher les graphiques des exercices, lancez leurs scripts avec `%run` dans un notebook.
+Le CSV de cet atelier est `data/ventes_atelier_postgres.csv`. Les scripts reprennent la connexion créée avec `DATABASE_URL`. Commencez par l’exercice 01, qui crée `atelier_ventes.fact_sales`. Pour lancer un exercice dans un notebook et voir ses graphiques, placez-vous dans `/atelier` avec `%cd /atelier`, puis utilisez `%run` suivi du chemin sous `exercices/ventes_postgres/`.
 
 ---
 
@@ -117,7 +117,7 @@ Un produit à 600 € sur un total de 1 000 € contribue à hauteur de 60 %. Le
 
 [Énoncé de l’exercice](../../sandbox/exercices/ventes_postgres/03_contributions/README.md)
 
-<details><summary>Graphique de référence</summary>
+<details><summary>Correction — graphique et lecture</summary>
 <figure class="course-diagram sales-reference">
   <a href="../assets/ventes_postgres/contributions.png"><img src="../assets/ventes_postgres/contributions.png" alt="Contribution au chiffre d’affaires. Écran 60,90 %, Clavier 20,00 % et Casque 19,10 %." loading="lazy"></a>
   <figcaption>Le chiffre d’affaires total vaut 1 675 €. Les trois contributions totalisent 100 %, aux arrondis près.</figcaption>
@@ -158,7 +158,7 @@ Dans l’exercice, les six ventes forment le lot de référence. Utilisez `std(d
 
 [Énoncé de l’exercice](../../sandbox/exercices/ventes_postgres/04_zscore/README.md)
 
-<details><summary>Graphique de référence</summary>
+<details><summary>Correction — graphique et lecture</summary>
 <figure class="course-diagram sales-reference">
   <a href="../assets/ventes_postgres/zscore.png"><img src="../assets/ventes_postgres/zscore.png" alt="Scores standardisés des six ventes avec les seuils −2 et 2. V06 atteint environ 1,9992." loading="lazy"></a>
   <figcaption>Au seuil strict de 2, aucune vente n’est signalée. Avec un seuil de 1,5, seule V06 est signalée.</figcaption>
@@ -199,7 +199,7 @@ Sur un diagramme de Pareto, les barres représentent le chiffre d’affaires et 
 
 [Énoncé de l’exercice](../../sandbox/exercices/ventes_postgres/06_pareto/README.md)
 
-<details><summary>Graphique de référence</summary>
+<details><summary>Correction — graphique et lecture</summary>
 <figure class="course-diagram sales-reference">
   <a href="../assets/ventes_postgres/pareto.png"><img src="../assets/ventes_postgres/pareto.png" alt="Diagramme de Pareto. Le cumul atteint 60,90 % après Écran, 80,90 % après Clavier et 100 % après Casque." loading="lazy"></a>
   <figcaption>Écran et Clavier suffisent pour atteindre le seuil de 80 %. Leur cumul est de 80,90 %.</figcaption>
@@ -210,9 +210,29 @@ Sur un diagramme de Pareto, les barres représentent le chiffre d’affaires et 
 
 ## Comparer la dispersion relative
 
-Le **coefficient de variation** rapporte l’écart-type <var>s</var> à la moyenne <var>x̄</var> · <var>CV</var> = <var>s</var> ÷ <var>x̄</var>. Il compare la dispersion de produits dont les ventes ont des montants moyens différents.
+L’**écart-type** mesure la dispersion absolue. Pour des montants de vente, il s’exprime en euros. Le **coefficient de variation** mesure cette dispersion relativement au montant moyen. On le calcule avec **<var>CV</var> = <var>s</var> ÷ <var>x̄</var>**, où <var>s</var> désigne l’écart-type et <var>x̄</var> la moyenne.
 
-Pour chaque produit, pandas calcule ici l’écart-type échantillonnal avec `std(ddof=1)`. Il faut au moins deux ventes et une moyenne positive pour calculer le coefficient dans cet exercice.
+Dans cet exemple de cours, les deux écarts-types sont en euros. Les moyennes donnent deux échelles de grandeur différentes.
+
+| Indicateur | Clavier | Ordinateur |
+| --- | ---: | ---: |
+| Montant moyen d’une vente | 50 € | 1 000 € |
+| Écart-type | 10 € | 100 € |
+| Coefficient de variation | 20 % | 10 % |
+
+Les ventes de l’ordinateur ont une dispersion plus élevée en euros. Rapportées à leur montant moyen, les ventes du clavier sont plus dispersées.
+
+---
+
+## Pourquoi diviser par la moyenne ?
+
+L’écart-type et la moyenne s’expriment dans la même unité. Leur rapport est **sans dimension** et peut se lire en pourcentage.
+
+Pour le clavier, passer des euros aux centimes multiplie les deux nombres par 100. Le coefficient reste identique.
+
+**10 € ÷ 50 € = 1 000 centimes ÷ 5 000 centimes = 0,20 = 20 %**
+
+Dans le data mart, ce rapport permet de comparer la variabilité des montants de vente entre produits. Pour chaque produit, utilisez l’écart-type échantillonnal `std(ddof=1)`. Dans l’exercice, le coefficient est défini lorsque le produit a au moins deux ventes et une moyenne strictement positive.
 
 ---
 
@@ -220,7 +240,7 @@ Pour chaque produit, pandas calcule ici l’écart-type échantillonnal avec `st
 
 [Énoncé de l’exercice](../../sandbox/exercices/ventes_postgres/07_variabilite/README.md)
 
-<details><summary>Graphique de référence</summary>
+<details><summary>Correction — graphique et lecture</summary>
 <figure class="course-diagram sales-reference">
   <a href="../assets/ventes_postgres/variabilite.png"><img src="../assets/ventes_postgres/variabilite.png" alt="Coefficients de variation. Clavier 69,66 %, Écran 66,81 % et Casque indéfini pour une seule vente." loading="lazy"></a>
   <figcaption>Clavier présente la plus grande dispersion relative parmi les produits évaluables. Casque a une seule vente et son coefficient est indéfini.</figcaption>

@@ -64,7 +64,9 @@ La boutique enregistre ses ventes en continu. Chaque matin, l’analyste veut re
 
 **Pourquoi est-il léger à installer ?** Dans cette configuration, DuckDB fonctionne sans serveur supplémentaire. pandas est une bibliothèque Python qui manipule des tableaux en mémoire. DuckDB sait interroger ces tableaux, lire des fichiers et conserver des tables sur disque.
 
-**À préparer.** Dans JupyterLab, créez un notebook Python et exécutez les cellules du support dans l’ordre. Les données sont dans `/atelier/data/`. Pour les ventes nettoyées, utilisez le notebook dans `exercices/duckdb/04_nettoyer_ventes/`.
+**À préparer.** Dans JupyterLab, créez un notebook Python sous `/atelier/duckdb/`. Exécutez les cellules du support dans l’ordre. Les données sont dans `/atelier/data/`.
+
+`duckdb.connect(":memory:")` ouvre une base en mémoire. Un chemin de fichier passé à `connect()` ouvre une base sur disque. `db.close()` ferme la connexion.
 
 [Comprendre le moteur DuckDB](https://duckdb.org/why_duckdb)
 
@@ -87,6 +89,8 @@ La boutique enregistre ses ventes en continu. Chaque matin, l’analyste veut re
 </figure>
 
 Le montant brut des trois ventes illustrées vaut **750 €**. Pour le calculer, on lit la quantité et le prix unitaire de chaque ligne.
+
+Sur une connexion `db`, `db.execute("CREATE OR REPLACE TABLE demo AS SELECT 42 AS valeur")` crée une table à partir d’une requête. Affichez son contenu avec `db.sql("SELECT * FROM demo").show()`.
 
 ---
 
@@ -202,7 +206,7 @@ Deux lignes du résultat permettent de comparer les cas.
 | V04 | 0 | 0 | `FALSE` | 4 × 100 € = 400 € |
 | V05 | Vide, donc `NULL` | 0 | `TRUE` | 2 × 80 € = 160 € |
 
-Le filtre garde les remises vides et les zéros saisis. `COALESCE` applique zéro à une case vide. Le booléen `discount_missing` permet de retrouver son origine dans `sales_clean`.
+Le filtre garde les remises vides et les zéros saisis. `COALESCE` applique zéro à une case vide. Le booléen `discount_missing` permet de retrouver son origine dans `sales_clean`. Dans le pipeline complet, contrôlez d’abord les remises renseignées. Une remise renseignée que `TRY_CAST` transforme en `NULL` doit recevoir un motif de rejet.
 
 <details><summary>Vérifier les prix renseignés</summary>
 
@@ -222,7 +226,7 @@ db.sql("""
 """).show()
 ```
 
-La requête retrouve **V43**. Son prix brut vaut `erreur` et la conversion donne `NULL`. Cette vente va dans `sales_rejected` pour vérification dans la source.
+Cette requête identifie les prix renseignés dont la conversion échoue. Le prix brut permet de documenter le rejet.
 
 </details>
 
@@ -262,22 +266,28 @@ db.sql("""
 
 ## Que devient un produit inconnu ?
 
-La vente V07 mentionne P99. L’équipe veut la repérer même si le catalogue ne contient aucune fiche correspondante. Réutilisez le DataFrame `products`.
+Dans cet exemple de démonstration, une vente porte un code absent du catalogue. On place les ventes à gauche pour garder chaque vente, même quand aucun produit ne correspond.
 
 ```python
 db.sql("""
+    WITH ventes_demo(sale_id, product_id) AS (
+        VALUES ('D01', 'A01'), ('D02', 'A99')
+    ), catalogue_demo(product_id, product_name) AS (
+        VALUES ('A01', 'Carnet')
+    )
     SELECT s.sale_id, s.product_id, p.product_name
-    FROM sales_clean AS s
-    LEFT JOIN products AS p ON s.product_id = p.product_id
-    WHERE s.sale_id IN ('V04', 'V07')
+    FROM ventes_demo AS s
+    LEFT JOIN catalogue_demo AS p ON s.product_id = p.product_id
     ORDER BY s.sale_id
 """).show()
 ```
 
 | Vente | Produit | Nom trouvé |
 | --- | --- | --- |
-| V04 | P01 | Clavier |
-| V07 | P99 | NULL |
+| D01 | A01 | Carnet |
+| D02 | A99 | `NULL` |
+
+Une jointure interne garde uniquement les correspondances. Pour conserver tout le catalogue, placez-le à droite d’un `RIGHT JOIN` ou à gauche d’un `LEFT JOIN`.
 
 ---
 

@@ -52,8 +52,8 @@
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Rappel SQL · Bases relationnelles <span class="pill">1 / 3</span></p>
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Cours <span class="pill">1 / 3</span></p>
             <div class="prose">
 <h1 id="relier-un-article-%C3%A0-sa-cat%C3%A9gorie">Relier un article à sa catégorie</h1>
 <p>La table <code>posts</code> contient les articles. La table <code>categories</code> contient les catégories. La condition <code>ON p.category_id = c.id</code> relie les deux tables par leur clé de rapprochement.</p>
@@ -73,13 +73,13 @@
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>Bienvenue</td>
-<td>10</td>
+<td>101</td>
+<td>Carnet de voyage</td>
+<td>11</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Notes de version</td>
+<td>102</td>
+<td>Notes internes</td>
 <td><code>NULL</code></td>
 </tr>
 </tbody>
@@ -94,19 +94,19 @@
 </thead>
 <tbody>
 <tr>
-<td>10</td>
-<td>Actualités</td>
+<td>11</td>
+<td>Journal</td>
 </tr>
 <tr>
-<td>20</td>
-<td>Tutoriels</td>
+<td>21</td>
+<td>Conseils</td>
 </tr>
 </tbody>
 </table></div>
             </div>
           </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Rappel SQL · Bases relationnelles <span class="pill">2 / 3</span></p>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 3</span></p>
             <div class="prose">
 <h2 id="choisir-les-lignes-%C3%A0-conserver">Choisir les lignes à conserver</h2>
 <p>Dans la requête, <code>posts</code> est à gauche et <code>categories</code> est à droite.</p>
@@ -120,15 +120,15 @@
 <tbody>
 <tr>
 <td><code>INNER JOIN</code></td>
-<td>Une ligne pour <strong>Bienvenue</strong>, qui a une catégorie.</td>
+<td>Une ligne pour <strong>Carnet de voyage</strong>, qui a une catégorie.</td>
 </tr>
 <tr>
 <td><code>LEFT JOIN</code></td>
-<td>Tous les articles. <strong>Notes de version</strong> reste avec une catégorie à <code>NULL</code>.</td>
+<td>Tous les articles. <strong>Notes internes</strong> reste avec une catégorie à <code>NULL</code>.</td>
 </tr>
 <tr>
 <td><code>RIGHT JOIN</code></td>
-<td>Toutes les catégories. <strong>Tutoriels</strong> reste avec un article à <code>NULL</code>.</td>
+<td>Toutes les catégories. <strong>Conseils</strong> reste avec un article à <code>NULL</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -146,11 +146,11 @@
 </thead>
 <tbody>
 <tr>
-<td>Bienvenue</td>
-<td>Actualités</td>
+<td>Carnet de voyage</td>
+<td>Journal</td>
 </tr>
 <tr>
-<td>Notes de version</td>
+<td>Notes internes</td>
 <td><code>NULL</code></td>
 </tr>
 </tbody>
@@ -158,10 +158,10 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Rappel SQL · Bases relationnelles <span class="pill">3 / 3</span></p>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 3</span></p>
             <div class="prose">
 <h2 id="exercice--trouver-les-cat%C3%A9gories-sans-article">Exercice — Trouver les catégories sans article</h2>
-<p>Créez les deux tables de l’exemple dans une connexion DuckDB en mémoire.</p>
+<p>Dans JupyterLab, chargez le jeu de l’exercice dans une connexion DuckDB en mémoire. Le script crée <code>posts</code> et <code>categories</code>.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">import</span> duckdb
 
@@ -171,9 +171,9 @@ db.execute(sql.read_text())
 </code></pre>
 <ol>
 <li>Joignez <code>posts AS p</code> à <code>categories AS c</code> avec <code>RIGHT JOIN</code>. Affichez le nom des catégories et le titre des articles associés.</li>
-<li>Filtrez le résultat pour afficher uniquement les catégories sans article. Que vaut <code>p.id</code> sur ces lignes ?</li>
+<li>Examinez <code>p.id</code>, puis utilisez-le pour isoler les catégories sans article. Affichez leur identifiant <code>c.id</code> et leur nom <code>c.nom</code>.</li>
 </ol>
-<p>Rendez la requête et le résultat.</p>
+<p><strong>À rendre.</strong> Les deux requêtes, leurs résultats et une phrase qui explique la valeur de <code>p.id</code> quand aucun article ne correspond.</p>
             </div>
             <div class="chapter-end"><a class="button primary" href="duckdb.html#que-devient-un-produit-inconnu">Pratiquer les jointures avec DuckDB →</a></div>
           </article>

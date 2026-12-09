@@ -59,7 +59,7 @@
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card recap" id="slide-1" aria-labelledby="slide-label-1">
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
             <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 10</span></p>
             <div class="prose">
 <h1 id="d%C3%A9marrer-latelier-et-ouvrir-jupyterlab">Démarrer l’atelier et ouvrir JupyterLab</h1>
@@ -80,7 +80,7 @@ docker compose -f docker/compose.yaml port atelier 8888
 </ol>
             </div>
           </article>
-          <article class="slide-card recap" id="slide-2" aria-labelledby="slide-label-2" hidden>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
             <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 10</span></p>
             <div class="prose">
 <h2 id="exemple-de-test-unitaire">Exemple de test unitaire</h2>
@@ -106,7 +106,7 @@ docker compose -f docker/compose.yaml port atelier 8888
 <p>Dans les fichiers d’exercice à compléter, remplacez <code>pytest.fail</code> par vos assertions.</p>
             </div>
           </article>
-          <article class="slide-card recap" id="slide-3" aria-labelledby="slide-label-3" hidden>
+          <article class="slide-card theory" id="slide-3" aria-labelledby="slide-label-3" hidden>
             <p class="question-kicker" id="slide-label-3">Rappel <span class="pill">3 / 10</span></p>
             <div class="prose">
 <h2 id="exemple-de-test-dint%C3%A9gration">Exemple de test d’intégration</h2>
@@ -134,7 +134,7 @@ docker compose -f docker/compose.yaml port atelier 8888
 <p>Avec <code>:memory:</code>, chaque test part d’une base vide. À la sortie de <code>with</code>, la connexion se ferme et ses données disparaissent.</p>
             </div>
           </article>
-          <article class="slide-card recap" id="slide-4" aria-labelledby="slide-label-4" hidden>
+          <article class="slide-card theory" id="slide-4" aria-labelledby="slide-label-4" hidden>
             <p class="question-kicker" id="slide-label-4">Rappel <span class="pill">4 / 10</span></p>
             <div class="prose">
 <h2 id="entrer-dans-le-conteneur-et-lancer-pytest">Entrer dans le conteneur et lancer Pytest</h2>
@@ -149,13 +149,13 @@ python -m pytest -v test_exemple.py test_integration.py
             </div>
           </article>
           <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 10</span></p>
+            <p class="question-kicker" id="slide-label-5">Exercice <span class="pill">5 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-00--tester-le-nettoyage-des-temp%C3%A9ratures">Exercice 00 — Tester le nettoyage des températures</h2>
 <p>Complétez les deux fonctions de <code>temperatures.py</code>. Elles reçoivent un tableau NumPy. Écrivez les tests dans <code>test_temperatures.py</code> en suivant les étapes AAA.</p>
 <ol>
 <li><strong>Filtrez les températures.</strong> <code>positive_temperatures</code> garde les valeurs strictement positives. Complétez le test sur <code>[-2, 0, 5, 8]</code>, puis ajoutez un cas avec des valeurs toutes négatives et un autre avec <code>np.nan</code>. Utilisez <code>np.testing.assert_array_equal</code> pour comparer les tableaux.</li>
-<li><strong>Testez le nettoyage.</strong> <code>clean_temperatures</code> remplace les valeurs manquantes ou hors de l’intervalle [−20, 25] °C, bornes incluses, par la moyenne des valeurs valides. Vérifiez que <code>[2, 8, np.nan, 65]</code> devient <code>[2, 8, 5, 5]</code>.</li>
+<li><strong>Testez le nettoyage.</strong> <code>clean_temperatures</code> remplace les valeurs manquantes ou hors de l’intervalle [−20, 25] °C, bornes incluses, par la moyenne des valeurs valides. Sur <code>[2, 8, np.nan, 65]</code>, calculez à la main le tableau attendu, puis comparez-le au résultat de la fonction.</li>
 <li><strong>Contrôlez le lot de janvier.</strong> Le fichier de test charge <code>january</code> depuis <code>data/january_temperatures.csv</code>. Vérifiez que le résultat contient 31 valeurs, toutes renseignées et dans l’intervalle autorisé. Vérifiez que les valeurs initialement valides sont conservées à leur position.</li>
 <li><strong>Prévoyez le cas sans valeur valide.</strong> La fonction doit lever <code>ValueError</code> si le tableau ne contient aucune valeur valide. Vérifiez ce comportement dans un test avec <code>pytest.raises(ValueError)</code>.</li>
 </ol>
@@ -164,17 +164,17 @@ python -m pytest -v test_exemple.py test_integration.py
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 10</span></p>
+            <p class="question-kicker" id="slide-label-6">Exercice <span class="pill">6 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-01--convertir-une-quantit%C3%A9">Exercice 01 — Convertir une quantité</h2>
-<p>Complétez <code>test_conversion.py</code>. Convertissez la quantité textuelle <code>&quot;12&quot;</code> avec <code>TRY_CAST</code> et vérifiez que le résultat est l’entier <code>12</code>. Récupérez une seule valeur avec <code>fetchone()[0]</code>.</p>
+<p>Complétez <code>test_conversion.py</code>. Convertissez la quantité textuelle <code>&quot;12&quot;</code> en <code>INTEGER</code> avec <code>TRY_CAST</code>. Récupérez une seule valeur avec <code>fetchone()[0]</code>, puis vérifiez qu’elle est de type entier et qu’elle représente la même quantité.</p>
 <p>Dans la requête, <code>?</code> représente le paramètre. Passez <code>[quantity]</code> comme second argument de <code>db.execute</code>.</p>
 <p><strong>Lancer le test.</strong> Depuis <code>/atelier</code>, exécutez <code>python -m pytest -v exercices/pytest_duckdb/01_conversion</code>.</p>
 <p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 10</span></p>
+            <p class="question-kicker" id="slide-label-7">Exercice <span class="pill">7 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-02--remplacer-une-remise-manquante">Exercice 02 — Remplacer une remise manquante</h2>
 <p>Complétez <code>test_remise_absente.py</code>. La remise absente est représentée par <code>None</code> en Python et par <code>NULL</code> en SQL. Appliquez la convention du cours avec <code>COALESCE</code> et vérifiez que la remise obtenue vaut zéro.</p>
@@ -183,7 +183,7 @@ python -m pytest -v test_exemple.py test_integration.py
             </div>
           </article>
           <article class="slide-card exercise" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 10</span></p>
+            <p class="question-kicker" id="slide-label-8">Exercice <span class="pill">8 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-03--supprimer-les-doublons">Exercice 03 — Supprimer les doublons</h2>
 <p>La table fournie dans <code>test_doublons.py</code> contient une seule colonne, <code>sale_id</code>, avec <code>V01</code>, <code>V01</code> et <code>V02</code>. Sélectionnez les identifiants distincts, triez-les et vérifiez que chaque vente apparaît une fois. Comparez le résultat de <code>fetchall()</code> à une liste de tuples.</p>
@@ -192,7 +192,7 @@ python -m pytest -v test_exemple.py test_integration.py
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 10</span></p>
+            <p class="question-kicker" id="slide-label-9">Exercice <span class="pill">9 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-04--garder-les-quantit%C3%A9s-positives">Exercice 04 — Garder les quantités positives</h2>
 <p>Dans <code>test_quantites_positives.py</code>, la table contient les quantités <code>2</code>, <code>-3</code> et <code>0</code>. Appliquez la règle métier qui conserve uniquement les quantités strictement positives. Vérifiez la liste complète des lignes retenues pour contrôler aussi que zéro est écarté.</p>
@@ -201,11 +201,11 @@ python -m pytest -v test_exemple.py test_integration.py
             </div>
           </article>
           <article class="slide-card exercise" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 10</span></p>
+            <p class="question-kicker" id="slide-label-10">Exercice <span class="pill">10 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-05--v%C3%A9rifier-un-mini-etl">Exercice 05 — Vérifier un mini-ETL</h2>
 <p>Dans <code>test_mini_etl.py</code>, les quantités et les prix de <code>sales_raw</code> sont du texte. Convertissez-les avec <code>TRY_CAST</code> en entier et en décimal. Retenez les lignes de quantité strictement positive, puis calculez le nombre de ventes retenues et la somme des produits quantité × prix.</p>
-<p>Vérifiez qu’il reste <strong>une vente</strong> et que le total vaut <code>Decimal(&quot;200.00&quot;)</code>. Le nombre de lignes permet de contrôler le rejet de la quantité illisible. La quantité négative permet de détecter un filtre oublié.</p>
+<p>À partir des lignes de la partie Arrange, déterminez à la main quelles ventes passent le filtre. Déduisez leur nombre et leur montant total. Comparez ces deux valeurs à celles renvoyées par DuckDB dans la partie Assert. Utilisez un <code>Decimal</code> pour le montant attendu.</p>
 <p><strong>Lancer le test.</strong> Depuis <code>/atelier</code>, exécutez <code>python -m pytest -v exercices/pytest_duckdb/05_mini_etl</code>.</p>
 <p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
 <p>Une fois les exercices du support complétés, exécutez-les ensemble avec <code>python -m pytest -v exercices/pytest_duckdb</code>.</p>

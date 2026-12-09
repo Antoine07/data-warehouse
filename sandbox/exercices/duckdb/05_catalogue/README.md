@@ -1,5 +1,5 @@
 # Exercice — Retrouver les ventes sans fiche produit
 
-Interrogez toute la table `sales_clean` avec le catalogue `products`. Renvoyez l’identifiant de vente et le code produit des lignes sans correspondance. Comparez votre résultat à celui d’une jointure interne.
+Dans la connexion du nettoyage, partez de toutes les lignes de `sales_clean` et du catalogue `products`. Reliez-les par `product_id`. Choisissez d’abord une jointure qui conserve toutes les ventes, puis isolez celles pour lesquelles le catalogue ne fournit aucune correspondance. Affichez `sale_id` et `product_id` de ces ventes.
 
-**À rendre.** La requête de diagnostic et une phrase expliquant le résultat de la jointure interne.
+**À rendre.** La requête de diagnostic et la liste obtenue. Expliquez ce que deviendraient ces ventes dans une jointure interne.

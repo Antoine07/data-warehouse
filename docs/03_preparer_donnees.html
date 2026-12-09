@@ -85,8 +85,8 @@
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Préparation des données <span class="pill">1 / 36</span></p>
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Cours <span class="pill">1 / 36</span></p>
             <div class="prose">
 <h1 id="pr%C3%A9parer-les-livraisons-pour-lentrep%C3%B4t">Préparer les livraisons pour l’entrepôt</h1>
 <p>Le modèle attend une ligne par livraison. L’export terrain contient plusieurs versions, des heures écrites dans différents fuseaux et des valeurs à vérifier. Le lot préparé doit pouvoir être contrôlé ligne par ligne.</p>
@@ -117,10 +117,12 @@
 </tbody>
 </table></div>
 <p><code>staging</code> est la <strong>zone de préparation</strong> PostgreSQL. Les fichiers bruts et les tables du schéma <code>sources</code> permettent de retrouver la donnée d’origine.</p>
+<p>Ici, vous préparez le lot avec pandas et le chargez dans PostgreSQL. Dans « Du registre au bilan du matin », vous pratiquerez l’ELT sur les livraisons en chargeant les sources brutes et en écrivant les transformations SQL dans DuckDB.</p>
+<p>Une annulation peut rester dans le lot avec une heure de remise absente. La trace GPS est facultative. Les codes chauffeur, véhicule et zone doivent correspondre à leurs référentiels.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Préparation des données <span class="pill">2 / 36</span></p>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 36</span></p>
             <div class="prose">
 <h2 id="suivre-une-ligne-de-la-source-au-lot-pr%C3%A9par%C3%A9">Suivre une ligne de la source au lot préparé</h2>
 <figure class="course-diagram diagram-pipeline" aria-labelledby="flux-legende">
@@ -140,15 +142,21 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Préparation des données <span class="pill">3 / 36</span></p>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--choisir-o%C3%B9-va-chaque-ligne">Exercice — Choisir où va chaque ligne</h2>
-<p>Un lot contient L004, annulée sans heure réelle, L006, livrée sans trace GPS, et une ligne livrée dont le chauffeur est inconnu. Indiquez pour chaque cas si la ligne doit aller dans le lot préparé ou dans les rejets. Précisez le champ manquant ou le motif à conserver.</p>
+<p>Classez trois enregistrements en supposant que les autres champs sont valides.</p>
+<ol>
+<li>Une livraison annulée sans heure réelle.</li>
+<li>Une livraison effectuée sans trace GPS.</li>
+<li>Une livraison effectuée dont le code chauffeur est absent du référentiel.</li>
+</ol>
+<p>Pour chaque cas, choisissez entre le lot préparé et les rejets. Indiquez le champ à laisser vide ou le motif à tracer, selon votre décision.</p>
 <p><strong>À rendre.</strong> Trois décisions avec la règle qui les justifie.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Préparation des données <span class="pill">4 / 36</span></p>
+          <article class="slide-card theory" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Cours <span class="pill">4 / 36</span></p>
             <div class="prose">
 <h2 id="profiler-le-csv-de-livraison">Profiler le CSV de livraison</h2>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
@@ -160,11 +168,11 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
 <span class="hljs-built_in">print</span>(cles.value_counts().loc[<span class="hljs-keyword">lambda</span> comptages: comptages &gt; <span class="hljs-number">1</span>])
 </code></pre>
 <p><code>dtype=&quot;string&quot;</code> garde les codes et les textes dans leur forme brute. La conversion des dates et des coûts suit des règles choisies. <code>str.strip()</code> enlève les espaces en bordure, puis <code>str.upper()</code> unifie la casse des identifiants du cas.</p>
-<p><strong>Résultat attendu</strong> — 15 lignes, avec deux occurrences pour <code>L002</code> et deux pour <code>L011</code> après normalisation des clés.</p>
+<p>Le premier affichage donne le volume brut. Le second permet d’examiner les identifiants qui se répètent après normalisation.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Préparation des données <span class="pill">5 / 36</span></p>
+          <article class="slide-card theory" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Cours <span class="pill">5 / 36</span></p>
             <div class="prose">
 <h2 id="normaliser-les-formats-puis-appliquer-les-r%C3%A8gles">Normaliser les formats, puis appliquer les règles</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -182,8 +190,8 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
 <td>Montant positif ou nul en CHF, avec au plus deux décimales</td>
 </tr>
 <tr>
-<td><code>&quot; l002 &quot;</code></td>
-<td><code>L002</code></td>
+<td><code>&quot; x012 &quot;</code></td>
+<td><code>X012</code></td>
 <td>Codes comparés sans espaces de bord et en majuscules</td>
 </tr>
 <tr>
@@ -192,12 +200,12 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
 <td>Distance en mètres dans la base</td>
 </tr>
 <tr>
-<td>Trace absente pour <code>L006</code></td>
+<td>Trace GPS absente</td>
 <td>Distance inconnue</td>
 <td>La livraison est exploitable avec un indicateur de couverture</td>
 </tr>
 <tr>
-<td><code>-250</code> pour <code>L010</code></td>
+<td>Distance négative</td>
 <td>Rejet <code>distance_negative</code></td>
 <td>Une distance observée doit être positive ou nulle</td>
 </tr>
@@ -207,7 +215,7 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Préparation des données <span class="pill">6 / 36</span></p>
+            <p class="question-kicker" id="slide-label-6">Exercice <span class="pill">6 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--mesurer-leffet-de-la-normalisation">Exercice — Mesurer l’effet de la normalisation</h2>
 <p>Reprenez <code>brutes</code> et <code>cles</code> après la cellule de profilage. Comptez les identifiants que la normalisation a modifiés et le nombre d’identifiants distincts après transformation. Expliquez pourquoi ce dernier nombre ne donne pas encore la taille du lot préparé.</p>
@@ -215,8 +223,8 @@ cles = brutes[<span class="hljs-string">&quot;livraison_id&quot;</span>].<span c
 <p><strong>À rendre.</strong> Les deux compteurs et leur interprétation.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Préparation des données <span class="pill">7 / 36</span></p>
+          <article class="slide-card theory" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">Cours <span class="pill">7 / 36</span></p>
             <div class="prose">
 <h2 id="lire-postgresql-avec-pandas-et-sqlalchemy">Lire PostgreSQL avec pandas et SQLAlchemy</h2>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
@@ -233,11 +241,11 @@ trajets = pd.read_sql(
 <span class="hljs-built_in">print</span>(trajets.head())
 </code></pre>
 <p><strong>Fonctionnement</strong> — <code>create_engine</code> prépare l’accès à la base <code>formation</code>. L’URL <code>postgresql+psycopg</code> choisit PostgreSQL comme dialecte et Psycopg comme pilote. <code>pd.read_sql</code> exécute la requête et retourne un <code>DataFrame</code> de deux colonnes.</p>
-<p><strong>Résultat attendu</strong> — La première ligne associe <code>L001</code> à <code>3200</code> mètres. La requête complète lit 11 mesures. Depuis JupyterLab, <code>postgres</code> est le nom du service Compose. Depuis l’ordinateur qui héberge Docker, utiliser <code>127.0.0.1</code> et le port publié. En fin de script, libérer le moteur avec <code>engine.dispose()</code>.</p>
+<p>Depuis JupyterLab, <code>postgres</code> est le nom du service Compose. Depuis l’ordinateur qui héberge Docker, utilisez <code>127.0.0.1</code> et le port publié. En fin de script, libérez le moteur avec <code>engine.dispose()</code>.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Préparation des données <span class="pill">8 / 36</span></p>
+          <article class="slide-card theory" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">Cours <span class="pill">8 / 36</span></p>
             <div class="prose">
 <h2 id="sqlalchemy-et-psycopg-ont-des-r%C3%B4les-distincts">SQLAlchemy et Psycopg ont des rôles distincts</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -279,35 +287,35 @@ trajets = pd.read_sql(
         colonnes = [colonne.name <span class="hljs-keyword">for</span> colonne <span class="hljs-keyword">in</span> curseur.description]
         trajets = pd.DataFrame(curseur.fetchall(), columns=colonnes)
 </code></pre>
-<p>Le pilote renvoie les lignes et la description des colonnes. Le bloc <code>with</code> ferme la connexion en sortie. Le résultat contient les mêmes 11 lignes.</p>
+<p>Le pilote renvoie les lignes et la description des colonnes. Le bloc <code>with</code> ferme la connexion en sortie.</p>
 </details>
 <p><a href="https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html">Documentation pandas</a> · <a href="https://docs.sqlalchemy.org/en/20/dialects/postgresql.html#module-sqlalchemy.dialects.postgresql.psycopg">Dialecte Psycopg de SQLAlchemy</a></p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Préparation des données <span class="pill">9 / 36</span></p>
+            <p class="question-kicker" id="slide-label-9">Exercice <span class="pill">9 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--rep%C3%A9rer-les-distances-n%C3%A9gatives">Exercice — Repérer les distances négatives</h2>
 <p>Adaptez la requête exécutée avec <code>pd.read_sql</code> ou Psycopg. Dans <code>sources.trajets</code>, affichez l’identifiant et la distance de chaque trajet dont la distance est strictement négative.</p>
 <p><strong>À rendre.</strong> La requête et les lignes renvoyées.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Préparation des données <span class="pill">10 / 36</span></p>
+          <article class="slide-card theory" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">Cours <span class="pill">10 / 36</span></p>
             <div class="prose">
 <h2 id="comparer-deux-heures-sur-la-m%C3%AAme-%C3%A9chelle">Comparer deux heures sur la même échelle</h2>
-<p>Pour <code>L002</code>, la promesse est à <code>09:30+01:00</code> et la livraison réelle à <code>08:40Z</code>. <code>Z</code> indique UTC.</p>
-<pre tabindex="0"><code class="language-python">heures = pd.Series([<span class="hljs-string">&quot;2026-12-01T09:30:00+01:00&quot;</span>, <span class="hljs-string">&quot;2026-12-01T08:40:00Z&quot;</span>])
+<p>Pour une livraison de démonstration, la promesse est à <code>14:00+01:00</code> et la remise à <code>13:07Z</code>. <code>Z</code> indique UTC.</p>
+<pre tabindex="0"><code class="language-python">heures = pd.Series([<span class="hljs-string">&quot;2026-01-10T14:00:00+01:00&quot;</span>, <span class="hljs-string">&quot;2026-01-10T13:07:00Z&quot;</span>])
 utc = pd.to_datetime(heures, <span class="hljs-built_in">format</span>=<span class="hljs-string">&quot;ISO8601&quot;</span>, utc=<span class="hljs-literal">True</span>)
 ecart = (utc.iloc[<span class="hljs-number">1</span>] - utc.iloc[<span class="hljs-number">0</span>]).total_seconds() / <span class="hljs-number">60</span>
 <span class="hljs-built_in">print</span>(ecart)
 </code></pre>
-<p>La promesse vaut <code>08:30 UTC</code>. Le résultat est <strong>10 minutes</strong> de retard. Pour le regroupement par jour, convertir ensuite vers <code>Europe/Zurich</code> avant d’extraire la date. <code>L005</code> appartient ainsi au 1er décembre local.</p>
+<p>La promesse vaut <code>13:00 UTC</code>. L’écart est de <strong>7 minutes</strong>. Pour obtenir le jour métier, convertissez l’instant vers <code>Europe/Zurich</code> avant d’extraire sa date. Un instant en fin de journée UTC peut se lire le lendemain à Genève.</p>
 <p>Les horaires de ce lot doivent indiquer un décalage explicite. Sans ce décalage, la ligne reçoit un motif de rejet.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Préparation des données <span class="pill">11 / 36</span></p>
+          <article class="slide-card theory" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">Cours <span class="pill">11 / 36</span></p>
             <div class="prose">
 <h2 id="d%C3%A9partager-les-versions-dune-livraison">Départager les versions d’une livraison</h2>
 <ol>
@@ -316,53 +324,59 @@ ecart = (utc.iloc[<span class="hljs-number">1</span>] - utc.iloc[<span class="hl
 <li>En cas d’égalité à la date d’export la plus récente, isoler les lignes en <code>version_ambigue</code>.</li>
 <li>Appliquer les autres règles au dernier enregistrement retenu.</li>
 </ol>
-<p>Pour <code>L002</code>, l’export de 11 h est la version à retenir. Pour <code>L011</code>, deux coûts sont associés au même export. Les deux lignes partent en rejet pour vérification auprès de la source.</p>
+<p>Par exemple, entre un export à 8 h et un export à 9 h pour un même identifiant, la version de 9 h est candidate aux contrôles. Avec deux exports au dernier instant, on conserve la trace des deux lignes dans les rejets.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Préparation des données <span class="pill">12 / 36</span></p>
+            <p class="question-kicker" id="slide-label-12">Exercice <span class="pill">12 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--pr%C3%A9voir-le-r%C3%A9sultat-de-la-pr%C3%A9paration">Exercice — Prévoir le résultat de la préparation</h2>
 <p><strong>Objectif</strong> — Appliquer la normalisation, le choix de version et le fuseau. <strong>Prérequis</strong> — Lecture du CSV de départ.</p>
-<p>Sur <code>L002</code>, indiquer la clé normalisée, la version retenue et le retard. Sur <code>L005</code>, donner le jour local de livraison. Utiliser les valeurs du CSV et justifier chaque réponse par une règle.</p>
+<p>Travaillez à partir de <code>data/deliveries.csv</code>.</p>
+<ol>
+<li>Retrouvez toutes les lignes de <code>L002</code> après normalisation de <code>livraison_id</code>. Comparez leurs <code>exporte_a</code>, choisissez la version à retenir, puis calculez le retard en minutes avec <code>promise_a</code> et <code>livree_a</code> sur une même échelle de temps.</li>
+<li>Pour <code>L005</code>, convertissez <code>livree_a</code> en heure de Genève. Notez la date locale à retenir pour un regroupement par jour de remise.</li>
+</ol>
 <p><strong>Livrable et réussite</strong> — Deux fiches courtes avec le résultat prévu et les champs qui le justifient.</p>
 <details><summary>Indices gradués</summary>
 <ol>
 <li>Pour <code>L002</code>, comparer les horodatages <code>exporte_a</code> après normalisation de l’identifiant.</li>
-<li>Pour <code>L005</code>, convertir <code>23:20Z</code> en heure de Genève avant de lire la date.</li>
+<li>Pour <code>L005</code>, lire le décalage d’origine avant de convertir l’instant vers <code>Europe/Zurich</code>.</li>
 </ol>
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Préparation des données <span class="pill">13 / 36</span></p>
+          <article class="slide-card theory" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">Cours <span class="pill">13 / 36</span></p>
             <div class="prose">
 <h2 id="contr%C3%B4ler-la-cardinalit%C3%A9-de-la-jointure">Contrôler la cardinalité de la jointure</h2>
-<pre tabindex="0"><code class="language-python">livraisons = brutes.assign(livraison_id=cles)
-enrichies = livraisons.merge(
-    trajets, how=<span class="hljs-string">&quot;left&quot;</span>, on=<span class="hljs-string">&quot;livraison_id&quot;</span>, validate=<span class="hljs-string">&quot;many_to_one&quot;</span>
+<pre tabindex="0"><code class="language-python">articles = pd.DataFrame({<span class="hljs-string">&quot;article_id&quot;</span>: [<span class="hljs-string">&quot;A01&quot;</span>, <span class="hljs-string">&quot;A02&quot;</span>]})
+poids = pd.DataFrame({<span class="hljs-string">&quot;article_id&quot;</span>: [<span class="hljs-string">&quot;A01&quot;</span>], <span class="hljs-string">&quot;poids_kg&quot;</span>: [<span class="hljs-number">2</span>]})
+articles_enrichis = articles.merge(
+    poids, how=<span class="hljs-string">&quot;left&quot;</span>, on=<span class="hljs-string">&quot;article_id&quot;</span>, validate=<span class="hljs-string">&quot;many_to_one&quot;</span>
 )
-<span class="hljs-built_in">print</span>(<span class="hljs-built_in">len</span>(enrichies))
+display(articles_enrichis)
 </code></pre>
-<p>La jointure gauche conserve les lignes du dispatch, y compris celles qui n’ont pas de trace. <code>validate=&quot;many_to_one&quot;</code> exige un identifiant unique du côté des trajets. Le lot enrichi contient encore <strong>15 lignes</strong> à cette étape.</p>
+<p>La jointure gauche conserve <code>A02</code> avec un poids manquant. <code>validate=&quot;many_to_one&quot;</code> exige un identifiant unique à droite et autorise plusieurs lignes portant cet identifiant à gauche. Dans le TP, le dispatch joue le rôle de la table de gauche et les mesures GPS celui de la table de droite.</p>
 <p>Après la sélection des versions et la validation métier, il doit rester une seule ligne par <code>livraison_id</code> dans le lot préparé. Vérifier aussi les codes <code>chauffeur_id</code>, <code>vehicule_id</code> et <code>zone_id</code> dans les référentiels.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Préparation des données <span class="pill">14 / 36</span></p>
+          <article class="slide-card theory" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">Cours <span class="pill">14 / 36</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-le-volume-apr%C3%A8s-enrichissement">Vérifier le volume après enrichissement</h2>
 <p>Comparez les effectifs avant et après l’ajout des traces. Une ligne en moins peut signaler une jointure interne qui a retiré une livraison sans trajet. Une ligne en plus peut signaler plusieurs correspondances pour le même identifiant.</p>
-<p>Vérifiez aussi les valeurs sur quelques lignes du résultat. Sur le lot de l’atelier, L006 est une livraison effectuée dont la distance doit rester inconnue.</p>
+<p>Vérifiez aussi les valeurs ajoutées. Pour une livraison sans correspondance GPS, la jointure doit conserver la ligne avec une distance inconnue.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Préparation des données <span class="pill">15 / 36</span></p>
+            <p class="question-kicker" id="slide-label-15">Exercice <span class="pill">15 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--corriger-une-jointure-qui-perd-des-livraisons">Exercice — Corriger une jointure qui perd des livraisons</h2>
 <p><strong>Objectif</strong> — Déboguer l’enrichissement avec les traces. <strong>Prérequis</strong> — <code>merge</code>, cardinalité et trace facultative.</p>
-<p>Un collègue exécute <code>livraisons.merge(trajets, on=&quot;livraison_id&quot;)</code>. Il obtient moins de lignes que dans le CSV. Corriger l’instruction, puis vérifier le nombre de lignes et la distance de <code>L006</code>.</p>
-<p><strong>Livrable et réussite</strong> — Une jointure corrigée qui garde les 15 lignes et détecte un identifiant dupliqué côté trajets.</p>
+<p>Reprenez les lignes de <code>brutes</code> avec les identifiants normalisés de <code>cles</code> et nommez ce DataFrame <code>livraisons</code>. Le DataFrame <code>trajets</code> vient de <code>sources.trajets</code>.</p>
+<p>Un collègue exécute <code>livraisons.merge(trajets, on=&quot;livraison_id&quot;)</code>. Il obtient moins de lignes que dans le CSV. Corrigez la jointure pour conserver chaque ligne du dispatch et vérifier l’unicité des clés côté trajets. Comparez les effectifs avant et après. Examinez <code>distance_m</code> pour <code>L006</code> et expliquez la valeur affichée.</p>
+<p><strong>À rendre.</strong> L’instruction corrigée, les effectifs et votre observation sur <code>L006</code>.</p>
 <details><summary>Indices gradués</summary>
 <ol>
 <li>La jointure pandas est interne par défaut.</li>
@@ -371,8 +385,8 @@ enrichies = livraisons.merge(
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Préparation des données <span class="pill">16 / 36</span></p>
+          <article class="slide-card theory" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">Cours <span class="pill">16 / 36</span></p>
             <div class="prose">
 <h2 id="%C3%A9crire-le-lot-dans-une-transaction">Écrire le lot dans une transaction</h2>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> Date, Numeric
@@ -392,11 +406,11 @@ types_sql = {
                   schema=<span class="hljs-string">&quot;staging&quot;</span>, if_exists=<span class="hljs-string">&quot;append&quot;</span>, index=<span class="hljs-literal">False</span>)
 </code></pre>
 <p>Le TP traite le fichier comme un lot complet. La transaction remplace ensemble les lignes préparées et les rejets du lot précédent. Si une insertion échoue, PostgreSQL annule aussi le remplacement. <code>dtype</code> associe explicitement les décimaux et les jours à leurs types PostgreSQL. <code>index=False</code> écrit les colonnes du lot sans ajouter l’index pandas.</p>
-<p>Appliquez cette écriture aux DataFrames de livraisons préparées et de rejets construits dans votre notebook. Les tables de destination sont créées par l’initialisation de PostgreSQL.</p>
+<p>Appliquez cette écriture aux DataFrames <code>preparees</code> et <code>rejets</code> construits dans votre notebook. Les tables de destination sont créées par l’initialisation de PostgreSQL.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-17" aria-labelledby="slide-label-17" hidden>
-            <p class="question-kicker" id="slide-label-17">Préparation des données <span class="pill">17 / 36</span></p>
+          <article class="slide-card theory" id="slide-17" aria-labelledby="slide-label-17" hidden>
+            <p class="question-kicker" id="slide-label-17">Cours <span class="pill">17 / 36</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-le-r%C3%A9sultat-du-traitement">Vérifier le résultat du traitement</h2>
 <p>Une fois le lot chargé depuis votre notebook, exécutez cette requête dans la console PostgreSQL.</p>
@@ -406,16 +420,21 @@ types_sql = {
        <span class="hljs-built_in">sum</span>(cout_chf) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> statut <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;LIVREE&#x27;</span>) <span class="hljs-keyword">AS</span> cout_total_chf
 <span class="hljs-keyword">FROM</span> staging.livraisons_preparees;
 </code></pre>
-<p><strong>Résultat attendu</strong> — 15 lignes source, 7 préparées, 8 rejets. Sur 6 livraisons effectuées, 3 sont à l’heure, 5 ont une distance et leur coût total est de 80,00 CHF. Le coût moyen des six livraisons vaut 13,33 CHF. Relancer le traitement doit reproduire ces comptes.</p>
+<p>Comptez aussi les lignes des deux tables de <code>staging</code>. Leur somme doit retrouver le volume lu dans le CSV. Le lot préparé doit contenir au plus une ligne par livraison. Une relance sur le même fichier doit reproduire ces contrôles.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-18" aria-labelledby="slide-label-18" hidden>
-            <p class="question-kicker" id="slide-label-18">Préparation des données <span class="pill">18 / 36</span></p>
+            <p class="question-kicker" id="slide-label-18">Exercice <span class="pill">18 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--auditer-le-lot-pr%C3%A9par%C3%A9">Exercice — Auditer le lot préparé</h2>
 <p><strong>Objectif</strong> — Justifier les rejets et contrôler la relance. <strong>Prérequis</strong> — Écriture dans PostgreSQL et requêtes avec <code>GROUP BY</code>.</p>
-<p>Dans votre notebook, reprenez les transformations précédentes pour obtenir les livraisons préparées et les rejets. Chargez les deux tableaux dans une même transaction. Comptez les rejets par motif et repérez les lignes qui concernent <code>L011</code>. Relancez le chargement, contrôlez l’unicité du lot préparé et choisissez un rejet à expliquer au responsable d’exploitation.</p>
-<p><strong>Livrable et réussite</strong> — Une requête de contrôle, le bilan de <code>L011</code>, et la preuve que les 15 lignes sont réparties entre le lot préparé et le registre des rejets lors des deux exécutions.</p>
+<p><strong>Départ.</strong> Reprenez dans votre notebook le CSV <code>data/deliveries.csv</code>, la connexion PostgreSQL et la jointure avec les trajets. Avant de transformer le lot, attribuez à chaque ligne son numéro <code>ligne_source</code>, en commençant à 2 après l’en-tête du CSV.</p>
+<ol>
+<li><strong>Préparez le lot.</strong> Réunissez la normalisation, la sélection des versions et les contrôles métier vus dans le chapitre. Gardez une ligne par livraison acceptée dans <code>preparees</code>. Conservez dans <code>rejets</code> le numéro de ligne, l’identifiant et un motif pour chaque ligne écartée, versions comprises.</li>
+<li><strong>Chargez ensemble les deux tables</strong> <code>staging.livraisons_preparees</code> et <code>staging.rejets_livraisons</code> avec la transaction de la carte précédente. Dans <code>psql</code>, <code>\d staging.livraisons_preparees</code> affiche les colonnes attendues.</li>
+<li><strong>Vérifiez le résultat.</strong> Comptez les rejets par motif, retrouvez les lignes de <code>L011</code> et comparez la somme des effectifs des deux tables à celui du CSV. Contrôlez l’unicité de <code>livraison_id</code> dans le lot préparé. Relancez le chargement et comparez les mêmes contrôles.</li>
+</ol>
+<p><strong>À rendre.</strong> Le notebook, les requêtes de contrôle, les relevés des deux exécutions et une explication d’un rejet de <code>L011</code>.</p>
 <details><summary>Indices gradués</summary>
 <ol>
 <li>Le numéro de ligne du CSV se trouve dans <code>ligne_source</code>.</li>
@@ -424,16 +443,16 @@ types_sql = {
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-19" aria-labelledby="slide-label-19" hidden>
-            <p class="question-kicker" id="slide-label-19">Préparation des données <span class="pill">19 / 36</span></p>
+          <article class="slide-card theory" id="slide-19" aria-labelledby="slide-label-19" hidden>
+            <p class="question-kicker" id="slide-label-19">Cours <span class="pill">19 / 36</span></p>
             <div class="prose">
 <h2 id="projet-fil-rouge--livrer-un-lot-v%C3%A9rifiable">Projet fil rouge — Livrer un lot vérifiable</h2>
 <p><strong>Livrables</strong> — Une table de livraisons préparées, un registre de rejets avec numéro de ligne et motif, et une requête qui rapproche les volumes et les coûts avec le lot de départ.</p>
 <p><strong>Validation</strong> — L’identité de chaque livraison est stable. Les horaires se comparent en UTC et les jours métier se lisent à Genève. Les absences de distance restent visibles. Les deux tables <code>staging</code> correspondent au même lot à chaque relance.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-20" aria-labelledby="slide-label-20" hidden>
-            <p class="question-kicker" id="slide-label-20">Préparation des données <span class="pill">20 / 36</span></p>
+          <article class="slide-card theory" id="slide-20" aria-labelledby="slide-label-20" hidden>
+            <p class="question-kicker" id="slide-label-20">Cours <span class="pill">20 / 36</span></p>
             <div class="prose">
 <h2 id="contr%C3%B4ler-le-lot-avant-le-chargement-de-lentrep%C3%B4t">Contrôler le lot avant le chargement de l’entrepôt</h2>
 <ul>
@@ -464,12 +483,13 @@ types_sql = {
             </div>
           </article>
           <article class="slide-card exercise" id="slide-21" aria-labelledby="slide-label-21" hidden>
-            <p class="question-kicker" id="slide-label-21">Préparation des données <span class="pill">21 / 36</span></p>
+            <p class="question-kicker" id="slide-label-21">Exercice <span class="pill">21 / 36</span></p>
             <div class="prose">
 <h2 id="exercice--contr%C3%B4ler-le-bilan-sur-le-lot-complet">Exercice — Contrôler le bilan sur le lot complet</h2>
-<p>Reproduire le tableau du premier chapitre, cette fois sur les <strong>15 lignes source</strong>. Réconcilier d’abord le nombre de lignes entre versions écartées, anomalies et livraisons préparées. Regrouper ensuite les livraisons effectuées par tournée pour calculer la ponctualité, le coût et la couverture GPS.</p>
-<p>Reconstituez aussi le coût total, la ponctualité globale et la couverture GPS. Donnez le retard moyen de toutes les livraisons effectuées, puis celui des seules livraisons en retard.</p>
-<p><strong>À rendre.</strong> Une requête et un tableau des résultats par tournée.</p>
+<p>Reprenez les deux tables <code>staging</code> de l’exercice précédent dans PostgreSQL. Comparez le volume du CSV à la somme du lot préparé et des rejets. Distinguez les rejets liés aux versions de ceux liés aux autres anomalies.</p>
+<p>Sur <code>staging.livraisons_preparees</code>, gardez les livraisons effectuées. Produisez un tableau par <code>tournee_id</code> avec l’effectif, le taux de ponctualité, le coût total en CHF et la couverture GPS. Affichez les numérateurs et dénominateurs qui servent aux taux.</p>
+<p>Recalculez ces indicateurs pour l’ensemble du lot à partir des effectifs et des coûts. Comparez le retard moyen des livraisons évaluables à celui des seules livraisons en retard, en minutes.</p>
+<p><strong>À rendre.</strong> Les requêtes, le contrôle du volume, le tableau par tournée et le bilan global avec les deux moyennes.</p>
             </div>
           </article>
           <article class="slide-card qcm" id="slide-22" aria-labelledby="slide-label-22" hidden>

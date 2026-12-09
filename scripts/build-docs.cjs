@@ -79,7 +79,8 @@ const preparatory = [
     title: 'Schéma en étoile · Analyser les ventes',
     quizTitle: 'Schéma en étoile',
     label: 'Support préparatoire',
-    objective: 'Relier des ventes aux produits et aux dates pour calculer le chiffre d’affaires.',
+    objective: 'Relier les ventes aux produits, aux dates et aux magasins pour analyser le chiffre d’affaires.',
+    recapSlides: 2,
     next: { title: 'Faire le QCM sur le schéma en étoile', href: 'qcm_schema_etoile.html' },
   },
 ];
@@ -127,16 +128,17 @@ function includeExercises(markdown) {
   });
 }
 
+const isExerciseTitle = title => /^Exercice\b/.test(title);
+const isQuizTitle = title => /^QCM\b/.test(title);
+
 function checkChapterRhythm(titles, source, { introductionSlides = 0, maxTheorySlides = 2, quizTitle }, kind) {
-  const isExercise = title => /^Exercice\b/.test(title);
-  const isQuiz = title => /^QCM\b/.test(title);
-  const questionCount = titles.filter(isQuiz).length;
+  const questionCount = titles.filter(isQuizTitle).length;
   const minimumQuestions = 15;
   if (questionCount > 0 && questionCount < minimumQuestions) {
     throw new Error(`Le QCM de ${source} doit comporter au moins ${minimumQuestions} questions.`);
   }
   if (kind === 'quiz') {
-    if (!titles.every(isQuiz)) throw new Error(`Seules les questions du QCM sont attendues dans ${source}.`);
+    if (!titles.every(isQuizTitle)) throw new Error(`Seules les questions du QCM sont attendues dans ${source}.`);
     return;
   }
 
@@ -149,19 +151,19 @@ function checkChapterRhythm(titles, source, { introductionSlides = 0, maxTheoryS
 
   const introduction = titles.slice(0, introductionSlides);
   const lessons = titles.slice(introductionSlides);
-  const firstQuiz = lessons.findIndex(isQuiz);
+  const firstQuiz = lessons.findIndex(isQuizTitle);
   const hasQuiz = firstQuiz >= 0;
   const practice = hasQuiz ? lessons.slice(0, firstQuiz) : lessons;
   if (introduction.some(title => /^(Exercice|QCM)\b/.test(title)) ||
       hasQuiz !== (kind === 'chapter' && !quizTitle) ||
-      !isExercise(practice.at(-1) ?? '') ||
-      (hasQuiz && !lessons.slice(firstQuiz).every(isQuiz))) {
+      !isExerciseTitle(practice.at(-1) ?? '') ||
+      (hasQuiz && !lessons.slice(firstQuiz).every(isQuizTitle))) {
     throw new Error(`Vérifiez la place des exercices et des QCM dans ${source}.`);
   }
 
   let theorySlides = 0;
   for (const title of practice) {
-    theorySlides = isExercise(title) ? 0 : theorySlides + 1;
+    theorySlides = isExerciseTitle(title) ? 0 : theorySlides + 1;
     if (theorySlides > maxTheorySlides) {
       throw new Error(`Au plus ${maxTheorySlides} carte(s) de théorie avant chaque exercice dans ${source}.`);
     }
@@ -214,8 +216,12 @@ function renderChapter(chapter, nextChapter, kind = 'chapter') {
 
   const slides = sections.map((section, index) => {
     const number = index + 1;
-    const recap = index < (chapter.recapSlides ?? 0);
-    const cardType = /^Exercice\b/.test(titles[index]) ? ' exercise' : /^QCM\b/.test(titles[index]) ? ' qcm' : '';
+    const exercise = isExerciseTitle(titles[index]);
+    const question = isQuizTitle(titles[index]);
+    const theory = !exercise && !question && kind !== 'introduction';
+    const recap = theory && index < (chapter.recapSlides ?? 0);
+    const cardType = exercise ? ' exercise' : question ? ' qcm' : theory ? ' theory' : '';
+    const cardLabel = exercise ? 'Exercice' : recap ? 'Rappel' : theory ? 'Cours' : label;
     const content = section
       .replace(/\b(href|src)="([^"]+)"/g, (attribute, name, url) => {
         if (/^(?:[a-z][a-z\d+.-]*:|[\/#])/i.test(url)) return attribute;
@@ -224,13 +230,13 @@ function renderChapter(chapter, nextChapter, kind = 'chapter') {
       .replace(/<pre>/g, '<pre tabindex="0">')
       .replace(/<table>/g, '<div class="table-wrap" tabindex="0"><table>')
       .replace(/<\/table>/g, '</table></div>');
-    const body = cardType === ' qcm' ? renderQuiz(content, number) : `            <div class="prose">
+    const body = question ? renderQuiz(content, number) : `            <div class="prose">
 ${content.trim()}
             </div>`;
     const nextAction = number === count ? `
             <div class="chapter-end"><a class="button primary" href="${nextLink}">${nextTitle} →</a></div>` : '';
-    return `          <article class="slide-card${cardType}${recap ? ' recap' : ''}" id="slide-${number}" aria-labelledby="slide-label-${number}"${index > 0 ? ' hidden' : ''}>
-            <p class="question-kicker" id="slide-label-${number}">${recap ? 'Rappel' : label} <span class="pill">${number} / ${count}</span></p>
+    return `          <article class="slide-card${cardType}" id="slide-${number}" aria-labelledby="slide-label-${number}"${index > 0 ? ' hidden' : ''}>
+            <p class="question-kicker" id="slide-label-${number}">${cardLabel} <span class="pill">${number} / ${count}</span></p>
 ${body}${nextAction}
           </article>`;
   }).join('\n');

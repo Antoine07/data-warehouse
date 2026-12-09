@@ -2,7 +2,7 @@
 
 `03_weighted_rate/task.sql` · `python run.py 03`
 
-Sur `staging.scored`, affichez pour chaque tournée le nombre de retards connus, le nombre de livraisons ponctuelles et le taux de ponctualité. Un retard nul indique une remise ponctuelle.
+Dans `staging.scored`, créée à l’étape 02, une livraison est évaluable si `delay_min` est renseigné. Un retard nul indique une remise ponctuelle. Pour chaque tournée, affichez le nombre d’évaluables, le nombre de ponctuelles et leur taux en pourcentage.
 
 Comparez la moyenne simple des deux taux au taux global recalculé sur les effectifs. Rendez les deux pourcentages à une décimale et justifiez celui à communiquer. Que renvoyer si personne n’est évaluable ?
 

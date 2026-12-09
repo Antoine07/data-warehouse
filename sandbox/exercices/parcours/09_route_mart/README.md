@@ -2,7 +2,7 @@
 
 `09_route_mart/task.sql` · `python run.py 09`
 
-Construisez `mart.routes` au grain d’une tournée. Parmi les livraisons effectuées, exposez `route_id`, le nombre d’évaluables `n`, les ponctuelles `ok`, le taux `rate_pct` et le coût total `cost_chf`.
+Partez de `warehouse.fact_delivery`. Filtrez les lignes dont `status` vaut `LIVREE` et créez `mart.routes` avec une ligne par `route_id`. Affichez le nombre d’évaluables `n`, le nombre de ponctuelles `ok`, le taux `rate_pct` et la somme des coûts en CHF `cost_chf`.
 
 Classez les taux croissants. Donnez votre priorité avec deux chiffres et une réserve sur la taille des groupes. Recalculez le taux global à partir de `n` et `ok`.
 

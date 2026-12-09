@@ -15,6 +15,10 @@ Le modèle attend une ligne par livraison. L’export terrain contient plusieurs
 
 `staging` est la **zone de préparation** PostgreSQL. Les fichiers bruts et les tables du schéma `sources` permettent de retrouver la donnée d’origine.
 
+Ici, vous préparez le lot avec pandas et le chargez dans PostgreSQL. Dans « Du registre au bilan du matin », vous pratiquerez l’ELT sur les livraisons en chargeant les sources brutes et en écrivant les transformations SQL dans DuckDB.
+
+Une annulation peut rester dans le lot avec une heure de remise absente. La trace GPS est facultative. Les codes chauffeur, véhicule et zone doivent correspondre à leurs référentiels.
+
 ---
 
 ## Suivre une ligne de la source au lot préparé
@@ -56,7 +60,7 @@ print(cles.value_counts().loc[lambda comptages: comptages > 1])
 
 `dtype="string"` garde les codes et les textes dans leur forme brute. La conversion des dates et des coûts suit des règles choisies. `str.strip()` enlève les espaces en bordure, puis `str.upper()` unifie la casse des identifiants du cas.
 
-**Résultat attendu** — 15 lignes, avec deux occurrences pour `L002` et deux pour `L011` après normalisation des clés.
+Le premier affichage donne le volume brut. Le second permet d’examiner les identifiants qui se répètent après normalisation.
 
 ---
 
@@ -65,10 +69,10 @@ print(cles.value_counts().loc[lambda comptages: comptages > 1])
 | Exemple brut | Préparation | Règle retenue |
 | --- | --- | --- |
 | `"12,40"` | `12.40` en décimal | Montant positif ou nul en CHF, avec au plus deux décimales |
-| `" l002 "` | `L002` | Codes comparés sans espaces de bord et en majuscules |
+| `" x012 "` | `X012` | Codes comparés sans espaces de bord et en majuscules |
 | `3200` dans `distance_m` | `3200 m`, soit `3,2 km` | Distance en mètres dans la base |
-| Trace absente pour `L006` | Distance inconnue | La livraison est exploitable avec un indicateur de couverture |
-| `-250` pour `L010` | Rejet `distance_negative` | Une distance observée doit être positive ou nulle |
+| Trace GPS absente | Distance inconnue | La livraison est exploitable avec un indicateur de couverture |
+| Distance négative | Rejet `distance_negative` | Une distance observée doit être positive ou nulle |
 
 Les points de zone utilisent latitude puis longitude. Vérifier aussi les bornes de chaque coordonnée, la zone de référence et les unités avant toute analyse géographique.
 
@@ -99,7 +103,7 @@ print(trajets.head())
 
 **Fonctionnement** — `create_engine` prépare l’accès à la base `formation`. L’URL `postgresql+psycopg` choisit PostgreSQL comme dialecte et Psycopg comme pilote. `pd.read_sql` exécute la requête et retourne un `DataFrame` de deux colonnes.
 
-**Résultat attendu** — La première ligne associe `L001` à `3200` mètres. La requête complète lit 11 mesures. Depuis JupyterLab, `postgres` est le nom du service Compose. Depuis l’ordinateur qui héberge Docker, utiliser `127.0.0.1` et le port publié. En fin de script, libérer le moteur avec `engine.dispose()`.
+Depuis JupyterLab, `postgres` est le nom du service Compose. Depuis l’ordinateur qui héberge Docker, utilisez `127.0.0.1` et le port publié. En fin de script, libérez le moteur avec `engine.dispose()`.
 
 ---
 
@@ -128,7 +132,7 @@ with psycopg.connect("postgresql://student:student@postgres:5432/formation") as 
         trajets = pd.DataFrame(curseur.fetchall(), columns=colonnes)
 ```
 
-Le pilote renvoie les lignes et la description des colonnes. Le bloc `with` ferme la connexion en sortie. Le résultat contient les mêmes 11 lignes.
+Le pilote renvoie les lignes et la description des colonnes. Le bloc `with` ferme la connexion en sortie.
 
 </details>
 
@@ -144,16 +148,16 @@ Le pilote renvoie les lignes et la description des colonnes. Le bloc `with` ferm
 
 ## Comparer deux heures sur la même échelle
 
-Pour `L002`, la promesse est à `09:30+01:00` et la livraison réelle à `08:40Z`. `Z` indique UTC.
+Pour une livraison de démonstration, la promesse est à `14:00+01:00` et la remise à `13:07Z`. `Z` indique UTC.
 
 ```python
-heures = pd.Series(["2026-12-01T09:30:00+01:00", "2026-12-01T08:40:00Z"])
+heures = pd.Series(["2026-01-10T14:00:00+01:00", "2026-01-10T13:07:00Z"])
 utc = pd.to_datetime(heures, format="ISO8601", utc=True)
 ecart = (utc.iloc[1] - utc.iloc[0]).total_seconds() / 60
 print(ecart)
 ```
 
-La promesse vaut `08:30 UTC`. Le résultat est **10 minutes** de retard. Pour le regroupement par jour, convertir ensuite vers `Europe/Zurich` avant d’extraire la date. `L005` appartient ainsi au 1er décembre local.
+La promesse vaut `13:00 UTC`. L’écart est de **7 minutes**. Pour obtenir le jour métier, convertissez l’instant vers `Europe/Zurich` avant d’extraire sa date. Un instant en fin de journée UTC peut se lire le lendemain à Genève.
 
 Les horaires de ce lot doivent indiquer un décalage explicite. Sans ce décalage, la ligne reçoit un motif de rejet.
 
@@ -166,7 +170,7 @@ Les horaires de ce lot doivent indiquer un décalage explicite. Sans ce décalag
 3. En cas d’égalité à la date d’export la plus récente, isoler les lignes en `version_ambigue`.
 4. Appliquer les autres règles au dernier enregistrement retenu.
 
-Pour `L002`, l’export de 11 h est la version à retenir. Pour `L011`, deux coûts sont associés au même export. Les deux lignes partent en rejet pour vérification auprès de la source.
+Par exemple, entre un export à 8 h et un export à 9 h pour un même identifiant, la version de 9 h est candidate aux contrôles. Avec deux exports au dernier instant, on conserve la trace des deux lignes dans les rejets.
 
 ---
 
@@ -179,14 +183,15 @@ Pour `L002`, l’export de 11 h est la version à retenir. Pour `L011`, deux co�
 ## Contrôler la cardinalité de la jointure
 
 ```python
-livraisons = brutes.assign(livraison_id=cles)
-enrichies = livraisons.merge(
-    trajets, how="left", on="livraison_id", validate="many_to_one"
+articles = pd.DataFrame({"article_id": ["A01", "A02"]})
+poids = pd.DataFrame({"article_id": ["A01"], "poids_kg": [2]})
+articles_enrichis = articles.merge(
+    poids, how="left", on="article_id", validate="many_to_one"
 )
-print(len(enrichies))
+display(articles_enrichis)
 ```
 
-La jointure gauche conserve les lignes du dispatch, y compris celles qui n’ont pas de trace. `validate="many_to_one"` exige un identifiant unique du côté des trajets. Le lot enrichi contient encore **15 lignes** à cette étape.
+La jointure gauche conserve `A02` avec un poids manquant. `validate="many_to_one"` exige un identifiant unique à droite et autorise plusieurs lignes portant cet identifiant à gauche. Dans le TP, le dispatch joue le rôle de la table de gauche et les mesures GPS celui de la table de droite.
 
 Après la sélection des versions et la validation métier, il doit rester une seule ligne par `livraison_id` dans le lot préparé. Vérifier aussi les codes `chauffeur_id`, `vehicule_id` et `zone_id` dans les référentiels.
 
@@ -196,7 +201,7 @@ Après la sélection des versions et la validation métier, il doit rester une s
 
 Comparez les effectifs avant et après l’ajout des traces. Une ligne en moins peut signaler une jointure interne qui a retiré une livraison sans trajet. Une ligne en plus peut signaler plusieurs correspondances pour le même identifiant.
 
-Vérifiez aussi les valeurs sur quelques lignes du résultat. Sur le lot de l’atelier, L006 est une livraison effectuée dont la distance doit rester inconnue.
+Vérifiez aussi les valeurs ajoutées. Pour une livraison sans correspondance GPS, la jointure doit conserver la ligne avec une distance inconnue.
 
 ---
 
@@ -228,7 +233,7 @@ with engine.begin() as connexion:
 
 Le TP traite le fichier comme un lot complet. La transaction remplace ensemble les lignes préparées et les rejets du lot précédent. Si une insertion échoue, PostgreSQL annule aussi le remplacement. `dtype` associe explicitement les décimaux et les jours à leurs types PostgreSQL. `index=False` écrit les colonnes du lot sans ajouter l’index pandas.
 
-Appliquez cette écriture aux DataFrames de livraisons préparées et de rejets construits dans votre notebook. Les tables de destination sont créées par l’initialisation de PostgreSQL.
+Appliquez cette écriture aux DataFrames `preparees` et `rejets` construits dans votre notebook. Les tables de destination sont créées par l’initialisation de PostgreSQL.
 
 ---
 
@@ -244,7 +249,7 @@ SELECT count(*) FILTER (WHERE statut = 'LIVREE') AS effectuees,
 FROM staging.livraisons_preparees;
 ```
 
-**Résultat attendu** — 15 lignes source, 7 préparées, 8 rejets. Sur 6 livraisons effectuées, 3 sont à l’heure, 5 ont une distance et leur coût total est de 80,00 CHF. Le coût moyen des six livraisons vaut 13,33 CHF. Relancer le traitement doit reproduire ces comptes.
+Comptez aussi les lignes des deux tables de `staging`. Leur somme doit retrouver le volume lu dans le CSV. Le lot préparé doit contenir au plus une ligne par livraison. Une relance sur le même fichier doit reproduire ces contrôles.
 
 ---
 

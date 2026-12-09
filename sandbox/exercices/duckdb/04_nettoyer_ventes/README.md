@@ -23,11 +23,14 @@
 <figcaption>Les deux tables finales sont écrites ensemble dans une transaction.</figcaption>
 </figure>
 
-Ouvrez `shop.duckdb` dans le même dossier que votre notebook et enregistrez le catalogue auprès de cette connexion. Exposez le CSV brut dans une vue temporaire pour contrôler ses valeurs avant de les convertir.
+**Départ.** Exécutez cette cellule dans JupyterLab pour ouvrir la base du TP, lire le catalogue et exposer le CSV brut. Utilisez ensuite cette connexion `db` pour le nettoyage, les jointures et le Pareto.
 
 ```python
-db.close()
-db = duckdb.connect("shop.duckdb")
+import duckdb
+import pandas as pd
+
+db = duckdb.connect("/atelier/duckdb/shop.duckdb")
+products = pd.read_csv("/atelier/data/products.csv")
 db.register("products", products)
 db.execute("""
     CREATE OR REPLACE TEMP VIEW sales_raw AS
@@ -35,10 +38,9 @@ db.execute("""
 """)
 ```
 
-À partir de `sales_raw`, créez `sales_clean` pour les ventes retenues et `sales_rejected` pour les lignes écartées. Conservez les valeurs brutes et un motif dans `sales_rejected`.
+1. **Comptez et dédupliquez.** Relevez le nombre de lignes de `sales_raw`. Gardez un exemplaire de chaque ligne strictement identique et tracez les copies retirées. Si un `sale_id` a encore plusieurs versions après ce passage, mettez toutes ces versions de côté.
+2. **Contrôlez les valeurs.** Vérifiez que `sale_id` et `product_id` sont renseignés après retrait des espaces de bord. La quantité doit être écrite comme un entier et être strictement positive. Le prix doit être strictement positif. Une remise renseignée doit être comprise entre 0 et 1, bornes incluses. Utilisez `TRY_CAST` pour repérer les valeurs illisibles. Contrôlez la forme de la quantité avant sa conversion en entier.
+3. **Préparez les deux tables.** Dans `sales_clean`, gardez les identifiants, `quantity` en entier, `price` converti en décimal sous le nom `unit_price` et `discount` converti en décimal. Appliquez zéro aux remises vides et tracez ce remplacement dans `discount_missing`. Dans `sales_rejected`, gardez les colonnes brutes et un motif par ligne écartée, copies comprises.
+4. **Enregistrez et contrôlez.** Créez les deux tables permanentes dans la même transaction avec `BEGIN` et `COMMIT`. Vérifiez que chaque `sale_id` retenu est unique et que la somme des deux effectifs retrouve le nombre de lignes de `sales_raw`.
 
-1. Retenez un exemplaire de chaque ligne identique. Pour un `sale_id` avec plusieurs versions différentes, mettez ces lignes de côté pour examen.
-2. Gardez les ventes dont les deux identifiants sont renseignés, la quantité entière strictement positive, le prix strictement positif et la remise comprise entre 0 et 1. Utilisez `TRY_CAST` pour repérer les valeurs illisibles.
-3. Convertissez `price` en décimal sous le nom `unit_price`. Remplacez une remise vide par zéro et gardez un booléen `discount_missing` pour la repérer.
-
-**À rendre.** Les deux tables dans `shop.duckdb`, les motifs de rejet et un décompte qui retrouve le volume brut.
+**À rendre.** Les requêtes de préparation et de contrôle ainsi que les deux tables du fichier DuckDB.

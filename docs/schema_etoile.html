@@ -24,7 +24,7 @@
   </header>
   <main class="learning-main" id="contenu">
     <div class="page-heading">
-      <div><p class="eyebrow">Support préparatoire</p><h1>Schéma en étoile · Analyser les ventes</h1><p>Relier des ventes aux produits et aux dates pour calculer le chiffre d’affaires.</p></div>
+      <div><p class="eyebrow">Support préparatoire</p><h1>Schéma en étoile · Analyser les ventes</h1><p>Relier les ventes aux produits, aux dates et aux magasins pour analyser le chiffre d’affaires.</p></div>
       <span class="chapter-count">3 slides</span>
     </div>
     <div class="deck-toolbar">
@@ -52,65 +52,113 @@
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 3</span></p>
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 3</span></p>
             <div class="prose">
 <h1 id="des-ventes-pr%C3%A9par%C3%A9es-au-sch%C3%A9ma-en-%C3%A9toile">Des ventes préparées au schéma en étoile</h1>
-<p>Une boutique veut suivre son chiffre d’affaires net par produit et par mois. L’ETL prépare les ventes et calcule les montants nets. Le schéma en étoile organise ces données pour répondre aux deux questions.</p>
+<p>Une enseigne veut comparer le chiffre d’affaires de ses produits et de ses magasins au fil des mois. L’ETL prépare les ventes et calcule les montants nets. Le schéma en étoile place ces ventes au centre et les relie aux tables qui décrivent les produits, les dates et les magasins.</p>
 <ul>
-<li><strong>Grain</strong> — Une ligne de <code>fact_sales</code> représente une vente d’un seul produit. Une vente de trois claviers occupe une ligne avec une quantité de trois.</li>
-<li><strong>Faits</strong> — Les lignes de vente portent les mesures. On additionne les quantités pour compter les unités vendues et les montants nets pour calculer le chiffre d’affaires.</li>
-<li><strong>Dimensions</strong> — Une ligne de <code>dim_product</code> décrit un produit. Une ligne de <code>dim_date</code> décrit une date. Le produit et le mois donnent deux axes d’analyse des mêmes ventes.</li>
+<li><strong>Grain</strong> — Il définit ce que représente une ligne. Ici, une ligne de <code>fact_sales</code> correspond à une vente d’un seul produit. La vente de trois souris occupe donc une ligne avec une quantité de trois.</li>
+<li><strong>Mesures</strong> — La table de faits contient les valeurs à analyser. <code>COUNT(*)</code> compte les lignes de vente, <code>SUM(quantity)</code> compte les unités vendues et <code>SUM(net_amount)</code> calcule le chiffre d’affaires net.</li>
+<li><strong>Dimensions</strong> — <code>dim_product</code> donne le nom du produit, <code>dim_date</code> décrit la date et <code>dim_store</code> donne le nom du magasin. Ces informations permettent de regrouper les mêmes ventes selon la question posée.</li>
 </ul>
-<p>Trois claviers à 50 € avec une remise de 10 % donnent un montant net de <strong>3 × 50 × (1 − 0,10) = 135 €</strong>. Cette vente contribue au chiffre d’affaires du clavier et à celui du mois de vente.</p>
+<p>Les deux CSV se complètent. <code>ventes_etoile.csv</code> contient les ventes et le code du magasin sur chaque ligne. <code>magasins_etoile.csv</code> contient une ligne par magasin et donne le nom associé à chaque code. Ce second fichier alimente <code>dim_store</code>.</p>
+<p><strong>Exemple de lecture.</strong> La vente de démonstration <code>D001</code> porte sur trois souris à 25 € avec une remise de 20 %. Son montant net vaut <strong>3 × 25 € × (1 − 0,20) = 60 €</strong>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Vente</th>
+<th>Code produit</th>
+<th>Code date</th>
+<th>Code magasin</th>
+<th style="text-align:right">Quantité</th>
+<th style="text-align:right">Montant net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D001</td>
+<td>P90</td>
+<td>20260304</td>
+<td>M90</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">60 €</td>
+</tr>
+</tbody>
+</table></div>
             </div>
           </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 3</span></p>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 3</span></p>
             <div class="prose">
 <h2 id="lire-le-diagramme-en-%C3%A9toile">Lire le diagramme en étoile</h2>
-<figure class="course-diagram prep-flow sales-star" aria-label="fact_sales relie chaque vente à une ligne de dim_product et à une ligne de dim_date">
-  <div class="prep-output">
+<figure class="course-diagram prep-flow sales-star" aria-label="fact_sales relie chaque vente à une ligne de dim_product, de dim_date et de dim_store">
+  <div class="prep-output diagram-focus">
+    <strong><code>fact_sales</code></strong>
+    <span><code>sale_id</code> (PK)</span>
+    <span><code>product_id</code>, <code>date_id</code>, <code>store_id</code> (FK)</span>
+    <span><code>quantity</code>, <code>price</code>, <code>discount</code>, <code>net_amount</code></span>
+  </div>
+  <span class="star-product-link" aria-hidden="true">←</span>
+  <div class="prep-output star-product">
     <strong><code>dim_product</code></strong>
     <span><code>product_id</code> (PK)</span>
     <span><code>product</code></span>
   </div>
-  <span aria-hidden="true">←</span>
-  <div class="prep-output diagram-focus">
-    <strong><code>fact_sales</code></strong>
-    <span><code>sale_id</code> (PK)</span>
-    <span><code>product_id</code>, <code>date_id</code> (FK)</span>
-    <span><code>quantity</code>, <code>price</code>, <code>discount</code>, <code>net_amount</code></span>
-  </div>
-  <span aria-hidden="true">→</span>
-  <div class="prep-output">
+  <span class="star-date-link" aria-hidden="true">→</span>
+  <div class="prep-output star-date">
     <strong><code>dim_date</code></strong>
     <span><code>date_id</code> (PK)</span>
     <span><code>sale_date</code>, <code>year</code>, <code>month</code>, <code>day</code></span>
   </div>
+  <span class="star-store-link" aria-hidden="true">↓</span>
+  <div class="prep-output star-store">
+    <strong><code>dim_store</code></strong>
+    <span><code>store_id</code> (PK)</span>
+    <span><code>store_name</code></span>
+  </div>
 </figure>
-<p>La <strong>clé primaire</strong> (PK) identifie une ligne de façon unique. Chaque <strong>clé étrangère</strong> (FK) de la table de faits fait référence à une ligne de dimension. Un même produit ou une même date peut ainsi être associé à plusieurs ventes. Chargez les dimensions avant les faits pour que les références existent.</p>
-<p>Pour calculer le chiffre d’affaires mensuel, joignez <code>fact_sales</code> à <code>dim_date</code> sur <code>date_id</code>, regroupez par année et mois, puis additionnez <code>net_amount</code>. Un data mart comme <code>mart_products</code> peut enregistrer une synthèse par produit.</p>
+<p>La <strong>clé primaire</strong> (PK) <code>sale_id</code> identifie une ligne de <code>fact_sales</code>. Une <strong>clé étrangère</strong> (FK) référence la clé primaire d’une dimension. Suivons les trois références de la vente de démonstration <code>D001</code>.</p>
+<ol>
+<li>Dans <code>dim_product</code>, <code>P90</code> désigne la <strong>Souris</strong>.</li>
+<li>Dans <code>dim_date</code>, <code>20260304</code> désigne le <strong>4 mars 2026</strong>. <code>year</code> et <code>month</code> permettent de regrouper cette vente avec celles de <strong>mars 2026</strong>.</li>
+<li>Dans <code>dim_store</code>, <code>M90</code> désigne <strong>Gare</strong>. Le référentiel fournit ce nom à toutes les ventes portant ce code.</li>
+</ol>
+<p>Plusieurs ventes peuvent partager la même référence. Les clés primaires et étrangères garantissent qu’une jointure sur ces clés retrouve une seule description par vente. On charge les dimensions avant les faits pour que les références existent.</p>
+<p>Les <strong>60 €</strong> de cette vente contribuent au total des souris, au total de mars 2026 et au total du magasin Gare selon l’axe choisi. En associant date et magasin, on peut comparer les magasins mois par mois. Un data mart comme <code>mart_products</code> peut enregistrer une synthèse par produit.</p>
+<details><summary>Voir une jointure entre un fait et une dimension</summary>
+<p>Sur une étoile chargée, cette requête ajoute le nom du produit à chaque vente. La clause <code>ON</code> compare les deux codes produit. <code>net_amount</code> vient de la table de faits.</p>
+<pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">SELECT</span> f.sale_id, p.product, f.net_amount
+<span class="hljs-keyword">FROM</span> fact_sales <span class="hljs-keyword">AS</span> f
+<span class="hljs-keyword">JOIN</span> dim_product <span class="hljs-keyword">AS</span> p <span class="hljs-keyword">ON</span> p.product_id <span class="hljs-operator">=</span> f.product_id;
+</code></pre>
+</details>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 3</span></p>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 3</span></p>
             <div class="prose">
 <h2 id="exercice--construire-et-interroger-l%C3%A9toile">Exercice — Construire et interroger l’étoile</h2>
-<p>Le fichier <code>data/ventes_etoile.csv</code> contient six ventes préparées à partir du registre du TP. L’ETL a déjà calculé les montants nets et attribué les identifiants de date et de produit.</p>
-<p>Dans une cellule JupyterLab, ouvrez la base de l’exercice.</p>
+<p>Une enseigne veut comparer son chiffre d’affaires net par produit, par période et par magasin. Vous allez charger l’étoile, puis produire un tableau pour chacun de ces axes.</p>
+<p><strong>Départ.</strong> Dans un notebook JupyterLab, exécutez cette cellule une fois au début de l’exercice.</p>
 <pre tabindex="0"><code class="language-python">%run /atelier/exercices/schema_etoile/01_ventes/demarrer.py
 </code></pre>
-<p>Le script fournit la connexion <code>db</code>, la vue <code>sales_clean</code> et les trois tables vides avec leurs clés.</p>
+<p>Le script ouvre une base en mémoire avec la connexion <code>db</code> et crée les quatre tables vides. Il affiche les deux sources que vous interrogerez en SQL.</p>
+<ul>
+<li><code>sales_clean</code> lit <code>data/ventes_etoile.csv</code>. Chaque ligne est une vente dont le montant <code>net_amount</code> a déjà été calculé.</li>
+<li><code>stores_source</code> lit <code>data/magasins_etoile.csv</code>. Chaque ligne associe un <code>store_id</code> à un nom <code>store_name</code>.</li>
+</ul>
 <ol>
-<li>Observez les ventes. Indiquez ce que représentera une ligne de chaque table et quelles clés relieront les faits aux dimensions.</li>
-<li>Chargez <code>dim_product</code> et <code>dim_date</code>, puis <code>fact_sales</code>. Utilisez <code>SELECT DISTINCT</code> pour retenir une ligne par produit et une ligne par date dans les dimensions. Vérifiez le nombre de ventes chargées.</li>
-<li>Interrogez l’étoile. Calculez le chiffre d’affaires net par produit, puis par année et mois. Vérifiez que chaque regroupement retrouve le total du fichier préparé.</li>
+<li><strong>Vérifiez les sources.</strong> Écrivez une requête qui affiche les codes magasin des ventes absents de <code>stores_source</code>. Indiquez ce que représente une ligne dans chacune des quatre tables à remplir.</li>
+<li><strong>Chargez les dimensions.</strong> Depuis <code>sales_clean</code>, insérez une ligne par produit dans <code>dim_product</code> avec son code et son nom, puis une ligne par date dans <code>dim_date</code> avec son code, sa date, son année, son mois et son jour. Depuis <code>stores_source</code>, chargez le code et le nom de chaque magasin dans <code>dim_store</code>.</li>
+<li><strong>Chargez <code>fact_sales</code>.</strong> Insérez une ligne par vente depuis <code>sales_clean</code>. Gardez <code>sale_id</code>, les trois clés étrangères, la quantité, le prix, le taux de remise et le montant net.</li>
+<li><strong>Calculez les indicateurs.</strong> Écrivez trois requêtes à partir de <code>fact_sales</code>, chacune avec la dimension concernée. Affichez le nom du produit et son chiffre d’affaires net, puis l’année et le mois avec leur chiffre d’affaires net, puis le nom du magasin et son chiffre d’affaires net. Appuyez-vous sur le dernier tableau pour identifier le magasin en tête.</li>
+<li><strong>Contrôlez le chargement.</strong> Comparez les nombres de lignes de <code>sales_clean</code> et de <code>fact_sales</code>. Additionnez les montants de chaque tableau agrégé et comparez chacun des trois totaux à la somme de <code>net_amount</code> dans la source.</li>
 </ol>
 <details><summary>Indice sur le chargement SQL</summary>
-<p><code>INSERT INTO … SELECT …</code> écrit les lignes d’une requête dans une table existante. Utilisez <code>YEAR(sale_date)</code>, <code>MONTH(sale_date)</code> et <code>DAY(sale_date)</code> pour préparer les colonnes de la dimension date.</p>
+<p><code>INSERT INTO … SELECT …</code> insère des lignes dans une table existante. <code>DISTINCT</code> réduit les répétitions de produits ou de dates. Les fonctions <code>YEAR</code>, <code>MONTH</code> et <code>DAY</code> extraient les composantes d’une date. Relancer le script de départ recrée une base vide.</p>
 </details>
-<p><strong>À rendre.</strong> Les requêtes de chargement, les deux résultats agrégés et le contrôle du nombre de ventes et du total net.</p>
+<p><strong>À rendre.</strong> Le notebook avec les contrôles des sources, les requêtes de chargement, les trois tableaux et les vérifications finales. Justifiez le classement du magasin à partir de son chiffre d’affaires.</p>
             </div>
             <div class="chapter-end"><a class="button primary" href="qcm_schema_etoile.html">Faire le QCM sur le schéma en étoile →</a></div>
           </article>

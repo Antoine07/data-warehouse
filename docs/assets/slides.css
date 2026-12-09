@@ -508,17 +508,19 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   background: var(--prep-slide-bg);
   border-color: var(--line);
 }
-.slide-card.recap {
+.slide-card.theory {
   --ink: #23442e;
   --muted: #46614d;
   --green: #316642;
   --line: #bad8be;
   --soft: #dceee0;
-  --prep-slide-bg: #edf7ed;
   --prep-code-ink: #2c5c3a;
   --prep-code-bg: #203b2c;
+  background: #edf7ed;
+  border-color: var(--line);
 }
-.slide-card.recap .question-kicker { color: var(--green); }
+.slide-card.exercise { border-top-color: var(--line); }
+.slide-card.exercise .question-kicker { color: var(--ink); }
 [data-prep-theme] :is(.mode-switch, .slide-link[aria-current="step"], .pill) {
   background: var(--soft);
   color: var(--ink);
@@ -544,10 +546,23 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   color: inherit;
   background: transparent;
 }
+.sales-star {
+  grid-template-areas:
+    "product product-link sales date-link date"
+    ".       .            store-link .    ."
+    ".       .            store      .    .";
+}
 .sales-star > .diagram-focus {
+  grid-area: sales;
   border-color: var(--line);
   background: var(--soft);
 }
+.sales-star .star-product { grid-area: product; }
+.sales-star .star-date { grid-area: date; }
+.sales-star .star-store { grid-area: store; }
+.sales-star .star-product-link { grid-area: product-link; }
+.sales-star .star-date-link { grid-area: date-link; }
+.sales-star .star-store-link { grid-area: store-link; }
 .prep-files code { padding: .6rem; }
 .prep-host span, .prep-columns .prep-selected {
   color: white;
@@ -562,6 +577,8 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   .prep-card { flex-direction: column; align-items: flex-start; }
   .prep-flow { grid-template-columns: 1fr; gap: .25rem; }
   .prep-flow > span { transform: rotate(90deg); justify-self: center; }
+  .sales-star { grid-template-areas: "sales" "product" "date" "store"; }
+  .sales-star > span { display: none; }
   .prep-columns { font-size: .8rem; gap: .25rem; }
   .prep-columns > div { padding: .45rem .1rem; }
 }

@@ -35,6 +35,4 @@ Conservez un identifiant de lot pour retrouver les relevés qui ont servi au cal
 
 ## Exercice — Repérer les étapes d’un pipeline
 
-Dans le script fourni, repérez la lecture du fichier, le calcul du débit et la création de la table. Dessinez l’ordre des opérations puis indiquez où aurait lieu le calcul dans la variante ELT.
-
 [Énoncé de l’exercice](../../sandbox/exercices/mise_en_route/01_water_meter/README.md)

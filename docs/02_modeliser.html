@@ -44,7 +44,7 @@
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Une ligne par livraison</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>À quoi sert un schéma en étoile ?</span></a>
               <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Faits, mesures et dimensions</span></a>
               <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Fixer le grain du fait</span></a>
               <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Lire une étoile</span></a>
@@ -79,20 +79,44 @@
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Modélisation dimensionnelle <span class="pill">1 / 30</span></p>
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Cours <span class="pill">1 / 30</span></p>
             <div class="prose">
-<h1 id="une-ligne-par-livraison">Une ligne par livraison</h1>
-<p>Le responsable d’exploitation veut filtrer la ponctualité par semaine, zone, véhicule et chauffeur. Le modèle doit conserver chaque livraison et permettre ces regroupements.</p>
-<p>Le <strong>grain</strong> indique ce que représente une ligne. Dans <code>fait_livraison</code>, une ligne représente une livraison identifiée par <code>livraison_id</code>, dans son état retenu pour ce lot.</p>
-<p><code>L001</code> et <code>L002</code> appartiennent toutes les deux à <code>T-A</code>. Elles occupent deux lignes et possèdent des coûts et des horaires distincts. Une future analyse à l’échelle de la tournée pourra les regrouper.</p>
-<p>Le fichier du dispatch peut contenir deux versions de <code>L002</code>. La table de faits attend une seule ligne pour cet identifiant.</p>
+<h1 id="%C3%A0-quoi-sert-un-sch%C3%A9ma-en-%C3%A9toile">À quoi sert un schéma en étoile ?</h1>
+<p>Le schéma en étoile organise les données pour faciliter les analyses et le calcul des indicateurs métier.</p>
+<p>Imaginons une entreprise qui conserve <strong>un million de ventes</strong>. Elle veut calculer son chiffre d’affaires par produit, par mois ou par année, par ville et par catégorie de clients. À chaque analyse, elle utilise les mêmes ventes et change l’axe de regroupement.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Base transactionnelle (OLTP)</th>
+<th>Entrepôt analytique (OLAP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enregistrer une vente.</td>
+<td>Analyser le chiffre d’affaires par période.</td>
+</tr>
+<tr>
+<td>Modifier une fiche produit.</td>
+<td>Comparer les ventes entre produits.</td>
+</tr>
+<tr>
+<td>Enregistrer un client.</td>
+<td>Étudier les ventes par catégorie de clients.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>L’idée fondamentale est de séparer ce que l’on mesure des axes selon lesquels on le mesure.</strong> La table de faits porte les montants des ventes. Les dimensions fournissent les axes d’analyse.</p>
+<p>Les jointures relient les faits aux dimensions. <code>GROUP BY</code> permet ensuite de regrouper les lignes et <code>SUM</code>, <code>AVG</code> ou <code>COUNT</code> calculent les indicateurs.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Modélisation dimensionnelle <span class="pill">2 / 30</span></p>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 30</span></p>
             <div class="prose">
 <h2 id="faits-mesures-et-dimensions">Faits, mesures et dimensions</h2>
+<p>Le <strong>grain</strong> indique ce que représente une ligne. Pour le transporteur, une ligne de <code>fait_livraison</code> représente une livraison retenue, identifiée par <code>livraison_id</code>.</p>
+<p><code>L001</code> et <code>L002</code> appartiennent à la tournée <code>T-A</code>. Elles occupent deux lignes avec leurs propres coûts et horaires. Si le dispatch envoie deux versions de <code>L002</code>, une seule est retenue dans le fait.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -103,9 +127,9 @@
 </thead>
 <tbody>
 <tr>
-<td>Fait</td>
+<td>Table de faits</td>
 <td><code>fait_livraison</code></td>
-<td>Regrouper les mesures d’une livraison et ses liens vers les dimensions</td>
+<td>Porter les mesures et les liens vers les dimensions</td>
 </tr>
 <tr>
 <td>Mesure</td>
@@ -128,15 +152,15 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Modélisation dimensionnelle <span class="pill">3 / 30</span></p>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--fixer-le-grain-du-fait">Exercice — Fixer le grain du fait</h2>
-<p>Le dispatch a transmis une ligne pour L001 et deux versions de L002. Après préparation, une seule version de L002 est retenue. Combien de lignes conservez-vous dans la copie source puis dans <code>fait_livraison</code> ? Indiquez la clé du fait et expliquez ce qu’une ligne par tournée ferait perdre.</p>
+<p>Sur une même tournée, le dispatch transmet un export de <code>X01</code> et deux exports successifs de <code>X02</code>. La copie brute conserve les exports reçus. La préparation retient une version par livraison. Décrivez le grain des deux tables, comptez leurs lignes et indiquez la clé qui identifierait une ligne de <code>fait_livraison</code>. Citez une information qu’une ligne par tournée ferait perdre.</p>
 <p><strong>À rendre.</strong> Les deux effectifs, la clé et un exemple de détail perdu.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Modélisation dimensionnelle <span class="pill">4 / 30</span></p>
+          <article class="slide-card theory" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Cours <span class="pill">4 / 30</span></p>
             <div class="prose">
 <h2 id="lire-une-%C3%A9toile">Lire une étoile</h2>
 <figure class="course-diagram diagram-star" aria-labelledby="etoile-legende">
@@ -147,12 +171,13 @@
   <div class="diagram-node star-zone"><strong><code>dim_zone</code></strong><span>Zone et coordonnées</span></div>
   <figcaption id="etoile-legende">Chaque liaison représente une clé étrangère du fait vers une dimension.</figcaption>
 </figure>
+<p>Pour calculer le coût total par zone, reliez <code>fait_livraison</code> à <code>dim_zone</code>, regroupez les livraisons par zone et additionnez <code>cout_chf</code>. Avec <code>dim_jour</code>, vous pouvez calculer le même indicateur par période.</p>
 <p>Une même zone peut être référencée par plusieurs livraisons. Les coordonnées sont un attribut de <code>dim_zone</code>.</p>
 <p>La dimension jour joue deux rôles. <code>jour_promis</code> fixe la période de l’indicateur. <code>jour_livre</code> donne la date locale de la remise effective et reste vide pour une annulation.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Modélisation dimensionnelle <span class="pill">5 / 30</span></p>
+          <article class="slide-card theory" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Cours <span class="pill">5 / 30</span></p>
             <div class="prose">
 <h2 id="relier-les-cl%C3%A9s-et-traiter-les-absences">Relier les clés et traiter les absences</h2>
 <p><code>vehicule_id</code> est la <strong>clé métier</strong> fournie par le dispatch, par exemple <code>V01</code>. <code>vehicule_sk</code> est une <strong>clé technique</strong> attribuée dans l’entrepôt. Le chargement cherchera la clé technique à partir du code métier. Le chauffeur et la zone suivent la même règle.</p>
@@ -181,7 +206,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Modélisation dimensionnelle <span class="pill">6 / 30</span></p>
+            <p class="question-kicker" id="slide-label-6">Exercice <span class="pill">6 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--choisir-o%C3%B9-ranger-les-champs">Exercice — Choisir où ranger les champs</h2>
 <p><strong>Objectif</strong> — Relier chaque champ à son rôle. <strong>Prérequis</strong> — Lecture du schéma en étoile.</p>
@@ -195,8 +220,8 @@
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Modélisation dimensionnelle <span class="pill">7 / 30</span></p>
+          <article class="slide-card theory" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">Cours <span class="pill">7 / 30</span></p>
             <div class="prose">
 <h2 id="lire-les-contraintes-postgresql">Lire les contraintes PostgreSQL</h2>
 <pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">CREATE TABLE</span> exemple_livraison (
@@ -209,8 +234,8 @@
 <p>Créez les dimensions avant le fait. Les clés étrangères du fait pourront ainsi référencer des tables déjà définies.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Modélisation dimensionnelle <span class="pill">8 / 30</span></p>
+          <article class="slide-card theory" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">Cours <span class="pill">8 / 30</span></p>
             <div class="prose">
 <h2 id="contr%C3%B4ler-une-ligne-avant-son-chargement">Contrôler une ligne avant son chargement</h2>
 <p>Vérifiez la présence de l’identifiant de livraison, puis son unicité dans le fait. Vérifiez ensuite que la clé du véhicule désigne une ligne de la dimension.</p>
@@ -218,7 +243,7 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Modélisation dimensionnelle <span class="pill">9 / 30</span></p>
+            <p class="question-kicker" id="slide-label-9">Exercice <span class="pill">9 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--reconna%C3%AEtre-la-contrainte-en-cause">Exercice — Reconnaître la contrainte en cause</h2>
 <p>Dans <code>exemple_livraison</code>, L001 existe déjà et la dimension contient le véhicule 1. Le véhicule 99 est absent. Pour chaque ligne, dites si elle serait acceptée et nommez la contrainte qui explique un refus.</p>
@@ -256,8 +281,8 @@
 <p><strong>À rendre.</strong> Quatre décisions motivées. Considérez chaque ligne séparément.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Modélisation dimensionnelle <span class="pill">10 / 30</span></p>
+          <article class="slide-card theory" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">Cours <span class="pill">10 / 30</span></p>
             <div class="prose">
 <h2 id="d%C3%A9finir-la-fronti%C3%A8re-du-mod%C3%A8le">Définir la frontière du modèle</h2>
 <p>Le fait décrit les livraisons. Si l’on reçoit plus tard le coût total d’une tournée, on peut étudier un fait au grain <strong>une ligne par tournée</strong> ou une règle d’allocation explicite.</p>
@@ -265,8 +290,8 @@
 <p>Les zones et les heures du modèle répondent aux premiers besoins. Étudier un itinéraire détaillé demandera en plus la séquence des arrêts et les distances entre arrêts.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Modélisation dimensionnelle <span class="pill">11 / 30</span></p>
+          <article class="slide-card theory" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">Cours <span class="pill">11 / 30</span></p>
             <div class="prose">
 <h2 id="erreurs-fr%C3%A9quentes">Erreurs fréquentes</h2>
 <ul>
@@ -279,12 +304,16 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Modélisation dimensionnelle <span class="pill">12 / 30</span></p>
+            <p class="question-kicker" id="slide-label-12">Exercice <span class="pill">12 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--corriger-un-co%C3%BBt-multipli%C3%A9-apr%C3%A8s-une-jointure">Exercice — Corriger un coût multiplié après une jointure</h2>
 <p><strong>Objectif</strong> — Repérer une incohérence de grains. <strong>Prérequis</strong> — Grain de livraison et cardinalité.</p>
-<p>La tournée <code>T-A</code> a trois livraisons. Une nouvelle table de préparation contient deux mesures pour cette tournée, une par rapport transmis. Une jointure par <code>tournee_id</code> produit six lignes. Expliquez le problème et proposez une règle qui préserve le grain de la mesure que vous voulez agréger.</p>
-<p><strong>Livrable et réussite</strong> — Le nombre de lignes attendu, le niveau de regroupement retenu et un contrôle avant et après la jointure.</p>
+<p>La tournée <code>T-A</code> a trois livraisons, chacune avec son coût. Une autre table contient deux rapports distincts pour cette tournée. Un collègue joint les tables sur <code>tournee_id</code> et additionne les coûts obtenus.</p>
+<ol>
+<li>Dessinez les correspondances entre les livraisons et les rapports. Déduisez le nombre de lignes produit par cette jointure et l’effet sur le coût total.</li>
+<li>Proposez une règle de préparation des rapports pour conserver une ligne par livraison. Expliquez comment vérifier que les coûts sont cohérents avant et après la jointure.</li>
+</ol>
+<p><strong>À rendre.</strong> Le dessin, le calcul du nombre de lignes et la règle avec son contrôle.</p>
 <details><summary>Indices gradués</summary>
 <ol>
 <li>Comparer les nombres de lignes de chaque côté de la jointure.</li>
@@ -293,8 +322,8 @@
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Modélisation dimensionnelle <span class="pill">13 / 30</span></p>
+          <article class="slide-card theory" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">Cours <span class="pill">13 / 30</span></p>
             <div class="prose">
 <h2 id="projet-fil-rouge--la-cible-de-lentrep%C3%B4t">Projet fil rouge — La cible de l’entrepôt</h2>
 <p>Le schéma part de la fiche métier. La livraison est le fait central. Les dates, véhicules, chauffeurs et zones rendent les indicateurs comparables.</p>
@@ -302,8 +331,8 @@
 <p><strong>Validation</strong> — Le modèle représente <code>L004</code> sans jour livré et <code>L006</code> sans distance. Il offre une place à chacune des mesures nécessaires au responsable d’exploitation. Une seule ligne du fait peut porter l’identifiant <code>L002</code>.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Modélisation dimensionnelle <span class="pill">14 / 30</span></p>
+          <article class="slide-card theory" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">Cours <span class="pill">14 / 30</span></p>
             <div class="prose">
 <h2 id="v%C3%A9rifier-le-mod%C3%A8le-avant-le-chargement">Vérifier le modèle avant le chargement</h2>
 <ul>
@@ -325,13 +354,13 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Modélisation dimensionnelle <span class="pill">15 / 30</span></p>
+            <p class="question-kicker" id="slide-label-15">Exercice <span class="pill">15 / 30</span></p>
             <div class="prose">
 <h2 id="exercice--dessiner-le-mod%C3%A8le-et-v%C3%A9rifier-son-grain">Exercice — Dessiner le modèle et vérifier son grain</h2>
 <p><strong>Objectif</strong> — Proposer une étoile exploitable. <strong>Prérequis</strong> — Grain, clé primaire et clé étrangère.</p>
-<p>Dessiner le modèle nécessaire pour suivre le coût et les retards par semaine, véhicule et zone. Prévoir les dates promise et livrée, le lien avec le chauffeur et le traitement des annulations. Étiqueter chaque clé et sa cardinalité.</p>
+<p>Dessinez le modèle nécessaire pour suivre le coût et les retards par semaine, véhicule et zone. Prévoyez les dates promise et livrée, le lien avec le chauffeur et le traitement des annulations. Pour chaque table, indiquez son grain, sa clé primaire et les clés étrangères. Indiquez combien de lignes peuvent correspondre de chaque côté d’une liaison.</p>
 <p><strong>Livrable et réussite</strong> — Un schéma avec une ligne par livraison et des clés qui permettent de retrouver chaque axe de l’indicateur.</p>
-<p>Reprendre le tableau de contrôle du premier chapitre. Prévoir une ligne de fait pour chacune des quatre livraisons. Annoter chacune avec sa tournée, ses clés de dimensions, son coût et sa ponctualité.</p>
+<p>Reprenez le tableau de contrôle du premier chapitre pour les quatre livraisons <code>L001</code> à <code>L004</code>. Retrouvez dans <code>data/deliveries.csv</code> leurs codes chauffeur, véhicule et zone. Pour <code>L002</code>, prenez l’export qui correspond à l’heure réelle du tableau de départ. Préparez un tableau des quatre faits avec la tournée, les codes de dimensions, le coût et la ponctualité.</p>
 <ol>
 <li>Compter les lignes avant et après une jointure vers les zones ou les véhicules. Justifier le nombre attendu par la cardinalité.</li>
 <li>Reconstituer le coût moyen et la ponctualité de l’extrait à partir des deux tournées. Comparer à la moyenne simple des deux taux de ponctualité.</li>

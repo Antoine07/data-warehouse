@@ -2,13 +2,16 @@
 
 `12_daily_flow/flow.py` · `python run.py 12`
 
-Le lanceur fournit `run_step(number)`. Complétez la fonction `run` pour rejouer 04 à 10 puis les contrôles 11. Affichez « Bilan validé » uniquement si tout réussit. Relancez deux fois et comparez le volume RAW, les clés et les effectifs du mart.
+**Départ.** Les scripts 04 à 10 et les tests 11 doivent fonctionner séparément. Le lanceur fournit `run_step(number)` à votre fonction `run`.
 
-Simulez l’échec du test GPS, vérifiez que le message disparaît et rétablissez le test. Livrez à l’exploitation votre priorité, une réserve et le contrôle qui protège votre décision. En option, décorez `run` avec `@flow` dans l’image Prefect.
+1. **Ordonnez le flux.** Appelez les étapes 04 à 10, puis les tests de l’étape 11. Affichez « Bilan validé » après le succès des contrôles.
+2. **Rejouez le lot.** Lancez le flux deux fois. Comparez le volume RAW, l’unicité des clés du fait et les effectifs de `mart.routes`.
+3. **Vérifiez un échec.** Forcez temporairement l’échec du test GPS de l’étape 11. Observez le message affiché par le flux, rétablissez le test et relancez.
+4. **Présentez le bilan.** Justifiez la tournée à examiner avec son taux, son effectif et une limite liée au volume ou au GPS. Suivez une ligne de la source à sa décision dans l’audit et, si elle est retenue, au bilan.
 
-Présentez la tournée à examiner avec son taux et son effectif. Signalez une limite liée au GPS ou au faible nombre de cas. Montrez une ligne source, sa décision dans l’audit et sa contribution éventuelle au bilan. Relancez le flux et vérifiez le bilan obtenu.
+En option, décorez `run` avec `@flow` dans l’image Prefect.
 
-**À rendre.** Le flux rejouable, le contrôle d’échec et la recommandation chiffrée.
+**À rendre.** Le script, les contrôles des deux relances, l’observation sur l’échec et la recommandation argumentée.
 
 <details><summary>Deux indices si besoin</summary>
 

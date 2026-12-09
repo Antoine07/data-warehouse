@@ -18,7 +18,9 @@ Vous êtes responsable d’exploitation à Genève. Voici un extrait du registre
 
 ## Calculer l’écart et le retard en minutes
 
-Pour L001, le colis arrive à 08 h 55, cinq minutes avant 09 h 00. Son **écart** vaut −5 min, son **retard** vaut 0 min et la promesse est tenue.
+Une livraison est **évaluable** si elle est effectuée et que les deux heures sont connues. Calculez l’**écart signé** en soustrayant l’heure promise à l’heure réelle. Le **retard** est la partie positive de cet écart. La livraison est ponctuelle quand l’écart est inférieur ou égal à zéro.
+
+Par exemple, une arrivée à 13 h 57 pour 14 h 00 donne un écart de −3 min, un retard nul et une promesse tenue.
 
 ---
 
@@ -135,7 +137,7 @@ Pour une comparaison par jour, la période se lit sur la **date promise à Genè
 
 ## Lire le temps et la géographie
 
-La livraison `L005` est enregistrée le 30 novembre à `23:20 UTC`. À Genève, il est alors `00:20` le 1er décembre. Un regroupement journalier utilise la date locale annoncée dans la définition de l’indicateur.
+Un événement daté du 10 janvier à `23:45 UTC` se lit le 11 janvier à `00:45` à Genève. Un regroupement journalier utilise la date locale annoncée dans la définition de l’indicateur.
 
 Les points de latitude et de longitude représentent des **zones** du cas. Une distance observée de `3 200 m` correspond à `3,2 km`. Pour comparer des tournées, on distingue la distance attribuée à chaque livraison, le coût associé et le nombre de trajets effectivement mesurés.
 

@@ -52,8 +52,8 @@
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 3</span></p>
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Cours <span class="pill">1 / 3</span></p>
             <div class="prose">
 <h1 id="etl--calculer-avant-le-chargement">ETL · Calculer avant le chargement</h1>
 <p>Un ETL extrait les données, les transforme, puis charge le résultat. Un script peut lire les relevés d’un compteur avec pandas, calculer la consommation entre chaque paire de relevés et charger les intervalles obtenus dans DuckDB.</p>
@@ -66,8 +66,8 @@
 </figure>
             </div>
           </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 3</span></p>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 3</span></p>
             <div class="prose">
 <h2 id="elt--calculer-apr%C3%A8s-le-chargement">ELT · Calculer après le chargement</h2>
 <p>Un ELT extrait les données et charge les relevés d’origine dans une table brute. Une requête SQL lit ensuite cette table pour calculer les intervalles et produit une table de résultats.</p>
@@ -82,14 +82,21 @@
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 3</span></p>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 3</span></p>
             <div class="prose">
 <h2 id="exercice--rep%C3%A9rer-les-%C3%A9tapes-dun-pipeline">Exercice — Repérer les étapes d’un pipeline</h2>
-<p>Dans le script fourni, repérez la lecture du fichier, le calcul du débit et la création de la table. Dessinez l’ordre des opérations puis indiquez où aurait lieu le calcul dans la variante ELT.</p>
-<p>Les relevés sont dans <code>data/water_readings.csv</code>. Calculez la consommation et le débit entre deux relevés, puis le débit global sur toute la période. Comparez au résultat de la moyenne des deux débits.</p>
-<p>Dans <code>pipeline.py</code>, interrogez la table <code>water_intervals</code>. Ajoutez un test avec deux index identiques.</p>
-<p><strong>À rendre.</strong> L’ordre des opérations ETL, la requête du débit global et le test.</p>
-<p>Depuis ce dossier, lancez <code>python pipeline.py</code> et <code>python -m pytest -q</code>.</p>
+<p><strong>Départ.</strong> Ouvrez <code>exercices/mise_en_route/01_water_meter/pipeline.py</code> dans JupyterLab. Le fichier <code>data/water_readings.csv</code> contient des relevés datés en minutes et un index de compteur en litres cumulés.</p>
+<ol>
+<li><strong>Lisez le pipeline.</strong> Identifiez où le CSV est lu, où <code>measure_intervals</code> calcule les écarts et où <code>water_intervals</code> est créée. Dessinez l’ordre des étapes. Indiquez à quel moment le calcul aurait lieu dans un ELT.</li>
+<li><strong>Calculez les débits.</strong> À partir du CSV, relevez pour chaque intervalle la durée en minutes et la variation du compteur en litres. Dans <code>pipeline.py</code>, interrogez <code>water_intervals</code> pour afficher le débit global sur toute la période et la moyenne simple des débits par intervalle, en L/min. Expliquez le rôle des durées dans leur comparaison.</li>
+<li><strong>Testez le compteur à l’arrêt.</strong> Dans <code>test_pipeline.py</code>, ajoutez un cas avec deux relevés pris à des minutes différentes et le même index en litres. Appelez <code>measure_intervals</code> et vérifiez le volume et le débit de l’intervalle.</li>
+</ol>
+<p><strong>À rendre.</strong> Le schéma des étapes, les deux débits avec leur interprétation, la requête SQL et le nouveau test.</p>
+<p>Depuis le terminal de JupyterLab, lancez les commandes suivantes.</p>
+<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier/exercices/mise_en_route/01_water_meter
+python pipeline.py
+python -m pytest -q
+</code></pre>
             </div>
             <div class="chapter-end"><a class="button primary" href="schema_etoile.html">Passer au schéma en étoile →</a></div>
           </article>

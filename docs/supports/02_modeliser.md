@@ -3,23 +3,33 @@ marp: true
 html: true
 ---
 
-# Une ligne par livraison
+# À quoi sert un schéma en étoile ?
 
-Le responsable d’exploitation veut filtrer la ponctualité par semaine, zone, véhicule et chauffeur. Le modèle doit conserver chaque livraison et permettre ces regroupements.
+Le schéma en étoile organise les données pour faciliter les analyses et le calcul des indicateurs métier.
 
-Le **grain** indique ce que représente une ligne. Dans `fait_livraison`, une ligne représente une livraison identifiée par `livraison_id`, dans son état retenu pour ce lot.
+Imaginons une entreprise qui conserve **un million de ventes**. Elle veut calculer son chiffre d’affaires par produit, par mois ou par année, par ville et par catégorie de clients. À chaque analyse, elle utilise les mêmes ventes et change l’axe de regroupement.
 
-`L001` et `L002` appartiennent toutes les deux à `T-A`. Elles occupent deux lignes et possèdent des coûts et des horaires distincts. Une future analyse à l’échelle de la tournée pourra les regrouper.
+| Base transactionnelle (OLTP) | Entrepôt analytique (OLAP) |
+| --- | --- |
+| Enregistrer une vente. | Analyser le chiffre d’affaires par période. |
+| Modifier une fiche produit. | Comparer les ventes entre produits. |
+| Enregistrer un client. | Étudier les ventes par catégorie de clients. |
 
-Le fichier du dispatch peut contenir deux versions de `L002`. La table de faits attend une seule ligne pour cet identifiant.
+**L’idée fondamentale est de séparer ce que l’on mesure des axes selon lesquels on le mesure.** La table de faits porte les montants des ventes. Les dimensions fournissent les axes d’analyse.
+
+Les jointures relient les faits aux dimensions. `GROUP BY` permet ensuite de regrouper les lignes et `SUM`, `AVG` ou `COUNT` calculent les indicateurs.
 
 ---
 
 ## Faits, mesures et dimensions
 
+Le **grain** indique ce que représente une ligne. Pour le transporteur, une ligne de `fait_livraison` représente une livraison retenue, identifiée par `livraison_id`.
+
+`L001` et `L002` appartiennent à la tournée `T-A`. Elles occupent deux lignes avec leurs propres coûts et horaires. Si le dispatch envoie deux versions de `L002`, une seule est retenue dans le fait.
+
 | Rôle | Élément du modèle | Utilité |
 | --- | --- | --- |
-| Fait | `fait_livraison` | Regrouper les mesures d’une livraison et ses liens vers les dimensions |
+| Table de faits | `fait_livraison` | Porter les mesures et les liens vers les dimensions |
 | Mesure | `cout_chf`, `distance_m`, `retard_minutes` | Calculer des totaux ou des moyennes sur un périmètre explicite |
 | Attribut du fait | `statut`, `ponctuelle`, `tournee_id` | Filtrer ou regrouper les événements |
 | Dimension | Jour, zone, véhicule, chauffeur | Décrire les axes d’analyse par des attributs lisibles |
@@ -44,6 +54,8 @@ La ponctualité se recalcule avec un numérateur et un dénominateur après chaq
   <div class="diagram-node star-zone"><strong><code>dim_zone</code></strong><span>Zone et coordonnées</span></div>
   <figcaption id="etoile-legende">Chaque liaison représente une clé étrangère du fait vers une dimension.</figcaption>
 </figure>
+
+Pour calculer le coût total par zone, reliez `fait_livraison` à `dim_zone`, regroupez les livraisons par zone et additionnez `cout_chf`. Avec `dim_jour`, vous pouvez calculer le même indicateur par période.
 
 Une même zone peut être référencée par plusieurs livraisons. Les coordonnées sont un attribut de `dim_zone`.
 
