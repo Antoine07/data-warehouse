@@ -45,7 +45,7 @@
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
               <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Démarrer l’atelier et ouvrir JupyterLab</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Lire un test simple en trois étapes</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Exemples de test unitaire et d’intégration</span></a>
               <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Entrer dans le conteneur et lancer Pytest</span></a>
               <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Exercice 00 — Tester le nettoyage des températures</span></a>
               <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Tester avec une base DuckDB en mémoire</span></a>
@@ -83,8 +83,9 @@ docker compose -f docker/compose.yaml port atelier 8888
           <article class="slide-card recap" id="slide-2" aria-labelledby="slide-label-2" hidden>
             <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 10</span></p>
             <div class="prose">
-<h2 id="lire-un-test-simple-en-trois-%C3%A9tapes">Lire un test simple en trois étapes</h2>
+<h2 id="exemples-de-test-unitaire-et-dint%C3%A9gration">Exemples de test unitaire et d’intégration</h2>
 <p>Pytest découvre les fonctions <code>test_…</code> dans les fichiers <code>test_*.py</code>. <strong>Arrange</strong> prépare les données, <strong>Act</strong> exécute le traitement et <strong>Assert</strong> vérifie le résultat.</p>
+<h3 id="test-unitaire--convertir-une-distance">Test unitaire · Convertir une distance</h3>
 <p>Enregistrez cet exemple dans <code>/atelier/test_exemple.py</code> avec JupyterLab.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">metres_to_kilometres</span>(<span class="hljs-params">metres</span>):
     <span class="hljs-keyword">return</span> metres / <span class="hljs-number">1_000</span>
@@ -102,6 +103,29 @@ docker compose -f docker/compose.yaml port atelier 8888
     <span class="hljs-comment"># Assert</span>
     <span class="hljs-keyword">assert</span> result == <span class="hljs-number">1.25</span>
 </code></pre>
+<details><summary>Test d’intégration · Compter les ventes avec DuckDB</summary>
+<p>Enregistrez cet exemple dans <code>/atelier/test_integration.py</code>. Le test prépare deux ventes dans DuckDB, puis appelle la fonction sur cette base.</p>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sales</span>(<span class="hljs-params">db</span>):
+    <span class="hljs-keyword">return</span> db.execute(<span class="hljs-string">&quot;SELECT COUNT(*) FROM sales&quot;</span>).fetchone()[<span class="hljs-number">0</span>]
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_count_sales</span>():
+    <span class="hljs-string">&quot;&quot;&quot;Compte les deux ventes du jeu de test.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
+        <span class="hljs-comment"># Arrange</span>
+        db.execute(<span class="hljs-string">&quot;CREATE TABLE sales (sale_id VARCHAR)&quot;</span>)
+        db.execute(<span class="hljs-string">&quot;INSERT INTO sales VALUES (&#x27;V01&#x27;), (&#x27;V02&#x27;)&quot;</span>)
+
+        <span class="hljs-comment"># Act</span>
+        result = count_sales(db)
+
+    <span class="hljs-comment"># Assert</span>
+    <span class="hljs-keyword">assert</span> result == <span class="hljs-number">2</span>
+</code></pre>
+</details>
 <p>Un <strong>test fonctionnel</strong> vérifie le comportement attendu du point de vue du métier.</p>
 <p>Dans les fichiers d’exercice à compléter, remplacez <code>pytest.fail</code> par vos assertions.</p>
             </div>
@@ -113,11 +137,11 @@ docker compose -f docker/compose.yaml port atelier 8888
 <p>Depuis la racine du dépôt, ouvrez un shell dans le conteneur <code>atelier</code> avec le <strong>terminal de votre ordinateur</strong>.</p>
 <pre tabindex="0"><code class="language-sh">docker compose -f docker/compose.yaml <span class="hljs-built_in">exec</span> atelier bash
 </code></pre>
-<p>Le <strong>Terminal</strong> du lanceur JupyterLab donne aussi accès au conteneur. Une fois dans <code>atelier</code>, lancez le test d’exemple.</p>
+<p>Le <strong>Terminal</strong> du lanceur JupyterLab donne aussi accès au conteneur. Une fois dans <code>atelier</code>, lancez les deux tests d’exemple.</p>
 <pre tabindex="0"><code class="language-sh"><span class="hljs-built_in">cd</span> /atelier
-python -m pytest -v test_exemple.py
+python -m pytest -v test_exemple.py test_integration.py
 </code></pre>
-<p>Remplacez temporairement le résultat attendu par <code>1.5</code> et relancez le test pour lire le message d’échec. Rétablissez ensuite <code>1.25</code>.</p>
+<p>Dans le test de conversion, remplacez temporairement le résultat attendu par <code>1.5</code> et relancez les tests pour lire le message d’échec. Rétablissez ensuite <code>1.25</code>.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-4" aria-labelledby="slide-label-4" hidden>
@@ -142,23 +166,9 @@ python -m pytest -v test_exemple.py
 <p>Avec <code>duckdb.connect(&quot;:memory:&quot;)</code>, le test utilise une base vide indépendante de la base de l’atelier. Créez les données d’exemple, puis passez cette connexion à la fonction testée.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
 
-
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sales</span>(<span class="hljs-params">db</span>):
-    <span class="hljs-keyword">return</span> db.execute(<span class="hljs-string">&quot;SELECT COUNT(*) FROM sales&quot;</span>).fetchone()[<span class="hljs-number">0</span>]
-
-
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_count_sales</span>():
-    <span class="hljs-string">&quot;&quot;&quot;Compte les deux ventes du jeu de test.&quot;&quot;&quot;</span>
-    <span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
-        <span class="hljs-comment"># Arrange</span>
-        db.execute(<span class="hljs-string">&quot;CREATE TABLE sales (sale_id VARCHAR)&quot;</span>)
-        db.execute(<span class="hljs-string">&quot;INSERT INTO sales VALUES (&#x27;V01&#x27;), (&#x27;V02&#x27;)&quot;</span>)
-
-        <span class="hljs-comment"># Act</span>
-        result = count_sales(db)
-
-    <span class="hljs-comment"># Assert</span>
-    <span class="hljs-keyword">assert</span> result == <span class="hljs-number">2</span>
+<span class="hljs-keyword">with</span> duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>) <span class="hljs-keyword">as</span> db:
+    <span class="hljs-comment"># Préparez les données du test dans cette base.</span>
+    <span class="hljs-keyword">pass</span>
 </code></pre>
 <p>À la sortie de <code>with</code>, la connexion se ferme et ses données disparaissent.</p>
             </div>

@@ -19,9 +19,11 @@ html: true
 
 ---
 
-## Lire un test simple en trois étapes
+## Exemples de test unitaire et d’intégration
 
 Pytest découvre les fonctions `test_…` dans les fichiers `test_*.py`. **Arrange** prépare les données, **Act** exécute le traitement et **Assert** vérifie le résultat.
+
+### Test unitaire · Convertir une distance
 
 Enregistrez cet exemple dans `/atelier/test_exemple.py` avec JupyterLab.
 
@@ -43,40 +45,9 @@ def test_metres_to_kilometres():
     assert result == 1.25
 ```
 
-Un **test fonctionnel** vérifie le comportement attendu du point de vue du métier.
+<details><summary>Test d’intégration · Compter les ventes avec DuckDB</summary>
 
-Dans les fichiers d’exercice à compléter, remplacez `pytest.fail` par vos assertions.
-
----
-
-## Entrer dans le conteneur et lancer Pytest
-
-Depuis la racine du dépôt, ouvrez un shell dans le conteneur `atelier` avec le **terminal de votre ordinateur**.
-
-```sh
-docker compose -f docker/compose.yaml exec atelier bash
-```
-
-Le **Terminal** du lanceur JupyterLab donne aussi accès au conteneur. Une fois dans `atelier`, lancez le test d’exemple.
-
-```sh
-cd /atelier
-python -m pytest -v test_exemple.py
-```
-
-Remplacez temporairement le résultat attendu par `1.5` et relancez le test pour lire le message d’échec. Rétablissez ensuite `1.25`.
-
----
-
-## Exercice 00 — Tester le nettoyage des températures
-
-[Énoncé de l’exercice](../../sandbox/exercices/pytest_duckdb/00_temperatures/README.md)
-
----
-
-## Tester avec une base DuckDB en mémoire
-
-Avec `duckdb.connect(":memory:")`, le test utilise une base vide indépendante de la base de l’atelier. Créez les données d’exemple, puis passez cette connexion à la fonction testée.
+Enregistrez cet exemple dans `/atelier/test_integration.py`. Le test prépare deux ventes dans DuckDB, puis appelle la fonction sur cette base.
 
 ```python
 import duckdb
@@ -98,6 +69,51 @@ def test_count_sales():
 
     # Assert
     assert result == 2
+```
+
+</details>
+
+Un **test fonctionnel** vérifie le comportement attendu du point de vue du métier.
+
+Dans les fichiers d’exercice à compléter, remplacez `pytest.fail` par vos assertions.
+
+---
+
+## Entrer dans le conteneur et lancer Pytest
+
+Depuis la racine du dépôt, ouvrez un shell dans le conteneur `atelier` avec le **terminal de votre ordinateur**.
+
+```sh
+docker compose -f docker/compose.yaml exec atelier bash
+```
+
+Le **Terminal** du lanceur JupyterLab donne aussi accès au conteneur. Une fois dans `atelier`, lancez les deux tests d’exemple.
+
+```sh
+cd /atelier
+python -m pytest -v test_exemple.py test_integration.py
+```
+
+Dans le test de conversion, remplacez temporairement le résultat attendu par `1.5` et relancez les tests pour lire le message d’échec. Rétablissez ensuite `1.25`.
+
+---
+
+## Exercice 00 — Tester le nettoyage des températures
+
+[Énoncé de l’exercice](../../sandbox/exercices/pytest_duckdb/00_temperatures/README.md)
+
+---
+
+## Tester avec une base DuckDB en mémoire
+
+Avec `duckdb.connect(":memory:")`, le test utilise une base vide indépendante de la base de l’atelier. Créez les données d’exemple, puis passez cette connexion à la fonction testée.
+
+```python
+import duckdb
+
+with duckdb.connect(":memory:") as db:
+    # Préparez les données du test dans cette base.
+    pass
 ```
 
 À la sortie de `with`, la connexion se ferme et ses données disparaissent.
