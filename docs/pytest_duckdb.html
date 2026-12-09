@@ -63,6 +63,10 @@
             <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 10</span></p>
             <div class="prose">
 <h1 id="d%C3%A9marrer-latelier-et-ouvrir-jupyterlab">Démarrer l’atelier et ouvrir JupyterLab</h1>
+<ul>
+<li><strong>Test unitaire</strong> — Vérifie une fonction prise isolément, comme une conversion de mètres en kilomètres.</li>
+<li><strong>Test d’intégration</strong> — Vérifie que plusieurs composants fonctionnent ensemble. Par exemple, une fonction Python exécute une vraie requête SQL dans une base DuckDB en mémoire.</li>
+</ul>
 <ol>
 <li>
 <p>Dans le <strong>terminal de votre ordinateur</strong>, placez-vous à la racine du dépôt et démarrez la sandbox.</p>
@@ -98,7 +102,7 @@ docker compose -f docker/compose.yaml port atelier 8888
     <span class="hljs-comment"># Assert</span>
     <span class="hljs-keyword">assert</span> result == <span class="hljs-number">1.25</span>
 </code></pre>
-<p>Un <strong>test unitaire</strong> vérifie une fonction isolée. Un <strong>test fonctionnel</strong> vérifie le comportement attendu du point de vue du métier. Un <strong>test d’intégration</strong> vérifie que plusieurs composants fonctionnent ensemble, par exemple Python et DuckDB.</p>
+<p>Un <strong>test fonctionnel</strong> vérifie le comportement attendu du point de vue du métier.</p>
 <p>Dans les fichiers d’exercice à compléter, remplacez <code>pytest.fail</code> par vos assertions.</p>
             </div>
           </article>

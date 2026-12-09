@@ -5,6 +5,9 @@ html: true
 
 # Démarrer l’atelier et ouvrir JupyterLab
 
+- **Test unitaire** — Vérifie une fonction prise isolément, comme une conversion de mètres en kilomètres.
+- **Test d’intégration** — Vérifie que plusieurs composants fonctionnent ensemble. Par exemple, une fonction Python exécute une vraie requête SQL dans une base DuckDB en mémoire.
+
 1. Dans le **terminal de votre ordinateur**, placez-vous à la racine du dépôt et démarrez la sandbox.
 
    ```sh
@@ -40,7 +43,7 @@ def test_metres_to_kilometres():
     assert result == 1.25
 ```
 
-Un **test unitaire** vérifie une fonction isolée. Un **test fonctionnel** vérifie le comportement attendu du point de vue du métier. Un **test d’intégration** vérifie que plusieurs composants fonctionnent ensemble, par exemple Python et DuckDB.
+Un **test fonctionnel** vérifie le comportement attendu du point de vue du métier.
 
 Dans les fichiers d’exercice à compléter, remplacez `pytest.fail` par vos assertions.
 

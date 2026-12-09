@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · Pytest et DuckDB</h1><p>Cliquez sur une réponse pour lire l’explication et suivre votre score.</p></div>
-      <span class="chapter-count">15 questions</span>
+      <span class="chapter-count">17 questions</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,34 +38,36 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 15</span><span id="progress-label">7 %</span></div>
-    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 17</span><span id="progress-label">6 %</span></div>
+    <progress id="progress" max="17" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
               <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Utilité d’un test</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Découverte des tests</span></a>
-              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Lancer un fichier</span></a>
-              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Arrange</span></a>
-              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Act</span></a>
-              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>QCM — Assert</span></a>
-              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>QCM — Résultat attendu</span></a>
-              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>QCM — Base de test isolée</span></a>
-              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>QCM — Paramètre SQL</span></a>
-              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>QCM — Lire une valeur SQL</span></a>
-              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>QCM — Assertion en échec</span></a>
-              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>QCM — Test d’intégration</span></a>
-              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>QCM — Donnée invalide</span></a>
-              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>QCM — Valeur de bord</span></a>
-              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>QCM — Contrôle après agrégation</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Une fonction de conversion</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Une requête en mémoire</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Découverte des tests</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Lancer un fichier</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>QCM — Arrange</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>QCM — Act</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>QCM — Assert</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>QCM — Résultat attendu</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>QCM — Base de test isolée</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>QCM — Paramètre SQL</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>QCM — Lire une valeur SQL</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>QCM — Assertion en échec</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>QCM — Test d’intégration</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>QCM — Donnée invalide</span></a>
+              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>QCM — Valeur de bord</span></a>
+              <a class="slide-link" href="#slide-17" data-slide-link="17"><small>17</small><span>QCM — Contrôle après agrégation</span></a>
         </nav>
         <a class="source-link" href="supports/qcm_pytest_duckdb.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 15</span></p>
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--utilit%C3%A9-dun-test">QCM — Utilité d’un test</h2>
@@ -85,7 +87,47 @@
             </div>
           </article>
           <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 15</span></p>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 17</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--une-fonction-de-conversion">QCM — Une fonction de conversion</h2>
+<p>Lequel de ces exemples est un test unitaire ?</p>
+<ul>
+<li><strong>A.</strong> Appeler une fonction qui convertit des heures en minutes et vérifier la valeur renvoyée.</li>
+<li><strong>B.</strong> Charger les données d’un fichier dans PostgreSQL et vérifier la table obtenue.</li>
+<li><strong>C.</strong> Exécuter un pipeline complet, de l’API au tableau de bord.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
+                <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le test vérifie le calcul de la fonction de conversion prise isolément.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 17</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--une-requ%C3%AAte-en-m%C3%A9moire">QCM — Une requête en mémoire</h2>
+<p>Un test appelle une fonction Python qui exécute une requête sur DuckDB avec <code>duckdb.connect(&quot;:memory:&quot;)</code>. Quel test réalise-t-on ?</p>
+<ul>
+<li><strong>A.</strong> Un test unitaire de la fonction Python seule.</li>
+<li><strong>B.</strong> Un test d’enregistrement des données sur disque.</li>
+<li><strong>C.</strong> Un test d’intégration entre Python et DuckDB.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
+                <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> DuckDB exécute la requête avec son moteur SQL dans une base temporaire. Le test vérifie que ce moteur et la fonction Python travaillent correctement ensemble.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--d%C3%A9couverte-des-tests">QCM — Découverte des tests</h2>
@@ -96,16 +138,16 @@
 <li><strong>C.</strong> <code>test_catalogue.py</code> et <code>test_cle_unique()</code>.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
-                <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
+                <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Dans ce support, les fichiers de test commencent par <code>test_</code> et les fonctions de test suivent le même préfixe.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 15</span></p>
+          <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--lancer-un-fichier">QCM — Lancer un fichier</h2>
@@ -116,16 +158,16 @@
 <li><strong>C.</strong> <code>python -m duckdb test_catalogue.py</code></li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
-                <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
+                <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> <code>python -m pytest</code> lance le collecteur et l’exécuteur de tests. Le nom du fichier limite la sélection à ce fichier.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 15</span></p>
+          <article class="slide-card qcm" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">QCM préparatoire <span class="pill">6 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--arrange">QCM — Arrange</h2>
@@ -136,16 +178,16 @@
 <li><strong>C.</strong> Dans Assert.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
-                <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-6">
+                <h3 id="qcm-feedback-6">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> Arrange définit les données d’entrée et prépare les conditions du test.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 15</span></p>
+          <article class="slide-card qcm" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">QCM préparatoire <span class="pill">7 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--act">QCM — Act</h2>
@@ -156,16 +198,16 @@
 <li><strong>C.</strong> Dans Assert.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
-                <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-7">
+                <h3 id="qcm-feedback-7">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Act exécute le traitement sur les données qui viennent d’être préparées.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">QCM préparatoire <span class="pill">6 / 15</span></p>
+          <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">QCM préparatoire <span class="pill">8 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--assert">QCM — Assert</h2>
@@ -176,16 +218,16 @@
 <li><strong>C.</strong> Dans Assert.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-6">
-                <h3 id="qcm-feedback-6">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-8">
+                <h3 id="qcm-feedback-8">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Assert vérifie que la valeur produite répond à l’attente posée pour ce cas.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">QCM préparatoire <span class="pill">7 / 15</span></p>
+          <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">QCM préparatoire <span class="pill">9 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--r%C3%A9sultat-attendu">QCM — Résultat attendu</h2>
@@ -196,16 +238,16 @@
 <li><strong>C.</strong> Pour obtenir une valeur qui change lorsque le résultat du traitement change.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-7">
-                <h3 id="qcm-feedback-7">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-9">
+                <h3 id="qcm-feedback-9">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Un résultat attendu facile à établir permet de détecter une erreur du traitement, même si ce traitement s’exécute jusqu’au bout.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">QCM préparatoire <span class="pill">8 / 15</span></p>
+          <article class="slide-card qcm" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">QCM préparatoire <span class="pill">10 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--base-de-test-isol%C3%A9e">QCM — Base de test isolée</h2>
@@ -216,16 +258,16 @@
 <li><strong>C.</strong> Chaque test vérifie l’enregistrement des tables sur disque.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-8">
-                <h3 id="qcm-feedback-8">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-10">
+                <h3 id="qcm-feedback-10">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Des bases indépendantes évitent qu’un test soit affecté par les écritures ou l’ordre d’exécution des autres tests.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">QCM préparatoire <span class="pill">9 / 15</span></p>
+          <article class="slide-card qcm" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">QCM préparatoire <span class="pill">11 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--param%C3%A8tre-sql">QCM — Paramètre SQL</h2>
@@ -236,16 +278,16 @@
 <li><strong>C.</strong> Un nom de table que Pytest déduit du test.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-9">
-                <h3 id="qcm-feedback-9">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-11">
+                <h3 id="qcm-feedback-11">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> La liste fournit les valeurs des paramètres dans leur ordre d’apparition.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">QCM préparatoire <span class="pill">10 / 15</span></p>
+          <article class="slide-card qcm" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">QCM préparatoire <span class="pill">12 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--lire-une-valeur-sql">QCM — Lire une valeur SQL</h2>
@@ -256,16 +298,16 @@
 <li><strong>C.</strong> À comparer le résultat obtenu à zéro.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-10">
-                <h3 id="qcm-feedback-10">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-12">
+                <h3 id="qcm-feedback-12">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> <code>fetchone()</code> renvoie une ligne. L’indice zéro récupère la première valeur de cette ligne.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">QCM préparatoire <span class="pill">11 / 15</span></p>
+          <article class="slide-card qcm" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">QCM préparatoire <span class="pill">13 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--assertion-en-%C3%A9chec">QCM — Assertion en échec</h2>
@@ -276,16 +318,16 @@
 <li><strong>C.</strong> Un test ignoré parce que les nombres diffèrent.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-11">
-                <h3 id="qcm-feedback-11">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-13">
+                <h3 id="qcm-feedback-13">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>B.</strong> L’égalité évaluée par <code>assert</code> est fausse. Pytest affiche un échec que l’on peut examiner.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">QCM préparatoire <span class="pill">12 / 15</span></p>
+          <article class="slide-card qcm" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">QCM préparatoire <span class="pill">14 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--test-dint%C3%A9gration">QCM — Test d’intégration</h2>
@@ -296,16 +338,16 @@
 <li><strong>C.</strong> Appeler cette fonction sur une base de test et vérifier la table obtenue.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-12">
-                <h3 id="qcm-feedback-12">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-14">
+                <h3 id="qcm-feedback-14">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Le test d’intégration fait travailler ensemble le code du pipeline et le moteur de base de données.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">QCM préparatoire <span class="pill">13 / 15</span></p>
+          <article class="slide-card qcm" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">QCM préparatoire <span class="pill">15 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--donn%C3%A9e-invalide">QCM — Donnée invalide</h2>
@@ -316,16 +358,16 @@
 <li><strong>C.</strong> Un code renseigné et un code absent.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-13">
-                <h3 id="qcm-feedback-13">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-15">
+                <h3 id="qcm-feedback-15">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>C.</strong> Les deux cas vérifient que le filtre conserve une ligne valide et retire une ligne qui enfreint la règle.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">QCM préparatoire <span class="pill">14 / 15</span></p>
+          <article class="slide-card qcm" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">QCM préparatoire <span class="pill">16 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--valeur-de-bord">QCM — Valeur de bord</h2>
@@ -336,16 +378,16 @@
 <li><strong>C.</strong> <code>-1</code></li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-14">
-                <h3 id="qcm-feedback-14">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-16">
+                <h3 id="qcm-feedback-16">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Zéro est accepté par <code>&gt;= 0</code> et écarté par <code>&gt; 0</code>. Cette valeur départage les deux règles.</p>
 </details>
               </aside>
             </div>
           </article>
-          <article class="slide-card qcm" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">QCM préparatoire <span class="pill">15 / 15</span></p>
+          <article class="slide-card qcm" id="slide-17" aria-labelledby="slide-label-17" hidden>
+            <p class="question-kicker" id="slide-label-17">QCM préparatoire <span class="pill">17 / 17</span></p>
             <div class="qcm-layout">
               <div class="prose qcm-prompt">
 <h2 id="qcm--contr%C3%B4le-apr%C3%A8s-agr%C3%A9gation">QCM — Contrôle après agrégation</h2>
@@ -356,8 +398,8 @@
 <li><strong>C.</strong> Vérifier que la requête s’exécute rapidement.</li>
 </ul>
               </div>
-              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-15">
-                <h3 id="qcm-feedback-15">Retour sur votre réponse</h3>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-17">
+                <h3 id="qcm-feedback-17">Retour sur votre réponse</h3>
 <details><summary>Réponse expliquée</summary>
 <p><strong>A.</strong> Un traitement peut s’exécuter et produire des lignes alors que les groupes ou les montants calculés sont incorrects.</p>
 </details>
@@ -368,7 +410,7 @@
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 17</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

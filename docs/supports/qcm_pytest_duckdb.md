@@ -19,6 +19,38 @@ Qu’attend-on d’un test automatisé sur un traitement de données ?
 
 ---
 
+## QCM — Une fonction de conversion
+
+Lequel de ces exemples est un test unitaire ?
+
+- **A.** Appeler une fonction qui convertit des heures en minutes et vérifier la valeur renvoyée.
+- **B.** Charger les données d’un fichier dans PostgreSQL et vérifier la table obtenue.
+- **C.** Exécuter un pipeline complet, de l’API au tableau de bord.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Le test vérifie le calcul de la fonction de conversion prise isolément.
+
+</details>
+
+---
+
+## QCM — Une requête en mémoire
+
+Un test appelle une fonction Python qui exécute une requête sur DuckDB avec `duckdb.connect(":memory:")`. Quel test réalise-t-on ?
+
+- **A.** Un test unitaire de la fonction Python seule.
+- **B.** Un test d’enregistrement des données sur disque.
+- **C.** Un test d’intégration entre Python et DuckDB.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** DuckDB exécute la requête avec son moteur SQL dans une base temporaire. Le test vérifie que ce moteur et la fonction Python travaillent correctement ensemble.
+
+</details>
+
+---
+
 ## QCM — Découverte des tests
 
 Quel couple fichier et fonction suit les conventions de découverte présentées pour Pytest ?
