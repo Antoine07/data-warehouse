@@ -27,14 +27,38 @@ def convert_quantity(db, quantity):
 def fill_missing_discount(db, discount):
     """Renvoie la remise renseignée ou zéro quand elle est absente."""
     # DuckDB interprète None comme NULL dans la requête.
-    return db.execute("SELECT COALESCE(?, 0)", [discount]).fetchone()[0]
+    return db.execute("SELECT COALESCE(TRY_CAST(? AS DOUBLE), 0)", [discount]).fetchone()[0]
 
 
 def distinct_sale_ids(db):
-    """Renvoie les identifiants de vente distincts dans l’ordre."""
-    # DISTINCT garde un exemplaire de chaque identifiant.
+    
     return db.execute("""
         SELECT DISTINCT sale_id
         FROM sales
         ORDER BY sale_id
     """).fetchall()
+
+
+def positive_quantities(db):
+    """Renvoie les lignes dont la quantité est strictement positive."""
+    # La condition > 0 écarte aussi le zéro.
+    return db.execute("""
+        SELECT quantity
+        FROM sales
+        WHERE quantity > 0
+    """).fetchall()
+
+
+def summarize_clean_sales(db):
+    """Renvoie le nombre de ventes retenues et leur montant total."""
+    return  db.execute("""
+       WITH sales_typed AS(
+           SELECT 
+            TRY_CAST(quantity as INTEGER) AS quantity,
+            TRY_CAST(price as DOUBLE) AS price
+        FROM sales_raw
+       )
+       SELECT COUNT(*), SUM(quantity*price)
+       FROM sales_typed
+       WHERE quantity > 0
+    """).fetchone()
