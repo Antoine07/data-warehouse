@@ -357,8 +357,37 @@ display(loaded)
             <p class="question-kicker" id="slide-label-15">Cours <span class="pill">15 / 17</span></p>
             <div class="prose">
 <h2 id="comparer-la-dispersion-relative">Comparer la dispersion relative</h2>
-<p>L’<strong>écart-type</strong> mesure la dispersion absolue. Pour des montants de vente, il s’exprime en euros. Le <strong>coefficient de variation</strong> mesure cette dispersion relativement au montant moyen. On le calcule avec <strong><var>CV</var> = <var>s</var> ÷ <var>x̄</var></strong>, où <var>s</var> désigne l’écart-type et <var>x̄</var> la moyenne.</p>
-<p>Dans cet exemple de cours, les deux écarts-types sont en euros. Les moyennes donnent deux échelles de grandeur différentes.</p>
+<p>Deux personnes reçoivent chacune une augmentation de <strong>1 000 €</strong>. Quel poids représente cette hausse dans chaque salaire de départ ?</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Salaire de départ</th>
+<th style="text-align:right">Calcul</th>
+<th style="text-align:right">Hausse relative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">15 000 €</td>
+<td style="text-align:right">1 000 ÷ 15 000</td>
+<td style="text-align:right">≈ 6,67 %</td>
+</tr>
+<tr>
+<td style="text-align:right">2 000 €</td>
+<td style="text-align:right">1 000 ÷ 2 000</td>
+<td style="text-align:right">50 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le salaire de départ donne l’échelle de référence de la hausse. Pour une série de ventes, on prend la moyenne <var>x̄</var> comme référence. Le <strong>coefficient de variation</strong> rapporte la dispersion absolue, mesurée par l’écart-type <var>s</var>, à cette moyenne.</p>
+<p><strong><var>CV</var> = <var>s</var> ÷ <var>x̄</var></strong></p>
+            </div>
+          </article>
+          <article class="slide-card theory" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">Cours <span class="pill">16 / 17</span></p>
+            <div class="prose">
+<h2 id="pourquoi-diviser-par-la-moyenne">Pourquoi diviser par la moyenne ?</h2>
+<p>Les deux produits ont des montants moyens de vente très différents. Leurs écarts-types s’expriment tous deux en euros.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -386,14 +415,7 @@ display(loaded)
 </tbody>
 </table></div>
 <p>Les ventes de l’ordinateur ont une dispersion plus élevée en euros. Rapportées à leur montant moyen, les ventes du clavier sont plus dispersées.</p>
-            </div>
-          </article>
-          <article class="slide-card theory" id="slide-16" aria-labelledby="slide-label-16" hidden>
-            <p class="question-kicker" id="slide-label-16">Cours <span class="pill">16 / 17</span></p>
-            <div class="prose">
-<h2 id="pourquoi-diviser-par-la-moyenne">Pourquoi diviser par la moyenne ?</h2>
-<p>L’écart-type et la moyenne s’expriment dans la même unité. Leur rapport est <strong>sans dimension</strong> et peut se lire en pourcentage.</p>
-<p>Pour le clavier, passer des euros aux centimes multiplie les deux nombres par 100. Le coefficient reste identique.</p>
+<p>L’écart-type et la moyenne ont la même unité. Leur rapport est <strong>sans dimension</strong>. Passer des euros aux centimes multiplie les deux nombres par 100 et conserve le coefficient.</p>
 <p><strong>10 € ÷ 50 € = 1 000 centimes ÷ 5 000 centimes = 0,20 = 20 %</strong></p>
 <p>Dans le data mart, ce rapport permet de comparer la variabilité des montants de vente entre produits. Pour chaque produit, utilisez l’écart-type échantillonnal <code>std(ddof=1)</code>. Dans l’exercice, le coefficient est défini lorsque le produit a au moins deux ventes et une moyenne strictement positive.</p>
             </div>

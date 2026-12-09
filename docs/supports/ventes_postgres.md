@@ -210,9 +210,22 @@ Sur un diagramme de Pareto, les barres représentent le chiffre d’affaires et 
 
 ## Comparer la dispersion relative
 
-L’**écart-type** mesure la dispersion absolue. Pour des montants de vente, il s’exprime en euros. Le **coefficient de variation** mesure cette dispersion relativement au montant moyen. On le calcule avec **<var>CV</var> = <var>s</var> ÷ <var>x̄</var>**, où <var>s</var> désigne l’écart-type et <var>x̄</var> la moyenne.
+Deux personnes reçoivent chacune une augmentation de **1 000 €**. Quel poids représente cette hausse dans chaque salaire de départ ?
 
-Dans cet exemple de cours, les deux écarts-types sont en euros. Les moyennes donnent deux échelles de grandeur différentes.
+| Salaire de départ | Calcul | Hausse relative |
+| ---: | ---: | ---: |
+| 15 000 € | 1 000 ÷ 15 000 | ≈ 6,67 % |
+| 2 000 € | 1 000 ÷ 2 000 | 50 % |
+
+Le salaire de départ donne l’échelle de référence de la hausse. Pour une série de ventes, on prend la moyenne <var>x̄</var> comme référence. Le **coefficient de variation** rapporte la dispersion absolue, mesurée par l’écart-type <var>s</var>, à cette moyenne.
+
+**<var>CV</var> = <var>s</var> ÷ <var>x̄</var>**
+
+---
+
+## Pourquoi diviser par la moyenne ?
+
+Les deux produits ont des montants moyens de vente très différents. Leurs écarts-types s’expriment tous deux en euros.
 
 | Indicateur | Clavier | Ordinateur |
 | --- | ---: | ---: |
@@ -222,13 +235,7 @@ Dans cet exemple de cours, les deux écarts-types sont en euros. Les moyennes do
 
 Les ventes de l’ordinateur ont une dispersion plus élevée en euros. Rapportées à leur montant moyen, les ventes du clavier sont plus dispersées.
 
----
-
-## Pourquoi diviser par la moyenne ?
-
-L’écart-type et la moyenne s’expriment dans la même unité. Leur rapport est **sans dimension** et peut se lire en pourcentage.
-
-Pour le clavier, passer des euros aux centimes multiplie les deux nombres par 100. Le coefficient reste identique.
+L’écart-type et la moyenne ont la même unité. Leur rapport est **sans dimension**. Passer des euros aux centimes multiplie les deux nombres par 100 et conserve le coefficient.
 
 **10 € ÷ 50 € = 1 000 centimes ÷ 5 000 centimes = 0,20 = 20 %**
 
