@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>QCM · Schéma en étoile · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="qcm_schema_etoile" data-prep-theme="schema_etoile" data-quiz-deck>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">QCM préparatoire</p><h1>QCM · Schéma en étoile</h1><p>Cliquez sur une réponse pour lire l’explication et suivre votre score.</p></div>
+      <span class="chapter-count">15 questions</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Question 1 sur 15</span><span id="progress-label">7 %</span></div>
+    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>QCM — Rôle du schéma en étoile</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>QCM — Grain d’un fait</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>QCM — Reconnaître une mesure</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>QCM — Rôle d’une dimension</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>QCM — Clé primaire</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>QCM — Clé étrangère</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>QCM — Une dimension pour plusieurs faits</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>QCM — Préparer une dimension</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>QCM — Jointure sur la dimension produit</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>QCM — Agréger les montants</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>QCM — Quantités ou ventes</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>QCM — Périodes distinctes</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>QCM — Ordre de chargement</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>QCM — Contrôler une jointure</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>QCM — Du fait au data mart</span></a>
+        </nav>
+        <a class="source-link" href="supports/qcm_schema_etoile.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card qcm" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">QCM préparatoire <span class="pill">1 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--r%C3%B4le-du-sch%C3%A9ma-en-%C3%A9toile">QCM — Rôle du schéma en étoile</h2>
+<p>Pourquoi construire un schéma en étoile pour les ventes d’une boutique ?</p>
+<ul>
+<li><strong>A.</strong> Pour modifier le prix au moment de la commande.</li>
+<li><strong>B.</strong> Pour analyser les mêmes mesures selon plusieurs axes.</li>
+<li><strong>C.</strong> Pour conserver tous les fichiers reçus dans leur format d’origine.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-1">
+                <h3 id="qcm-feedback-1">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Les dimensions permettent de regrouper les mêmes ventes par produit, par période ou selon un autre axe choisi.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">QCM préparatoire <span class="pill">2 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--grain-dun-fait">QCM — Grain d’un fait</h2>
+<p>Le grain d’une table de faits est une ligne par ligne de commande. Une ligne enregistre cinq unités d’un même article. Combien de lignes de faits cette ligne de commande produit-elle ?</p>
+<ul>
+<li><strong>A.</strong> Une seule ligne avec une quantité de cinq.</li>
+<li><strong>B.</strong> Cinq lignes, une par unité.</li>
+<li><strong>C.</strong> Une ligne par mois de livraison.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-2">
+                <h3 id="qcm-feedback-2">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Le grain définit l’événement enregistré. La quantité renseigne le nombre d’unités de cette ligne.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">QCM préparatoire <span class="pill">3 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--reconna%C3%AEtre-une-mesure">QCM — Reconnaître une mesure</h2>
+<p>Quelle donnée sert directement à calculer le chiffre d’affaires net ?</p>
+<ul>
+<li><strong>A.</strong> Le libellé de l’article.</li>
+<li><strong>B.</strong> L’identifiant de la date.</li>
+<li><strong>C.</strong> Le montant net de la vente.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-3">
+                <h3 id="qcm-feedback-3">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le chiffre d’affaires net est la somme des montants nets des ventes retenues.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">QCM préparatoire <span class="pill">4 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--r%C3%B4le-dune-dimension">QCM — Rôle d’une dimension</h2>
+<p>À quoi sert une dimension produit dans une étoile de ventes ?</p>
+<ul>
+<li><strong>A.</strong> À conserver une ligne par passage en caisse.</li>
+<li><strong>B.</strong> À décrire chaque produit pour filtrer et regrouper les ventes.</li>
+<li><strong>C.</strong> À recalculer la remise de chaque vente.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-4">
+                <h3 id="qcm-feedback-4">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La dimension porte les informations descriptives qui donnent un contexte aux mesures.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">QCM préparatoire <span class="pill">5 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--cl%C3%A9-primaire">QCM — Clé primaire</h2>
+<p>Quelle propriété doit respecter <code>product_id</code> dans une dimension où c’est la clé primaire ?</p>
+<ul>
+<li><strong>A.</strong> Chaque identifiant peut apparaître une fois par vente.</li>
+<li><strong>B.</strong> Chaque identifiant est remplacé au moment de la jointure.</li>
+<li><strong>C.</strong> Chaque identifiant désigne une seule ligne.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-5">
+                <h3 id="qcm-feedback-5">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La clé primaire permet de retrouver une ligne de la dimension sans ambiguïté.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">QCM préparatoire <span class="pill">6 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--cl%C3%A9-%C3%A9trang%C3%A8re">QCM — Clé étrangère</h2>
+<p>Que représente <code>date_id</code> dans une ligne de faits ?</p>
+<ul>
+<li><strong>A.</strong> Une référence à la date décrite dans la dimension.</li>
+<li><strong>B.</strong> La valeur du chiffre d’affaires net de la ligne.</li>
+<li><strong>C.</strong> Le numéro d’ordre de la vente dans le fichier brut.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-6">
+                <h3 id="qcm-feedback-6">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> La clé étrangère permet de retrouver les attributs de la date, par exemple le mois et l’année.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">QCM préparatoire <span class="pill">7 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--une-dimension-pour-plusieurs-faits">QCM — Une dimension pour plusieurs faits</h2>
+<p>Que se passe-t-il si trois ventes concernent le même produit ?</p>
+<ul>
+<li><strong>A.</strong> Les trois ventes fusionnent en une ligne de faits.</li>
+<li><strong>B.</strong> Trois lignes de faits peuvent référencer la même ligne de dimension.</li>
+<li><strong>C.</strong> La dimension produit contient une ligne pour chacune des trois ventes.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-7">
+                <h3 id="qcm-feedback-7">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La relation est de type un-à-plusieurs entre le produit et les ventes qui le concernent.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">QCM préparatoire <span class="pill">8 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--pr%C3%A9parer-une-dimension">QCM — Préparer une dimension</h2>
+<p>Un registre répète le même couple <code>product_id</code> et <code>product</code> sur plusieurs ventes. Comment obtenir une ligne par produit dans la dimension ?</p>
+<ul>
+<li><strong>A.</strong> Utiliser <code>SELECT DISTINCT</code> sur ces deux colonnes lorsque le libellé est cohérent pour chaque code.</li>
+<li><strong>B.</strong> Regrouper les lignes par identifiant de vente.</li>
+<li><strong>C.</strong> Compter toutes les occurrences avec <code>COUNT(*)</code>.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-8">
+                <h3 id="qcm-feedback-8">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> <code>DISTINCT</code> garde une occurrence de chaque couple identique. Un code associé à deux libellés différents demande un contrôle supplémentaire.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">QCM préparatoire <span class="pill">9 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--jointure-sur-la-dimension-produit">QCM — Jointure sur la dimension produit</h2>
+<p>Quelle condition relie une vente à la description de son produit ?</p>
+<ul>
+<li><strong>A.</strong> <code>f.sale_id = p.product_id</code></li>
+<li><strong>B.</strong> <code>f.net_amount = p.product_id</code></li>
+<li><strong>C.</strong> <code>f.product_id = p.product_id</code></li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-9">
+                <h3 id="qcm-feedback-9">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> La jointure relie la clé étrangère du fait à la clé primaire de la dimension.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">QCM préparatoire <span class="pill">10 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--agr%C3%A9ger-les-montants">QCM — Agréger les montants</h2>
+<p>Pour obtenir le chiffre d’affaires net par produit, quelle agrégation faut-il utiliser après la jointure ?</p>
+<ul>
+<li><strong>A.</strong> <code>COUNT(net_amount)</code> par produit.</li>
+<li><strong>B.</strong> <code>SUM(net_amount)</code> par produit.</li>
+<li><strong>C.</strong> <code>AVG(net_amount)</code> par produit.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-10">
+                <h3 id="qcm-feedback-10">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La somme donne le chiffre d’affaires du groupe. La moyenne donne le montant moyen par vente et le compte donne le nombre de montants renseignés.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">QCM préparatoire <span class="pill">11 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--quantit%C3%A9s-ou-ventes">QCM — Quantités ou ventes</h2>
+<p>Un produit apparaît sur deux lignes de faits avec des quantités de 3 et 5. Comment retrouve-t-on les 8 unités vendues ?</p>
+<ul>
+<li><strong>A.</strong> En additionnant les quantités.</li>
+<li><strong>B.</strong> En comptant les lignes de faits.</li>
+<li><strong>C.</strong> En comptant les produits distincts.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-11">
+                <h3 id="qcm-feedback-11">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> La mesure <code>quantity</code> indique combien d’unités chaque vente représente. Le nombre de lignes donne ici deux ventes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">QCM préparatoire <span class="pill">12 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--p%C3%A9riodes-distinctes">QCM — Périodes distinctes</h2>
+<p>Les ventes couvrent plusieurs années. Quelles colonnes permettent de calculer le chiffre d’affaires de chaque mois séparément ?</p>
+<ul>
+<li><strong>A.</strong> <code>month</code> seule.</li>
+<li><strong>B.</strong> <code>day</code> et <code>month</code>.</li>
+<li><strong>C.</strong> <code>year</code> et <code>month</code>.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-12">
+                <h3 id="qcm-feedback-12">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>C.</strong> Le couple année et mois permet de distinguer deux mois portant le même numéro dans des années différentes.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">QCM préparatoire <span class="pill">13 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--ordre-de-chargement">QCM — Ordre de chargement</h2>
+<p>Dans une base vide, les clés étrangères sont actives. Quelles tables faut-il remplir en premier ?</p>
+<ul>
+<li><strong>A.</strong> La table de faits.</li>
+<li><strong>B.</strong> Les dimensions référencées par les faits.</li>
+<li><strong>C.</strong> La synthèse du chiffre d’affaires par produit.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-13">
+                <h3 id="qcm-feedback-13">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> Chaque fait fait référence à un produit et à une date qui doivent déjà exister.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">QCM préparatoire <span class="pill">14 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--contr%C3%B4ler-une-jointure">QCM — Contrôler une jointure</h2>
+<p>Le grain est une ligne par vente. Quel contrôle aide à repérer des ventes perdues ou multipliées après avoir joint les deux dimensions ?</p>
+<ul>
+<li><strong>A.</strong> Comparer le nombre de lignes et le total net avant et après les jointures.</li>
+<li><strong>B.</strong> Comparer le nombre de colonnes des deux résultats.</li>
+<li><strong>C.</strong> Vérifier que les résultats sont triés sur les dates.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-14">
+                <h3 id="qcm-feedback-14">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>A.</strong> Chaque vente doit retrouver une seule ligne dans chaque dimension. Le nombre de ventes et le total net doivent donc coïncider avant et après les jointures.</p>
+</details>
+              </aside>
+            </div>
+          </article>
+          <article class="slide-card qcm" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">QCM préparatoire <span class="pill">15 / 15</span></p>
+            <div class="qcm-layout">
+              <div class="prose qcm-prompt">
+<h2 id="qcm--du-fait-au-data-mart">QCM — Du fait au data mart</h2>
+<p>Un data mart regroupe le chiffre d’affaires annuel par produit. Quel est le grain de cette synthèse ?</p>
+<ul>
+<li><strong>A.</strong> Une ligne par vente d’un produit.</li>
+<li><strong>B.</strong> Une ligne par produit et par année.</li>
+<li><strong>C.</strong> Une ligne par date de vente.</li>
+</ul>
+              </div>
+              <aside class="prose qcm-answer-card" aria-labelledby="qcm-feedback-15">
+                <h3 id="qcm-feedback-15">Retour sur votre réponse</h3>
+<details><summary>Réponse expliquée</summary>
+<p><strong>B.</strong> La synthèse additionne les faits de chaque couple produit et année.</p>
+</details>
+              </aside>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="schema_etoile.html">Revenir au support →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

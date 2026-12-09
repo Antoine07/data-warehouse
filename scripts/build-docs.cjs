@@ -72,7 +72,15 @@ const preparatory = [
     quizTitle: 'ETL et ELT',
     label: 'Support préparatoire',
     objective: 'Identifier où les données sont chargées et transformées dans un pipeline.',
-    next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
+    next: { title: 'Passer au schéma en étoile', href: 'schema_etoile.html' },
+  },
+  {
+    id: 'schema_etoile',
+    title: 'Schéma en étoile · Analyser les ventes',
+    quizTitle: 'Schéma en étoile',
+    label: 'Support préparatoire',
+    objective: 'Relier des ventes aux produits et aux dates pour calculer le chiffre d’affaires.',
+    next: { title: 'Faire le QCM sur le schéma en étoile', href: 'qcm_schema_etoile.html' },
   },
 ];
 

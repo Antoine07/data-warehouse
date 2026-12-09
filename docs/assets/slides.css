@@ -539,6 +539,15 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   border: 1px solid var(--line);
   background: white;
 }
+[data-prep-theme] .prose .sales-star code {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+}
+.sales-star > .diagram-focus {
+  border-color: var(--line);
+  background: var(--soft);
+}
 .prep-files code { padding: .6rem; }
 .prep-host span, .prep-columns .prep-selected {
   color: white;

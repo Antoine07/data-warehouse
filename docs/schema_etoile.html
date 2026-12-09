@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>Schéma en étoile · Analyser les ventes · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="schema_etoile" data-prep-theme="schema_etoile">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#supports-preparatoires">Supports préparatoires</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">Support préparatoire</p><h1>Schéma en étoile · Analyser les ventes</h1><p>Relier des ventes aux produits et aux dates pour calculer le chiffre d’affaires.</p></div>
+      <span class="chapter-count">3 slides</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label">33 %</span></div>
+    <progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Des ventes préparées au schéma en étoile</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Lire le diagramme en étoile</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Construire et interroger l’étoile</span></a>
+        </nav>
+        <a class="source-link" href="supports/schema_etoile.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 3</span></p>
+            <div class="prose">
+<h1 id="des-ventes-pr%C3%A9par%C3%A9es-au-sch%C3%A9ma-en-%C3%A9toile">Des ventes préparées au schéma en étoile</h1>
+<p>Une boutique veut suivre son chiffre d’affaires net par produit et par mois. L’ETL prépare les ventes et calcule les montants nets. Le schéma en étoile organise ces données pour répondre aux deux questions.</p>
+<ul>
+<li><strong>Grain</strong> — Une ligne de <code>fact_sales</code> représente une vente d’un seul produit. Une vente de trois claviers occupe une ligne avec une quantité de trois.</li>
+<li><strong>Faits</strong> — Les lignes de vente portent les mesures. On additionne les quantités pour compter les unités vendues et les montants nets pour calculer le chiffre d’affaires.</li>
+<li><strong>Dimensions</strong> — Une ligne de <code>dim_product</code> décrit un produit. Une ligne de <code>dim_date</code> décrit une date. Le produit et le mois donnent deux axes d’analyse des mêmes ventes.</li>
+</ul>
+<p>Trois claviers à 50 € avec une remise de 10 % donnent un montant net de <strong>3 × 50 × (1 − 0,10) = 135 €</strong>. Cette vente contribue au chiffre d’affaires du clavier et à celui du mois de vente.</p>
+            </div>
+          </article>
+          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 3</span></p>
+            <div class="prose">
+<h2 id="lire-le-diagramme-en-%C3%A9toile">Lire le diagramme en étoile</h2>
+<figure class="course-diagram prep-flow sales-star" aria-label="fact_sales relie chaque vente à une ligne de dim_product et à une ligne de dim_date">
+  <div class="prep-output">
+    <strong><code>dim_product</code></strong>
+    <span><code>product_id</code> (PK)</span>
+    <span><code>product</code></span>
+  </div>
+  <span aria-hidden="true">←</span>
+  <div class="prep-output diagram-focus">
+    <strong><code>fact_sales</code></strong>
+    <span><code>sale_id</code> (PK)</span>
+    <span><code>product_id</code>, <code>date_id</code> (FK)</span>
+    <span><code>quantity</code>, <code>price</code>, <code>discount</code>, <code>net_amount</code></span>
+  </div>
+  <span aria-hidden="true">→</span>
+  <div class="prep-output">
+    <strong><code>dim_date</code></strong>
+    <span><code>date_id</code> (PK)</span>
+    <span><code>sale_date</code>, <code>year</code>, <code>month</code>, <code>day</code></span>
+  </div>
+</figure>
+<p>La <strong>clé primaire</strong> (PK) identifie une ligne de façon unique. Chaque <strong>clé étrangère</strong> (FK) de la table de faits fait référence à une ligne de dimension. Un même produit ou une même date peut ainsi être associé à plusieurs ventes. Chargez les dimensions avant les faits pour que les références existent.</p>
+<p>Pour calculer le chiffre d’affaires mensuel, joignez <code>fact_sales</code> à <code>dim_date</code> sur <code>date_id</code>, regroupez par année et mois, puis additionnez <code>net_amount</code>. Un data mart comme <code>mart_products</code> peut enregistrer une synthèse par produit.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 3</span></p>
+            <div class="prose">
+<h2 id="exercice--construire-et-interroger-l%C3%A9toile">Exercice — Construire et interroger l’étoile</h2>
+<p>Le fichier <code>data/ventes_etoile.csv</code> contient six ventes préparées à partir du registre du TP. L’ETL a déjà calculé les montants nets et attribué les identifiants de date et de produit.</p>
+<p>Dans une cellule JupyterLab, ouvrez la base de l’exercice.</p>
+<pre tabindex="0"><code class="language-python">%run /atelier/exercices/schema_etoile/01_ventes/demarrer.py
+</code></pre>
+<p>Le script fournit la connexion <code>db</code>, la vue <code>sales_clean</code> et les trois tables vides avec leurs clés.</p>
+<ol>
+<li>Observez les ventes. Indiquez ce que représentera une ligne de chaque table et quelles clés relieront les faits aux dimensions.</li>
+<li>Chargez <code>dim_product</code> et <code>dim_date</code>, puis <code>fact_sales</code>. Utilisez <code>SELECT DISTINCT</code> pour retenir une ligne par produit et une ligne par date dans les dimensions. Vérifiez le nombre de ventes chargées.</li>
+<li>Interrogez l’étoile. Calculez le chiffre d’affaires net par produit, puis par année et mois. Vérifiez que chaque regroupement retrouve le total du fichier préparé.</li>
+</ol>
+<details><summary>Indice sur le chargement SQL</summary>
+<p><code>INSERT INTO … SELECT …</code> écrit les lignes d’une requête dans une table existante. Utilisez <code>YEAR(sale_date)</code>, <code>MONTH(sale_date)</code> et <code>DAY(sale_date)</code> pour préparer les colonnes de la dimension date.</p>
+</details>
+<p><strong>À rendre.</strong> Les requêtes de chargement, les deux résultats agrégés et le contrôle du nombre de ventes et du total net.</p>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="qcm_schema_etoile.html">Faire le QCM sur le schéma en étoile →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 3</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>
