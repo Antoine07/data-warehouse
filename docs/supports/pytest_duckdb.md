@@ -3,28 +3,24 @@ marp: true
 html: true
 ---
 
-# Préparer les tests dans JupyterLab
+# Démarrer l’atelier et ouvrir JupyterLab
 
-Ouvrez un terminal à la racine de l’atelier. NumPy, Pytest et DuckDB sont disponibles dans l’image du cours.
+1. Dans le **terminal de votre ordinateur**, placez-vous à la racine du dépôt et démarrez la sandbox.
 
-```sh
-cd /atelier
-python -m pytest --version
-```
+   ```sh
+   docker compose -f docker/compose.yaml up --build --wait
+   docker compose -f docker/compose.yaml port atelier 8888
+   ```
 
-Pytest découvre les fonctions `test_…` dans les fichiers `test_*.py`.
-
-- **Arrange** — Préparer les données et le résultat attendu.
-- **Act** — Exécuter le traitement à tester.
-- **Assert** — Comparer le résultat obtenu au résultat attendu.
-
-Les fichiers à compléter contiennent un appel à `pytest.fail` comme repère. Remplacez-le par vos assertions.
+2. Ouvrez **JupyterLab** dans votre navigateur avec le port affiché. [Adresse par défaut · 127.0.0.1:8885/lab](http://127.0.0.1:8885/lab)
 
 ---
 
 ## Lire un test simple en trois étapes
 
-Copiez cet exemple dans un fichier `test_exemple.py` et lancez `python -m pytest -v test_exemple.py` depuis son dossier.
+Pytest découvre les fonctions `test_…` dans les fichiers `test_*.py`. **Arrange** prépare les données, **Act** exécute le traitement et **Assert** vérifie le résultat.
+
+Enregistrez cet exemple dans `/atelier/test_exemple.py` avec JupyterLab.
 
 ```python
 def metres_to_kilometres(metres):
@@ -44,9 +40,28 @@ def test_metres_to_kilometres():
     assert result == 1.25
 ```
 
-Remplacez temporairement le résultat attendu par `1.5`. Lisez le message d’échec, puis rétablissez `1.25`.
-
 Un **test unitaire** vérifie une fonction isolée. Un **test fonctionnel** vérifie le comportement attendu du point de vue du métier. Un **test d’intégration** vérifie que plusieurs composants fonctionnent ensemble, par exemple Python et DuckDB.
+
+Dans les fichiers d’exercice à compléter, remplacez `pytest.fail` par vos assertions.
+
+---
+
+## Entrer dans le conteneur et lancer Pytest
+
+Depuis la racine du dépôt, ouvrez un shell dans le conteneur `atelier` avec le **terminal de votre ordinateur**.
+
+```sh
+docker compose -f docker/compose.yaml exec atelier bash
+```
+
+Le **Terminal** du lanceur JupyterLab donne aussi accès au conteneur. Une fois dans `atelier`, lancez le test d’exemple.
+
+```sh
+cd /atelier
+python -m pytest -v test_exemple.py
+```
+
+Remplacez temporairement le résultat attendu par `1.5` et relancez le test pour lire le message d’échec. Rétablissez ensuite `1.25`.
 
 ---
 

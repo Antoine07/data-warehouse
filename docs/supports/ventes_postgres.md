@@ -13,7 +13,7 @@ Dans un notebook JupyterLab, préparez un DataFrame de deux articles. Docker fou
 from os import environ
 
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 
 engine = create_engine(environ["DATABASE_URL"])
 
@@ -28,19 +28,23 @@ display(articles)
 
 ## Écrire et relire une table
 
-Dans une deuxième cellule du même notebook, écrivez les deux articles dans PostgreSQL, puis relisez la table.
+Dans une deuxième cellule du même notebook, créez le schéma `exemple`, écrivez les deux articles, puis relisez la table.
 
 ```python
-articles.to_sql(
-    "exemple_articles", engine,
-    schema="public", index=False, if_exists="replace",
-)
+with engine.begin() as connection:
+    connection.execute(text("CREATE SCHEMA IF NOT EXISTS exemple"))
+    articles.to_sql(
+        "articles", connection,
+        schema="exemple", index=False, if_exists="replace",
+    )
 
-loaded = pd.read_sql("SELECT * FROM public.exemple_articles", engine)
+loaded = pd.read_sql("SELECT * FROM exemple.articles", engine)
 display(loaded)
 ```
 
-`public.exemple_articles` indique le schéma et le nom de la table. Avec `index=False`, pandas écrit les colonnes `article` et `stock`. L’option `replace` recrée la table d’exemple à chaque passage.
+`text()` convertit la chaîne SQL en instruction exécutable par SQLAlchemy. `connection.execute()` l’envoie à PostgreSQL.
+
+`exemple.articles` désigne la table `articles` dans le schéma créé. Avec `index=False`, pandas écrit les colonnes `article` et `stock`. L’option `replace` permet de relancer la cellule en recréant la table.
 
 <details><summary>Voir les six ventes</summary>
 
@@ -122,13 +126,31 @@ Un produit à 600 € sur un total de 1 000 € contribue à hauteur de 60 %. Le
 
 ---
 
-## Mesurer l’écart d’une vente à la moyenne
+## Lire un Z-score
 
-Calculez la moyenne <var>μ</var> des montants et leur variance · Σ (<var>x</var><sub>i</sub> − <var>μ</var>)² ÷ <var>n</var>. L’écart-type <var>σ</var> est la racine carrée de cette variance. On décrit ici les six ventes du lot avec `std(ddof=0)`.
+Le **Z-score** indique à combien d’**écarts-types** une vente se trouve de la moyenne. L’écart-type mesure la dispersion des montants autour de cette moyenne. Il s’exprime ici en euros.
 
-Le **Z-score** <var>z</var><sub>i</sub> = (<var>x</var><sub>i</sub> − <var>μ</var>) ÷ <var>σ</var> exprime l’écart à la moyenne en unités d’écart-type. Il est indéfini quand <var>σ</var> vaut zéro.
+Supposons une moyenne de **100 €** et un écart-type de **20 €**. Chaque pas de 20 € correspond à un écart-type.
 
-On signale une vente si |<var>z</var><sub>i</sub>| > 2. Comparez au seuil avec le score complet et examinez les ventes signalées pour comprendre leur contexte.
+| Montant de la vente | 60 € | 80 € | 100 € | 120 € | 140 € |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Z-score | −2 | −1 | 0 | +1 | +2 |
+
+Un Z-score négatif situe la vente sous la moyenne. À zéro, le montant est égal à la moyenne. Un score positif situe la vente au-dessus.
+
+---
+
+## Calculer un Z-score et appliquer un seuil
+
+Pour un montant <var>x</var>, soustrayez la moyenne <var>μ</var>, puis divisez par l’écart-type <var>σ</var>.
+
+**<var>z</var> = (<var>x</var> − <var>μ</var>) ÷ <var>σ</var>**
+
+Avec les mêmes repères, une vente à **150 €** donne **(150 − 100) ÷ 20 = 2,5**. Elle se situe 2,5 écarts-types au-dessus de la moyenne.
+
+La règle **|<var>z</var>| > 2** signale un écart de plus de deux écarts-types de chaque côté de la moyenne. Ici, 150 € dépasse le seuil et 140 € l’atteint exactement. Comparez le score au seuil avant de l’arrondir.
+
+Dans l’exercice, les six ventes forment le lot de référence. Utilisez `std(ddof=0)` pour calculer son écart-type de population, la racine carrée de sa variance. Si cet écart-type vaut zéro, le Z-score est indéfini.
 
 ---
 

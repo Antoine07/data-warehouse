@@ -51,8 +51,9 @@ const preparatory = [
     quizTitle: 'Pytest et DuckDB',
     label: 'Support préparatoire',
     objective: 'Écrire des tests courts et vérifier les opérations d’un nettoyage de données.',
-    introductionSlides: 2,
+    introductionSlides: 3,
     maxTheorySlides: 1,
+    recapSlides: 3,
     next: { title: 'Revenir aux supports préparatoires', href: 'index.html#supports-preparatoires' },
   },
   {
@@ -62,7 +63,6 @@ const preparatory = [
     label: 'Support préparatoire',
     objective: 'Charger six ventes dans PostgreSQL et construire des indicateurs par produit.',
     introductionSlides: 1,
-    maxTheorySlides: 1,
     recapSlides: 2,
     next: { title: 'Passer au support ETL et ELT', href: 'etl_elt.html' },
   },

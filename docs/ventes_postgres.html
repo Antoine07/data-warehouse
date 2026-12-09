@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Support préparatoire</p><h1>pandas et PostgreSQL · Du registre de ventes au data mart</h1><p>Charger six ventes dans PostgreSQL et construire des indicateurs par produit.</p></div>
-      <span class="chapter-count">15 slides</span>
+      <span class="chapter-count">16 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 15</span><span id="progress-label">7 %</span></div>
-    <progress id="progress" max="15" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 16</span><span id="progress-label">6 %</span></div>
+    <progress id="progress" max="16" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -51,21 +51,22 @@
               <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Exercice 02 — Comparer deux prix moyens</span></a>
               <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Mesurer le poids d’un produit</span></a>
               <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Exercice 03 — Mesurer la contribution des produits</span></a>
-              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Mesurer l’écart d’une vente à la moyenne</span></a>
-              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice 04 — Repérer les ventes atypiques</span></a>
-              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Agréger les faits dans un data mart</span></a>
-              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>Exercice 05 — Construire le data mart des produits</span></a>
-              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>Lire une contribution cumulée</span></a>
-              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Exercice 06 — Calculer le chiffre d’affaires cumulé</span></a>
-              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Comparer la dispersion relative</span></a>
-              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Exercice 07 — Comparer les coefficients de variation</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Lire un Z-score</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Calculer un Z-score et appliquer un seuil</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Exercice 04 — Repérer les ventes atypiques</span></a>
+              <a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>Agréger les faits dans un data mart</span></a>
+              <a class="slide-link" href="#slide-12" data-slide-link="12"><small>12</small><span>Exercice 05 — Construire le data mart des produits</span></a>
+              <a class="slide-link" href="#slide-13" data-slide-link="13"><small>13</small><span>Lire une contribution cumulée</span></a>
+              <a class="slide-link" href="#slide-14" data-slide-link="14"><small>14</small><span>Exercice 06 — Calculer le chiffre d’affaires cumulé</span></a>
+              <a class="slide-link" href="#slide-15" data-slide-link="15"><small>15</small><span>Comparer la dispersion relative</span></a>
+              <a class="slide-link" href="#slide-16" data-slide-link="16"><small>16</small><span>Exercice 07 — Comparer les coefficients de variation</span></a>
         </nav>
         <a class="source-link" href="supports/ventes_postgres.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card recap" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 15</span></p>
+            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 16</span></p>
             <div class="prose">
 <h1 id="relier-pandas-%C3%A0-postgresql">Relier pandas à PostgreSQL</h1>
 <p><strong>pandas</strong> prépare les données dans un DataFrame. <strong>SQLAlchemy</strong> fournit le moteur de connexion. <strong>Psycopg</strong> est le pilote qui communique avec PostgreSQL.</p>
@@ -73,7 +74,7 @@
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> os <span class="hljs-keyword">import</span> environ
 
 <span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
-<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
+<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine, text
 
 engine = create_engine(environ[<span class="hljs-string">&quot;DATABASE_URL&quot;</span>])
 
@@ -86,19 +87,22 @@ display(articles)
             </div>
           </article>
           <article class="slide-card recap" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 15</span></p>
+            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 16</span></p>
             <div class="prose">
 <h2 id="%C3%A9crire-et-relire-une-table">Écrire et relire une table</h2>
-<p>Dans une deuxième cellule du même notebook, écrivez les deux articles dans PostgreSQL, puis relisez la table.</p>
-<pre tabindex="0"><code class="language-python">articles.to_sql(
-    <span class="hljs-string">&quot;exemple_articles&quot;</span>, engine,
-    schema=<span class="hljs-string">&quot;public&quot;</span>, index=<span class="hljs-literal">False</span>, if_exists=<span class="hljs-string">&quot;replace&quot;</span>,
-)
+<p>Dans une deuxième cellule du même notebook, créez le schéma <code>exemple</code>, écrivez les deux articles, puis relisez la table.</p>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">with</span> engine.begin() <span class="hljs-keyword">as</span> connection:
+    connection.execute(text(<span class="hljs-string">&quot;CREATE SCHEMA IF NOT EXISTS exemple&quot;</span>))
+    articles.to_sql(
+        <span class="hljs-string">&quot;articles&quot;</span>, connection,
+        schema=<span class="hljs-string">&quot;exemple&quot;</span>, index=<span class="hljs-literal">False</span>, if_exists=<span class="hljs-string">&quot;replace&quot;</span>,
+    )
 
-loaded = pd.read_sql(<span class="hljs-string">&quot;SELECT * FROM public.exemple_articles&quot;</span>, engine)
+loaded = pd.read_sql(<span class="hljs-string">&quot;SELECT * FROM exemple.articles&quot;</span>, engine)
 display(loaded)
 </code></pre>
-<p><code>public.exemple_articles</code> indique le schéma et le nom de la table. Avec <code>index=False</code>, pandas écrit les colonnes <code>article</code> et <code>stock</code>. L’option <code>replace</code> recrée la table d’exemple à chaque passage.</p>
+<p><code>text()</code> convertit la chaîne SQL en instruction exécutable par SQLAlchemy. <code>connection.execute()</code> l’envoie à PostgreSQL.</p>
+<p><code>exemple.articles</code> désigne la table <code>articles</code> dans le schéma créé. Avec <code>index=False</code>, pandas écrit les colonnes <code>article</code> et <code>stock</code>. L’option <code>replace</code> permet de relancer la cellule en recréant la table.</p>
 <details><summary>Voir les six ventes</summary>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -178,7 +182,7 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 15</span></p>
+            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 16</span></p>
             <div class="prose">
 <h2 id="exercice-01--nettoyer-et-charger-les-ventes">Exercice 01 — Nettoyer et charger les ventes</h2>
 <p>Le <strong>montant net</strong> d’une vente vaut quantité × prix unitaire × (1 − taux de remise).</p>
@@ -197,7 +201,7 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 15</span></p>
+            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 16</span></p>
             <div class="prose">
 <h2 id="calculer-le-prix-moyen-dune-unit%C3%A9">Calculer le prix moyen d’une unité</h2>
 <ul>
@@ -208,7 +212,7 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 15</span></p>
+            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 16</span></p>
             <div class="prose">
 <h2 id="exercice-02--comparer-deux-prix-moyens">Exercice 02 — Comparer deux prix moyens</h2>
 <p>Complétez <code>moyennes.py</code> à partir de <code>fact_sales</code>. Calculez d’abord la moyenne de <code>price</code> par ligne. Calculez ensuite le prix moyen pondéré par les quantités. Affichez les deux valeurs arrondies à deux décimales.</p>
@@ -217,7 +221,7 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 15</span></p>
+            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 16</span></p>
             <div class="prose">
 <h2 id="mesurer-le-poids-dun-produit">Mesurer le poids d’un produit</h2>
 <p>Additionnez les montants nets des lignes d’un même produit. Vous obtenez son chiffre d’affaires <var>CA</var><sub>j</sub>. Sa contribution <var>w</var><sub>j</sub> vaut <var>CA</var><sub>j</sub> ÷ <var>CA</var><sub>total</sub>.</p>
@@ -225,7 +229,7 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 15</span></p>
+            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 16</span></p>
             <div class="prose">
 <h2 id="exercice-03--mesurer-la-contribution-des-produits">Exercice 03 — Mesurer la contribution des produits</h2>
 <p>Dans <code>contributions.py</code>, regroupez <code>fact_sales</code> par produit. Calculez le chiffre d’affaires net de chaque groupe et divisez-le par le total. Triez les contributions par ordre décroissant et représentez-les en pourcentage sur un graphique en barres.</p>
@@ -240,16 +244,49 @@ display(loaded)
             </div>
           </article>
           <article class="slide-card" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 15</span></p>
+            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 16</span></p>
             <div class="prose">
-<h2 id="mesurer-l%C3%A9cart-dune-vente-%C3%A0-la-moyenne">Mesurer l’écart d’une vente à la moyenne</h2>
-<p>Calculez la moyenne <var>μ</var> des montants et leur variance · Σ (<var>x</var><sub>i</sub> − <var>μ</var>)² ÷ <var>n</var>. L’écart-type <var>σ</var> est la racine carrée de cette variance. On décrit ici les six ventes du lot avec <code>std(ddof=0)</code>.</p>
-<p>Le <strong>Z-score</strong> <var>z</var><sub>i</sub> = (<var>x</var><sub>i</sub> − <var>μ</var>) ÷ <var>σ</var> exprime l’écart à la moyenne en unités d’écart-type. Il est indéfini quand <var>σ</var> vaut zéro.</p>
-<p>On signale une vente si |<var>z</var><sub>i</sub>| &gt; 2. Comparez au seuil avec le score complet et examinez les ventes signalées pour comprendre leur contexte.</p>
+<h2 id="lire-un-z-score">Lire un Z-score</h2>
+<p>Le <strong>Z-score</strong> indique à combien d’<strong>écarts-types</strong> une vente se trouve de la moyenne. L’écart-type mesure la dispersion des montants autour de cette moyenne. Il s’exprime ici en euros.</p>
+<p>Supposons une moyenne de <strong>100 €</strong> et un écart-type de <strong>20 €</strong>. Chaque pas de 20 € correspond à un écart-type.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Montant de la vente</th>
+<th style="text-align:right">60 €</th>
+<th style="text-align:right">80 €</th>
+<th style="text-align:right">100 €</th>
+<th style="text-align:right">120 €</th>
+<th style="text-align:right">140 €</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z-score</td>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">+2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un Z-score négatif situe la vente sous la moyenne. À zéro, le montant est égal à la moyenne. Un score positif situe la vente au-dessus.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 15</span></p>
+          <article class="slide-card" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 16</span></p>
+            <div class="prose">
+<h2 id="calculer-un-z-score-et-appliquer-un-seuil">Calculer un Z-score et appliquer un seuil</h2>
+<p>Pour un montant <var>x</var>, soustrayez la moyenne <var>μ</var>, puis divisez par l’écart-type <var>σ</var>.</p>
+<p><strong><var>z</var> = (<var>x</var> − <var>μ</var>) ÷ <var>σ</var></strong></p>
+<p>Avec les mêmes repères, une vente à <strong>150 €</strong> donne <strong>(150 − 100) ÷ 20 = 2,5</strong>. Elle se situe 2,5 écarts-types au-dessus de la moyenne.</p>
+<p>La règle <strong>|<var>z</var>| &gt; 2</strong> signale un écart de plus de deux écarts-types de chaque côté de la moyenne. Ici, 150 € dépasse le seuil et 140 € l’atteint exactement. Comparez le score au seuil avant de l’arrondir.</p>
+<p>Dans l’exercice, les six ventes forment le lot de référence. Utilisez <code>std(ddof=0)</code> pour calculer son écart-type de population, la racine carrée de sa variance. Si cet écart-type vaut zéro, le Z-score est indéfini.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 16</span></p>
             <div class="prose">
 <h2 id="exercice-04--rep%C3%A9rer-les-ventes-atypiques">Exercice 04 — Repérer les ventes atypiques</h2>
 <p>Dans <code>zscore.py</code>, standardisez les montants nets des six ventes avec <code>std(ddof=0)</code>. Ajoutez <code>z_score</code> et une colonne booléenne qui signale les scores dont la valeur absolue dépasse strictement 2. Comparez au seuil avant d’arrondir.</p>
@@ -263,8 +300,8 @@ display(loaded)
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-10" aria-labelledby="slide-label-10" hidden>
-            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 15</span></p>
+          <article class="slide-card" id="slide-11" aria-labelledby="slide-label-11" hidden>
+            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 16</span></p>
             <div class="prose">
 <h2 id="agr%C3%A9ger-les-faits-dans-un-data-mart">Agréger les faits dans un data mart</h2>
 <figure class="course-diagram prep-flow" aria-label="Des lignes de vente au bilan par produit">
@@ -277,8 +314,8 @@ display(loaded)
 <p>Le panier moyen par ligne de vente <var>PM</var><sub>j</sub> vaut <var>CA</var><sub>j</sub> ÷ <var>N</var><sub>j</sub>, où <var>N</var><sub>j</sub> compte les ventes du produit. Le nombre d’unités vendues est un autre indicateur, calculé en sommant les quantités.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-11" aria-labelledby="slide-label-11" hidden>
-            <p class="question-kicker" id="slide-label-11">Support préparatoire <span class="pill">11 / 15</span></p>
+          <article class="slide-card exercise" id="slide-12" aria-labelledby="slide-label-12" hidden>
+            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 16</span></p>
             <div class="prose">
 <h2 id="exercice-05--construire-le-data-mart-des-produits">Exercice 05 — Construire le data mart des produits</h2>
 <p>Un <strong>data mart</strong> rassemble les données utiles à un métier ou à une équipe, souvent à partir d’un entrepôt de données. Ici, <code>mart_products</code> résume les données de <code>fact_sales</code> pour suivre les ventes par produit.</p>
@@ -287,16 +324,16 @@ display(loaded)
 <p><strong>À rendre.</strong> Le script et la table de synthèse par produit.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-12" aria-labelledby="slide-label-12" hidden>
-            <p class="question-kicker" id="slide-label-12">Support préparatoire <span class="pill">12 / 15</span></p>
+          <article class="slide-card" id="slide-13" aria-labelledby="slide-label-13" hidden>
+            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 16</span></p>
             <div class="prose">
 <h2 id="lire-une-contribution-cumul%C3%A9e">Lire une contribution cumulée</h2>
 <p>Classez les produits par chiffre d’affaires décroissant. Au rang <var>k</var>, la part cumulée <var>F</var><sub>k</sub> vaut Σ<sub>i ≤ k</sub> <var>CA</var><sub>i</sub> ÷ <var>CA</var><sub>total</sub>.</p>
 <p>Sur un diagramme de Pareto, les barres représentent le chiffre d’affaires et la courbe représente la part cumulée. Pour atteindre 80 %, gardez tous les produits jusqu’au premier rang où le cumul atteint ou dépasse le seuil.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-13" aria-labelledby="slide-label-13" hidden>
-            <p class="question-kicker" id="slide-label-13">Support préparatoire <span class="pill">13 / 15</span></p>
+          <article class="slide-card exercise" id="slide-14" aria-labelledby="slide-label-14" hidden>
+            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 16</span></p>
             <div class="prose">
 <h2 id="exercice-06--calculer-le-chiffre-daffaires-cumul%C3%A9">Exercice 06 — Calculer le chiffre d’affaires cumulé</h2>
 <p>Complétez <code>pareto.py</code> à partir de <code>mart_products</code>. Triez les produits par chiffre d’affaires décroissant, calculez le cumul avec <code>cumsum()</code> et exprimez-le en pourcentage du total.</p>
@@ -311,16 +348,16 @@ display(loaded)
 </details>
             </div>
           </article>
-          <article class="slide-card" id="slide-14" aria-labelledby="slide-label-14" hidden>
-            <p class="question-kicker" id="slide-label-14">Support préparatoire <span class="pill">14 / 15</span></p>
+          <article class="slide-card" id="slide-15" aria-labelledby="slide-label-15" hidden>
+            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 16</span></p>
             <div class="prose">
 <h2 id="comparer-la-dispersion-relative">Comparer la dispersion relative</h2>
 <p>Le <strong>coefficient de variation</strong> rapporte l’écart-type <var>s</var> à la moyenne <var>x̄</var> · <var>CV</var> = <var>s</var> ÷ <var>x̄</var>. Il compare la dispersion de produits dont les ventes ont des montants moyens différents.</p>
 <p>Pour chaque produit, pandas calcule ici l’écart-type échantillonnal avec <code>std(ddof=1)</code>. Il faut au moins deux ventes et une moyenne positive pour calculer le coefficient dans cet exercice.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-15" aria-labelledby="slide-label-15" hidden>
-            <p class="question-kicker" id="slide-label-15">Support préparatoire <span class="pill">15 / 15</span></p>
+          <article class="slide-card exercise" id="slide-16" aria-labelledby="slide-label-16" hidden>
+            <p class="question-kicker" id="slide-label-16">Support préparatoire <span class="pill">16 / 16</span></p>
             <div class="prose">
 <h2 id="exercice-07--comparer-les-coefficients-de-variation">Exercice 07 — Comparer les coefficients de variation</h2>
 <p>Complétez <code>variabilite.py</code>. Pour chaque produit, calculez la moyenne, l’écart-type échantillonnal et le nombre de ventes. Divisez l’écart-type par la moyenne pour obtenir le coefficient de variation. Conservez la valeur manquante quand le coefficient est indéfini.</p>
@@ -340,7 +377,7 @@ display(loaded)
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 15</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 16</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

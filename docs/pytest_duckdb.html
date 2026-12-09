@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Support préparatoire</p><h1>Pytest et DuckDB · Tester le nettoyage des données</h1><p>Écrire des tests courts et vérifier les opérations d’un nettoyage de données.</p></div>
-      <span class="chapter-count">9 slides</span>
+      <span class="chapter-count">10 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,48 +38,50 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label">11 %</span></div>
-    <progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 10</span><span id="progress-label">10 %</span></div>
+    <progress id="progress" max="10" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Préparer les tests dans JupyterLab</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Démarrer l’atelier et ouvrir JupyterLab</span></a>
               <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Lire un test simple en trois étapes</span></a>
-              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice 00 — Tester le nettoyage des températures</span></a>
-              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Tester avec une base DuckDB en mémoire</span></a>
-              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Exercice 01 — Convertir une quantité</span></a>
-              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Exercice 02 — Remplacer une remise manquante</span></a>
-              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Exercice 03 — Supprimer les doublons</span></a>
-              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Exercice 04 — Garder les quantités positives</span></a>
-              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice 05 — Vérifier un mini-ETL</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Entrer dans le conteneur et lancer Pytest</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Exercice 00 — Tester le nettoyage des températures</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Tester avec une base DuckDB en mémoire</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Exercice 01 — Convertir une quantité</span></a>
+              <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Exercice 02 — Remplacer une remise manquante</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Exercice 03 — Supprimer les doublons</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice 04 — Garder les quantités positives</span></a>
+              <a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Exercice 05 — Vérifier un mini-ETL</span></a>
         </nav>
         <a class="source-link" href="supports/pytest_duckdb.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
-          <article class="slide-card" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Support préparatoire <span class="pill">1 / 9</span></p>
+          <article class="slide-card recap" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 10</span></p>
             <div class="prose">
-<h1 id="pr%C3%A9parer-les-tests-dans-jupyterlab">Préparer les tests dans JupyterLab</h1>
-<p>Ouvrez un terminal à la racine de l’atelier. NumPy, Pytest et DuckDB sont disponibles dans l’image du cours.</p>
-<pre tabindex="0"><code class="language-sh"><span class="hljs-built_in">cd</span> /atelier
-python -m pytest --version
+<h1 id="d%C3%A9marrer-latelier-et-ouvrir-jupyterlab">Démarrer l’atelier et ouvrir JupyterLab</h1>
+<ol>
+<li>
+<p>Dans le <strong>terminal de votre ordinateur</strong>, placez-vous à la racine du dépôt et démarrez la sandbox.</p>
+<pre tabindex="0"><code class="language-sh">docker compose -f docker/compose.yaml up --build --<span class="hljs-built_in">wait</span>
+docker compose -f docker/compose.yaml port atelier 8888
 </code></pre>
-<p>Pytest découvre les fonctions <code>test_…</code> dans les fichiers <code>test_*.py</code>.</p>
-<ul>
-<li><strong>Arrange</strong> — Préparer les données et le résultat attendu.</li>
-<li><strong>Act</strong> — Exécuter le traitement à tester.</li>
-<li><strong>Assert</strong> — Comparer le résultat obtenu au résultat attendu.</li>
-</ul>
-<p>Les fichiers à compléter contiennent un appel à <code>pytest.fail</code> comme repère. Remplacez-le par vos assertions.</p>
+</li>
+<li>
+<p>Ouvrez <strong>JupyterLab</strong> dans votre navigateur avec le port affiché. <a href="http://127.0.0.1:8885/lab">Adresse par défaut · 127.0.0.1:8885/lab</a></p>
+</li>
+</ol>
             </div>
           </article>
-          <article class="slide-card" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Support préparatoire <span class="pill">2 / 9</span></p>
+          <article class="slide-card recap" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 10</span></p>
             <div class="prose">
 <h2 id="lire-un-test-simple-en-trois-%C3%A9tapes">Lire un test simple en trois étapes</h2>
-<p>Copiez cet exemple dans un fichier <code>test_exemple.py</code> et lancez <code>python -m pytest -v test_exemple.py</code> depuis son dossier.</p>
+<p>Pytest découvre les fonctions <code>test_…</code> dans les fichiers <code>test_*.py</code>. <strong>Arrange</strong> prépare les données, <strong>Act</strong> exécute le traitement et <strong>Assert</strong> vérifie le résultat.</p>
+<p>Enregistrez cet exemple dans <code>/atelier/test_exemple.py</code> avec JupyterLab.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">metres_to_kilometres</span>(<span class="hljs-params">metres</span>):
     <span class="hljs-keyword">return</span> metres / <span class="hljs-number">1_000</span>
 
@@ -96,12 +98,26 @@ python -m pytest --version
     <span class="hljs-comment"># Assert</span>
     <span class="hljs-keyword">assert</span> result == <span class="hljs-number">1.25</span>
 </code></pre>
-<p>Remplacez temporairement le résultat attendu par <code>1.5</code>. Lisez le message d’échec, puis rétablissez <code>1.25</code>.</p>
 <p>Un <strong>test unitaire</strong> vérifie une fonction isolée. Un <strong>test fonctionnel</strong> vérifie le comportement attendu du point de vue du métier. Un <strong>test d’intégration</strong> vérifie que plusieurs composants fonctionnent ensemble, par exemple Python et DuckDB.</p>
+<p>Dans les fichiers d’exercice à compléter, remplacez <code>pytest.fail</code> par vos assertions.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Support préparatoire <span class="pill">3 / 9</span></p>
+          <article class="slide-card recap" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Rappel <span class="pill">3 / 10</span></p>
+            <div class="prose">
+<h2 id="entrer-dans-le-conteneur-et-lancer-pytest">Entrer dans le conteneur et lancer Pytest</h2>
+<p>Depuis la racine du dépôt, ouvrez un shell dans le conteneur <code>atelier</code> avec le <strong>terminal de votre ordinateur</strong>.</p>
+<pre tabindex="0"><code class="language-sh">docker compose -f docker/compose.yaml <span class="hljs-built_in">exec</span> atelier bash
+</code></pre>
+<p>Le <strong>Terminal</strong> du lanceur JupyterLab donne aussi accès au conteneur. Une fois dans <code>atelier</code>, lancez le test d’exemple.</p>
+<pre tabindex="0"><code class="language-sh"><span class="hljs-built_in">cd</span> /atelier
+python -m pytest -v test_exemple.py
+</code></pre>
+<p>Remplacez temporairement le résultat attendu par <code>1.5</code> et relancez le test pour lire le message d’échec. Rétablissez ensuite <code>1.25</code>.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-00--tester-le-nettoyage-des-temp%C3%A9ratures">Exercice 00 — Tester le nettoyage des températures</h2>
 <p>Complétez les deux fonctions de <code>temperatures.py</code>. Elles reçoivent un tableau NumPy. Écrivez les tests dans <code>test_temperatures.py</code> en suivant les étapes AAA.</p>
@@ -115,8 +131,8 @@ python -m pytest --version
 <p>Rendez les fonctions et leurs tests. Ajoutez une docstring à chaque test.</p>
             </div>
           </article>
-          <article class="slide-card" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Support préparatoire <span class="pill">4 / 9</span></p>
+          <article class="slide-card" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 10</span></p>
             <div class="prose">
 <h2 id="tester-avec-une-base-duckdb-en-m%C3%A9moire">Tester avec une base DuckDB en mémoire</h2>
 <p>Avec <code>duckdb.connect(&quot;:memory:&quot;)</code>, le test utilise une base vide indépendante de la base de l’atelier. Créez les données d’exemple, puis passez cette connexion à la fonction testée.</p>
@@ -143,8 +159,8 @@ python -m pytest --version
 <p>À la sortie de <code>with</code>, la connexion se ferme et ses données disparaissent.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Support préparatoire <span class="pill">5 / 9</span></p>
+          <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-01--convertir-une-quantit%C3%A9">Exercice 01 — Convertir une quantité</h2>
 <p>Complétez <code>test_conversion.py</code>. Convertissez la quantité textuelle <code>&quot;12&quot;</code> avec <code>TRY_CAST</code> et vérifiez que le résultat est l’entier <code>12</code>. Récupérez une seule valeur avec <code>fetchone()[0]</code>.</p>
@@ -153,8 +169,8 @@ python -m pytest --version
 <p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Support préparatoire <span class="pill">6 / 9</span></p>
+          <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
+            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-02--remplacer-une-remise-manquante">Exercice 02 — Remplacer une remise manquante</h2>
 <p>Complétez <code>test_remise_absente.py</code>. La remise absente est représentée par <code>None</code> en Python et par <code>NULL</code> en SQL. Appliquez la convention du cours avec <code>COALESCE</code> et vérifiez que la remise obtenue vaut zéro.</p>
@@ -162,8 +178,8 @@ python -m pytest --version
 <p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Support préparatoire <span class="pill">7 / 9</span></p>
+          <article class="slide-card exercise" id="slide-8" aria-labelledby="slide-label-8" hidden>
+            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-03--supprimer-les-doublons">Exercice 03 — Supprimer les doublons</h2>
 <p>La table fournie dans <code>test_doublons.py</code> contient une seule colonne, <code>sale_id</code>, avec <code>V01</code>, <code>V01</code> et <code>V02</code>. Sélectionnez les identifiants distincts, triez-les et vérifiez que chaque vente apparaît une fois. Comparez le résultat de <code>fetchall()</code> à une liste de tuples.</p>
@@ -171,8 +187,8 @@ python -m pytest --version
 <p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Support préparatoire <span class="pill">8 / 9</span></p>
+          <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-04--garder-les-quantit%C3%A9s-positives">Exercice 04 — Garder les quantités positives</h2>
 <p>Dans <code>test_quantites_positives.py</code>, la table contient les quantités <code>2</code>, <code>-3</code> et <code>0</code>. Appliquez la règle métier qui conserve uniquement les quantités strictement positives. Vérifiez la liste complète des lignes retenues pour contrôler aussi que zéro est écarté.</p>
@@ -180,8 +196,8 @@ python -m pytest --version
 <p><strong>À rendre.</strong> Le test qui passe, avec sa docstring et les étapes AAA.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
-            <p class="question-kicker" id="slide-label-9">Support préparatoire <span class="pill">9 / 9</span></p>
+          <article class="slide-card exercise" id="slide-10" aria-labelledby="slide-label-10" hidden>
+            <p class="question-kicker" id="slide-label-10">Support préparatoire <span class="pill">10 / 10</span></p>
             <div class="prose">
 <h2 id="exercice-05--v%C3%A9rifier-un-mini-etl">Exercice 05 — Vérifier un mini-ETL</h2>
 <p>Dans <code>test_mini_etl.py</code>, les quantités et les prix de <code>sales_raw</code> sont du texte. Convertissez-les avec <code>TRY_CAST</code> en entier et en décimal. Retenez les lignes de quantité strictement positive, puis calculez le nombre de ventes retenues et la somme des produits quantité × prix.</p>
@@ -195,7 +211,7 @@ python -m pytest --version
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 9</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 10</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>
