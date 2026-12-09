@@ -3,11 +3,13 @@ marp: true
 html: true
 ---
 
-# ETL et ELT · Quand faire le calcul ?
+# ETL · Calculer avant le chargement
 
-### ETL · Calculer avant le chargement
+**Problématique.** L’équipe qui suit la consommation d’eau veut connaître le débit moyen sur toute la période observée. Le CSV indique la minute de chaque relevé et l’index du compteur en litres cumulés. Les intervalles entre les relevés ont des durées différentes.
 
-Un ETL extrait les données, les transforme, puis charge le résultat. Un script peut lire les relevés d’un compteur avec pandas, calculer la consommation entre chaque paire de relevés et charger les intervalles obtenus dans DuckDB.
+Pour chaque intervalle, la **durée** est l’écart entre les instants des deux relevés et le **volume consommé** est l’écart entre les deux index. Le débit de l’intervalle est son volume divisé par sa durée, en litres par minute.
+
+Dans un ETL, la transformation a lieu avant le chargement. Ici, pandas calcule les intervalles, puis DuckDB reçoit le résultat.
 
 <figure class="course-diagram prep-flow" aria-label="Ordre des opérations dans un ETL">
   <div class="prep-output"><strong>Extraire</strong><span>Lire le fichier de relevés</span></div>
@@ -17,7 +19,9 @@ Un ETL extrait les données, les transforme, puis charge le résultat. Un script
   <div class="prep-output"><strong>Charger</strong><span>Écrire la table des intervalles</span></div>
 </figure>
 
-### ELT · Calculer après le chargement
+---
+
+## ELT · Calculer après le chargement
 
 Un ELT extrait les données et charge les relevés d’origine dans une table brute. Une requête SQL lit ensuite cette table pour calculer les intervalles et produit une table de résultats.
 
@@ -31,11 +35,7 @@ Un ELT extrait les données et charge les relevés d’origine dans une table br
 
 Conservez un identifiant de lot pour retrouver les relevés qui ont servi au calcul. Si une règle de calcul évolue, vous pouvez repartir du lot brut.
 
----
-
-## Comparer deux calculs de débit
-
-Pour chaque intervalle, la **durée** est l’écart entre deux minutes de relevé et le **volume consommé** est l’écart entre les deux index du compteur. Le débit de l’intervalle est son volume divisé par sa durée, en litres par minute.
+### Comparer deux calculs de débit
 
 | Intervalle de démonstration | Durée | Volume consommé | Débit moyen |
 | --- | ---: | ---: | ---: |
