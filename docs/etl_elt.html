@@ -44,8 +44,8 @@
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>ETL · Calculer avant le chargement</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>ELT · Calculer après le chargement</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>ETL et ELT · Quand faire le calcul ?</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Comparer deux calculs de débit</span></a>
               <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Repérer les étapes d’un pipeline</span></a>
         </nav>
         <a class="source-link" href="supports/etl_elt.md" download>Support Markdown ↓</a>
@@ -55,7 +55,8 @@
           <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
             <p class="question-kicker" id="slide-label-1">Cours <span class="pill">1 / 3</span></p>
             <div class="prose">
-<h1 id="etl--calculer-avant-le-chargement">ETL · Calculer avant le chargement</h1>
+<h1 id="etl-et-elt--quand-faire-le-calcul">ETL et ELT · Quand faire le calcul ?</h1>
+<h3 id="etl--calculer-avant-le-chargement">ETL · Calculer avant le chargement</h3>
 <p>Un ETL extrait les données, les transforme, puis charge le résultat. Un script peut lire les relevés d’un compteur avec pandas, calculer la consommation entre chaque paire de relevés et charger les intervalles obtenus dans DuckDB.</p>
 <figure class="course-diagram prep-flow" aria-label="Ordre des opérations dans un ETL">
   <div class="prep-output"><strong>Extraire</strong><span>Lire le fichier de relevés</span></div>
@@ -64,12 +65,7 @@
   <span aria-hidden="true">→</span>
   <div class="prep-output"><strong>Charger</strong><span>Écrire la table des intervalles</span></div>
 </figure>
-            </div>
-          </article>
-          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 3</span></p>
-            <div class="prose">
-<h2 id="elt--calculer-apr%C3%A8s-le-chargement">ELT · Calculer après le chargement</h2>
+<h3 id="elt--calculer-apr%C3%A8s-le-chargement">ELT · Calculer après le chargement</h3>
 <p>Un ELT extrait les données et charge les relevés d’origine dans une table brute. Une requête SQL lit ensuite cette table pour calculer les intervalles et produit une table de résultats.</p>
 <figure class="course-diagram prep-flow" aria-label="Ordre des opérations dans un ELT">
   <div class="prep-output"><strong>Extraire</strong><span>Lire le fichier de relevés</span></div>
@@ -79,6 +75,43 @@
   <div class="prep-output"><strong>Transformer</strong><span>Calculer les intervalles en SQL</span></div>
 </figure>
 <p>Conservez un identifiant de lot pour retrouver les relevés qui ont servi au calcul. Si une règle de calcul évolue, vous pouvez repartir du lot brut.</p>
+            </div>
+          </article>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 3</span></p>
+            <div class="prose">
+<h2 id="comparer-deux-calculs-de-d%C3%A9bit">Comparer deux calculs de débit</h2>
+<p>Pour chaque intervalle, la <strong>durée</strong> est l’écart entre deux minutes de relevé et le <strong>volume consommé</strong> est l’écart entre les deux index du compteur. Le débit de l’intervalle est son volume divisé par sa durée, en litres par minute.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Intervalle de démonstration</th>
+<th style="text-align:right">Durée</th>
+<th style="text-align:right">Volume consommé</th>
+<th style="text-align:right">Débit moyen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Premier</td>
+<td style="text-align:right">2 min</td>
+<td style="text-align:right">16 L</td>
+<td style="text-align:right">8 L/min</td>
+</tr>
+<tr>
+<td>Second</td>
+<td style="text-align:right">8 min</td>
+<td style="text-align:right">24 L</td>
+<td style="text-align:right">3 L/min</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour <var>n</var> intervalles, notons <var>t</var><sub>i</sub> la durée et <var>d</var><sub>i</sub> le débit de l’intervalle <var>i</var>. Le produit <var>d</var><sub>i</sub> × <var>t</var><sub>i</sub> retrouve son volume.</p>
+<ul>
+<li><strong>Débit global</strong> · Σ (<var>d</var><sub>i</sub> × <var>t</var><sub>i</sub>) ÷ Σ <var>t</var><sub>i</sub>. C’est le volume total divisé par la durée totale, soit (16 + 24) ÷ (2 + 8) = <strong>4 L/min</strong>. L’intervalle de 8 minutes pèse quatre fois plus que celui de 2 minutes.</li>
+<li><strong>Moyenne arithmétique des débits</strong> · Σ <var>d</var><sub>i</sub> ÷ <var>n</var>. Elle compte chaque intervalle une fois, soit (8 + 3) ÷ 2 = <strong>5,5 L/min</strong>.</li>
+</ul>
+<p>Dans les sommes, Σ signifie qu’on additionne les valeurs de tous les intervalles. Avec des durées égales, les deux calculs donnent le même résultat.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
