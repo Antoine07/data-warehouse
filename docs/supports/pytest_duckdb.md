@@ -19,11 +19,9 @@ html: true
 
 ---
 
-## Exemples de test unitaire et d’intégration
+## Exemple de test unitaire
 
 Pytest découvre les fonctions `test_…` dans les fichiers `test_*.py`. **Arrange** prépare les données, **Act** exécute le traitement et **Assert** vérifie le résultat.
-
-### Test unitaire · Convertir une distance
 
 Enregistrez cet exemple dans `/atelier/test_exemple.py` avec JupyterLab.
 
@@ -45,9 +43,15 @@ def test_metres_to_kilometres():
     assert result == 1.25
 ```
 
-<details><summary>Test d’intégration · Compter les ventes avec DuckDB</summary>
+Un **test fonctionnel** vérifie le comportement attendu du point de vue du métier.
 
-Enregistrez cet exemple dans `/atelier/test_integration.py`. Le test prépare deux ventes dans DuckDB, puis appelle la fonction sur cette base.
+Dans les fichiers d’exercice à compléter, remplacez `pytest.fail` par vos assertions.
+
+---
+
+## Exemple de test d’intégration
+
+Enregistrez cet exemple dans `/atelier/test_integration.py`. Le test prépare deux ventes dans une base DuckDB en mémoire, puis appelle la fonction sur cette base.
 
 ```python
 import duckdb
@@ -71,11 +75,7 @@ def test_count_sales():
     assert result == 2
 ```
 
-</details>
-
-Un **test fonctionnel** vérifie le comportement attendu du point de vue du métier.
-
-Dans les fichiers d’exercice à compléter, remplacez `pytest.fail` par vos assertions.
+Avec `:memory:`, chaque test part d’une base vide. À la sortie de `with`, la connexion se ferme et ses données disparaissent.
 
 ---
 
@@ -101,22 +101,6 @@ Dans le test de conversion, remplacez temporairement le résultat attendu par `1
 ## Exercice 00 — Tester le nettoyage des températures
 
 [Énoncé de l’exercice](../../sandbox/exercices/pytest_duckdb/00_temperatures/README.md)
-
----
-
-## Tester avec une base DuckDB en mémoire
-
-Avec `duckdb.connect(":memory:")`, le test utilise une base vide indépendante de la base de l’atelier. Créez les données d’exemple, puis passez cette connexion à la fonction testée.
-
-```python
-import duckdb
-
-with duckdb.connect(":memory:") as db:
-    # Préparez les données du test dans cette base.
-    pass
-```
-
-À la sortie de `with`, la connexion se ferme et ses données disparaissent.
 
 ---
 
