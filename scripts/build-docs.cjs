@@ -120,9 +120,9 @@ function escapeHtml(text) {
 }
 
 function includeExercises(markdown) {
-  const links = /^\[Énoncé de l’exercice\]\(\.\.\/\.\.\/sandbox\/exercices\/([a-z0-9_/-]+)\/README\.md\)$/gm;
+  const links = /^\[Énoncé de l’exercice\]\(\.\.\/\.\.\/sandbox\/([a-z0-9_/-]+)\/README\.md\)$/gm;
   return markdown.replace(links, (_, directory) => {
-    const folder = path.join(sandbox, 'exercices', directory);
+    const folder = path.join(sandbox, directory);
     return fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
       .replace(/^#{1,2} [^\n]+\n+/, '').trim();
   });

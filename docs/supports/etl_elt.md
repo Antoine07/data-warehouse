@@ -35,4 +35,4 @@ Conservez un identifiant de lot pour retrouver les relevés qui ont servi au cal
 
 ## Exercice — Repérer les étapes d’un pipeline
 
-[Énoncé de l’exercice](../../sandbox/exercices/mise_en_route/01_water_meter/README.md)
+[Énoncé de l’exercice](../../sandbox/etl_00/README.md)

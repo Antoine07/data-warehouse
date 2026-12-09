@@ -85,17 +85,16 @@
             <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 3</span></p>
             <div class="prose">
 <h2 id="exercice--rep%C3%A9rer-les-%C3%A9tapes-dun-pipeline">Exercice — Repérer les étapes d’un pipeline</h2>
-<p><strong>Départ.</strong> Ouvrez <code>exercices/mise_en_route/01_water_meter/pipeline.py</code> dans JupyterLab. Le fichier <code>data/water_readings.csv</code> contient des relevés datés en minutes et un index de compteur en litres cumulés.</p>
+<p><strong>Départ.</strong> Dans JupyterLab, ouvrez le dossier <code>etl_00</code>, puis le fichier <code>pipeline.py</code>. Le CSV <code>water_readings.csv</code>, dans <code>data</code>, contient des relevés datés en minutes et un index de compteur en litres cumulés.</p>
 <ol>
 <li><strong>Lisez le pipeline.</strong> Identifiez où le CSV est lu, où <code>measure_intervals</code> calcule les écarts et où <code>water_intervals</code> est créée. Dessinez l’ordre des étapes. Indiquez à quel moment le calcul aurait lieu dans un ELT.</li>
 <li><strong>Calculez les débits.</strong> À partir du CSV, relevez pour chaque intervalle la durée en minutes et la variation du compteur en litres. Dans <code>pipeline.py</code>, interrogez <code>water_intervals</code> pour afficher le débit global sur toute la période et la moyenne simple des débits par intervalle, en L/min. Expliquez le rôle des durées dans leur comparaison.</li>
 <li><strong>Testez le compteur à l’arrêt.</strong> Dans <code>test_pipeline.py</code>, ajoutez un cas avec deux relevés pris à des minutes différentes et le même index en litres. Appelez <code>measure_intervals</code> et vérifiez le volume et le débit de l’intervalle.</li>
 </ol>
 <p><strong>À rendre.</strong> Le schéma des étapes, les deux débits avec leur interprétation, la requête SQL et le nouveau test.</p>
-<p>Depuis le terminal de JupyterLab, lancez les commandes suivantes.</p>
-<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier/exercices/mise_en_route/01_water_meter
-python pipeline.py
-python -m pytest -q
+<p>Depuis un terminal dans le dossier <code>etl_00</code>, lancez les commandes suivantes.</p>
+<pre tabindex="0"><code class="language-bash">python pipeline.py
+python -m pytest -q test_pipeline.py
 </code></pre>
             </div>
             <div class="chapter-end"><a class="button primary" href="schema_etoile.html">Passer au schéma en étoile →</a></div>

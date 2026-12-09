@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import duckdb
 import pandas as pd
 
@@ -19,7 +17,7 @@ def measure_intervals(readings):
 
 
 if __name__ == "__main__":
-    readings = pd.read_csv(Path(__file__).resolve().parents[3] / "data" / "water_readings.csv")
+    readings = pd.read_csv("/atelier/data/water_readings.csv")
     intervals = measure_intervals(readings)
 
     with duckdb.connect() as db:
