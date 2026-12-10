@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Support préparatoire</p><h1>Schéma en étoile · Analyser les ventes</h1><p>Relier les ventes aux produits, aux dates et aux magasins pour analyser le chiffre d’affaires.</p></div>
-      <span class="chapter-count">4 slides</span>
+      <span class="chapter-count">5 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 4</span><span id="progress-label">25 %</span></div>
-    <progress id="progress" max="4" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label">20 %</span></div>
+    <progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -48,13 +48,14 @@
               <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Lire le diagramme en étoile</span></a>
               <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Préparer les sources et créer les tables</span></a>
               <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Exercice — Construire et interroger l’étoile</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Exercice — Du schéma aux questions métier</span></a>
         </nav>
         <a class="source-link" href="supports/schema_etoile.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 4</span></p>
+            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 5</span></p>
             <div class="prose">
 <h1 id="des-ventes-pr%C3%A9par%C3%A9es-au-sch%C3%A9ma-en-%C3%A9toile">Des ventes préparées au schéma en étoile</h1>
 <p>Une enseigne veut comparer le chiffre d’affaires de ses produits et de ses magasins au fil des mois. L’ETL prépare les ventes et calcule les montants nets. Le schéma en étoile place ces ventes au centre et les relie aux tables qui décrivent les produits, les dates et les magasins.</p>
@@ -90,7 +91,7 @@
             </div>
           </article>
           <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 4</span></p>
+            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 5</span></p>
             <div class="prose">
 <h2 id="lire-le-diagramme-en-%C3%A9toile">Lire le diagramme en étoile</h2>
 <figure class="course-diagram prep-flow sales-star" aria-label="fact_sales relie chaque vente à une ligne de dim_product, de dim_date et de dim_store">
@@ -137,7 +138,7 @@
             </div>
           </article>
           <article class="slide-card theory" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Cours <span class="pill">3 / 4</span></p>
+            <p class="question-kicker" id="slide-label-3">Cours <span class="pill">3 / 5</span></p>
             <div class="prose">
 <h2 id="pr%C3%A9parer-les-sources-et-cr%C3%A9er-les-tables">Préparer les sources et créer les tables</h2>
 <p>Dans un notebook JupyterLab, ouvrez une connexion DuckDB en mémoire.</p>
@@ -185,7 +186,7 @@ db = duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>)
             </div>
           </article>
           <article class="slide-card exercise" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Exercice <span class="pill">4 / 4</span></p>
+            <p class="question-kicker" id="slide-label-4">Exercice <span class="pill">4 / 5</span></p>
             <div class="prose">
 <h2 id="exercice--construire-et-interroger-l%C3%A9toile">Exercice — Construire et interroger l’étoile</h2>
 <p>Une enseigne veut comparer son chiffre d’affaires net par produit, par période et par magasin. Vous allez charger l’étoile, puis produire un tableau pour chacun de ces axes.</p>
@@ -206,12 +207,24 @@ db = duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>)
 </details>
 <p><strong>À rendre.</strong> Le notebook avec les contrôles des sources, les requêtes de chargement, les trois tableaux et les vérifications finales. Justifiez le classement du magasin à partir de son chiffre d’affaires.</p>
             </div>
+          </article>
+          <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Exercice <span class="pill">5 / 5</span></p>
+            <div class="prose">
+<h2 id="exercice--du-sch%C3%A9ma-aux-questions-m%C3%A9tier">Exercice — Du schéma aux questions métier</h2>
+<ol>
+<li><strong>Lire le schéma.</strong> Dans quelle table se trouve le montant d’une vente ? En suivant le diagramme, où retrouve-t-on le nom du produit et celui du magasin ?</li>
+<li><strong>Croiser deux dimensions.</strong> Quel magasin réalise le plus de chiffre d’affaires sur les ventes d’écrans ? Quelles tables faut-il relier pour répondre ?</li>
+<li><strong>Ajouter le temps.</strong> Le même magasin arrive-t-il en tête sur chacun des mois où des écrans ont été vendus ? Quelle dimension faut-il ajouter à la requête précédente ?</li>
+<li><strong>Repérer une limite.</strong> Peut-on savoir combien de clients différents ont acheté un écran ? Quelle information manque dans le schéma pour répondre ?</li>
+</ol>
+            </div>
             <div class="chapter-end"><a class="button primary" href="qcm_schema_etoile.html">Faire le QCM sur le schéma en étoile →</a></div>
           </article>
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 4</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 5</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

@@ -130,3 +130,9 @@ Les vues donnent accès aux données sources sans les copier. Gardez la même co
 ## Exercice — Construire et interroger l’étoile
 
 [Énoncé de l’exercice](../../sandbox/exercices/schema_etoile/01_ventes/README.md)
+
+---
+
+## Exercice — Du schéma aux questions métier
+
+[Énoncé de l’exercice](../../sandbox/exercices/schema_etoile/02_lire_etoile/README.md)
