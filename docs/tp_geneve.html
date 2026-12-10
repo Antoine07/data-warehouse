@@ -93,6 +93,7 @@
   <div class="prep-output"><strong>PostgreSQL</strong><span>Entrepôt en étoile et trois data marts</span></div>
 </figure>
 <p>Le bilan est établi au <strong>10 décembre 2026 à 12 h, heure de Genève</strong>. Utilisez <code>OBSERVED_AT</code> comme instant de référence et <code>BATCH_ID</code> comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.</p>
+<p>Construisez votre solution et justifiez vos choix de nettoyage, de modélisation et de calcul dans le notebook de restitution.</p>
             </div>
           </article>
           <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
@@ -113,29 +114,29 @@ python -m pytest -q
 <thead>
 <tr>
 <th>Source</th>
-<th>Grain</th>
+<th>Contenu</th>
 <th>Colonnes utiles</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>data/deliveries.csv</code></td>
-<td>Une ligne par colis prévu, avant dédoublonnage. Environ 80 000 lignes.</td>
-<td><code>delivery_id</code>, <code>customer_id</code>, <code>zone_id</code>, <code>route_id</code>, <code>shipped_at</code>, <code>promised_at</code>, <code>cost_chf</code>, <code>distance_km</code>. Le coût et la distance sont imputés à ce colis.</td>
+<td>Registre des colis prévus. Environ 80 000 lignes.</td>
+<td><code>delivery_id</code>, <code>customer_id</code>, <code>zone_id</code>, <code>route_id</code>, <code>shipped_at</code>, <code>promised_at</code>, <code>cost_chf</code>, <code>distance_km</code>. Le coût et la distance sont imputés au colis.</td>
 </tr>
 <tr>
 <td><code>data/tracking_events.csv</code></td>
-<td>Un scan par ligne, avant dédoublonnage. Environ 240 000 lignes.</td>
-<td><code>event_id</code>, <code>delivery_id</code>, <code>event_at</code>, <code>status</code>. Un colis peut avoir plusieurs scans.</td>
+<td>Scans horodatés. Environ 240 000 lignes.</td>
+<td><code>event_id</code>, <code>delivery_id</code>, <code>event_at</code>, <code>status</code>.</td>
 </tr>
 <tr>
 <td>API <code>GET /zones</code></td>
-<td>Une zone de livraison.</td>
+<td>Référentiel des zones de livraison.</td>
 <td><code>zone_id</code>, <code>municipality</code>.</td>
 </tr>
 <tr>
 <td>API <code>GET /routes</code></td>
-<td>Un circuit réutilisé d’un jour à l’autre.</td>
+<td>Référentiel des tournées réutilisées d’un jour à l’autre.</td>
 <td><code>route_id</code>, <code>depot</code>, <code>vehicle</code>.</td>
 </tr>
 </tbody>
@@ -147,13 +148,8 @@ python -m pytest -q
             <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 8</span></p>
             <div class="prose">
 <h2 id="exercice-1--explorer-les-fichiers-et-les-r%C3%A9f%C3%A9rentiels">Exercice 1 — Explorer les fichiers et les référentiels</h2>
-<p>Ajoutez vos requêtes dans <code>pipeline.py</code> à l’intérieur du bloc qui ouvre DuckDB. Relancez le script pour afficher les résultats.</p>
-<ol>
-<li><strong>Récupérez les référentiels.</strong> Interrogez l’API avec <code>extract_api.py</code> ou suivez l’encadré des fichiers fournis. Interrogez les vues <code>zones_raw</code> et <code>routes_raw</code> dans DuckDB. Repérez la colonne de chaque référentiel qui permet de rejoindre <code>deliveries_raw</code>.</li>
-<li><strong>Profilez les deux CSV dans DuckDB.</strong> Pour <code>deliveries_raw</code> et <code>tracking_raw</code>, comptez les lignes et les identifiants distincts (<code>delivery_id</code> pour les livraisons, <code>event_id</code> pour les scans). Repérez un identifiant répété dans chaque CSV et affichez toutes ses lignes pour distinguer copie exacte et versions différentes.</li>
-<li><strong>Vérifiez les clés de jointure.</strong> Contrôlez l’unicité des identifiants dans les référentiels. Cherchez les zones ou tournées inconnues dans <code>deliveries_raw</code>, puis les scans dont le <code>delivery_id</code> est absent de ce registre.</li>
-</ol>
-<p><strong>À produire.</strong> Un tableau des quatre entrées avec leur grain, leur clé, le nombre de lignes et le nombre de clés distinctes. Ajoutez un exemple d’anomalie pour chaque CSV.</p>
+<p>Récupérez les deux référentiels avec l’API ou les fichiers fournis. Explorez les quatre sources dans DuckDB. Qu’est-ce que chacune permet de connaître sur une livraison ? Quelles données pourraient fausser le suivi ou les indicateurs métier ?</p>
+<p><strong>À produire.</strong> Un inventaire des sources avec leur grain, leurs volumes, les clés candidates et les rapprochements possibles. Illustrez les problèmes de qualité repérés dans chaque CSV avec des exemples tirés du lot.</p>
 <details><summary>Voir le script Python fourni pour interroger l’API</summary>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> urllib.request <span class="hljs-keyword">import</span> urlopen
@@ -203,64 +199,25 @@ python -m pytest -q
             <p class="question-kicker" id="slide-label-4">Exercice <span class="pill">4 / 8</span></p>
             <div class="prose">
 <h2 id="exercice-2--nettoyer-et-documenter-les-rejets">Exercice 2 — Nettoyer et documenter les rejets</h2>
-<ol>
-<li><strong>Dédoublonnez.</strong> Comptez et retirez les copies qui sont identiques sur toutes les colonnes brutes de chaque CSV. Ensuite, regroupez par <code>delivery_id</code> ou <code>event_id</code> après suppression des espaces. S’il reste plusieurs versions d’un même identifiant, rejetez-les toutes avant d’appliquer les autres règles.</li>
-<li><strong>Validez les livraisons.</strong> <code>delivery_id</code>, <code>customer_id</code>, <code>zone_id</code> et <code>route_id</code> doivent être renseignés après suppression des espaces. Les deux derniers doivent figurer dans leurs référentiels. <code>cost_chf</code> et <code>distance_km</code> doivent se convertir en nombres positifs ou nuls. <code>shipped_at</code> et <code>promised_at</code> doivent se convertir en horodatages. Vérifiez <code>shipped_at &lt;= promised_at</code> et <code>shipped_at &lt;= OBSERVED_AT</code>.</li>
-<li><strong>Validez les scans.</strong> <code>event_id</code> doit être renseigné et <code>delivery_id</code> doit exister dans <code>valid_deliveries</code>. Vérifiez que <code>event_at</code> est compris entre <code>shipped_at</code> et <code>OBSERVED_AT</code>, bornes incluses. Les statuts admis sont <code>PICKED_UP</code> (pris en charge), <code>OUT_FOR_DELIVERY</code> (en tournée), <code>DELIVERY_ATTEMPTED</code> (tentative), <code>DELIVERED</code> (livré) et <code>CANCELLED</code> (annulé).</li>
-<li><strong>Rendez le tri vérifiable.</strong> Créez <code>valid_deliveries</code>, <code>valid_tracking_events</code>, <code>rejected_deliveries</code> et <code>rejected_tracking_events</code>. Dans les rejets, conservez les valeurs brutes, <code>batch_id</code> et <code>reason</code>. Si une ligne échoue à plusieurs contrôles, retenez le premier motif selon un ordre que vous expliquez.</li>
-</ol>
-<p><strong>Contrôle.</strong> Préparez <code>batch_report</code> avec une ligne par fichier CSV et par lot. Gardez <code>source</code>, <code>batch_id</code>, <code>observed_at</code>, <code>raw_rows</code>, <code>exact_duplicates</code>, <code>valid_rows</code> et <code>rejected_rows</code>. Vérifiez l’égalité <code>raw_rows = exact_duplicates + valid_rows + rejected_rows</code>. Comptez aussi les rejets par <code>reason</code>.</p>
-<details><summary>Indice sur les valeurs et les jointures</summary>
-<p><code>TRIM</code> et <code>NULLIF</code> aident à repérer les champs vides. <code>TRY_CAST</code> permet de séparer les valeurs numériques ou temporelles illisibles. Gardez les colonnes d’origine pour expliquer une conversion qui échoue. Une jointure externe avec le référentiel permet de retrouver les codes inconnus.</p>
-</details>
+<p>Partez de vos observations pour définir ce qui rend une livraison ou un scan exploitable par les équipes. Décidez quelles données conserver, corriger ou écarter. Justifiez vos règles avec des exemples et mettez-les en œuvre dans le pipeline.</p>
+<p><strong>À produire.</strong> <code>valid_deliveries</code> contient une ligne par livraison retenue et <code>valid_tracking_events</code> une ligne par scan retenu, rattaché à une livraison valide. Dans <code>rejected_deliveries</code> et <code>rejected_tracking_events</code>, conservez les valeurs brutes, le lot et le motif du rejet.</p>
+<p><strong>Contrôle.</strong> Produisez <code>batch_report</code> pour expliquer, sur chacun des deux CSV, l’écart entre le volume reçu et le volume conservé. Les totaux doivent rendre compte de toutes les lignes reçues.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
             <p class="question-kicker" id="slide-label-5">Exercice <span class="pill">5 / 8</span></p>
             <div class="prose">
 <h2 id="exercice-3--reconstruire-le-suivi-et-le-tester">Exercice 3 — Reconstruire le suivi et le tester</h2>
-<ol>
-<li><strong>Choisissez le dernier scan valide.</strong> Pour un même <code>delivery_id</code>, classez par <code>event_at</code> décroissant. En cas d’égalité, utilisez <code>event_id</code> décroissant. Gardez un seul scan, puis rejoignez <code>valid_deliveries</code> par une jointure externe qui conserve toutes les livraisons valides.</li>
-<li><strong>Calculez l’état à l’instant du bilan.</strong> Dans <code>prepared_deliveries</code>, renseignez <code>status</code> et <code>last_event_at</code> à partir du scan retenu. Sans scan valide, utilisez <code>NO_TRACKING</code> et laissez <code>last_event_at</code> à <code>NULL</code>. Pour <code>DELIVERED</code>, renseignez <code>delivered_at</code>, calculez <code>on_time</code> avec <code>delivered_at &lt;= promised_at</code> et <code>delay_minutes</code> comme le dépassement en minutes, avec un minimum de zéro. Pour les autres statuts, ces trois colonnes sont à <code>NULL</code>.</li>
-<li><strong>Ajoutez des tests Pytest en mémoire.</strong> À partir de petits jeux de données, appelez les mêmes fonctions ou requêtes que le pipeline. Dans <code>test_pipeline.py</code>, préparez au moins un test pour chacun des quatre cas suivants.</li>
-</ol>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Cas à tester</th>
-<th>Comportement attendu</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Un coût illisible ou une zone inconnue</td>
-<td>La livraison est rejetée avec le bon motif.</td>
-</tr>
-<tr>
-<td>Une copie exacte et un identifiant avec deux versions</td>
-<td>La copie compte une fois, les versions contradictoires sont écartées.</td>
-</tr>
-<tr>
-<td>Deux scans pris au même instant pour un colis et aucun scan pour un autre</td>
-<td>Le plus grand <code>event_id</code> départage les scans. Le colis sans scan reste présent avec <code>NO_TRACKING</code>.</td>
-</tr>
-<tr>
-<td>Un scan antérieur à l’expédition et un colis livré exactement à l’heure promise</td>
-<td>Le scan incohérent est rejeté et la livraison à l’heure est ponctuelle.</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Contrôle.</strong> <code>prepared_deliveries</code> doit avoir autant de lignes que <code>valid_deliveries</code>. Dans le résultat, <code>COUNT(*)</code> et <code>COUNT(DISTINCT delivery_id)</code> doivent être égaux.</p>
-<details><summary>Indice sur le dernier scan</summary>
-<p><code>ROW_NUMBER()</code> donne un rang à chaque scan dans une partition par <code>delivery_id</code>. Identifiez le rang qui correspond au dernier scan après avoir défini l’ordre. Comparez les nombres de lignes avant et après la jointure.</p>
-</details>
+<p>Reconstituez l’état de chaque livraison à <code>OBSERVED_AT</code>. Expliquez comment vous rendez cet état reproductible, y compris lorsque deux scans indiquent la même heure ou qu’une livraison n’a aucun scan. Une livraison effectuée exactement à l’heure promise est ponctuelle.</p>
+<p><strong>À produire.</strong> <code>prepared_deliveries</code> contient une ligne par livraison valide, son statut et l’heure du dernier scan, si elle existe. Pour un colis livré, renseignez l’heure de livraison, la ponctualité et le retard en minutes.</p>
+<p><strong>Tests.</strong> Choisissez des cas représentatifs et des cas limites pour vos règles de nettoyage et de suivi. Écrivez des tests Pytest avec de petits jeux de données qui passent par les traitements du pipeline. Vérifiez également que chaque livraison valide apparaît une seule fois dans <code>prepared_deliveries</code>.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
             <p class="question-kicker" id="slide-label-6">Exercice <span class="pill">6 / 8</span></p>
             <div class="prose">
 <h2 id="exercice-4--charger-lentrep%C3%B4t-en-%C3%A9toile">Exercice 4 — Charger l’entrepôt en étoile</h2>
-<p>Le grain de <code>fact_deliveries</code> est <strong>une ligne par livraison de colis</strong>. Complétez cette étoile avec les clés primaires et étrangères, les mesures et la provenance des champs de chaque table.</p>
+<p>Le fait décrit <strong>une livraison de colis</strong>. Le schéma ci-dessous propose quatre dimensions. Vous pouvez l’adapter en conservant au moins trois axes d’analyse utiles aux équipes. Indiquez le grain, les clés, les mesures et la provenance des champs de votre modèle.</p>
 <figure class="course-diagram prep-flow geneve-star" aria-label="fact_deliveries au centre, reliée à dim_date, dim_zone, dim_route et dim_customer">
   <div class="prep-output geneve-fait"><strong>fact_deliveries</strong><span>Une livraison de colis</span></div>
   <div class="prep-output geneve-date"><strong>dim_date</strong><span>Jour promis à Genève</span></div>
@@ -272,55 +229,49 @@ python -m pytest -q
   <span class="geneve-lien-tournee" aria-hidden="true">←</span>
   <span class="geneve-lien-client" aria-hidden="true">↑</span>
 </figure>
-<ol>
-<li><strong>Créez le schéma <code>dw_geneva</code> dans PostgreSQL.</strong> Alimentez <code>dim_zone</code> et <code>dim_route</code> avec les référentiels et <code>dim_customer</code> avec les identifiants des clients des livraisons valides. Une ligne de <code>dim_date</code> représente un jour promis à Genève. Calculez <code>promised_date</code> dans le fuseau <code>Europe/Zurich</code> et reliez-le à <code>dim_date.calendar_date</code>. Utilisez <code>TIMESTAMPTZ</code> pour les horodatages et <code>NUMERIC(12, 2)</code> pour <code>cost_chf</code>.</li>
-<li><strong>Chargez les dimensions puis les faits.</strong> La clé du fait est <code>delivery_id</code>. Reliez chaque ligne à sa date, sa zone, sa tournée et son client. Reprenez les horodatages, le statut et les mesures de <code>prepared_deliveries</code>, ainsi que <code>batch_id</code>. Chargez aussi <code>rejected_deliveries</code>, <code>rejected_tracking_events</code> et <code>batch_report</code> dans <code>dw_geneva</code>.</li>
-<li><strong>Rendez le chargement relançable.</strong> Rejouez le même instantané dans une seule transaction. Si vous videz les tables du TP, commencez par les faits, puis les dimensions. Rechargez ensuite les dimensions avant les faits. Utilisez <code>connect_postgres()</code> pour ouvrir la connexion.</li>
-</ol>
-<p><strong>Contrôle.</strong> Relancez le chargement deux fois. Vérifiez le nombre de faits, l’absence de clés orphelines et le total des coûts. Ils doivent être identiques après les deux chargements, pour le même lot.</p>
-<details><summary>Indice sur la transaction</summary>
-<p>Avec SQLAlchemy, <code>with engine.begin() as connection</code> valide les opérations ensemble si le bloc réussit. En cas d’erreur, la transaction est annulée. Avec <code>to_sql</code>, ajoutez les lignes aux tables existantes avec <code>if_exists=&quot;append&quot;</code> afin de conserver les contraintes définies en SQL.</p>
-<p>Dans PostgreSQL, <code>(promised_at AT TIME ZONE 'Europe/Zurich')::date</code> donne la date de la promesse à Genève à partir d’une colonne <code>TIMESTAMPTZ</code>.</p>
-</details>
+<p><strong>À produire.</strong> Chargez les faits, les dimensions, les rejets et <code>batch_report</code> dans le schéma PostgreSQL <code>dw_geneva</code>. Choisissez les types et les contraintes adaptés aux données. Les agrégations par jour ou par mois utilisent la date promise à Genève.</p>
+<p><strong>Contrôle.</strong> Le lot doit être chargé dans son ensemble, avec retour à l’état précédent en cas d’échec. Après deux chargements du même lot, vérifiez l’intégrité des liens entre les faits et les dimensions, la stabilité des volumes et celle du total des coûts.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
             <p class="question-kicker" id="slide-label-7">Exercice <span class="pill">7 / 8</span></p>
             <div class="prose">
 <h2 id="exercice-5--produire-trois-data-marts">Exercice 5 — Produire trois data marts</h2>
-<p>Créez ces tables dans le schéma <code>mart_geneva</code> à partir de <code>dw_geneva</code>. Chaque table doit répondre à la question d’une équipe.</p>
+<p>Construisez les trois tables dans le schéma <code>mart_geneva</code> à partir de l’entrepôt. Justifiez les populations et les périodes utilisées pour vos indicateurs.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Table</th>
 <th>Grain</th>
-<th>Colonnes et règles attendues</th>
+<th>Résultat attendu</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>mart_punctuality</code></td>
 <td>Jour promis × zone × tournée</td>
-<td>Calculez <code>delivery_count</code>, <code>delivered_count</code> et <code>on_time_count</code>. Le taux <code>on_time_rate</code> divise les ponctuels par les livrés et vaut <code>NULL</code> si le nombre de livrés est nul. <code>average_delay_minutes</code> est la moyenne des retards parmi les colis livrés en retard.</td>
+<td>Des volumes, un taux de ponctualité et un retard moyen pour comparer les tournées. Précisez le dénominateur du taux.</td>
 </tr>
 <tr>
 <td><code>mart_costs</code></td>
 <td>Mois promis × zone</td>
-<td>Pour les colis <code>DELIVERED</code>, calculez <code>delivered_count</code>, <code>total_cost_chf</code>, <code>average_cost_chf</code> et l’écart-type échantillonnal <code>cost_stddev_chf</code>. <code>month_start</code> est le premier jour du mois promis. Le coefficient de variation <code>cost_cv</code> vaut <code>NULL</code> avec moins de deux colis ou un coût moyen nul.</td>
+<td>L’effectif, le coût total et le coût moyen des colis livrés, pour comparer les zones.</td>
 </tr>
 <tr>
 <td><code>mart_customer_follow_up</code></td>
 <td>Un colis en cours après l’heure promise</td>
-<td>Retenez <code>PICKED_UP</code>, <code>OUT_FOR_DELIVERY</code> et <code>DELIVERY_ATTEMPTED</code> lorsque <code>promised_at &lt; observed_at</code>. Affichez le client, le colis, la zone, la tournée, le dernier scan et l’heure promise. <code>overdue_minutes</code> est la différence <code>observed_at - promised_at</code> en minutes. Triez par dépassement décroissant puis par <code>delivery_id</code> en cas d’égalité.</td>
+<td>Le client, le colis, son dernier état connu et les informations qui permettent de prioriser le suivi. Justifiez votre ordre de priorité.</td>
 </tr>
 </tbody>
 </table></div>
-<ol>
-<li><strong>Exploitation.</strong> Choisissez une tournée à examiner sur une période que vous précisez. Justifiez votre choix avec le volume livré et le taux de ponctualité. Pour agréger plusieurs jours, additionnez les volumes avant de recalculer le taux.</li>
-<li><strong>Finance.</strong> Choisissez un mois. Classez les zones par coût total décroissant, calculez leur part cumulée et tracez le Pareto. Identifiez les zones nécessaires pour atteindre au moins 80 % du coût.</li>
-<li><strong>Service client.</strong> Relevez les trois colis à traiter en priorité à l’instant du bilan. Indiquez quel indicateur détermine cet ordre.</li>
-</ol>
-<p><strong>Contrôles.</strong> La somme de <code>delivery_count</code> doit retrouver le nombre de faits. La somme de <code>total_cost_chf</code> doit retrouver le coût des seuls colis livrés. Vérifiez enfin l’unicité de <code>delivery_id</code> et les deux critères de suivi dans la liste client.</p>
+<p><strong>Analyse des coûts.</strong> Choisissez un mois et analysez les colis livrés sur ce périmètre.</p>
+<ul>
+<li><strong>Pareto.</strong> Montrez la concentration des coûts par zone et identifiez le plus petit ensemble de zones qui représente au moins 80 % du total.</li>
+<li><strong>Boîtes à moustaches.</strong> Comparez les distributions du coût par colis entre plusieurs zones ou tournées. Expliquez ce que les distributions vous apprennent.</li>
+<li><strong>Dispersion.</strong> Présentez par groupe l’effectif, la moyenne, l’écart-type échantillonnal et le coefficient de variation, qui rapporte l’écart-type à la moyenne.</li>
+<li><strong>Standardisation.</strong> Calculez des z-scores sur les coûts par colis. Précisez le groupe de référence et interprétez quelques coûts inhabituels au sein de leur groupe. Expliquez comment vous signalez les indicateurs indéfinis.</li>
+</ul>
+<p><strong>Contrôle.</strong> Rapprochez les volumes et les coûts des data marts des faits qui entrent dans leurs calculs. Vérifiez l’unicité des colis dans la liste de suivi.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-8" aria-labelledby="slide-label-8" hidden>
@@ -328,24 +279,8 @@ python -m pytest -q
             <div class="prose">
 <h2 id="exercice-6--rejouer-et-pr%C3%A9senter-le-lot-dans-un-notebook">Exercice 6 — Rejouer et présenter le lot dans un notebook</h2>
 <p>Créez <code>restitution.ipynb</code> dans le dossier du TP, au même niveau que <code>pipeline.py</code>. Une fois les référentiels dans <code>data/extraits</code>, utilisez le notebook pour rejouer le lot et présenter les résultats.</p>
-<ol>
-<li><strong>Lancez les tests puis le pipeline.</strong> Exécutez les deux commandes dans la même cellule. Affichez le résultat des tests et arrêtez la cellule dès qu’une commande échoue.</li>
-<li><strong>Lisez les résultats dans PostgreSQL.</strong> Affichez <code>dw_geneva.batch_report</code> pour le lot traité. Lisez les trois data marts de <code>mart_geneva</code> avec pandas et SQLAlchemy.</li>
-<li><strong>Présentez les décisions.</strong> Tracez le taux de ponctualité par tournée en pourcentage et le Pareto des coûts pour une période précisée. Affichez les trois colis prioritaires dans un tableau. Justifiez une décision par équipe à partir de ces résultats.</li>
-</ol>
-<details><summary>Exemple pour lancer les tests puis le pipeline</summary>
-<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> subprocess
-<span class="hljs-keyword">import</span> sys
-
-<span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> ([<span class="hljs-string">&quot;-m&quot;</span>, <span class="hljs-string">&quot;pytest&quot;</span>, <span class="hljs-string">&quot;-q&quot;</span>], [<span class="hljs-string">&quot;pipeline.py&quot;</span>]):
-    result = subprocess.run(
-        [sys.executable, *step], text=<span class="hljs-literal">True</span>,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-    )
-    <span class="hljs-built_in">print</span>(result.stdout)
-    result.check_returncode()
-</code></pre>
-</details>
+<p><strong>Automatisation.</strong> Lancez les tests depuis le notebook et conditionnez le chargement à leur réussite. Affichez <code>dw_geneva.batch_report</code> pour le lot traité, puis exploitez les data marts PostgreSQL avec pandas et SQLAlchemy.</p>
+<p><strong>Restitution.</strong> Présentez la ponctualité des tournées sous forme de graphique, les analyses de coûts de l’exercice 5 et un tableau des trois colis à traiter en priorité. Justifiez une décision par équipe à partir de ces résultats.</p>
 <p><strong>À rendre.</strong> Le notebook exécuté, le diagramme en étoile avec le grain et les clés, les scripts Python et SQL et les tests. Indiquez dans le notebook quels fichiers ont alimenté le lot.</p>
 <p><strong>Vérification.</strong> Redémarrez le noyau et lancez toutes les cellules dans l’ordre. Le même lot doit retrouver les mêmes volumes et montants dans PostgreSQL à chaque relance.</p>
             </div>
