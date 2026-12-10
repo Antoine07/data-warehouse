@@ -51,7 +51,7 @@
               <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Exercice 3 — Reconstruire le suivi et le tester</span></a>
               <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Exercice 4 — Charger l’entrepôt en étoile</span></a>
               <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Exercice 5 — Produire trois data marts</span></a>
-              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Exercice 6 — Vérifier et remettre le TP</span></a>
+              <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Exercice 6 — Rejouer et présenter le lot dans un notebook</span></a>
         </nav>
         <a class="source-link" href="supports/tp_geneve.md" download>Support Markdown ↓</a>
       </aside>
@@ -325,18 +325,28 @@ python -m pytest -q
           <article class="slide-card exercise" id="slide-8" aria-labelledby="slide-label-8" hidden>
             <p class="question-kicker" id="slide-label-8">Exercice <span class="pill">8 / 8</span></p>
             <div class="prose">
-<h2 id="exercice-6--v%C3%A9rifier-et-remettre-le-tp">Exercice 6 — Vérifier et remettre le TP</h2>
-<p>Une fois les référentiels dans <code>data/extraits</code>, lancez les tests avant tout chargement. Votre script <code>pipeline.py</code> doit préparer les données et publier les tables lorsque les tests passent.</p>
-<pre tabindex="0"><code class="language-bash">python -m pytest -q &amp;&amp; python pipeline.py
+<h2 id="exercice-6--rejouer-et-pr%C3%A9senter-le-lot-dans-un-notebook">Exercice 6 — Rejouer et présenter le lot dans un notebook</h2>
+<p>Créez <code>restitution.ipynb</code> dans le dossier du TP. Une fois les référentiels dans <code>data/extraits</code>, utilisez le notebook pour rejouer le lot et présenter les résultats.</p>
+<ol>
+<li><strong>Lancez les tests puis le pipeline.</strong> Exécutez les deux commandes dans la même cellule. Affichez le résultat des tests et arrêtez la cellule dès qu’une commande échoue.</li>
+<li><strong>Lisez les résultats dans PostgreSQL.</strong> Affichez le bilan du lot avec les lignes brutes, valides, rejetées et dédoublonnées. Lisez les trois data marts avec pandas et SQLAlchemy.</li>
+<li><strong>Présentez les décisions.</strong> Tracez le taux de ponctualité par tournée et le Pareto des coûts pour une période précisée. Affichez les trois colis prioritaires dans un tableau. Justifiez une décision par équipe à partir de ces résultats.</li>
+</ol>
+<details><summary>Exemple pour lancer les tests puis le pipeline</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> subprocess
+<span class="hljs-keyword">import</span> sys
+
+<span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> ([<span class="hljs-string">&quot;-m&quot;</span>, <span class="hljs-string">&quot;pytest&quot;</span>, <span class="hljs-string">&quot;-q&quot;</span>], [<span class="hljs-string">&quot;pipeline.py&quot;</span>]):
+    result = subprocess.run(
+        [sys.executable, *step], text=<span class="hljs-literal">True</span>,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    )
+    <span class="hljs-built_in">print</span>(result.stdout)
+    result.check_returncode()
 </code></pre>
-<p>Remettez les éléments suivants.</p>
-<ul>
-<li><strong>Le diagramme en étoile</strong> avec grain, clés et liens entre les cinq tables.</li>
-<li><strong>Le code ETL et les tests</strong>, avec la commande de lancement et le résultat des tests.</li>
-<li><strong>Le bilan du lot</strong> avec les volumes bruts, valides, rejetés et dédoublonnés. Expliquez comment retrouver les sources qui ont servi au chargement.</li>
-<li><strong>Les trois tables métier</strong>, leurs requêtes de création, le Pareto et une décision argumentée pour chaque équipe.</li>
-</ul>
-<p>Avant la remise, rejouez le lot. Vérifiez les nombres de lignes et les montants, puis ouvrez les trois tables dans PostgreSQL pour contrôler qu’elles restent accessibles après la fermeture du script.</p>
+</details>
+<p><strong>À rendre.</strong> Le notebook exécuté, le diagramme en étoile avec le grain et les clés, les scripts Python et SQL et les tests. Indiquez dans le notebook quels fichiers ont alimenté le lot.</p>
+<p><strong>Vérification.</strong> Redémarrez le noyau et lancez toutes les cellules dans l’ordre. Le même lot doit retrouver les mêmes volumes et montants dans PostgreSQL à chaque relance.</p>
             </div>
             <div class="chapter-end"><a class="button primary" href="index.html#tp-geneve">Revenir au cours →</a></div>
           </article>

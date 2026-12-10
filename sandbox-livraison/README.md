@@ -184,19 +184,31 @@ Créez ces tables dans le schéma `mart_geneve` à partir de `dw_geneve`. Chaque
 
 ---
 
-## Exercice 6 — Vérifier et remettre le TP
+## Exercice 6 — Rejouer et présenter le lot dans un notebook
 
-Une fois les référentiels dans `data/extraits`, lancez les tests avant tout chargement. Votre script `pipeline.py` doit préparer les données et publier les tables lorsque les tests passent.
+Créez `restitution.ipynb` dans le dossier du TP. Une fois les référentiels dans `data/extraits`, utilisez le notebook pour rejouer le lot et présenter les résultats.
 
-```bash
-python -m pytest -q && python pipeline.py
+1. **Lancez les tests puis le pipeline.** Exécutez les deux commandes dans la même cellule. Affichez le résultat des tests et arrêtez la cellule dès qu’une commande échoue.
+2. **Lisez les résultats dans PostgreSQL.** Affichez le bilan du lot avec les lignes brutes, valides, rejetées et dédoublonnées. Lisez les trois data marts avec pandas et SQLAlchemy.
+3. **Présentez les décisions.** Tracez le taux de ponctualité par tournée et le Pareto des coûts pour une période précisée. Affichez les trois colis prioritaires dans un tableau. Justifiez une décision par équipe à partir de ces résultats.
+
+<details><summary>Exemple pour lancer les tests puis le pipeline</summary>
+
+```python
+import subprocess
+import sys
+
+for step in (["-m", "pytest", "-q"], ["pipeline.py"]):
+    result = subprocess.run(
+        [sys.executable, *step], text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    )
+    print(result.stdout)
+    result.check_returncode()
 ```
 
-Remettez les éléments suivants.
+</details>
 
-- **Le diagramme en étoile** avec grain, clés et liens entre les cinq tables.
-- **Le code ETL et les tests**, avec la commande de lancement et le résultat des tests.
-- **Le bilan du lot** avec les volumes bruts, valides, rejetés et dédoublonnés. Expliquez comment retrouver les sources qui ont servi au chargement.
-- **Les trois tables métier**, leurs requêtes de création, le Pareto et une décision argumentée pour chaque équipe.
+**À rendre.** Le notebook exécuté, le diagramme en étoile avec le grain et les clés, les scripts Python et SQL et les tests. Indiquez dans le notebook quels fichiers ont alimenté le lot.
 
-Avant la remise, rejouez le lot. Vérifiez les nombres de lignes et les montants, puis ouvrez les trois tables dans PostgreSQL pour contrôler qu’elles restent accessibles après la fermeture du script.
+**Vérification.** Redémarrez le noyau et lancez toutes les cellules dans l’ordre. Le même lot doit retrouver les mêmes volumes et montants dans PostgreSQL à chaque relance.
