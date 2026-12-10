@@ -184,21 +184,14 @@ docker compose -f docker/compose.yaml port atelier 8888</code></pre>
 
     <section class="home-path-section" id="degres-liberte" aria-labelledby="titre-degres-liberte">
       <div class="section-heading"><h2 id="titre-degres-liberte">Degrés de liberté</h2></div>
-      <div class="question-card prose theory">
-        <p>On tire <strong>30 ventes</strong> au hasard. <var>x</var><sub>i</sub> désigne le montant de la vente <var>i</var> et Σ indique une somme sur les 30 ventes.</p>
-        <div class="table-wrap" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">Calcul</th><th scope="col">Formule avec 30 ventes</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Moyenne</th><td><var>x̄</var> = (Σ <var>x</var><sub>i</sub>) ÷ <strong>30</strong></td></tr>
-              <tr><th scope="row">Variance corrigée</th><td><var>s</var><sup>2</sup> = [Σ (<var>x</var><sub>i</sub> − <var>x̄</var>)<sup>2</sup>] ÷ <strong>29</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>Pourquoi 29 ?</strong> On a déjà estimé la moyenne avec ces 30 ventes. Les écarts à cette moyenne s’additionnent à zéro. Une fois 29 écarts fixés, le dernier est déterminé. Il reste donc <strong>29 degrés de liberté</strong>.</p>
-        <p>Sur trois ventes, si deux écarts valent −3 € et +1 €, le troisième vaut +2 € pour que leur somme soit nulle.</p>
-        <p>Pour <var>n</var> ventes, on divise par <var>n</var> pour la moyenne et par <var>n</var> − 1 pour la variance corrigée. L’écart-type échantillonnal est la racine carrée de cette variance.</p>
-        <a class="button primary" href="degres_liberte_pandas.html">Appliquer le calcul dans pandas →</a>
+      <div class="prep-unit">
+        <a class="prep-card" href="degres_liberte_pandas.html#slide-1">
+          <div>
+            <h3>Comprendre pourquoi on divise par n − 1</h3>
+            <p>Partez de trois ventes. Calculez leur moyenne et leurs écarts, puis retrouvez le même calcul dans pandas.</p>
+          </div>
+          <span class="button primary">Ouvrir les slides →</span>
+        </a>
       </div>
     </section>
   </main>

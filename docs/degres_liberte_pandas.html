@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">Rappel statistique</p><h1>pandas · Degrés de liberté et écart-type</h1><p>Choisir le diviseur de la variance et calculer un écart-type par produit.</p></div>
-      <span class="chapter-count">3 slides</span>
+      <span class="chapter-count">6 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,26 +38,95 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label">33 %</span></div>
-    <progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 6</span><span id="progress-label">17 %</span></div>
+    <progress id="progress" max="6" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
-              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Choisir le diviseur avec ddof</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Calculer l’écart-type par produit</span></a>
-              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Comparer les écarts-types par produit</span></a>
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Calculer les écarts à la moyenne</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Retrouver le dernier écart et comprendre n − 1</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Retrouver l’écart manquant</span></a>
+              <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Retrouver les calculs avec pandas et ddof</span></a>
+              <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Calculer l’écart-type par produit</span></a>
+              <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Exercice — Comparer les écarts-types par produit</span></a>
         </nav>
         <a class="source-link" href="supports/degres_liberte_pandas.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 3</span></p>
+            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 6</span></p>
             <div class="prose">
-<h1 id="choisir-le-diviseur-avec-ddof">Choisir le diviseur avec <code>ddof</code></h1>
-<p>Trois ventes valent <strong>8 €, 10 € et 12 €</strong>. Leur moyenne vaut 10 €. Les écarts <strong>−2 €, 0 € et +2 €</strong> s’additionnent à zéro. Une fois les deux premiers fixés, le dernier est déterminé. Deux degrés de liberté restent disponibles pour estimer la variance.</p>
-<p>Dans pandas, <code>mean()</code> divise la somme des montants par leur nombre. Pour calculer la <strong>variance</strong>, <code>var()</code> divise la somme des carrés des écarts par <code>n - ddof</code>. <code>std()</code> prend la racine carrée de cette variance.</p>
+<h1 id="calculer-les-%C3%A9carts-%C3%A0-la-moyenne">Calculer les écarts à la moyenne</h1>
+<p>On observe trois ventes de <strong>8 €, 10 € et 12 €</strong>. Pour mesurer leur dispersion, on commence par calculer leur moyenne.</p>
+<p><strong>Moyenne</strong> = (8 + 10 + 12) ÷ 3 = <strong>10 €</strong>.</p>
+<p>On soustrait ensuite cette moyenne à chaque montant.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Montant</th>
+<th>Calcul</th>
+<th style="text-align:right">Écart à la moyenne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">8 €</td>
+<td>8 − 10</td>
+<td style="text-align:right">−2 €</td>
+</tr>
+<tr>
+<td style="text-align:right">10 €</td>
+<td>10 − 10</td>
+<td style="text-align:right">0 €</td>
+</tr>
+<tr>
+<td style="text-align:right">12 €</td>
+<td>12 − 10</td>
+<td style="text-align:right">+2 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>La somme des écarts vaut <strong>−2 + 0 + 2 = 0</strong>. Elle vaut toujours zéro quand on utilise la moyenne calculée sur ces mêmes observations.</p>
+            </div>
+          </article>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 6</span></p>
+            <div class="prose">
+<h2 id="retrouver-le-dernier-%C3%A9cart-et-comprendre-n-%E2%88%92-1">Retrouver le dernier écart et comprendre n − 1</h2>
+<p>Masquez le dernier écart du tableau. Les deux premiers valent −2 € et 0 €. Leur somme vaut −2 €. Pour que la somme des trois écarts soit nulle, <strong>le dernier doit valoir +2 €</strong>.</p>
+<p>Deux écarts suffisent donc pour connaître les trois. On dit qu’il reste <strong>2 degrés de liberté</strong>. Avec <var>n</var> observations, la somme nulle impose une contrainte aux écarts, ce qui laisse <strong><var>n</var> − 1 degrés de liberté</strong>.</p>
+<p>Pour estimer la variance de la population à partir d’un échantillon, on utilise ce nombre au dénominateur de la <strong>variance corrigée</strong>.</p>
+<ul>
+<li><strong>Somme des carrés des écarts</strong> · (−2)² + 0² + 2² = 8 €².</li>
+<li><strong>Variance corrigée</strong> · 8 ÷ 2 = <strong>4 €²</strong>.</li>
+<li><strong>Écart-type</strong> · √4 = <strong>2 €</strong>.</li>
+</ul>
+<p>Avec un échantillon de 30 ventes, le diviseur est <strong>30</strong> pour la moyenne et <strong>29</strong> pour la variance corrigée.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 6</span></p>
+            <div class="prose">
+<h2 id="exercice--retrouver-l%C3%A9cart-manquant">Exercice — Retrouver l’écart manquant</h2>
+<p>Quatre ventes ont une moyenne de <strong>15 €</strong>. On connaît trois des montants, soit <strong>12 €, 14 € et 16 €</strong>.</p>
+<ol>
+<li>Calculez les écarts des trois montants connus à la moyenne.</li>
+<li>Déduisez le quatrième écart, puis le quatrième montant. Expliquez l’égalité que vous utilisez.</li>
+<li>Donnez le nombre de degrés de liberté. Calculez la variance corrigée et l’écart-type.</li>
+</ol>
+<details><summary>Correction</summary>
+<p>Les trois premiers écarts valent −3 €, −1 € et +1 €. Leur somme vaut −3 €. Le quatrième écart vaut donc +3 € pour que la somme soit nulle. Le quatrième montant est de <strong>18 €</strong>.</p>
+<p>Il reste <strong>4 − 1 = 3 degrés de liberté</strong>. La somme des carrés vaut 9 + 1 + 1 + 9 = 20 €². La variance corrigée vaut <strong>20 ÷ 3 ≈ 6,67 €²</strong>, et son écart-type vaut environ <strong>2,58 €</strong>.</p>
+</details>
+            </div>
+          </article>
+          <article class="slide-card theory" id="slide-4" aria-labelledby="slide-label-4" hidden>
+            <p class="question-kicker" id="slide-label-4">Cours <span class="pill">4 / 6</span></p>
+            <div class="prose">
+<h2 id="retrouver-les-calculs-avec-pandas-et-ddof">Retrouver les calculs avec pandas et <code>ddof</code></h2>
+<p><code>mean()</code> calcule la moyenne. Pour la variance, <code>var(ddof=1)</code> divise la somme des carrés des écarts par <strong><var>n</var> − 1</strong>. On utilise <code>ddof=0</code> et le diviseur <strong><var>n</var></strong> quand on veut décrire toutes les valeurs d’un lot. <code>std()</code> donne la racine carrée de la variance calculée avec le même <code>ddof</code>.</p>
 <pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
 
 montants = pd.Series([<span class="hljs-number">8</span>, <span class="hljs-number">10</span>, <span class="hljs-number">12</span>])
@@ -82,7 +151,7 @@ montants = pd.Series([<span class="hljs-number">8</span>, <span class="hljs-numb
 <td style="text-align:right">1,63</td>
 </tr>
 <tr>
-<td>Estimer la dispersion à partir d’un échantillon · <code>ddof=1</code></td>
+<td>Estimer la variance à partir d’un échantillon · <code>ddof=1</code></td>
 <td style="text-align:right">2</td>
 <td style="text-align:right">4</td>
 <td style="text-align:right">2</td>
@@ -91,8 +160,8 @@ montants = pd.Series([<span class="hljs-number">8</span>, <span class="hljs-numb
 </table></div>
             </div>
           </article>
-          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 3</span></p>
+          <article class="slide-card theory" id="slide-5" aria-labelledby="slide-label-5" hidden>
+            <p class="question-kicker" id="slide-label-5">Cours <span class="pill">5 / 6</span></p>
             <div class="prose">
 <h2 id="calculer-l%C3%A9cart-type-par-produit">Calculer l’écart-type par produit</h2>
 <p>Avec <code>groupby</code>, chaque produit a sa propre moyenne et son propre effectif. Pour l’écart-type échantillonnal, le diviseur est <strong>l’effectif du groupe moins un</strong>.</p>
@@ -144,8 +213,8 @@ display(stats.<span class="hljs-built_in">round</span>(<span class="hljs-number"
 <p><code>count</code> compte les montants renseignés. Le casque a une seule vente. Son diviseur vaut zéro, donc pandas renvoie <code>NaN</code> pour son écart-type échantillonnal.</p>
             </div>
           </article>
-          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 3</span></p>
+          <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
+            <p class="question-kicker" id="slide-label-6">Exercice <span class="pill">6 / 6</span></p>
             <div class="prose">
 <h2 id="exercice--comparer-les-%C3%A9carts-types-par-produit">Exercice — Comparer les écarts-types par produit</h2>
 <p>Dans un notebook JupyterLab, créez un DataFrame avec les colonnes <code>produit</code> et <code>montant</code>, à raison d’une ligne par vente.</p>
@@ -183,7 +252,7 @@ display(stats.<span class="hljs-built_in">round</span>(<span class="hljs-number"
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 3</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 6</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>
