@@ -2,13 +2,7 @@
 
 Une enseigne veut comparer son chiffre d’affaires net par produit, par période et par magasin. Vous allez charger l’étoile, puis produire un tableau pour chacun de ces axes.
 
-**Départ.** Dans un notebook JupyterLab, exécutez cette cellule une fois au début de l’exercice.
-
-```python
-%run /atelier/exercices/schema_etoile/01_ventes/demarrer.py
-```
-
-Le script ouvre une base en mémoire avec la connexion `db` et crée les quatre tables vides. Il affiche les deux sources que vous interrogerez en SQL.
+**Départ.** Dans une cellule SQL DuckDB, exécutez les commandes de préparation de la slide « Préparer les sources et créer les tables » du cours. Elles créent les vues sources et les quatre tables vides à remplir.
 
 - `sales_clean` lit `data/ventes_etoile.csv`. Chaque ligne est une vente dont le montant `net_amount` a déjà été calculé.
 - `stores_source` lit `data/magasins_etoile.csv`. Chaque ligne associe un `store_id` à un nom `store_name`.

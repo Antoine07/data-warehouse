@@ -74,6 +74,51 @@ JOIN dim_product AS p ON p.product_id = f.product_id;
 
 ---
 
+## Préparer les sources et créer les tables
+
+Dans une cellule SQL DuckDB, exécutez ces commandes pour charger les deux CSV comme vues et créer les tables vides du schéma en étoile. Le chemin `/atelier/data/` correspond au dossier de données du TP.
+
+```sql
+CREATE OR REPLACE VIEW sales_clean AS
+SELECT * FROM read_csv_auto('/atelier/data/ventes_etoile.csv');
+
+CREATE OR REPLACE VIEW stores_source AS
+SELECT * FROM read_csv_auto('/atelier/data/magasins_etoile.csv');
+
+CREATE TABLE dim_product (
+    product_id VARCHAR PRIMARY KEY,
+    product VARCHAR NOT NULL
+);
+
+CREATE TABLE dim_date (
+    date_id INTEGER PRIMARY KEY,
+    sale_date DATE NOT NULL,
+    year INTEGER NOT NULL,
+    month INTEGER NOT NULL,
+    day INTEGER NOT NULL
+);
+
+CREATE TABLE dim_store (
+    store_id VARCHAR PRIMARY KEY,
+    store_name VARCHAR NOT NULL
+);
+
+CREATE TABLE fact_sales (
+    sale_id VARCHAR PRIMARY KEY,
+    product_id VARCHAR NOT NULL REFERENCES dim_product(product_id),
+    date_id INTEGER NOT NULL REFERENCES dim_date(date_id),
+    store_id VARCHAR NOT NULL REFERENCES dim_store(store_id),
+    quantity INTEGER NOT NULL,
+    price DECIMAL(12, 2) NOT NULL,
+    discount DECIMAL(5, 4) NOT NULL,
+    net_amount DECIMAL(14, 2) NOT NULL
+);
+```
+
+Les vues donnent accès aux données sources sans les copier. Les tables commencent vides. Si vous devez recommencer après un chargement, recréez une base DuckDB en mémoire avant de relancer ces commandes.
+
+---
+
 ## Exercice — Construire et interroger l’étoile
 
-[Énoncé de l’exercice](../../sandbox/exercices/schema_etoile/01_ventes/README.md)
+L’énoncé de l’exercice se trouve dans le fichier [`README`](../../sandbox/exercices/schema_etoile/01_ventes/README.md). Utilisez les vues et tables créées avec les commandes de la slide précédente.

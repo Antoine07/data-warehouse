@@ -98,6 +98,7 @@ const preparatory = [
     quizTitle: 'Schéma en étoile',
     label: 'Support préparatoire',
     objective: 'Relier les ventes aux produits, aux dates et aux magasins pour analyser le chiffre d’affaires.',
+    maxTheorySlides: 3,
     recapSlides: 2,
     next: { title: 'Faire le QCM sur le schéma en étoile', href: 'qcm_schema_etoile.html' },
   },
