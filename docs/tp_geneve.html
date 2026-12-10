@@ -25,7 +25,7 @@
   <main class="learning-main" id="contenu">
     <div class="page-heading">
       <div><p class="eyebrow">TP de synthèse · 6 h</p><h1>Piloter les livraisons de colis à Genève</h1><p>Construire et tester un ETL, charger un entrepôt en étoile et produire trois tables métier.</p></div>
-      <span class="chapter-count">8 slides</span>
+      <span class="chapter-count">9 slides</span>
     </div>
     <div class="deck-toolbar">
       <div class="mode-switch" role="group" aria-label="Mode d’affichage">
@@ -38,8 +38,8 @@
         <button class="text-button" id="print">Imprimer / PDF</button>
       </div>
     </div>
-    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label">13 %</span></div>
-    <progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 9</span><span id="progress-label">11 %</span></div>
+    <progress id="progress" max="9" value="1" aria-label="Progression du chapitre"></progress>
     <div class="learning-layout">
       <aside class="sidebar" id="outline">
         <p class="sidebar-title">DANS CE CHAPITRE</p>
@@ -52,13 +52,14 @@
               <a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Exercice 4 — Charger l’entrepôt en étoile</span></a>
               <a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Exercice 5 — Produire trois data marts</span></a>
               <a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Exercice 6 — Rejouer et présenter le lot dans un notebook</span></a>
+              <a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Exercice facultatif — Créer un dashboard en React et TypeScript</span></a>
         </nav>
         <a class="source-link" href="supports/tp_geneve.md" download>Support Markdown ↓</a>
       </aside>
       <div class="content-column">
         <div id="slides">
           <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
-            <p class="question-kicker" id="slide-label-1">Cours <span class="pill">1 / 8</span></p>
+            <p class="question-kicker" id="slide-label-1">Cours <span class="pill">1 / 9</span></p>
             <div class="prose">
 <h1 id="piloter-les-livraisons-de-colis-%C3%A0-gen%C3%A8ve">Piloter les livraisons de colis à Genève</h1>
 <p><strong>TP de synthèse · 6 h</strong></p>
@@ -97,7 +98,7 @@
             </div>
           </article>
           <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
-            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 8</span></p>
+            <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 9</span></p>
             <div class="prose">
 <h2 id="d%C3%A9marrer-et-comprendre-les-sources">Démarrer et comprendre les sources</h2>
 <p>Le dossier <code>sandbox-livraison</code> contient le <code>compose.yaml</code> du TP, les sources dans <code>data</code> et le serveur Node.js dans <code>api</code>. Depuis la racine du dépôt, ouvrez ce dossier et lancez son JupyterLab, son PostgreSQL et l’API. L’encadré <strong>Continuer avec les fichiers fournis</strong>, dans l’exercice 1, permet de démarrer avec les deux référentiels JSON locaux.</p>
@@ -145,7 +146,7 @@ python -m pytest -q
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 8</span></p>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 9</span></p>
             <div class="prose">
 <h2 id="exercice-1--explorer-les-fichiers-et-les-r%C3%A9f%C3%A9rentiels">Exercice 1 — Explorer les fichiers et les référentiels</h2>
 <p>Récupérez les deux référentiels avec l’API ou les fichiers fournis. Explorez les quatre sources dans DuckDB. Qu’est-ce que chacune permet de connaître sur une livraison ? Quelles données pourraient fausser le suivi ou les indicateurs métier ?</p>
@@ -196,7 +197,7 @@ python -m pytest -q
             </div>
           </article>
           <article class="slide-card exercise" id="slide-4" aria-labelledby="slide-label-4" hidden>
-            <p class="question-kicker" id="slide-label-4">Exercice <span class="pill">4 / 8</span></p>
+            <p class="question-kicker" id="slide-label-4">Exercice <span class="pill">4 / 9</span></p>
             <div class="prose">
 <h2 id="exercice-2--nettoyer-et-documenter-les-rejets">Exercice 2 — Nettoyer et documenter les rejets</h2>
 <p>Partez de vos observations pour définir ce qui rend une livraison ou un scan exploitable par les équipes. Décidez quelles données conserver, corriger ou écarter. Justifiez vos règles avec des exemples et mettez-les en œuvre dans le pipeline.</p>
@@ -205,7 +206,7 @@ python -m pytest -q
             </div>
           </article>
           <article class="slide-card exercise" id="slide-5" aria-labelledby="slide-label-5" hidden>
-            <p class="question-kicker" id="slide-label-5">Exercice <span class="pill">5 / 8</span></p>
+            <p class="question-kicker" id="slide-label-5">Exercice <span class="pill">5 / 9</span></p>
             <div class="prose">
 <h2 id="exercice-3--reconstruire-le-suivi-et-le-tester">Exercice 3 — Reconstruire le suivi et le tester</h2>
 <p>Reconstituez l’état de chaque livraison à <code>OBSERVED_AT</code>. Expliquez comment vous rendez cet état reproductible, y compris lorsque deux scans indiquent la même heure ou qu’une livraison n’a aucun scan. Une livraison effectuée exactement à l’heure promise est ponctuelle.</p>
@@ -214,7 +215,7 @@ python -m pytest -q
             </div>
           </article>
           <article class="slide-card exercise" id="slide-6" aria-labelledby="slide-label-6" hidden>
-            <p class="question-kicker" id="slide-label-6">Exercice <span class="pill">6 / 8</span></p>
+            <p class="question-kicker" id="slide-label-6">Exercice <span class="pill">6 / 9</span></p>
             <div class="prose">
 <h2 id="exercice-4--charger-lentrep%C3%B4t-en-%C3%A9toile">Exercice 4 — Charger l’entrepôt en étoile</h2>
 <p>Le fait décrit <strong>une livraison de colis</strong>. Le schéma ci-dessous propose quatre dimensions. Vous pouvez l’adapter en conservant au moins trois axes d’analyse utiles aux équipes. Indiquez le grain, les clés, les mesures et la provenance des champs de votre modèle.</p>
@@ -234,7 +235,7 @@ python -m pytest -q
             </div>
           </article>
           <article class="slide-card exercise" id="slide-7" aria-labelledby="slide-label-7" hidden>
-            <p class="question-kicker" id="slide-label-7">Exercice <span class="pill">7 / 8</span></p>
+            <p class="question-kicker" id="slide-label-7">Exercice <span class="pill">7 / 9</span></p>
             <div class="prose">
 <h2 id="exercice-5--produire-trois-data-marts">Exercice 5 — Produire trois data marts</h2>
 <p>Construisez les trois tables dans le schéma <code>mart_geneva</code> à partir de l’entrepôt. Justifiez les populations et les périodes utilisées pour vos indicateurs.</p>
@@ -275,7 +276,7 @@ python -m pytest -q
             </div>
           </article>
           <article class="slide-card exercise" id="slide-8" aria-labelledby="slide-label-8" hidden>
-            <p class="question-kicker" id="slide-label-8">Exercice <span class="pill">8 / 8</span></p>
+            <p class="question-kicker" id="slide-label-8">Exercice <span class="pill">8 / 9</span></p>
             <div class="prose">
 <h2 id="exercice-6--rejouer-et-pr%C3%A9senter-le-lot-dans-un-notebook">Exercice 6 — Rejouer et présenter le lot dans un notebook</h2>
 <p>Créez <code>restitution.ipynb</code> dans le dossier du TP, au même niveau que <code>pipeline.py</code>. Une fois les référentiels dans <code>data/extraits</code>, utilisez le notebook pour rejouer le lot et présenter les résultats.</p>
@@ -284,12 +285,22 @@ python -m pytest -q
 <p><strong>À rendre.</strong> Le notebook exécuté, le diagramme en étoile avec le grain et les clés, les scripts Python et SQL et les tests. Indiquez dans le notebook quels fichiers ont alimenté le lot.</p>
 <p><strong>Vérification.</strong> Redémarrez le noyau et lancez toutes les cellules dans l’ordre. Le même lot doit retrouver les mêmes volumes et montants dans PostgreSQL à chaque relance.</p>
             </div>
+          </article>
+          <article class="slide-card exercise" id="slide-9" aria-labelledby="slide-label-9" hidden>
+            <p class="question-kicker" id="slide-label-9">Exercice <span class="pill">9 / 9</span></p>
+            <div class="prose">
+<h2 id="exercice-facultatif--cr%C3%A9er-un-dashboard-en-react-et-typescript">Exercice facultatif — Créer un dashboard en React et TypeScript</h2>
+<p>Choisissez une décision à éclairer pour l’exploitation, la finance ou le service client. Créez un tableau de bord en <strong>React et TypeScript</strong> à partir des résultats de vos data marts. Un export JSON depuis le notebook suffit pour alimenter l’interface.</p>
+<p><strong>À réaliser.</strong> Affichez un indicateur clé, un graphique et un filtre adapté à la décision. Expliquez ce que l’équipe peut décider en lisant le tableau de bord.</p>
+<p><strong>Avec l’IA.</strong> Donnez-lui la question métier et la structure des données pour obtenir une première proposition de composants, puis adaptez le code. Vérifiez un indicateur affiché en le comparant au résultat du notebook sur le même périmètre.</p>
+<p><strong>À joindre au notebook si vous réalisez le bonus.</strong> Le code du dashboard et les commandes pour le lancer en local.</p>
+            </div>
             <div class="chapter-end"><a class="button primary" href="index.html#tp-geneve">Revenir au cours →</a></div>
           </article>
         </div>
         <nav class="card-controls" aria-label="Navigation des slides">
           <button class="button" id="previous" disabled>← Précédente</button>
-          <span class="page-number" id="page-number" aria-hidden="true">01 / 8</span>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 9</span>
           <button class="button primary" id="next">Suivante →</button>
         </nav>
       </div>

@@ -168,3 +168,15 @@ Créez `restitution.ipynb` dans le dossier du TP, au même niveau que `pipeline.
 **À rendre.** Le notebook exécuté, le diagramme en étoile avec le grain et les clés, les scripts Python et SQL et les tests. Indiquez dans le notebook quels fichiers ont alimenté le lot.
 
 **Vérification.** Redémarrez le noyau et lancez toutes les cellules dans l’ordre. Le même lot doit retrouver les mêmes volumes et montants dans PostgreSQL à chaque relance.
+
+---
+
+## Exercice facultatif — Créer un dashboard en React et TypeScript
+
+Choisissez une décision à éclairer pour l’exploitation, la finance ou le service client. Créez un tableau de bord en **React et TypeScript** à partir des résultats de vos data marts. Un export JSON depuis le notebook suffit pour alimenter l’interface.
+
+**À réaliser.** Affichez un indicateur clé, un graphique et un filtre adapté à la décision. Expliquez ce que l’équipe peut décider en lisant le tableau de bord.
+
+**Avec l’IA.** Donnez-lui la question métier et la structure des données pour obtenir une première proposition de composants, puis adaptez le code. Vérifiez un indicateur affiché en le comparant au résultat du notebook sur le même périmètre.
+
+**À joindre au notebook si vous réalisez le bonus.** Le code du dashboard et les commandes pour le lancer en local.
