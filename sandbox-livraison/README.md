@@ -24,14 +24,14 @@ Le bilan est établi au **10 décembre 2026 à 12 h, heure de Genève**. La cons
 
 ## Démarrer et comprendre les sources
 
-Les fichiers du TP sont regroupés dans `sandbox-livraison`, avec les sources dans `data` et le serveur Node.js dans `api`. Depuis un terminal à la racine du dépôt, démarrez JupyterLab et PostgreSQL en activant le profil `api` pour pratiquer l’extraction HTTP. L’encadré « Continuer avec les fichiers fournis » de l’exercice 1 présente l’autre démarrage.
+Le dossier `sandbox-livraison` contient le `compose.yaml` du TP, les sources dans `data` et le serveur Node.js dans `api`. Depuis la racine du dépôt, ouvrez ce dossier et lancez son JupyterLab, son PostgreSQL et l’API.
 
 ```bash
-docker compose -f docker/compose.yaml -f docker/compose.tp.yaml --profile api up -d --build --wait
-docker compose -f docker/compose.yaml port atelier 8888
+cd sandbox-livraison
+docker compose --profile api up -d --build --wait
 ```
 
-Ouvrez l’adresse indiquée dans votre navigateur avec `http://` et `/lab`. Dans le terminal de JupyterLab, `sandbox-livraison` est accessible sous `/atelier`.
+Ouvrez JupyterLab à l’adresse `http://127.0.0.1:8886/lab`. L’atelier utilise les dépendances Python du cours, dont SQLAlchemy, psycopg, pandas, DuckDB, Matplotlib et Pytest. La base du TP est publiée sur le port local `5441` et `DATABASE_URL` la rend accessible depuis JupyterLab. Le dossier `sandbox-livraison` y est monté sous `/atelier`.
 
 ```bash
 cd /atelier
@@ -71,14 +71,14 @@ Ajoutez vos requêtes dans `pipeline.py` à l’intérieur du bloc qui ouvre Duc
 
 <details><summary>Continuer avec les fichiers fournis</summary>
 
-Les fichiers `data/zones.json` et `data/tournees.json` contiennent les mêmes référentiels que l’API. Pour utiliser ces fichiers, démarrez JupyterLab et PostgreSQL depuis la racine du dépôt.
+Les fichiers `data/zones.json` et `data/tournees.json` contiennent les mêmes référentiels que l’API. Depuis la racine du dépôt, entrez dans `sandbox-livraison` et démarrez JupyterLab et PostgreSQL.
 
 ```bash
-docker compose -f docker/compose.yaml -f docker/compose.tp.yaml up -d --build --wait
-docker compose -f docker/compose.yaml port atelier 8888
+cd sandbox-livraison
+docker compose up -d --build --wait
 ```
 
-Ouvrez l’adresse indiquée avec `http://` et `/lab`, puis lancez ces commandes dans le terminal de JupyterLab.
+Ouvrez `http://127.0.0.1:8886/lab`, puis lancez ces commandes dans le terminal de JupyterLab.
 
 ```bash
 cd /atelier

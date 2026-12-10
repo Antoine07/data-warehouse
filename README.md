@@ -29,14 +29,20 @@ PostgreSQL écoute sur `postgres:5432` dans le conteneur. Depuis l’ordinateur,
 
 ## Lancer le TP de synthèse
 
-Le [sujet du TP](docs/tp_geneve.html) guide la construction de l’entrepôt et de trois data marts. Les fichiers de départ se trouvent dans [sandbox-livraison](sandbox-livraison/README.md). Démarrez l’API du TP avec la sandbox depuis la racine du dépôt.
+Le [sujet du TP](docs/tp_geneve.html) guide la construction de l’entrepôt et de trois data marts. Le dossier [sandbox-livraison](sandbox-livraison/README.md) possède son propre Compose. Depuis la racine du dépôt, entrez dans ce dossier pour démarrer JupyterLab et PostgreSQL.
 
 ```sh
-docker compose -f docker/compose.yaml -f docker/compose.tp.yaml --profile api up -d --build --wait
-docker compose -f docker/compose.yaml port atelier 8888
+cd sandbox-livraison
+docker compose up -d --build --wait
 ```
 
-Dans le terminal de JupyterLab, lancez les fichiers de départ.
+Ouvrez JupyterLab à `http://127.0.0.1:8886/lab`. Le PostgreSQL du TP utilise le port local `5441`. Les variables `LIVRAISON_JUPYTER_PORT` et `LIVRAISON_POSTGRES_PORT` permettent de changer ces ports. Pour démarrer également l’API, utilisez cette commande depuis `sandbox-livraison`.
+
+```sh
+docker compose --profile api up -d --build --wait
+```
+
+Dans le terminal de JupyterLab, lancez les fichiers de départ une fois l’API démarrée.
 
 ```sh
 cd /atelier

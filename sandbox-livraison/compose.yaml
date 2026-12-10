@@ -1,0 +1,65 @@
+name: data-warehouse-livraison
+
+services:
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: formation
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: student
+    ports:
+      - "127.0.0.1:${LIVRAISON_POSTGRES_PORT:-5441}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  atelier:
+    build:
+      context: ../docker
+      target: atelier
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--IdentityProvider.token="]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://student:student@postgres:5432/formation
+    ports:
+      - "127.0.0.1:${LIVRAISON_JUPYTER_PORT:-8886}:8888"
+    volumes:
+      - .:/atelier
+      - ./data:/atelier/data:ro
+      - ./data/extraits:/atelier/data/extraits
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          from urllib.request import urlopen
+          with urlopen("http://127.0.0.1:8888/api", timeout=3):
+              pass
+      interval: 3s
+      timeout: 5s
+      retries: 15
+
+  api-geneve:
+    profiles: [api]
+    image: node:22-bookworm-slim
+    user: node
+    working_dir: /api
+    command: ["node", "server.mjs"]
+    volumes:
+      - ./api:/api:ro
+      - ./data:/sources:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/zones').then(r => { if (!r.ok) process.exitCode = 1; }).catch(() => { process.exitCode = 1; })"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:

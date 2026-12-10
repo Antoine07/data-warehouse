@@ -99,11 +99,11 @@
             <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 8</span></p>
             <div class="prose">
 <h2 id="d%C3%A9marrer-et-comprendre-les-sources">Démarrer et comprendre les sources</h2>
-<p>Les fichiers du TP sont regroupés dans <code>sandbox-livraison</code>, avec les sources dans <code>data</code> et le serveur Node.js dans <code>api</code>. Depuis un terminal à la racine du dépôt, démarrez JupyterLab et PostgreSQL en activant le profil <code>api</code> pour pratiquer l’extraction HTTP. L’encadré « Continuer avec les fichiers fournis » de l’exercice 1 présente l’autre démarrage.</p>
-<pre tabindex="0"><code class="language-bash">docker compose -f docker/compose.yaml -f docker/compose.tp.yaml --profile api up -d --build --<span class="hljs-built_in">wait</span>
-docker compose -f docker/compose.yaml port atelier 8888
+<p>Le dossier <code>sandbox-livraison</code> contient le <code>compose.yaml</code> du TP, les sources dans <code>data</code> et le serveur Node.js dans <code>api</code>. Depuis la racine du dépôt, ouvrez ce dossier et lancez son JupyterLab, son PostgreSQL et l’API.</p>
+<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> sandbox-livraison
+docker compose --profile api up -d --build --<span class="hljs-built_in">wait</span>
 </code></pre>
-<p>Ouvrez l’adresse indiquée dans votre navigateur avec <code>http://</code> et <code>/lab</code>. Dans le terminal de JupyterLab, <code>sandbox-livraison</code> est accessible sous <code>/atelier</code>.</p>
+<p>Ouvrez JupyterLab à l’adresse <code>http://127.0.0.1:8886/lab</code>. L’atelier utilise les dépendances Python du cours, dont SQLAlchemy, psycopg, pandas, DuckDB, Matplotlib et Pytest. La base du TP est publiée sur le port local <code>5441</code> et <code>DATABASE_URL</code> la rend accessible depuis JupyterLab. Le dossier <code>sandbox-livraison</code> y est monté sous <code>/atelier</code>.</p>
 <pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier
 python extraire_api.py
 python pipeline.py
@@ -183,11 +183,11 @@ EXTRACTS_DIR = Path(__file__).parent / <span class="hljs-string">&quot;data&quot
 <p><code>urlopen</code> effectue une requête HTTP avec un délai maximal. Le script lit les deux réponses avant de les enregistrer. L’adresse <code>api-geneve</code> correspond au nom du service Docker accessible depuis JupyterLab.</p>
 </details>
 <details><summary>Continuer avec les fichiers fournis</summary>
-<p>Les fichiers <code>data/zones.json</code> et <code>data/tournees.json</code> contiennent les mêmes référentiels que l’API. Pour utiliser ces fichiers, démarrez JupyterLab et PostgreSQL depuis la racine du dépôt.</p>
-<pre tabindex="0"><code class="language-bash">docker compose -f docker/compose.yaml -f docker/compose.tp.yaml up -d --build --<span class="hljs-built_in">wait</span>
-docker compose -f docker/compose.yaml port atelier 8888
+<p>Les fichiers <code>data/zones.json</code> et <code>data/tournees.json</code> contiennent les mêmes référentiels que l’API. Depuis la racine du dépôt, entrez dans <code>sandbox-livraison</code> et démarrez JupyterLab et PostgreSQL.</p>
+<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> sandbox-livraison
+docker compose up -d --build --<span class="hljs-built_in">wait</span>
 </code></pre>
-<p>Ouvrez l’adresse indiquée avec <code>http://</code> et <code>/lab</code>, puis lancez ces commandes dans le terminal de JupyterLab.</p>
+<p>Ouvrez <code>http://127.0.0.1:8886/lab</code>, puis lancez ces commandes dans le terminal de JupyterLab.</p>
 <pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier
 <span class="hljs-built_in">mkdir</span> -p data/extraits
 <span class="hljs-built_in">cp</span> data/zones.json data/tournees.json data/extraits/
