@@ -508,7 +508,7 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   background: var(--prep-slide-bg);
   border-color: var(--line);
 }
-.slide-card.theory {
+:is(.slide-card, .question-card).theory {
   --ink: #23442e;
   --muted: #46614d;
   --green: #316642;
@@ -516,6 +516,7 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   --soft: #dceee0;
   --prep-code-ink: #2c5c3a;
   --prep-code-bg: #203b2c;
+  color: var(--ink);
   background: #edf7ed;
   border-color: var(--line);
 }
