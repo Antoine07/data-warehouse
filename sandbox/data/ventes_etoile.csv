@@ -1,4 +1,5 @@
 sale_id,product_id,product,date_id,sale_date,store_id,quantity,price,discount,net_amount
+D001,P90,Souris,20260304,2026-03-04,M90,3,25.00,0.20,60.00
 V00434,P03,Écran,20260115,2026-01-15,M01,6,100.00,0.10,540.00
 V01290,P04,Casque,20260115,2026-01-15,M02,3,80.00,0.00,240.00
 V03136,P01,Clavier,20260115,2026-01-15,M02,5,50.00,0.00,250.00
