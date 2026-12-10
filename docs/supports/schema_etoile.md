@@ -76,7 +76,15 @@ JOIN dim_product AS p ON p.product_id = f.product_id;
 
 ## Préparer les sources et créer les tables
 
-Dans une cellule SQL DuckDB, exécutez ces commandes pour charger les deux CSV comme vues et créer les tables vides du schéma en étoile. Le chemin `/atelier/data/` correspond au dossier de données du TP.
+Dans un notebook JupyterLab, ouvrez une connexion DuckDB en mémoire.
+
+```python
+import duckdb
+
+db = duckdb.connect(":memory:")
+```
+
+Dans la cellule suivante, placez le bloc SQL ci-dessous dans `db.execute("""…""")`. Il crée les deux vues à partir des CSV de `/atelier/data` et les quatre tables vides du schéma en étoile.
 
 ```sql
 CREATE OR REPLACE VIEW sales_clean AS
@@ -115,10 +123,10 @@ CREATE TABLE fact_sales (
 );
 ```
 
-Les vues donnent accès aux données sources sans les copier. Les tables commencent vides. Si vous devez recommencer après un chargement, recréez une base DuckDB en mémoire avant de relancer ces commandes.
+Les vues donnent accès aux données sources sans les copier. Gardez la même connexion `db` pour l’exercice. Pour recommencer avec des tables vides, réexécutez les deux cellules dans l’ordre.
 
 ---
 
 ## Exercice — Construire et interroger l’étoile
 
-L’énoncé de l’exercice se trouve dans le fichier [`README`](../../sandbox/exercices/schema_etoile/01_ventes/README.md). Utilisez les vues et tables créées avec les commandes de la slide précédente.
+[Énoncé de l’exercice](../../sandbox/exercices/schema_etoile/01_ventes/README.md)

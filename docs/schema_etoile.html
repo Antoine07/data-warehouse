@@ -140,7 +140,12 @@
             <p class="question-kicker" id="slide-label-3">Cours <span class="pill">3 / 4</span></p>
             <div class="prose">
 <h2 id="pr%C3%A9parer-les-sources-et-cr%C3%A9er-les-tables">Préparer les sources et créer les tables</h2>
-<p>Dans une cellule SQL DuckDB, exécutez ces commandes pour charger les deux CSV comme vues et créer les tables vides du schéma en étoile. Le chemin <code>/atelier/data/</code> correspond au dossier de données du TP.</p>
+<p>Dans un notebook JupyterLab, ouvrez une connexion DuckDB en mémoire.</p>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> duckdb
+
+db = duckdb.connect(<span class="hljs-string">&quot;:memory:&quot;</span>)
+</code></pre>
+<p>Dans la cellule suivante, placez le bloc SQL ci-dessous dans <code>db.execute(&quot;&quot;&quot;…&quot;&quot;&quot;)</code>. Il crée les deux vues à partir des CSV de <code>/atelier/data</code> et les quatre tables vides du schéma en étoile.</p>
 <pre tabindex="0"><code class="language-sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">OR</span> REPLACE <span class="hljs-keyword">VIEW</span> sales_clean <span class="hljs-keyword">AS</span>
 <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> read_csv_auto(<span class="hljs-string">&#x27;/atelier/data/ventes_etoile.csv&#x27;</span>);
 
@@ -176,14 +181,30 @@
     net_amount <span class="hljs-type">DECIMAL</span>(<span class="hljs-number">14</span>, <span class="hljs-number">2</span>) <span class="hljs-keyword">NOT NULL</span>
 );
 </code></pre>
-<p>Les vues donnent accès aux données sources sans les copier. Les tables commencent vides. Si vous devez recommencer après un chargement, recréez une base DuckDB en mémoire avant de relancer ces commandes.</p>
+<p>Les vues donnent accès aux données sources sans les copier. Gardez la même connexion <code>db</code> pour l’exercice. Pour recommencer avec des tables vides, réexécutez les deux cellules dans l’ordre.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-4" aria-labelledby="slide-label-4" hidden>
             <p class="question-kicker" id="slide-label-4">Exercice <span class="pill">4 / 4</span></p>
             <div class="prose">
 <h2 id="exercice--construire-et-interroger-l%C3%A9toile">Exercice — Construire et interroger l’étoile</h2>
-<p>L’énoncé de l’exercice se trouve dans le fichier <a href="../sandbox/exercices/schema_etoile/01_ventes/README.md"><code>README</code></a>. Utilisez les vues et tables créées avec les commandes de la slide précédente.</p>
+<p>Une enseigne veut comparer son chiffre d’affaires net par produit, par période et par magasin. Vous allez charger l’étoile, puis produire un tableau pour chacun de ces axes.</p>
+<p><strong>Départ.</strong> Dans JupyterLab, exécutez les deux cellules indiquées sur la slide « Préparer les sources et créer les tables ». Gardez la connexion <code>db</code> pour interroger les vues et remplir les tables.</p>
+<ul>
+<li><code>sales_clean</code> lit <code>data/ventes_etoile.csv</code>. Chaque ligne est une vente dont le montant <code>net_amount</code> a déjà été calculé.</li>
+<li><code>stores_source</code> lit <code>data/magasins_etoile.csv</code>. Chaque ligne associe un <code>store_id</code> à un nom <code>store_name</code>.</li>
+</ul>
+<ol>
+<li><strong>Vérifiez les sources.</strong> Écrivez une requête qui affiche les codes magasin des ventes absents de <code>stores_source</code>. Indiquez ce que représente une ligne dans chacune des quatre tables à remplir.</li>
+<li><strong>Chargez les dimensions.</strong> Depuis <code>sales_clean</code>, insérez une ligne par produit dans <code>dim_product</code> avec son code et son nom, puis une ligne par date dans <code>dim_date</code> avec son code, sa date, son année, son mois et son jour. Depuis <code>stores_source</code>, chargez le code et le nom de chaque magasin dans <code>dim_store</code>.</li>
+<li><strong>Chargez <code>fact_sales</code>.</strong> Insérez une ligne par vente depuis <code>sales_clean</code>. Gardez <code>sale_id</code>, les trois clés étrangères, la quantité, le prix, le taux de remise et le montant net.</li>
+<li><strong>Calculez les indicateurs.</strong> Écrivez trois requêtes à partir de <code>fact_sales</code>, chacune avec la dimension concernée. Affichez le nom du produit et son chiffre d’affaires net, puis l’année et le mois avec leur chiffre d’affaires net, puis le nom du magasin et son chiffre d’affaires net. Appuyez-vous sur le dernier tableau pour identifier le magasin en tête.</li>
+<li><strong>Contrôlez le chargement.</strong> Comparez les nombres de lignes de <code>sales_clean</code> et de <code>fact_sales</code>. Additionnez les montants de chaque tableau agrégé et comparez chacun des trois totaux à la somme de <code>net_amount</code> dans la source.</li>
+</ol>
+<details><summary>Indice sur le chargement SQL</summary>
+<p><code>INSERT INTO … SELECT …</code> insère des lignes dans une table existante. <code>DISTINCT</code> réduit les répétitions de produits ou de dates. Les fonctions <code>YEAR</code>, <code>MONTH</code> et <code>DAY</code> extraient les composantes d’une date.</p>
+</details>
+<p><strong>À rendre.</strong> Le notebook avec les contrôles des sources, les requêtes de chargement, les trois tableaux et les vérifications finales. Justifiez le classement du magasin à partir de son chiffre d’affaires.</p>
             </div>
             <div class="chapter-end"><a class="button primary" href="qcm_schema_etoile.html">Faire le QCM sur le schéma en étoile →</a></div>
           </article>

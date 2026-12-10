@@ -2,7 +2,7 @@
 
 Une enseigne veut comparer son chiffre d’affaires net par produit, par période et par magasin. Vous allez charger l’étoile, puis produire un tableau pour chacun de ces axes.
 
-**Départ.** Dans une cellule SQL DuckDB, exécutez les commandes de préparation de la slide « Préparer les sources et créer les tables » du cours. Elles créent les vues sources et les quatre tables vides à remplir.
+**Départ.** Dans JupyterLab, exécutez les deux cellules indiquées sur la slide « Préparer les sources et créer les tables ». Gardez la connexion `db` pour interroger les vues et remplir les tables.
 
 - `sales_clean` lit `data/ventes_etoile.csv`. Chaque ligne est une vente dont le montant `net_amount` a déjà été calculé.
 - `stores_source` lit `data/magasins_etoile.csv`. Chaque ligne associe un `store_id` à un nom `store_name`.
@@ -15,7 +15,7 @@ Une enseigne veut comparer son chiffre d’affaires net par produit, par périod
 
 <details><summary>Indice sur le chargement SQL</summary>
 
-`INSERT INTO … SELECT …` insère des lignes dans une table existante. `DISTINCT` réduit les répétitions de produits ou de dates. Les fonctions `YEAR`, `MONTH` et `DAY` extraient les composantes d’une date. Relancer le script de départ recrée une base vide.
+`INSERT INTO … SELECT …` insère des lignes dans une table existante. `DISTINCT` réduit les répétitions de produits ou de dates. Les fonctions `YEAR`, `MONTH` et `DAY` extraient les composantes d’une date.
 
 </details>
 
