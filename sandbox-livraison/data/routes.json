@@ -1,0 +1,122 @@
+[
+  {
+    "route_id": "T01",
+    "depot": "Carouge",
+    "vehicle": "Van"
+  },
+  {
+    "route_id": "T02",
+    "depot": "Carouge",
+    "vehicle": "Van"
+  },
+  {
+    "route_id": "T03",
+    "depot": "Carouge",
+    "vehicle": "Van"
+  },
+  {
+    "route_id": "T04",
+    "depot": "Carouge",
+    "vehicle": "Van"
+  },
+  {
+    "route_id": "T05",
+    "depot": "Carouge",
+    "vehicle": "Electric van"
+  },
+  {
+    "route_id": "T06",
+    "depot": "Carouge",
+    "vehicle": "Electric van"
+  },
+  {
+    "route_id": "T07",
+    "depot": "Carouge",
+    "vehicle": "Electric van"
+  },
+  {
+    "route_id": "T08",
+    "depot": "Carouge",
+    "vehicle": "Electric van"
+  },
+  {
+    "route_id": "T09",
+    "depot": "Carouge",
+    "vehicle": "Cargo bike"
+  },
+  {
+    "route_id": "T10",
+    "depot": "Carouge",
+    "vehicle": "Cargo bike"
+  },
+  {
+    "route_id": "T11",
+    "depot": "Carouge",
+    "vehicle": "Cargo bike"
+  },
+  {
+    "route_id": "T12",
+    "depot": "Carouge",
+    "vehicle": "Cargo bike"
+  },
+  {
+    "route_id": "T13",
+    "depot": "Satigny",
+    "vehicle": "Van"
+  },
+  {
+    "route_id": "T14",
+    "depot": "Satigny",
+    "vehicle": "Van"
+  },
+  {
+    "route_id": "T15",
+    "depot": "Satigny",
+    "vehicle": "Van"
+  },
+  {
+    "route_id": "T16",
+    "depot": "Satigny",
+    "vehicle": "Van"
+  },
+  {
+    "route_id": "T17",
+    "depot": "Satigny",
+    "vehicle": "Electric van"
+  },
+  {
+    "route_id": "T18",
+    "depot": "Satigny",
+    "vehicle": "Electric van"
+  },
+  {
+    "route_id": "T19",
+    "depot": "Satigny",
+    "vehicle": "Electric van"
+  },
+  {
+    "route_id": "T20",
+    "depot": "Satigny",
+    "vehicle": "Electric van"
+  },
+  {
+    "route_id": "T21",
+    "depot": "Satigny",
+    "vehicle": "Cargo bike"
+  },
+  {
+    "route_id": "T22",
+    "depot": "Satigny",
+    "vehicle": "Cargo bike"
+  },
+  {
+    "route_id": "T23",
+    "depot": "Satigny",
+    "vehicle": "Cargo bike"
+  },
+  {
+    "route_id": "T24",
+    "depot": "Satigny",
+    "vehicle": "Cargo bike"
+  }
+]

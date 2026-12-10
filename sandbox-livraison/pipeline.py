@@ -8,7 +8,7 @@ from sqlalchemy.engine import Engine
 
 DATA_DIR = Path(__file__).parent / "data"
 EXTRACTS_DIR = DATA_DIR / "extraits"
-BATCH_ID = "geneve-2026-12-10"
+BATCH_ID = "geneva-2026-12-10"
 OBSERVED_AT = "2026-12-10T12:00:00+01:00"
 
 
@@ -18,10 +18,10 @@ def read_csv(db: duckdb.DuckDBPyConnection, name: str, path: Path) -> None:
 
 
 def open_sources(db: duckdb.DuckDBPyConnection) -> None:
-    read_csv(db, "livraisons_raw", DATA_DIR / "livraisons.csv")
-    read_csv(db, "suivi_raw", DATA_DIR / "suivi_colis.csv")
+    read_csv(db, "deliveries_raw", DATA_DIR / "deliveries.csv")
+    read_csv(db, "tracking_raw", DATA_DIR / "tracking_events.csv")
     db.read_json(str(EXTRACTS_DIR / "zones.json")).create_view("zones_raw")
-    db.read_json(str(EXTRACTS_DIR / "tournees.json")).create_view("tournees_raw")
+    db.read_json(str(EXTRACTS_DIR / "routes.json")).create_view("routes_raw")
 
 
 def connect_postgres() -> Engine:
@@ -31,8 +31,8 @@ def connect_postgres() -> Engine:
 if __name__ == "__main__":
     with duckdb.connect(":memory:") as db:
         open_sources(db)
-        db.sql("SELECT * FROM livraisons_raw LIMIT 5").show()
-        db.sql("SELECT * FROM suivi_raw LIMIT 5").show()
+        db.sql("SELECT * FROM deliveries_raw LIMIT 5").show()
+        db.sql("SELECT * FROM tracking_raw LIMIT 5").show()
 
         # Ajoutez ici les étapes de transformation, puis le chargement.
 

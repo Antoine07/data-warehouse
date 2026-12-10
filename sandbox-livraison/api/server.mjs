@@ -1,9 +1,9 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
-const referentiels = new Map([
+const references = new Map([
   ['/zones', await readFile('/sources/zones.json', 'utf8')],
-  ['/tournees', await readFile('/sources/tournees.json', 'utf8')],
+  ['/routes', await readFile('/sources/routes.json', 'utf8')],
 ]);
 
 const server = createServer((request, response) => {
@@ -11,18 +11,18 @@ const server = createServer((request, response) => {
 
   if (request.method !== 'GET') {
     response.writeHead(405, { Allow: 'GET' });
-    response.end(JSON.stringify({ erreur: 'Utilisez GET.' }));
+    response.end(JSON.stringify({ error: 'Use GET.' }));
     return;
   }
 
-  const resultat = referentiels.get(request.url);
-  if (resultat === undefined) {
+  const body = references.get(request.url);
+  if (body === undefined) {
     response.writeHead(404);
-    response.end(JSON.stringify({ erreur: 'Routes disponibles /zones et /tournees.' }));
+    response.end(JSON.stringify({ error: 'Available routes: /zones and /routes.' }));
     return;
   }
 
-  response.end(resultat);
+  response.end(body);
 });
 
 server.listen(3000, '0.0.0.0', () => {

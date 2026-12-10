@@ -9,7 +9,7 @@ EXTRACTS_DIR = Path("/atelier/data/extraits")
 def fetch_references() -> None:
     """Récupère les réponses de l’API avant de les enregistrer telles quelles."""
     responses = {}
-    for name in ("zones", "tournees"):
+    for name in ("zones", "routes"):
         with urlopen(f"{API_URL}/{name}", timeout=10) as response:
             responses[name] = response.read()
 

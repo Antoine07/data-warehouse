@@ -46,12 +46,12 @@ Dans le terminal de JupyterLab, lancez les fichiers de départ une fois l’API 
 
 ```sh
 cd /atelier
-python extraire_api.py
+python extract_api.py
 python pipeline.py
 python -m pytest -q
 ```
 
-`extraire_api.py` sauvegarde les réponses de l’API dans `data/extraits`. Pour continuer avec les référentiels JSON fournis, suivez l’encadré de l’[exercice 1](docs/tp_geneve.html#slide-3).
+`extract_api.py` sauvegarde les réponses de l’API dans `data/extraits`. Pour continuer avec les référentiels JSON fournis, suivez l’encadré de l’[exercice 1](docs/tp_geneve.html#slide-3).
 
 Pour l’atelier d’orchestration, utilisez la [configuration Prefect](docker/compose.prefect.yaml).
 
