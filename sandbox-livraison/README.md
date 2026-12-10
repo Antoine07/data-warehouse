@@ -2,7 +2,7 @@
 
 **TP de synthèse · 6 h**
 
-Un transporteur livre des colis à Genève et dans les communes voisines. Les livraisons prévues et les scans de suivi sont exportés séparément. Une API fournit les noms des zones et décrit les tournées.
+Construisez un **entrepôt en étoile** à partir des données d’un transporteur qui dessert Genève et les communes voisines. Livrez un **notebook reproductible** qui lance les tests et le pipeline, explique vos choix de traitement et appuie une décision par équipe sur les indicateurs des data marts.
 
 | Équipe | Décision à éclairer |
 | --- | --- |
@@ -18,13 +18,11 @@ Un transporteur livre des colis à Genève et dans les communes voisines. Les li
   <div class="prep-output"><strong>PostgreSQL</strong><span>Entrepôt en étoile et trois data marts</span></div>
 </figure>
 
-Le bilan est établi au **10 décembre 2026 à 12 h, heure de Genève**. Utilisez `OBSERVED_AT` comme instant de référence et `BATCH_ID` comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.
-
-Construisez votre solution et justifiez vos choix de nettoyage, de modélisation et de calcul dans le notebook de restitution.
-
 ---
 
 ## Démarrer et comprendre les sources
+
+Le bilan est établi au **10 décembre 2026 à 12 h, heure de Genève**. Utilisez `OBSERVED_AT` comme instant de référence et `BATCH_ID` comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.
 
 Le dossier `sandbox-livraison` contient le `compose.yaml` du TP, les sources dans `data` et le serveur Node.js dans `api`. Depuis la racine du dépôt, ouvrez ce dossier et lancez son JupyterLab, son PostgreSQL et l’API. L’encadré **Continuer avec les fichiers fournis**, dans l’exercice 1, permet de démarrer avec les deux référentiels JSON locaux.
 

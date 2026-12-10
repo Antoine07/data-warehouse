@@ -63,7 +63,7 @@
             <div class="prose">
 <h1 id="piloter-les-livraisons-de-colis-%C3%A0-gen%C3%A8ve">Piloter les livraisons de colis à Genève</h1>
 <p><strong>TP de synthèse · 6 h</strong></p>
-<p>Un transporteur livre des colis à Genève et dans les communes voisines. Les livraisons prévues et les scans de suivi sont exportés séparément. Une API fournit les noms des zones et décrit les tournées.</p>
+<p>Construisez un <strong>entrepôt en étoile</strong> à partir des données d’un transporteur qui dessert Genève et les communes voisines. Livrez un <strong>notebook reproductible</strong> qui lance les tests et le pipeline, explique vos choix de traitement et appuie une décision par équipe sur les indicateurs des data marts.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -93,14 +93,13 @@
   <span aria-hidden="true">→</span>
   <div class="prep-output"><strong>PostgreSQL</strong><span>Entrepôt en étoile et trois data marts</span></div>
 </figure>
-<p>Le bilan est établi au <strong>10 décembre 2026 à 12 h, heure de Genève</strong>. Utilisez <code>OBSERVED_AT</code> comme instant de référence et <code>BATCH_ID</code> comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.</p>
-<p>Construisez votre solution et justifiez vos choix de nettoyage, de modélisation et de calcul dans le notebook de restitution.</p>
             </div>
           </article>
           <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
             <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 9</span></p>
             <div class="prose">
 <h2 id="d%C3%A9marrer-et-comprendre-les-sources">Démarrer et comprendre les sources</h2>
+<p>Le bilan est établi au <strong>10 décembre 2026 à 12 h, heure de Genève</strong>. Utilisez <code>OBSERVED_AT</code> comme instant de référence et <code>BATCH_ID</code> comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.</p>
 <p>Le dossier <code>sandbox-livraison</code> contient le <code>compose.yaml</code> du TP, les sources dans <code>data</code> et le serveur Node.js dans <code>api</code>. Depuis la racine du dépôt, ouvrez ce dossier et lancez son JupyterLab, son PostgreSQL et l’API. L’encadré <strong>Continuer avec les fichiers fournis</strong>, dans l’exercice 1, permet de démarrer avec les deux référentiels JSON locaux.</p>
 <pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> sandbox-livraison
 docker compose --profile api up -d --build --<span class="hljs-built_in">wait</span>
