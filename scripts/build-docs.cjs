@@ -10,6 +10,7 @@ const sectionLinks = {
   preparatory: { title: 'Supports préparatoires', href: 'index.html#supports-preparatoires' },
   chapter: { title: 'Cas pratique', href: 'index.html#parcours' },
   reminder: { title: 'Rappels SQL', href: 'index.html#rappels-sql' },
+  statistics: { title: 'Rappel statistique', href: 'index.html#degres-liberte' },
 };
 
 const introduction = {
@@ -34,6 +35,15 @@ const joins = {
   title: 'Les jointures en SQL',
   label: 'Rappel SQL · Bases relationnelles',
   objective: 'Relier des articles à leurs catégories et choisir les lignes à conserver.',
+};
+
+const degreesOfFreedom = {
+  id: 'degres_liberte_pandas',
+  title: 'pandas · Degrés de liberté et écart-type',
+  label: 'Rappel statistique',
+  objective: 'Choisir le diviseur de la variance et calculer un écart-type par produit.',
+  section: 'statistics',
+  recapSlides: 2,
 };
 
 const preparatory = [
@@ -341,3 +351,4 @@ chapters.forEach((chapter, index) => {
 renderChapter(acid, { title: 'Faire le QCM ACID', href: 'qcm_acid_postgres.html' }, 'reminder');
 renderSeparateQuiz(acid, 'reminder');
 renderChapter(joins, { title: 'Pratiquer les jointures avec DuckDB', href: 'duckdb.html#que-devient-un-produit-inconnu' }, 'reminder');
+renderChapter(degreesOfFreedom, { title: 'Continuer avec le Z-score', href: 'ventes_postgres.html#lire-un-z-score' }, 'reminder');

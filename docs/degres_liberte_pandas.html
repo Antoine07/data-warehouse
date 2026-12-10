@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>pandas · Degrés de liberté et écart-type · Data Warehouse</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <noscript><style>
+    .slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}
+    .card-controls,.deck-toolbar,.progress-line,#progress{display:none!important}
+  </style></noscript>
+</head>
+<body class="deck-page" data-deck="degres_liberte_pandas">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
+    <nav class="header-actions" aria-label="Navigation principale">
+      <a class="back-link" href="index.html#degres-liberte">Rappel statistique</a>
+      <a class="back-link" href="index.html#atelier">Bac à sable</a>
+    </nav>
+  </header>
+  <main class="learning-main" id="contenu">
+    <div class="page-heading">
+      <div><p class="eyebrow">Rappel statistique</p><h1>pandas · Degrés de liberté et écart-type</h1><p>Choisir le diviseur de la variance et calculer un écart-type par produit.</p></div>
+      <span class="chapter-count">3 slides</span>
+    </div>
+    <div class="deck-toolbar">
+      <div class="mode-switch" role="group" aria-label="Mode d’affichage">
+        <button id="mode-slides" aria-pressed="true">Slides</button>
+        <button id="mode-reading" aria-pressed="false">Lecture continue</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire</button>
+        <button class="text-button" id="fullscreen">Plein écran</button>
+        <button class="text-button" id="print">Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label">33 %</span></div>
+    <progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+    <div class="learning-layout">
+      <aside class="sidebar" id="outline">
+        <p class="sidebar-title">DANS CE CHAPITRE</p>
+        <nav class="slide-list" aria-label="Sommaire des slides">
+              <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Choisir le diviseur avec ddof</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Calculer l’écart-type par produit</span></a>
+              <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice — Comparer les écarts-types par produit</span></a>
+        </nav>
+        <a class="source-link" href="supports/degres_liberte_pandas.md" download>Support Markdown ↓</a>
+      </aside>
+      <div class="content-column">
+        <div id="slides">
+          <article class="slide-card theory" id="slide-1" aria-labelledby="slide-label-1">
+            <p class="question-kicker" id="slide-label-1">Rappel <span class="pill">1 / 3</span></p>
+            <div class="prose">
+<h1 id="choisir-le-diviseur-avec-ddof">Choisir le diviseur avec <code>ddof</code></h1>
+<p>Trois ventes valent <strong>8 €, 10 € et 12 €</strong>. Leur moyenne vaut 10 €. Les écarts <strong>−2 €, 0 € et +2 €</strong> s’additionnent à zéro. Une fois les deux premiers fixés, le dernier est déterminé. Deux degrés de liberté restent disponibles pour estimer la variance.</p>
+<p>Dans pandas, <code>mean()</code> divise la somme des montants par leur nombre. Pour calculer la <strong>variance</strong>, <code>var()</code> divise la somme des carrés des écarts par <code>n - ddof</code>. <code>std()</code> prend la racine carrée de cette variance.</p>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+montants = pd.Series([<span class="hljs-number">8</span>, <span class="hljs-number">10</span>, <span class="hljs-number">12</span>])
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Moyenne&quot;</span>, montants.mean())
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Lot complet&quot;</span>, montants.var(ddof=<span class="hljs-number">0</span>), montants.std(ddof=<span class="hljs-number">0</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Échantillon&quot;</span>, montants.var(ddof=<span class="hljs-number">1</span>), montants.std(ddof=<span class="hljs-number">1</span>))
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>But du calcul</th>
+<th style="text-align:right">Diviseur</th>
+<th style="text-align:right">Variance (€²)</th>
+<th style="text-align:right">Écart-type (€)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Décrire le lot complet · <code>ddof=0</code></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2,67</td>
+<td style="text-align:right">1,63</td>
+</tr>
+<tr>
+<td>Estimer la dispersion à partir d’un échantillon · <code>ddof=1</code></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+          </article>
+          <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
+            <p class="question-kicker" id="slide-label-2">Rappel <span class="pill">2 / 3</span></p>
+            <div class="prose">
+<h2 id="calculer-l%C3%A9cart-type-par-produit">Calculer l’écart-type par produit</h2>
+<p>Avec <code>groupby</code>, chaque produit a sa propre moyenne et son propre effectif. Pour l’écart-type échantillonnal, le diviseur est <strong>l’effectif du groupe moins un</strong>.</p>
+<pre tabindex="0"><code class="language-python">ventes = pd.DataFrame({
+    <span class="hljs-string">&quot;produit&quot;</span>: [<span class="hljs-string">&quot;Clavier&quot;</span>, <span class="hljs-string">&quot;Clavier&quot;</span>, <span class="hljs-string">&quot;Clavier&quot;</span>, <span class="hljs-string">&quot;Écran&quot;</span>, <span class="hljs-string">&quot;Écran&quot;</span>, <span class="hljs-string">&quot;Casque&quot;</span>],
+    <span class="hljs-string">&quot;montant&quot;</span>: [<span class="hljs-number">40</span>, <span class="hljs-number">50</span>, <span class="hljs-number">60</span>, <span class="hljs-number">120</span>, <span class="hljs-number">160</span>, <span class="hljs-number">80</span>],
+})
+
+groupes = ventes.groupby(<span class="hljs-string">&quot;produit&quot;</span>)[<span class="hljs-string">&quot;montant&quot;</span>]
+stats = groupes.agg(n=<span class="hljs-string">&quot;count&quot;</span>, moyenne=<span class="hljs-string">&quot;mean&quot;</span>)
+stats[<span class="hljs-string">&quot;degres_liberte&quot;</span>] = stats[<span class="hljs-string">&quot;n&quot;</span>] - <span class="hljs-number">1</span>
+stats[<span class="hljs-string">&quot;ecart_type&quot;</span>] = groupes.std(ddof=<span class="hljs-number">1</span>)
+display(stats.<span class="hljs-built_in">round</span>(<span class="hljs-number">2</span>))
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Produit</th>
+<th style="text-align:right">Ventes</th>
+<th style="text-align:right">Moyenne (€)</th>
+<th style="text-align:right">Degrés de liberté</th>
+<th style="text-align:right">Écart-type (€)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casque</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right"><code>NaN</code></td>
+</tr>
+<tr>
+<td>Clavier</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Écran</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">140</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">28,28</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>count</code> compte les montants renseignés. Le casque a une seule vente. Son diviseur vaut zéro, donc pandas renvoie <code>NaN</code> pour son écart-type échantillonnal.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 3</span></p>
+            <div class="prose">
+<h2 id="exercice--comparer-les-%C3%A9carts-types-par-produit">Exercice — Comparer les écarts-types par produit</h2>
+<p>Dans un notebook JupyterLab, créez un DataFrame avec les colonnes <code>produit</code> et <code>montant</code>, à raison d’une ligne par vente.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Produit</th>
+<th>Montants des ventes (€)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Souris</td>
+<td>12, 16, 20</td>
+</tr>
+<tr>
+<td>Écran</td>
+<td>120, 132</td>
+</tr>
+<tr>
+<td>Câble</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Regroupez les ventes par produit. Affichez l’effectif, la moyenne et les degrés de liberté de chaque groupe.</li>
+<li>Affichez les écarts-types calculés avec <code>ddof=0</code> et <code>ddof=1</code> dans deux colonnes. Pour la Souris, expliquez l’écart entre les deux résultats à partir de leurs diviseurs.</li>
+<li>Examinez le résultat avec <code>ddof=1</code> pour le Câble. Expliquez-le à partir de l’effectif du groupe.</li>
+</ol>
+<p><strong>À rendre.</strong> Le tableau par produit et les deux explications.</p>
+            </div>
+            <div class="chapter-end"><a class="button primary" href="ventes_postgres.html#lire-un-z-score">Continuer avec le Z-score →</a></div>
+          </article>
+        </div>
+        <nav class="card-controls" aria-label="Navigation des slides">
+          <button class="button" id="previous" disabled>← Précédente</button>
+          <span class="page-number" id="page-number" aria-hidden="true">01 / 3</span>
+          <button class="button primary" id="next">Suivante →</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Data Warehouse · Satom IT &amp; Learning Solutions</span></footer>
+  <script src="assets/slides.js" defer></script>
+  <script src="assets/qcm.js" defer></script>
+</body>
+</html>

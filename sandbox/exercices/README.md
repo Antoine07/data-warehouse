@@ -14,3 +14,4 @@ Ouvrez le dossier indiqué dans le cours, puis son `README.md`.
 - [Fil rouge transport et logistique](parcours/README.md)
 - [Transactions ACID dans PostgreSQL](acid_postgres/)
 - [Rappel sur les jointures en SQL](jointures_sql/)
+- [Degrés de liberté avec pandas](degres_liberte_pandas/01_ecart_type/README.md)

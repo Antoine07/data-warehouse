@@ -140,6 +140,8 @@ Supposons une moyenne de **100 €** et un écart-type de **20 €**. Chaque pas
 
 Un Z-score négatif situe la vente sous la moyenne. À zéro, le montant est égal à la moyenne. Un score positif situe la vente au-dessus.
 
+[Revoir la variance et les degrés de liberté avec pandas](../degres_liberte_pandas.html)
+
 ---
 
 ## Calculer un Z-score et appliquer un seuil
