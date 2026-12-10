@@ -11,7 +11,6 @@ Ouvrez le dossier indiqué dans le cours, puis son `README.md`.
 - [Cadrage métier](01_besoin_metier/)
 - [Modélisation en étoile](02_modeliser/)
 - [Préparation des données](03_preparer_donnees/)
-- [TP de synthèse · Livraisons de colis à Genève](tp_geneve/README.md)
 - [Transactions ACID dans PostgreSQL](acid_postgres/)
 - [Rappel sur les jointures en SQL](jointures_sql/)
 - [Degrés de liberté avec pandas](degres_liberte_pandas/01_ecart_type/README.md)
