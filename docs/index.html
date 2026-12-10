@@ -14,7 +14,7 @@
     <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">dw.</span> Data Warehouse</a>
     <nav class="header-actions" aria-label="Navigation principale">
       <a class="back-link" href="#supports-preparatoires">Supports préparatoires</a>
-      <a class="back-link" href="#parcours">Cas pratique</a>
+      <a class="back-link" href="#tp-geneve">TP de synthèse</a>
       <a class="back-link" href="#atelier">Bac à sable</a>
     </nav>
   </header>
@@ -118,47 +118,11 @@
       </div>
     </section>
 
-    <section class="home-path-section" id="parcours" aria-labelledby="chapitres">
-      <div class="section-heading"><h2 id="chapitres">Cas pratique</h2></div>
-      <p class="atelier-intro">Partez d’une décision métier, construisez l’entrepôt et automatisez le pipeline jusqu’au dashboard. Chaque bloc propose au maximum deux cartes de théorie, puis un exercice dans son propre dossier.</p>
-      <section class="project-banner" aria-labelledby="projet">
-        <p class="eyebrow">Projet fil rouge · Genève</p>
-        <h3 id="projet">Comment construire un bilan fiable des tournées&nbsp;?</h3>
-        <p>Suivez les données de livraison du registre brut jusqu’au data mart pour expliquer les coûts, les retards et les anomalies qui influencent la décision.</p>
-      </section>
-      <nav class="path-grid" aria-label="Chapitres du cas pratique">
-        <a class="path-card course-card" href="01_besoin_metier.html">
-          <span class="card-top"><span class="step-number">01</span><span class="pill">Indicateurs</span></span>
-          <h3>Le besoin métier</h3>
-          <p>Quelle décision faut-il éclairer et comment définir les indicateurs&nbsp;?</p>
-          <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="path-card course-card" href="02_modeliser.html">
-          <span class="card-top"><span class="step-number">02</span><span class="pill">Modélisation</span></span>
-          <h3>Le schéma en étoile</h3>
-          <p>Que représente une ligne et comment relier les faits aux dimensions&nbsp;?</p>
-          <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="path-card course-card" href="03_preparer_donnees.html">
-          <span class="card-top"><span class="step-number">03</span><span class="pill">Préparation</span></span>
-          <h3>La qualité des données</h3>
-          <p>Comment rendre les sources comparables et expliquer les rejets&nbsp;?</p>
-          <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="path-card course-card" href="04_delivery_elt.html">
-          <span class="card-top"><span class="step-number">04</span><span class="pill">Pipeline</span></span>
-          <h3>Du registre au bilan du matin</h3>
-          <p>Comment construire, vérifier et relancer un bilan par tournée&nbsp;?</p>
-          <span class="card-bottom">Ouvrir le chapitre <span aria-hidden="true">→</span></span>
-        </a>
-      </nav>
-
-      <section class="project-banner case-project" id="projet-dashboard" aria-labelledby="titre-projet-dashboard">
-        <h3 id="titre-projet-dashboard">Projet de synthèse · Dashboard des tournées</h3>
-        <p>Construisez en React et TypeScript trois vues métier pour l’exploitation, la flotte et le pilotage. Automatisez l’ingestion par API, les transformations dans DuckDB et la publication du bilan dans PostgreSQL.</p>
-        <p><strong>Une journée de réalisation</strong> suivie d’une <strong>demi-journée de soutenance</strong>.</p>
-        <a class="button primary" href="assets/projet-dashboard-transport.pdf">Ouvrir le sujet du projet (PDF) →</a>
-      </section>
+    <section class="home-path-section project-banner" id="tp-geneve" aria-labelledby="titre-tp-geneve">
+      <p class="eyebrow">TP de synthèse · 6 h</p>
+      <h2 id="titre-tp-geneve">Piloter les livraisons de colis à Genève</h2>
+      <p>Rapprochez deux CSV et une API, testez votre ETL et chargez un entrepôt en étoile dans PostgreSQL. Produisez trois tables pour l’exploitation, la finance et le service client.</p>
+      <a class="button primary" href="tp_geneve.html">Ouvrir le sujet du TP →</a>
     </section>
 
     <section class="home-path-section" id="atelier" aria-labelledby="titre-atelier">

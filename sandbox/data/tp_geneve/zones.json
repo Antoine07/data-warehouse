@@ -1,0 +1,50 @@
+[
+  {
+    "zone_id": "Z01",
+    "commune": "Genève"
+  },
+  {
+    "zone_id": "Z02",
+    "commune": "Carouge"
+  },
+  {
+    "zone_id": "Z03",
+    "commune": "Lancy"
+  },
+  {
+    "zone_id": "Z04",
+    "commune": "Meyrin"
+  },
+  {
+    "zone_id": "Z05",
+    "commune": "Vernier"
+  },
+  {
+    "zone_id": "Z06",
+    "commune": "Onex"
+  },
+  {
+    "zone_id": "Z07",
+    "commune": "Thônex"
+  },
+  {
+    "zone_id": "Z08",
+    "commune": "Le Grand-Saconnex"
+  },
+  {
+    "zone_id": "Z09",
+    "commune": "Chêne-Bourg"
+  },
+  {
+    "zone_id": "Z10",
+    "commune": "Bernex"
+  },
+  {
+    "zone_id": "Z11",
+    "commune": "Plan-les-Ouates"
+  },
+  {
+    "zone_id": "Z12",
+    "commune": "Versoix"
+  }
+]

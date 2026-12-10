@@ -75,4 +75,4 @@ Une API peut servir à **collecter** les données à l’entrée du pipeline ou 
 1. **Prendre en main les outils.** Interroger des données avec DuckDB, tester avec Pytest, travailler avec pandas et PostgreSQL, puis repérer les étapes d’un pipeline et lire un schéma en étoile.
 2. **Cadrer et modéliser.** Définir la décision à éclairer, les indicateurs, le grain des faits et les dimensions.
 3. **Préparer et automatiser.** Nettoyer les sources, contrôler la qualité, tracer les rejets et rendre le pipeline relançable.
-4. **Restituer et présenter.** Construire les data marts et le dashboard, puis justifier une décision à partir d’un indicateur.
+4. **Réaliser le TP de synthèse.** Croiser deux CSV et une API, construire l’entrepôt et ses data marts, puis justifier une décision pour chaque équipe.

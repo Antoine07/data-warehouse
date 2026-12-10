@@ -53,4 +53,4 @@ Dans les sommes, Σ signifie qu’on additionne les valeurs de tous les interval
 
 ## Exercice — Repérer les étapes d’un pipeline
 
-[Énoncé de l’exercice](../../sandbox/etl_00/README.md)
+[Énoncé de l’exercice](../../sandbox/exercices/etl_compteur/README.md)

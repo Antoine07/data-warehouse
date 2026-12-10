@@ -118,17 +118,18 @@
             <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 3</span></p>
             <div class="prose">
 <h2 id="exercice--rep%C3%A9rer-les-%C3%A9tapes-dun-pipeline">Exercice — Repérer les étapes d’un pipeline</h2>
-<p><strong>Départ.</strong> Dans JupyterLab, ouvrez le dossier <code>etl_00</code>, puis le fichier <code>pipeline.py</code>. Le CSV <code>water_readings.csv</code>, dans <code>data</code>, contient des relevés datés en minutes et un index de compteur en litres cumulés.</p>
+<p>Le service de suivi de la consommation d’eau veut connaître le débit moyen sur l’ensemble de la période observée. Vous allez suivre les relevés du CSV jusqu’à DuckDB, puis compléter le calcul et le tester.</p>
+<p><strong>Départ.</strong> Dans JupyterLab, ouvrez le dossier <code>etl_compteur</code> dans <code>exercices</code>. Depuis un terminal ouvert dans ce dossier, lancez <code>python pipeline.py</code> pour afficher les intervalles calculés à partir de <code>data/water_readings.csv</code>.</p>
 <ol>
-<li><strong>Lisez le pipeline.</strong> Identifiez où le CSV est lu, où <code>measure_intervals</code> calcule les écarts et où <code>water_intervals</code> est créée. Dessinez l’ordre des étapes. Indiquez à quel moment le calcul aurait lieu dans un ELT.</li>
-<li><strong>Calculez les débits.</strong> À partir du CSV, relevez pour chaque intervalle la durée en minutes et la variation du compteur en litres. Dans <code>pipeline.py</code>, interrogez <code>water_intervals</code> pour afficher le débit global sur toute la période et la moyenne simple des débits par intervalle, en L/min. Expliquez le rôle des durées dans leur comparaison.</li>
-<li><strong>Testez le compteur à l’arrêt.</strong> Dans <code>test_pipeline.py</code>, ajoutez un cas avec deux relevés pris à des minutes différentes et le même index en litres. Appelez <code>measure_intervals</code> et vérifiez le volume et le débit de l’intervalle.</li>
+<li><strong>Repérez les étapes.</strong> Dans <code>pipeline.py</code>, retrouvez les instructions qui extraient, transforment et chargent les données. Dessinez ces trois étapes dans l’ordre et indiquez pour chacune l’outil utilisé et ce qu’elle produit. Dessinez ensuite la version ELT et précisez ce que contiendrait la première table créée dans DuckDB.</li>
+<li><strong>Comparez les deux débits.</strong> Pour chaque paire de relevés consécutifs du CSV, calculez à la main la durée, le volume consommé et le débit. Contrôlez vos calculs avec les colonnes <code>minutes</code>, <code>liters</code> et <code>liters_per_minute</code> de <code>water_intervals</code>. À l’endroit indiqué dans <code>pipeline.py</code>, ajoutez une requête qui affiche sur une ligne le débit global de la période (<code>debit_global</code>) et la moyenne arithmétique des débits par intervalle (<code>moyenne_des_debits</code>), en L/min. Indiquez lequel répond à la demande du service et expliquez le rôle des durées dans chaque calcul.</li>
+<li><strong>Testez un compteur à l’arrêt.</strong> Ajoutez un test dans <code>test_pipeline.py</code> en vous inspirant du test fourni. Préparez deux relevés aux minutes 0 et 5 avec le même index de 200 L. Appelez <code>measure_intervals</code>. Vérifiez qu’un seul intervalle est produit, puis vérifiez son volume et son débit.</li>
 </ol>
-<p><strong>À rendre.</strong> Le schéma des étapes, les deux débits avec leur interprétation, la requête SQL et le nouveau test.</p>
-<p>Depuis un terminal dans le dossier <code>etl_00</code>, lancez les commandes suivantes.</p>
+<p>Pour vérifier votre travail, lancez ces commandes dans le dossier <code>etl_compteur</code>.</p>
 <pre tabindex="0"><code class="language-bash">python pipeline.py
 python -m pytest -q test_pipeline.py
 </code></pre>
+<p><strong>À rendre.</strong> Les deux schémas annotés, les deux débits avec leur interprétation et les fichiers <code>pipeline.py</code> et <code>test_pipeline.py</code> complétés.</p>
             </div>
             <div class="chapter-end"><a class="button primary" href="schema_etoile.html">Passer au schéma en étoile →</a></div>
           </article>

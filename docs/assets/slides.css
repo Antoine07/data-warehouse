@@ -564,6 +564,23 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
 .sales-star .star-product-link { grid-area: product-link; }
 .sales-star .star-date-link { grid-area: date-link; }
 .sales-star .star-store-link { grid-area: store-link; }
+.geneve-star {
+  grid-template-areas:
+    ".    .         date         .            ."
+    ".    .         lien-date    .            ."
+    "zone lien-zone fait         lien-tournee tournee"
+    ".    .         lien-client  .            ."
+    ".    .         client       .            .";
+}
+.geneve-star .geneve-fait { grid-area: fait; background: var(--soft); }
+.geneve-star .geneve-date { grid-area: date; }
+.geneve-star .geneve-zone { grid-area: zone; }
+.geneve-star .geneve-tournee { grid-area: tournee; }
+.geneve-star .geneve-client { grid-area: client; }
+.geneve-star .geneve-lien-date { grid-area: lien-date; }
+.geneve-star .geneve-lien-zone { grid-area: lien-zone; }
+.geneve-star .geneve-lien-tournee { grid-area: lien-tournee; }
+.geneve-star .geneve-lien-client { grid-area: lien-client; }
 .prep-files code { padding: .6rem; }
 .prep-host span, .prep-columns .prep-selected {
   color: white;
@@ -580,6 +597,8 @@ mjx-container svg{width:auto!important;max-width:100%;height:auto;display:block;
   .prep-flow > span { transform: rotate(90deg); justify-self: center; }
   .sales-star { grid-template-areas: "sales" "product" "date" "store"; }
   .sales-star > span { display: none; }
+  .geneve-star { grid-template-areas: "fait" "date" "zone" "tournee" "client"; }
+  .geneve-star > span { display: none; }
   .prep-columns { font-size: .8rem; gap: .25rem; }
   .prep-columns > div { padding: .45rem .1rem; }
 }

@@ -23,4 +23,4 @@ if __name__ == "__main__":
     with duckdb.connect() as db:
         db.execute("CREATE TABLE water_intervals AS SELECT * FROM intervals")
         db.sql("SELECT * FROM water_intervals ORDER BY end_minute").show()
-        # Ajoutez ici la requête qui calcule le débit sur toute la période.
+        # Ajoutez ici la requête qui affiche les deux débits.
