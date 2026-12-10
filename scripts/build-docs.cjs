@@ -9,6 +9,7 @@ const sectionLinks = {
   introduction: { title: 'Introduction', href: 'index.html#introduction' },
   preparatory: { title: 'Supports préparatoires', href: 'index.html#supports-preparatoires' },
   chapter: { title: 'Retour au cours', href: 'index.html' },
+  tp: { title: 'TP de synthèse', href: 'index.html#tp-geneve' },
   reminder: { title: 'Rappels SQL', href: 'index.html#rappels-sql' },
   statistics: { title: 'Rappel statistique', href: 'index.html#degres-liberte' },
 };
@@ -19,6 +20,13 @@ const introduction = {
   label: 'Présentation du cours',
   objective: 'Situer les composants d’une architecture data et repérer les étapes du cours.',
   introductionSlides: 4,
+};
+
+const tpGeneve = {
+  id: 'tp_geneve',
+  title: 'Piloter les livraisons de colis à Genève',
+  label: 'TP de synthèse · 6 h',
+  objective: 'Construire et tester un ETL, charger un entrepôt en étoile et produire trois tables métier.',
 };
 
 const acid = {
@@ -348,10 +356,12 @@ preparatory.forEach(chapter => {
   renderSeparateQuiz(chapter, 'preparatory');
 });
 
+const project = { title: 'Ouvrir le TP de synthèse', href: 'tp_geneve.html' };
 chapters.forEach((chapter, index) => {
-  renderChapter(chapter, chapters[index + 1]);
+  renderChapter(chapter, chapters[index + 1] ?? project);
   if (chapter.quizTitle) renderSeparateQuiz(chapter, 'chapter');
 });
+renderChapter(tpGeneve, { title: 'Revenir au cours', href: sectionLinks.tp.href }, 'tp');
 
 renderChapter(acid, { title: 'Faire le QCM ACID', href: 'qcm_acid_postgres.html' }, 'reminder');
 renderSeparateQuiz(acid, 'reminder');
