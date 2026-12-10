@@ -65,7 +65,7 @@ Ajoutez vos requêtes dans `pipeline.py` à l’intérieur du bloc qui ouvre Duc
 
 [Script Python](extraire_api.py)
 
-`urlopen` effectue une requête HTTP avec un délai maximal. Le script lit les deux réponses avant de les enregistrer. L’adresse `api-geneve` correspond au nom du service Docker accessible depuis JupyterLab.
+Vous pouvez aussi exécuter ce code dans une cellule JupyterLab. Le chemin `/atelier/data/extraits` désigne le dossier de sortie dans les deux cas. `urlopen` effectue une requête HTTP avec un délai maximal. Le script lit les deux réponses avant de les enregistrer. L’adresse `api-geneve` correspond au nom du service Docker accessible depuis JupyterLab.
 
 </details>
 

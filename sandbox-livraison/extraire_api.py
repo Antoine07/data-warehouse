@@ -3,7 +3,7 @@ from urllib.request import urlopen
 
 
 API_URL = "http://api-geneve:3000"
-EXTRACTS_DIR = Path(__file__).parent / "data" / "extraits"
+EXTRACTS_DIR = Path("/atelier/data/extraits")
 
 
 def fetch_references() -> None:

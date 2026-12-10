@@ -160,7 +160,7 @@ python -m pytest -q
 
 
 API_URL = <span class="hljs-string">&quot;http://api-geneve:3000&quot;</span>
-EXTRACTS_DIR = Path(__file__).parent / <span class="hljs-string">&quot;data&quot;</span> / <span class="hljs-string">&quot;extraits&quot;</span>
+EXTRACTS_DIR = Path(<span class="hljs-string">&quot;/atelier/data/extraits&quot;</span>)
 
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">fetch_references</span>() -&gt; <span class="hljs-literal">None</span>:
@@ -180,7 +180,7 @@ EXTRACTS_DIR = Path(__file__).parent / <span class="hljs-string">&quot;data&quot
 <span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
     fetch_references()
 </code></pre>
-<p><code>urlopen</code> effectue une requête HTTP avec un délai maximal. Le script lit les deux réponses avant de les enregistrer. L’adresse <code>api-geneve</code> correspond au nom du service Docker accessible depuis JupyterLab.</p>
+<p>Vous pouvez aussi exécuter ce code dans une cellule JupyterLab. Le chemin <code>/atelier/data/extraits</code> désigne le dossier de sortie dans les deux cas. <code>urlopen</code> effectue une requête HTTP avec un délai maximal. Le script lit les deux réponses avant de les enregistrer. L’adresse <code>api-geneve</code> correspond au nom du service Docker accessible depuis JupyterLab.</p>
 </details>
 <details><summary>Continuer avec les fichiers fournis</summary>
 <p>Les fichiers <code>data/zones.json</code> et <code>data/tournees.json</code> contiennent les mêmes référentiels que l’API. Depuis la racine du dépôt, entrez dans <code>sandbox-livraison</code> et démarrez JupyterLab et PostgreSQL.</p>
