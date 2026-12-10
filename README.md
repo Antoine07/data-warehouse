@@ -29,29 +29,29 @@ PostgreSQL écoute sur `postgres:5432` dans le conteneur. Depuis l’ordinateur,
 
 ## Lancer le TP de synthèse
 
-Le [sujet du TP](docs/tp_geneve.html) guide la construction de l’entrepôt et de trois data marts. Démarrez l’API du TP avec la sandbox depuis la racine du dépôt.
+Le [sujet du TP](docs/tp_geneve.html) guide la construction de l’entrepôt et de trois data marts. Les fichiers de départ se trouvent dans [sandbox-livraison](sandbox-livraison/README.md). Démarrez l’API du TP avec la sandbox depuis la racine du dépôt.
 
 ```sh
-docker compose -f docker/compose.yaml -f docker/compose.tp.yaml up -d --build --wait
+docker compose -f docker/compose.yaml -f docker/compose.tp.yaml --profile api up -d --build --wait
 docker compose -f docker/compose.yaml port atelier 8888
 ```
 
 Dans le terminal de JupyterLab, lancez les fichiers de départ.
 
 ```sh
-cd /atelier/exercices/tp_geneve
+cd /atelier
 python extraire_api.py
 python pipeline.py
 python -m pytest -q
 ```
 
-Les deux CSV et les référentiels sont dans `sandbox/data/tp_geneve`. `extraire_api.py` sauvegarde les réponses de l’API dans le sous-dossier `extraits`.
+`extraire_api.py` sauvegarde les réponses de l’API dans `data/extraits`. Pour continuer avec les référentiels JSON fournis, suivez l’encadré de l’[exercice 1](docs/tp_geneve.html#slide-3).
 
 Pour l’atelier d’orchestration, utilisez la [configuration Prefect](docker/compose.prefect.yaml).
 
 ## Modifier les supports
 
-Modifiez les fichiers de `docs/supports/` pour la théorie et les QCM. Le générateur insère les énoncés depuis `sandbox/exercices/`.
+Modifiez les fichiers de `docs/supports/` pour la théorie et les QCM. Le générateur insère les énoncés depuis `sandbox/exercices/` et `sandbox-livraison/`.
 
 ```sh
 npm ci

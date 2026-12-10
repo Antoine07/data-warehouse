@@ -1,4 +1,4 @@
-"""Génère les sources déterministes du TP Genève dans sandbox/data/tp_geneve."""
+"""Génère les sources déterministes du TP Genève dans sandbox-livraison/data."""
 
 import csv
 import json
@@ -8,7 +8,7 @@ from random import Random
 from zoneinfo import ZoneInfo
 
 
-DOSSIER = Path(__file__).resolve().parents[1] / "sandbox" / "data" / "tp_geneve"
+DATA_DIR = Path(__file__).resolve().parents[1] / "sandbox-livraison" / "data"
 FUSEAU = ZoneInfo("Europe/Zurich")
 DEBUT = datetime(2026, 9, 1, 6, tzinfo=FUSEAU)
 OBSERVE_LE = datetime(2026, 12, 10, 12, tzinfo=FUSEAU)
@@ -16,7 +16,7 @@ NB_LIVRAISONS = 80_000
 
 
 def ecrire_csv(nom: str, lignes: list[dict[str, str]]) -> None:
-    with (DOSSIER / nom).open("w", encoding="utf-8", newline="") as fichier:
+    with (DATA_DIR / nom).open("w", encoding="utf-8", newline="") as fichier:
         contenu = csv.DictWriter(fichier, fieldnames=list(lignes[0]), lineterminator="\n")
         contenu.writeheader()
         contenu.writerows(lignes)
@@ -122,11 +122,11 @@ def generer() -> None:
 
     alea.shuffle(livraisons)
     alea.shuffle(evenements)
-    DOSSIER.mkdir(parents=True, exist_ok=True)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     ecrire_csv("livraisons.csv", livraisons)
     ecrire_csv("suivi_colis.csv", evenements)
     for nom, donnees in (("zones", zones), ("tournees", tournees)):
-        (DOSSIER / f"{nom}.json").write_text(json.dumps(donnees, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (DATA_DIR / f"{nom}.json").write_text(json.dumps(donnees, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(livraisons):,} lignes de livraison et {len(evenements):,} événements")
 
 

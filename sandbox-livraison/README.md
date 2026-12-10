@@ -18,23 +18,23 @@ Un transporteur livre des colis à Genève et dans les communes voisines. Les li
   <div class="prep-output"><strong>PostgreSQL</strong><span>Entrepôt en étoile et trois data marts</span></div>
 </figure>
 
-Le bilan est établi au **10 décembre 2026 à 12 h, heure de Genève**. La constante `OBSERVE_LE` fixe cet instant dans le script fourni. Les résultats doivent rester comparables quand vous rejouez le lot.
+Le bilan est établi au **10 décembre 2026 à 12 h, heure de Genève**. La constante `OBSERVED_AT` fixe cet instant dans le script fourni. Les résultats doivent rester comparables quand vous rejouez le lot.
 
 ---
 
 ## Démarrer et comprendre les sources
 
-Depuis un terminal à la racine du dépôt, démarrez JupyterLab, PostgreSQL et l’API du TP.
+Les fichiers du TP sont regroupés dans `sandbox-livraison`, avec les sources dans `data` et le serveur Node.js dans `api`. Depuis un terminal à la racine du dépôt, démarrez JupyterLab et PostgreSQL en activant le profil `api` pour pratiquer l’extraction HTTP. L’encadré « Continuer avec les fichiers fournis » de l’exercice 1 présente l’autre démarrage.
 
 ```bash
-docker compose -f docker/compose.yaml -f docker/compose.tp.yaml up -d --build --wait
+docker compose -f docker/compose.yaml -f docker/compose.tp.yaml --profile api up -d --build --wait
 docker compose -f docker/compose.yaml port atelier 8888
 ```
 
-Ouvrez l’adresse indiquée dans votre navigateur avec `http://` et `/lab`. Dans le terminal de JupyterLab, entrez dans le dossier du TP.
+Ouvrez l’adresse indiquée dans votre navigateur avec `http://` et `/lab`. Dans le terminal de JupyterLab, `sandbox-livraison` est accessible sous `/atelier`.
 
 ```bash
-cd /atelier/exercices/tp_geneve
+cd /atelier
 python extraire_api.py
 python pipeline.py
 python -m pytest -q
@@ -42,12 +42,12 @@ python -m pytest -q
 
 | Source | Grain | Colonnes utiles |
 | --- | --- | --- |
-| `data/tp_geneve/livraisons.csv` | Une ligne par colis prévu, avant dédoublonnage. Environ 80 000 lignes. | `livraison_id`, `client_id`, `zone_id`, `tournee_id`, `expedie_le`, `promis_le`, `cout_chf`, `distance_km`. Le coût et la distance sont imputés à ce colis. |
-| `data/tp_geneve/suivi_colis.csv` | Un scan par ligne, avant dédoublonnage. Environ 240 000 lignes. | `evenement_id`, `livraison_id`, `horodatage`, `statut`. Un colis peut avoir plusieurs scans. |
+| `data/livraisons.csv` | Une ligne par colis prévu, avant dédoublonnage. Environ 80 000 lignes. | `livraison_id`, `client_id`, `zone_id`, `tournee_id`, `expedie_le`, `promis_le`, `cout_chf`, `distance_km`. Le coût et la distance sont imputés à ce colis. |
+| `data/suivi_colis.csv` | Un scan par ligne, avant dédoublonnage. Environ 240 000 lignes. | `evenement_id`, `livraison_id`, `horodatage`, `statut`. Un colis peut avoir plusieurs scans. |
 | API `GET /zones` | Une zone de livraison. | `zone_id`, `commune`. |
 | API `GET /tournees` | Un circuit réutilisé d’un jour à l’autre. | `tournee_id`, `depot`, `vehicule`. |
 
-Le script `extraire_api.py` enregistre les réponses JSON brutes dans `data/tp_geneve/extraits`. Le script `pipeline.py` ouvre les quatre sources dans DuckDB et vérifie l’accès à PostgreSQL. Le test fourni contrôle qu’une valeur illisible reste visible à la lecture.
+Le script `extraire_api.py` enregistre les réponses JSON brutes dans `data/extraits`. Le script `pipeline.py` ouvre les deux CSV et les deux extraits dans DuckDB et vérifie l’accès à PostgreSQL. Le test fourni contrôle qu’une valeur illisible reste visible à la lecture.
 
 ---
 
@@ -55,9 +55,9 @@ Le script `extraire_api.py` enregistre les réponses JSON brutes dans `data/tp_g
 
 Ajoutez vos requêtes dans `pipeline.py` à l’intérieur du bloc qui ouvre DuckDB. Relancez le script pour afficher les résultats.
 
-1. **Interrogez l’API.** Exécutez le script fourni et ouvrez les deux fichiers JSON produits. Repérez la clé qui permet de relier chacun d’eux au registre des livraisons.
+1. **Récupérez les référentiels.** Interrogez l’API avec le script fourni. Vous pouvez aussi suivre l’encadré « Continuer avec les fichiers fournis ». Ouvrez les deux fichiers JSON dans `data/extraits` et repérez la clé qui permet de relier chacun d’eux au registre des livraisons.
 2. **Profilez les deux CSV dans DuckDB.** Pour `livraisons_raw` et `suivi_raw`, comptez les lignes et les identifiants distincts. Trouvez un identifiant répété dans chaque source, puis affichez toutes ses lignes pour distinguer copie exacte et versions différentes.
-3. **Vérifiez les clés de jointure.** Contrôlez l’unicité des identifiants côté API. Cherchez des livraisons dont la zone ou la tournée est absente du référentiel, ainsi que des scans sans livraison correspondante.
+3. **Vérifiez les clés de jointure.** Contrôlez l’unicité des identifiants dans les référentiels. Cherchez des livraisons dont la zone ou la tournée est absente du référentiel, ainsi que des scans sans livraison correspondante.
 
 **À produire.** Un petit bilan des quatre entrées avec le grain, la clé, le nombre de lignes et un exemple d’anomalie observée dans chaque CSV.
 
@@ -69,12 +69,35 @@ Ajoutez vos requêtes dans `pipeline.py` à l’intérieur du bloc qui ouvre Duc
 
 </details>
 
+<details><summary>Continuer avec les fichiers fournis</summary>
+
+Les fichiers `data/zones.json` et `data/tournees.json` contiennent les mêmes référentiels que l’API. Pour utiliser ces fichiers, démarrez JupyterLab et PostgreSQL depuis la racine du dépôt.
+
+```bash
+docker compose -f docker/compose.yaml -f docker/compose.tp.yaml up -d --build --wait
+docker compose -f docker/compose.yaml port atelier 8888
+```
+
+Ouvrez l’adresse indiquée avec `http://` et `/lab`, puis lancez ces commandes dans le terminal de JupyterLab.
+
+```bash
+cd /atelier
+mkdir -p data/extraits
+cp data/zones.json data/tournees.json data/extraits/
+python pipeline.py
+python -m pytest -q
+```
+
+Les deux méthodes déposent les référentiels dans `data/extraits`. Vous pouvez poursuivre avec les mêmes requêtes et les mêmes tests.
+
+</details>
+
 ---
 
 ## Exercice 2 — Nettoyer et documenter les rejets
 
 1. **Dédoublonnez.** Pour chaque CSV, retirez les copies exactes et comptez les copies retirées. Si plusieurs versions restent pour le même identifiant (`livraison_id` ou `evenement_id`), écartez toutes ces versions et indiquez le motif.
-2. **Validez les livraisons.** Les quatre identifiants doivent être renseignés après suppression des espaces. La zone et la tournée doivent être connues de l’API. Le coût et la distance doivent être lisibles et positifs ou nuls. Les deux dates doivent être lisibles, et l’expédition doit précéder ou coïncider avec la promesse et avec l’instant du bilan.
+2. **Validez les livraisons.** Les quatre identifiants doivent être renseignés après suppression des espaces. La zone et la tournée doivent figurer dans leurs référentiels. Le coût et la distance doivent être lisibles et positifs ou nuls. Les deux dates doivent être lisibles, et l’expédition doit précéder ou coïncider avec la promesse et avec l’instant du bilan.
 3. **Validez les scans.** Un scan doit avoir un identifiant et concerner une livraison valide. Son horodatage doit être compris entre l’expédition et l’instant du bilan, bornes incluses. Les statuts admis sont `PRIS_EN_CHARGE`, `EN_TOURNEE`, `TENTATIVE`, `LIVRE` et `ANNULE`.
 4. **Rendez le tri vérifiable.** Créez `livraisons_valides`, `suivi_valide`, `livraisons_rejetees` et `evenements_rejetes`. Pour chaque rejet, conservez la ligne brute, `lot_id` et un motif. Si plusieurs règles échouent, retenez le premier motif selon un ordre que vous expliquez.
 
@@ -127,9 +150,9 @@ Le grain de `fact_livraisons` est **une ligne par livraison de colis**. Complét
   <span class="geneve-lien-client" aria-hidden="true">↑</span>
 </figure>
 
-1. **Créez le schéma `dw_geneve` dans PostgreSQL.** Alimentez `dim_zone` et `dim_tournee` avec l’API, `dim_client` avec les clients valides et `dim_date` avec le jour promis dans le fuseau `Europe/Zurich`. Gardez les heures d’origine en `TIMESTAMPTZ` et les montants en `NUMERIC`.
+1. **Créez le schéma `dw_geneve` dans PostgreSQL.** Alimentez `dim_zone` et `dim_tournee` avec les deux référentiels, `dim_client` avec les clients valides et `dim_date` avec le jour promis dans le fuseau `Europe/Zurich`. Gardez les heures d’origine en `TIMESTAMPTZ` et les montants en `NUMERIC`.
 2. **Chargez les dimensions puis les faits.** La clé du fait est `livraison_id`. Ajoutez les quatre clés étrangères, les heures, le statut, le dernier scan, le coût CHF, la distance km, la ponctualité et le retard. Conservez `lot_id` dans les faits et chargez les deux tables de rejet dans le même schéma.
-3. **Rendez le chargement relançable.** Rejouez le même instantané dans une seule transaction. Si vous videz les tables du TP, commencez par les faits, puis les dimensions. Rechargez ensuite les dimensions avant les faits. Utilisez la connexion `connecter_postgres()` du script fourni.
+3. **Rendez le chargement relançable.** Rejouez le même instantané dans une seule transaction. Si vous videz les tables du TP, commencez par les faits, puis les dimensions. Rechargez ensuite les dimensions avant les faits. Utilisez `connect_postgres()` pour ouvrir la connexion.
 
 **Contrôle.** Relancez le chargement deux fois. Vérifiez le nombre de faits, l’absence de clés orphelines et le total des coûts. Ils doivent être identiques après les deux chargements, pour le même lot.
 
@@ -163,10 +186,10 @@ Créez ces tables dans le schéma `mart_geneve` à partir de `dw_geneve`. Chaque
 
 ## Exercice 6 — Vérifier et remettre le TP
 
-Le lancement doit exécuter les tests avant tout chargement de l’entrepôt. Depuis le dossier du TP, la commande suivante illustre l’enchaînement. Votre script `pipeline.py` doit préparer les données et publier les tables lorsque les tests passent.
+Une fois les référentiels dans `data/extraits`, lancez les tests avant tout chargement. Votre script `pipeline.py` doit préparer les données et publier les tables lorsque les tests passent.
 
 ```bash
-python extraire_api.py && python -m pytest -q && python pipeline.py
+python -m pytest -q && python pipeline.py
 ```
 
 Remettez les éléments suivants.

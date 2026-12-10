@@ -1,12 +1,13 @@
 services:
   api-geneve:
+    profiles: [api]
     image: node:22-bookworm-slim
     user: node
     working_dir: /api
     command: ["node", "server.mjs"]
     volumes:
-      - ./api-geneve:/api:ro
-      - ../sandbox/data/tp_geneve:/sources:ro
+      - ../sandbox-livraison/api:/api:ro
+      - ../sandbox-livraison/data:/sources:ro
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/zones').then(r => { if (!r.ok) process.exitCode = 1; }).catch(() => { process.exitCode = 1; })"]
       interval: 3s
@@ -15,4 +16,6 @@ services:
 
   atelier:
     volumes:
-      - ../sandbox/data/tp_geneve/extraits:/atelier/data/tp_geneve/extraits
+      - ../sandbox-livraison:/atelier
+      - ../sandbox-livraison/data:/atelier/data:ro
+      - ../sandbox-livraison/data/extraits:/atelier/data/extraits

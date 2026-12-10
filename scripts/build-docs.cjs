@@ -2,8 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { Marp } = require('@marp-team/marp-core');
 
-const docs = path.join(__dirname, '..', 'docs');
-const sandbox = path.join(__dirname, '..', 'sandbox');
+const root = path.join(__dirname, '..');
+const docs = path.join(root, 'docs');
 const marp = new Marp({ html: true, inlineSVG: false });
 const sectionLinks = {
   introduction: { title: 'Introduction', href: 'index.html#introduction' },
@@ -139,9 +139,9 @@ function escapeHtml(text) {
 }
 
 function includeExercises(markdown) {
-  const links = /^\[Énoncé de l’exercice\]\(\.\.\/\.\.\/sandbox\/([a-z0-9_/-]+)\/README\.md\)$/gm;
+  const links = /^\[Énoncé de l’exercice\]\(\.\.\/\.\.\/(sandbox\/[a-z0-9_/-]+|sandbox-livraison)\/README\.md\)$/gm;
   return markdown.replace(links, (_, directory) => {
-    const folder = path.join(sandbox, directory);
+    const folder = path.join(root, directory);
     return fs.readFileSync(path.join(folder, 'README.md'), 'utf8')
       .replace(/^#{1,2} [^\n]+\n+/, '')
       .replace(/^\[Script Python\]\(([a-z0-9_]+\.py)\)$/gm, (_, filename) => {

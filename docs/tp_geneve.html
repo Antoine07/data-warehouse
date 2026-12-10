@@ -92,19 +92,19 @@
   <span aria-hidden="true">→</span>
   <div class="prep-output"><strong>PostgreSQL</strong><span>Entrepôt en étoile et trois data marts</span></div>
 </figure>
-<p>Le bilan est établi au <strong>10 décembre 2026 à 12 h, heure de Genève</strong>. La constante <code>OBSERVE_LE</code> fixe cet instant dans le script fourni. Les résultats doivent rester comparables quand vous rejouez le lot.</p>
+<p>Le bilan est établi au <strong>10 décembre 2026 à 12 h, heure de Genève</strong>. La constante <code>OBSERVED_AT</code> fixe cet instant dans le script fourni. Les résultats doivent rester comparables quand vous rejouez le lot.</p>
             </div>
           </article>
           <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
             <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 8</span></p>
             <div class="prose">
 <h2 id="d%C3%A9marrer-et-comprendre-les-sources">Démarrer et comprendre les sources</h2>
-<p>Depuis un terminal à la racine du dépôt, démarrez JupyterLab, PostgreSQL et l’API du TP.</p>
-<pre tabindex="0"><code class="language-bash">docker compose -f docker/compose.yaml -f docker/compose.tp.yaml up -d --build --<span class="hljs-built_in">wait</span>
+<p>Les fichiers du TP sont regroupés dans <code>sandbox-livraison</code>, avec les sources dans <code>data</code> et le serveur Node.js dans <code>api</code>. Depuis un terminal à la racine du dépôt, démarrez JupyterLab et PostgreSQL en activant le profil <code>api</code> pour pratiquer l’extraction HTTP. L’encadré « Continuer avec les fichiers fournis » de l’exercice 1 présente l’autre démarrage.</p>
+<pre tabindex="0"><code class="language-bash">docker compose -f docker/compose.yaml -f docker/compose.tp.yaml --profile api up -d --build --<span class="hljs-built_in">wait</span>
 docker compose -f docker/compose.yaml port atelier 8888
 </code></pre>
-<p>Ouvrez l’adresse indiquée dans votre navigateur avec <code>http://</code> et <code>/lab</code>. Dans le terminal de JupyterLab, entrez dans le dossier du TP.</p>
-<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier/exercices/tp_geneve
+<p>Ouvrez l’adresse indiquée dans votre navigateur avec <code>http://</code> et <code>/lab</code>. Dans le terminal de JupyterLab, <code>sandbox-livraison</code> est accessible sous <code>/atelier</code>.</p>
+<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier
 python extraire_api.py
 python pipeline.py
 python -m pytest -q
@@ -119,12 +119,12 @@ python -m pytest -q
 </thead>
 <tbody>
 <tr>
-<td><code>data/tp_geneve/livraisons.csv</code></td>
+<td><code>data/livraisons.csv</code></td>
 <td>Une ligne par colis prévu, avant dédoublonnage. Environ 80 000 lignes.</td>
 <td><code>livraison_id</code>, <code>client_id</code>, <code>zone_id</code>, <code>tournee_id</code>, <code>expedie_le</code>, <code>promis_le</code>, <code>cout_chf</code>, <code>distance_km</code>. Le coût et la distance sont imputés à ce colis.</td>
 </tr>
 <tr>
-<td><code>data/tp_geneve/suivi_colis.csv</code></td>
+<td><code>data/suivi_colis.csv</code></td>
 <td>Un scan par ligne, avant dédoublonnage. Environ 240 000 lignes.</td>
 <td><code>evenement_id</code>, <code>livraison_id</code>, <code>horodatage</code>, <code>statut</code>. Un colis peut avoir plusieurs scans.</td>
 </tr>
@@ -140,7 +140,7 @@ python -m pytest -q
 </tr>
 </tbody>
 </table></div>
-<p>Le script <code>extraire_api.py</code> enregistre les réponses JSON brutes dans <code>data/tp_geneve/extraits</code>. Le script <code>pipeline.py</code> ouvre les quatre sources dans DuckDB et vérifie l’accès à PostgreSQL. Le test fourni contrôle qu’une valeur illisible reste visible à la lecture.</p>
+<p>Le script <code>extraire_api.py</code> enregistre les réponses JSON brutes dans <code>data/extraits</code>. Le script <code>pipeline.py</code> ouvre les deux CSV et les deux extraits dans DuckDB et vérifie l’accès à PostgreSQL. Le test fourni contrôle qu’une valeur illisible reste visible à la lecture.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
@@ -149,9 +149,9 @@ python -m pytest -q
 <h2 id="exercice-1--explorer-les-trois-sources">Exercice 1 — Explorer les trois sources</h2>
 <p>Ajoutez vos requêtes dans <code>pipeline.py</code> à l’intérieur du bloc qui ouvre DuckDB. Relancez le script pour afficher les résultats.</p>
 <ol>
-<li><strong>Interrogez l’API.</strong> Exécutez le script fourni et ouvrez les deux fichiers JSON produits. Repérez la clé qui permet de relier chacun d’eux au registre des livraisons.</li>
+<li><strong>Récupérez les référentiels.</strong> Interrogez l’API avec le script fourni. Vous pouvez aussi suivre l’encadré « Continuer avec les fichiers fournis ». Ouvrez les deux fichiers JSON dans <code>data/extraits</code> et repérez la clé qui permet de relier chacun d’eux au registre des livraisons.</li>
 <li><strong>Profilez les deux CSV dans DuckDB.</strong> Pour <code>livraisons_raw</code> et <code>suivi_raw</code>, comptez les lignes et les identifiants distincts. Trouvez un identifiant répété dans chaque source, puis affichez toutes ses lignes pour distinguer copie exacte et versions différentes.</li>
-<li><strong>Vérifiez les clés de jointure.</strong> Contrôlez l’unicité des identifiants côté API. Cherchez des livraisons dont la zone ou la tournée est absente du référentiel, ainsi que des scans sans livraison correspondante.</li>
+<li><strong>Vérifiez les clés de jointure.</strong> Contrôlez l’unicité des identifiants dans les référentiels. Cherchez des livraisons dont la zone ou la tournée est absente du référentiel, ainsi que des scans sans livraison correspondante.</li>
 </ol>
 <p><strong>À produire.</strong> Un petit bilan des quatre entrées avec le grain, la clé, le nombre de lignes et un exemple d’anomalie observée dans chaque CSV.</p>
 <details><summary>Voir le script Python fourni pour interroger l’API</summary>
@@ -159,27 +159,42 @@ python -m pytest -q
 <span class="hljs-keyword">from</span> urllib.request <span class="hljs-keyword">import</span> urlopen
 
 
-API = <span class="hljs-string">&quot;http://api-geneve:3000&quot;</span>
-EXTRAITS = Path(<span class="hljs-string">&quot;/atelier/data/tp_geneve/extraits&quot;</span>)
+API_URL = <span class="hljs-string">&quot;http://api-geneve:3000&quot;</span>
+EXTRACTS_DIR = Path(__file__).parent / <span class="hljs-string">&quot;data&quot;</span> / <span class="hljs-string">&quot;extraits&quot;</span>
 
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">extraire_referentiels</span>() -&gt; <span class="hljs-literal">None</span>:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fetch_references</span>() -&gt; <span class="hljs-literal">None</span>:
     <span class="hljs-string">&quot;&quot;&quot;Récupère les réponses de l’API avant de les enregistrer telles quelles.&quot;&quot;&quot;</span>
-    reponses = {}
-    <span class="hljs-keyword">for</span> nom <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;zones&quot;</span>, <span class="hljs-string">&quot;tournees&quot;</span>):
-        <span class="hljs-keyword">with</span> urlopen(<span class="hljs-string">f&quot;<span class="hljs-subst">{API}</span>/<span class="hljs-subst">{nom}</span>&quot;</span>, timeout=<span class="hljs-number">10</span>) <span class="hljs-keyword">as</span> reponse:
-            reponses[nom] = reponse.read()
+    responses = {}
+    <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;zones&quot;</span>, <span class="hljs-string">&quot;tournees&quot;</span>):
+        <span class="hljs-keyword">with</span> urlopen(<span class="hljs-string">f&quot;<span class="hljs-subst">{API_URL}</span>/<span class="hljs-subst">{name}</span>&quot;</span>, timeout=<span class="hljs-number">10</span>) <span class="hljs-keyword">as</span> response:
+            responses[name] = response.read()
 
-    <span class="hljs-keyword">for</span> nom, contenu <span class="hljs-keyword">in</span> reponses.items():
-        destination = EXTRAITS / <span class="hljs-string">f&quot;<span class="hljs-subst">{nom}</span>.json&quot;</span>
-        destination.write_bytes(contenu)
+    EXTRACTS_DIR.mkdir(exist_ok=<span class="hljs-literal">True</span>)
+    <span class="hljs-keyword">for</span> name, content <span class="hljs-keyword">in</span> responses.items():
+        destination = EXTRACTS_DIR / <span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>.json&quot;</span>
+        destination.write_bytes(content)
         <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Extrait enregistré dans <span class="hljs-subst">{destination}</span>&quot;</span>)
 
 
 <span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
-    extraire_referentiels()
+    fetch_references()
 </code></pre>
 <p><code>urlopen</code> effectue une requête HTTP avec un délai maximal. Le script lit les deux réponses avant de les enregistrer. L’adresse <code>api-geneve</code> correspond au nom du service Docker accessible depuis JupyterLab.</p>
+</details>
+<details><summary>Continuer avec les fichiers fournis</summary>
+<p>Les fichiers <code>data/zones.json</code> et <code>data/tournees.json</code> contiennent les mêmes référentiels que l’API. Pour utiliser ces fichiers, démarrez JupyterLab et PostgreSQL depuis la racine du dépôt.</p>
+<pre tabindex="0"><code class="language-bash">docker compose -f docker/compose.yaml -f docker/compose.tp.yaml up -d --build --<span class="hljs-built_in">wait</span>
+docker compose -f docker/compose.yaml port atelier 8888
+</code></pre>
+<p>Ouvrez l’adresse indiquée avec <code>http://</code> et <code>/lab</code>, puis lancez ces commandes dans le terminal de JupyterLab.</p>
+<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier
+<span class="hljs-built_in">mkdir</span> -p data/extraits
+<span class="hljs-built_in">cp</span> data/zones.json data/tournees.json data/extraits/
+python pipeline.py
+python -m pytest -q
+</code></pre>
+<p>Les deux méthodes déposent les référentiels dans <code>data/extraits</code>. Vous pouvez poursuivre avec les mêmes requêtes et les mêmes tests.</p>
 </details>
             </div>
           </article>
@@ -189,7 +204,7 @@ EXTRAITS = Path(<span class="hljs-string">&quot;/atelier/data/tp_geneve/extraits
 <h2 id="exercice-2--nettoyer-et-documenter-les-rejets">Exercice 2 — Nettoyer et documenter les rejets</h2>
 <ol>
 <li><strong>Dédoublonnez.</strong> Pour chaque CSV, retirez les copies exactes et comptez les copies retirées. Si plusieurs versions restent pour le même identifiant (<code>livraison_id</code> ou <code>evenement_id</code>), écartez toutes ces versions et indiquez le motif.</li>
-<li><strong>Validez les livraisons.</strong> Les quatre identifiants doivent être renseignés après suppression des espaces. La zone et la tournée doivent être connues de l’API. Le coût et la distance doivent être lisibles et positifs ou nuls. Les deux dates doivent être lisibles, et l’expédition doit précéder ou coïncider avec la promesse et avec l’instant du bilan.</li>
+<li><strong>Validez les livraisons.</strong> Les quatre identifiants doivent être renseignés après suppression des espaces. La zone et la tournée doivent figurer dans leurs référentiels. Le coût et la distance doivent être lisibles et positifs ou nuls. Les deux dates doivent être lisibles, et l’expédition doit précéder ou coïncider avec la promesse et avec l’instant du bilan.</li>
 <li><strong>Validez les scans.</strong> Un scan doit avoir un identifiant et concerner une livraison valide. Son horodatage doit être compris entre l’expédition et l’instant du bilan, bornes incluses. Les statuts admis sont <code>PRIS_EN_CHARGE</code>, <code>EN_TOURNEE</code>, <code>TENTATIVE</code>, <code>LIVRE</code> et <code>ANNULE</code>.</li>
 <li><strong>Rendez le tri vérifiable.</strong> Créez <code>livraisons_valides</code>, <code>suivi_valide</code>, <code>livraisons_rejetees</code> et <code>evenements_rejetes</code>. Pour chaque rejet, conservez la ligne brute, <code>lot_id</code> et un motif. Si plusieurs règles échouent, retenez le premier motif selon un ordre que vous expliquez.</li>
 </ol>
@@ -257,9 +272,9 @@ EXTRAITS = Path(<span class="hljs-string">&quot;/atelier/data/tp_geneve/extraits
   <span class="geneve-lien-client" aria-hidden="true">↑</span>
 </figure>
 <ol>
-<li><strong>Créez le schéma <code>dw_geneve</code> dans PostgreSQL.</strong> Alimentez <code>dim_zone</code> et <code>dim_tournee</code> avec l’API, <code>dim_client</code> avec les clients valides et <code>dim_date</code> avec le jour promis dans le fuseau <code>Europe/Zurich</code>. Gardez les heures d’origine en <code>TIMESTAMPTZ</code> et les montants en <code>NUMERIC</code>.</li>
+<li><strong>Créez le schéma <code>dw_geneve</code> dans PostgreSQL.</strong> Alimentez <code>dim_zone</code> et <code>dim_tournee</code> avec les deux référentiels, <code>dim_client</code> avec les clients valides et <code>dim_date</code> avec le jour promis dans le fuseau <code>Europe/Zurich</code>. Gardez les heures d’origine en <code>TIMESTAMPTZ</code> et les montants en <code>NUMERIC</code>.</li>
 <li><strong>Chargez les dimensions puis les faits.</strong> La clé du fait est <code>livraison_id</code>. Ajoutez les quatre clés étrangères, les heures, le statut, le dernier scan, le coût CHF, la distance km, la ponctualité et le retard. Conservez <code>lot_id</code> dans les faits et chargez les deux tables de rejet dans le même schéma.</li>
-<li><strong>Rendez le chargement relançable.</strong> Rejouez le même instantané dans une seule transaction. Si vous videz les tables du TP, commencez par les faits, puis les dimensions. Rechargez ensuite les dimensions avant les faits. Utilisez la connexion <code>connecter_postgres()</code> du script fourni.</li>
+<li><strong>Rendez le chargement relançable.</strong> Rejouez le même instantané dans une seule transaction. Si vous videz les tables du TP, commencez par les faits, puis les dimensions. Rechargez ensuite les dimensions avant les faits. Utilisez <code>connect_postgres()</code> pour ouvrir la connexion.</li>
 </ol>
 <p><strong>Contrôle.</strong> Relancez le chargement deux fois. Vérifiez le nombre de faits, l’absence de clés orphelines et le total des coûts. Ils doivent être identiques après les deux chargements, pour le même lot.</p>
 <details><summary>Indice sur la transaction</summary>
@@ -311,8 +326,8 @@ EXTRAITS = Path(<span class="hljs-string">&quot;/atelier/data/tp_geneve/extraits
             <p class="question-kicker" id="slide-label-8">Exercice <span class="pill">8 / 8</span></p>
             <div class="prose">
 <h2 id="exercice-6--v%C3%A9rifier-et-remettre-le-tp">Exercice 6 — Vérifier et remettre le TP</h2>
-<p>Le lancement doit exécuter les tests avant tout chargement de l’entrepôt. Depuis le dossier du TP, la commande suivante illustre l’enchaînement. Votre script <code>pipeline.py</code> doit préparer les données et publier les tables lorsque les tests passent.</p>
-<pre tabindex="0"><code class="language-bash">python extraire_api.py &amp;&amp; python -m pytest -q &amp;&amp; python pipeline.py
+<p>Une fois les référentiels dans <code>data/extraits</code>, lancez les tests avant tout chargement. Votre script <code>pipeline.py</code> doit préparer les données et publier les tables lorsque les tests passent.</p>
+<pre tabindex="0"><code class="language-bash">python -m pytest -q &amp;&amp; python pipeline.py
 </code></pre>
 <p>Remettez les éléments suivants.</p>
 <ul>
