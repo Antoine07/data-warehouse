@@ -4,7 +4,7 @@ import pandas as pd
 from sqlalchemy import create_engine, text
 
 engine = create_engine(environ["DATABASE_URL"])
-sales = pd.read_csv("data/ventes_atelier_postgres.csv")
+sales = pd.read_csv("/atelier/data/ventes_atelier_postgres.csv")
 
 # Repérez les remises manquantes avant de les remplacer.
 # Calculez le montant net de chaque ligne.

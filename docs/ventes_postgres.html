@@ -179,7 +179,8 @@ display(loaded)
   <figcaption id="ventes-architecture-legende">La table de faits conserve une ligne par vente. Les data marts et les graphiques résument les ventes par produit.</figcaption>
 </figure>
 </details>
-<p>Le CSV de cet atelier est <code>data/ventes_atelier_postgres.csv</code>. Les scripts reprennent la connexion créée avec <code>DATABASE_URL</code>. Commencez par l’exercice 01, qui crée <code>atelier_ventes.fact_sales</code>. Pour lancer un exercice dans un notebook et voir ses graphiques, placez-vous dans <code>/atelier</code> avec <code>%cd /atelier</code>, puis utilisez <code>%run</code> suivi du chemin sous <code>exercices/ventes_postgres/</code>.</p>
+<p>Le CSV <code>ventes_atelier_postgres.csv</code> se trouve dans <code>data</code>. Les scripts utilisent <code>DATABASE_URL</code> pour se connecter à PostgreSQL. Commencez par l’exercice 01, qui crée <code>atelier_ventes.fact_sales</code>.</p>
+<p>Dans JupyterLab, ouvrez <code>exercices</code>, puis <code>ventes_postgres</code> et le dossier de votre exercice. Lancez le script depuis ce dossier. Pour afficher les graphiques, ouvrez un notebook dans le même dossier et utilisez <code>%run</code> suivi du nom du fichier, par exemple <code>%run pareto.py</code> à l’exercice 06.</p>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
@@ -197,7 +198,7 @@ display(loaded)
 <p>Reprenez l’appel à <code>to_sql</code> vu dans le rappel. Le bloc <code>with engine.begin()</code> du fichier de départ fournit la connexion à passer pour le chargement.</p>
 </details>
 <p><strong>Question.</strong> Pourquoi une remise de 20 % multiplie-t-elle le montant brut par 0,8 ?</p>
-<p><strong>Exécution.</strong> Depuis <code>/atelier</code>, lancez <code>python exercices/ventes_postgres/01_nettoyer/nettoyer.py</code>.</p>
+<p><strong>Exécution.</strong> Dans un terminal ouvert dans le dossier <code>01_nettoyer</code>, lancez <code>python nettoyer.py</code>.</p>
 <p><strong>À rendre.</strong> Le script, les identifiants des remises absentes et le total net des six ventes.</p>
             </div>
           </article>

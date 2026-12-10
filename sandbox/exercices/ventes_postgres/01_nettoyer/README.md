@@ -15,6 +15,6 @@ Reprenez l’appel à `to_sql` vu dans le rappel. Le bloc `with engine.begin()` 
 
 **Question.** Pourquoi une remise de 20 % multiplie-t-elle le montant brut par 0,8 ?
 
-**Exécution.** Depuis `/atelier`, lancez `python exercices/ventes_postgres/01_nettoyer/nettoyer.py`.
+**Exécution.** Dans un terminal ouvert dans le dossier `01_nettoyer`, lancez `python nettoyer.py`.
 
 **À rendre.** Le script, les identifiants des remises absentes et le total net des six ventes.

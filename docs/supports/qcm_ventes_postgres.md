@@ -272,3 +272,179 @@ Un produit a une seule vente de montant positif. Quel résultat obtient-on pour 
 **C.** Avec `ddof=1`, il faut au moins deux valeurs pour calculer l’écart-type. Pandas renvoie `NaN` pour une seule observation et le coefficient reste manquant.
 
 </details>
+
+---
+
+## QCM — Calculer une variance
+
+Un lot complet contient deux ventes, à 16 € et 24 €. La variance du lot est la moyenne des carrés des écarts à la moyenne. Combien vaut-elle ?
+
+- **A.** 0 €²
+- **B.** 32 €²
+- **C.** 16 €²
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** La moyenne vaut 20 €. Les écarts sont −4 € et +4 €. Leurs carrés valent chacun 16 €², donc la moyenne des deux carrés vaut 16 €².
+
+</details>
+
+---
+
+## QCM — Retrouver l’écart-type
+
+La variance d’une série de montants vaut 81 €². Quel est son écart-type ?
+
+- **A.** 9 €
+- **B.** 81 €
+- **C.** 9 €²
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** L’écart-type est la racine carrée de la variance. On obtient 9 € et on retrouve l’unité des montants de départ.
+
+</details>
+
+---
+
+## QCM — Normaliser des chiffres d’affaires
+
+Deux magasins ont des chiffres d’affaires totaux différents et positifs. On veut comparer le poids de chaque catégorie dans chacun des deux magasins. Quelle référence utiliser pour calculer les parts ?
+
+- **A.** Le chiffre d’affaires des deux magasins réunis.
+- **B.** Le chiffre d’affaires total du magasin concerné.
+- **C.** Le nombre de catégories du magasin.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** On divise le chiffre d’affaires de la catégorie par le total de son magasin. Chaque répartition est ainsi exprimée sur une base de 100 % et les deux profils peuvent être comparés.
+
+</details>
+
+---
+
+## QCM — Centrer et réduire un montant
+
+Une vente vaut 72 €. Dans son groupe, la moyenne vaut 60 € et l’écart-type 8 €. Quel est son Z-score ?
+
+- **A.** 12
+- **B.** 9
+- **C.** 1,5
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** Centrer donne un écart de 72 − 60 = 12 €. Réduire revient à diviser cet écart par 8 €, soit 1,5 écart-type au-dessus de la moyenne.
+
+</details>
+
+---
+
+## QCM — Lire les axes d’un Pareto
+
+Un Pareto présente le chiffre d’affaires net par produit. Que représentent ses barres et sa courbe ?
+
+- **A.** Le chiffre d’affaires de chaque produit en barres et la part cumulée du total en courbe.
+- **B.** La part cumulée en barres et le chiffre d’affaires de chaque produit en courbe.
+- **C.** Le chiffre d’affaires cumulé en barres et la part de chaque produit en courbe.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Les barres se lisent sur l’axe des montants, en euros. La courbe se lit sur l’axe des pourcentages cumulés et permet de repérer le rang où un seuil est atteint.
+
+</details>
+
+---
+
+## QCM — Passer du cumul à une contribution
+
+La courbe d’un Pareto atteint 46 % au premier produit et 72 % au deuxième. Quelle part du chiffre d’affaires total provient du deuxième produit seul ?
+
+- **A.** 46 %
+- **B.** 26 %
+- **C.** 72 %
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** La courbe gagne 26 points de pourcentage entre les deux premiers rangs. Le deuxième produit représente donc 26 % du chiffre d’affaires total.
+
+</details>
+
+---
+
+## QCM — Comparer deux coefficients de variation
+
+La série A a une moyenne de 60 € et un écart-type de 12 €. La série B a une moyenne de 200 € et un écart-type de 20 €. Quelle série a la dispersion relative la plus élevée ?
+
+- **A.** La série B.
+- **B.** Les deux séries ont la même dispersion relative.
+- **C.** La série A.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** Le coefficient de variation vaut 12 ÷ 60 = 20 % pour A et 20 ÷ 200 = 10 % pour B. A présente la plus grande dispersion rapportée à sa moyenne.
+
+</details>
+
+---
+
+## QCM — CV et unité de mesure
+
+On exprime les mêmes montants en milliers d’euros. Que devient le coefficient de variation ?
+
+- **A.** Il garde la même valeur.
+- **B.** Il est divisé par 1 000.
+- **C.** Il est multiplié par 1 000.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** La moyenne et l’écart-type sont tous deux divisés par 1 000. Leur rapport reste identique.
+
+</details>
+
+---
+
+## QCM — Contrôler le passage au data mart
+
+Le diagramme relie `fact_sales`, à une ligne par vente, à `mart_products`, à une ligne par produit. Sur le même périmètre de ventes, quel contrôle vérifie que le chiffre d’affaires total a été conservé ?
+
+- **A.** Comparer le nombre de lignes des deux tables.
+- **B.** Comparer le montant moyen par ligne des deux tables.
+- **C.** Comparer la somme des montants nets des ventes à la somme des chiffres d’affaires par produit.
+
+<details><summary>Réponse expliquée</summary>
+
+**C.** Chaque vente contribue au chiffre d’affaires de son produit. La somme des totaux par produit doit retrouver le total de la table de faits.
+
+</details>
+
+---
+
+## QCM — Préparer un Pareto à partir du data mart
+
+Un data mart contient une ligne par produit. Quelles informations suffisent pour tracer un Pareto du chiffre d’affaires net par produit ?
+
+- **A.** Le nom du produit et son nombre de ventes.
+- **B.** Le nom du produit et son chiffre d’affaires net.
+- **C.** Le nom du produit et son montant net moyen par vente.
+
+<details><summary>Réponse expliquée</summary>
+
+**B.** Les chiffres d’affaires par produit permettent de classer les produits, de calculer le total général et de construire la courbe des parts cumulées.
+
+</details>
+
+---
+
+## QCM — Comparer deux courbes de Pareto
+
+Deux magasins classent chacun douze produits par chiffre d’affaires décroissant. Au troisième rang, le cumul atteint 85 % dans le magasin A et 55 % dans le magasin B. Quelle conclusion peut-on tirer ?
+
+- **A.** Les trois premiers produits représentent une plus grande part du chiffre d’affaires dans le magasin A.
+- **B.** Le chiffre d’affaires total du magasin A est supérieur à celui du magasin B.
+- **C.** Le troisième produit du magasin A représente à lui seul 85 % de son chiffre d’affaires.
+
+<details><summary>Réponse expliquée</summary>
+
+**A.** Chaque cumul est rapporté au chiffre d’affaires de son magasin. Il représente la part des trois premiers produits réunis.
+
+</details>

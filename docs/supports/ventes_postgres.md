@@ -80,7 +80,9 @@ display(loaded)
 
 </details>
 
-Le CSV de cet atelier est `data/ventes_atelier_postgres.csv`. Les scripts reprennent la connexion créée avec `DATABASE_URL`. Commencez par l’exercice 01, qui crée `atelier_ventes.fact_sales`. Pour lancer un exercice dans un notebook et voir ses graphiques, placez-vous dans `/atelier` avec `%cd /atelier`, puis utilisez `%run` suivi du chemin sous `exercices/ventes_postgres/`.
+Le CSV `ventes_atelier_postgres.csv` se trouve dans `data`. Les scripts utilisent `DATABASE_URL` pour se connecter à PostgreSQL. Commencez par l’exercice 01, qui crée `atelier_ventes.fact_sales`.
+
+Dans JupyterLab, ouvrez `exercices`, puis `ventes_postgres` et le dossier de votre exercice. Lancez le script depuis ce dossier. Pour afficher les graphiques, ouvrez un notebook dans le même dossier et utilisez `%run` suivi du nom du fichier, par exemple `%run pareto.py` à l’exercice 06.
 
 ---
 
