@@ -20,25 +20,65 @@ Construisez un **entrepôt en étoile** à partir des données d’un transporte
 
 ---
 
-## Démarrer et comprendre les sources
+## Démarrer avec l’API ou les fichiers fournis
 
-Le bilan est établi au **10 décembre 2026 à 12 h, heure de Genève**. Utilisez `OBSERVED_AT` comme instant de référence et `BATCH_ID` comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.
+L’API fournit les référentiels des zones (`GET /zones`) et des tournées (`GET /routes`). Les fichiers CSV des livraisons et du suivi sont déjà fournis. Choisissez une des deux méthodes pour récupérer les référentiels. Dans les deux cas, JupyterLab est accessible à l’adresse `http://127.0.0.1:8886/lab`.
 
-Le dossier `sandbox-livraison` contient le `compose.yaml` du TP, les sources dans `data` et le serveur Node.js dans `api`. Depuis la racine du dépôt, ouvrez ce dossier et lancez son JupyterLab, son PostgreSQL et l’API. L’encadré **Continuer avec les fichiers fournis**, dans l’exercice 1, permet de démarrer avec les deux référentiels JSON locaux.
+### Avec l’API
+
+Depuis la racine du dépôt, lancez l’atelier avec le profil `api`. Ce profil démarre le service `api-geneve` avec JupyterLab et PostgreSQL.
 
 ```bash
 cd sandbox-livraison
 docker compose --profile api up -d --build --wait
 ```
 
-Ouvrez JupyterLab à l’adresse `http://127.0.0.1:8886/lab`. L’atelier utilise les dépendances Python du cours, dont SQLAlchemy, psycopg, pandas, DuckDB, Matplotlib et Pytest. La base du TP est publiée sur le port local `5441` et `DATABASE_URL` la rend accessible depuis JupyterLab. Le dossier `sandbox-livraison` y est monté sous `/atelier`.
+Dans le terminal de JupyterLab, lancez l’extraction. Le script interroge `http://api-geneve:3000` depuis le réseau Docker de l’atelier.
 
 ```bash
 cd /atelier
 python extract_api.py
+```
+
+<details><summary>Voir le script Python fourni pour interroger l’API</summary>
+
+[Script Python](extract_api.py)
+
+Vous pouvez aussi exécuter ce code dans une cellule JupyterLab. Les réponses sont enregistrées dans `/atelier/data/extraits`.
+
+</details>
+
+### Avec les fichiers fournis
+
+`data/zones.json` et `data/routes.json` contiennent les mêmes référentiels que l’API. Si l’atelier est déjà lancé, passez directement à la copie. Pour le démarrer, lancez ces commandes depuis la racine du dépôt.
+
+```bash
+cd sandbox-livraison
+docker compose up -d --build --wait postgres atelier
+```
+
+Copiez les deux fichiers dans le terminal de JupyterLab.
+
+```bash
+cd /atelier
+mkdir -p data/extraits
+cp data/zones.json data/routes.json data/extraits/
+```
+
+Les deux méthodes placent les référentiels dans `data/extraits`. Depuis `/atelier`, vérifiez la lecture des quatre sources et lancez les tests.
+
+```bash
 python pipeline.py
 python -m pytest -q
 ```
+
+`DATABASE_URL` est configurée dans JupyterLab. Si vous accédez à PostgreSQL depuis votre machine, utilisez le port `5441`.
+
+---
+
+## Exercice 1 — Explorer les fichiers et les référentiels
+
+Explorez les quatre sources dans DuckDB. Qu’est-ce que chacune permet de connaître sur une livraison ? Quelles données pourraient fausser le suivi ou les indicateurs métier ?
 
 | Source | Contenu | Colonnes utiles |
 | --- | --- | --- |
@@ -56,48 +96,11 @@ E0209968,L069453,2026-10-24T13:48:00+02:00,PICKED_UP
 
 Le scan `E0209968` indique que le colis `L069453` a été pris en charge (`PICKED_UP`) le 24 octobre 2026 à 13 h 48.
 
-`extract_api.py` enregistre `zones.json` et `routes.json` dans `data/extraits`. Le script de départ `pipeline.py` ouvre les quatre entrées dans DuckDB, affiche quelques lignes des CSV et vérifie l’accès à PostgreSQL. Vous y ajouterez les traitements. Le test fourni vérifie que les valeurs sont lues en texte brut.
+Le bilan est établi au **10 décembre 2026 à 12 h, heure de Genève**. Utilisez `OBSERVED_AT` comme instant de référence et `BATCH_ID` comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.
 
----
-
-## Exercice 1 — Explorer les fichiers et les référentiels
-
-Récupérez les deux référentiels avec l’API ou les fichiers fournis. Explorez les quatre sources dans DuckDB. Qu’est-ce que chacune permet de connaître sur une livraison ? Quelles données pourraient fausser le suivi ou les indicateurs métier ?
+Le script de départ `pipeline.py` ouvre les quatre entrées dans DuckDB, affiche quelques lignes des CSV et vérifie l’accès à PostgreSQL. Vous y ajouterez les traitements. Le test fourni vérifie que les valeurs sont lues en texte brut.
 
 **À produire.** Un inventaire des sources avec leur grain, leurs volumes, les clés candidates et les rapprochements possibles. Illustrez les problèmes de qualité repérés dans chaque CSV avec des exemples tirés du lot.
-
-<details><summary>Voir le script Python fourni pour interroger l’API</summary>
-
-[Script Python](extract_api.py)
-
-Vous pouvez aussi exécuter ce code dans une cellule JupyterLab. Le chemin `/atelier/data/extraits` désigne le dossier de sortie dans les deux cas. `urlopen` effectue une requête HTTP avec un délai maximal. Le script lit les deux réponses avant de les enregistrer. L’adresse `api-geneve` correspond au nom du service Docker accessible depuis JupyterLab.
-
-Après une mise à jour du serveur de l’API, exécutez `docker compose --profile api restart api-geneve` depuis `sandbox-livraison`, puis relancez l’extraction.
-
-</details>
-
-<details><summary>Continuer avec les fichiers fournis</summary>
-
-Les fichiers `data/zones.json` et `data/routes.json` contiennent les mêmes référentiels que l’API. Depuis la racine du dépôt, entrez dans `sandbox-livraison` et démarrez JupyterLab et PostgreSQL.
-
-```bash
-cd sandbox-livraison
-docker compose up -d --build --wait
-```
-
-Ouvrez `http://127.0.0.1:8886/lab`, puis lancez ces commandes dans le terminal de JupyterLab.
-
-```bash
-cd /atelier
-mkdir -p data/extraits
-cp data/zones.json data/routes.json data/extraits/
-python pipeline.py
-python -m pytest -q
-```
-
-Les deux méthodes déposent `zones.json` et `routes.json` dans `data/extraits`. Procédez de même si vous mettez à jour une copie existante du TP, afin de charger les référentiels du lot fourni.
-
-</details>
 
 ---
 

@@ -45,7 +45,7 @@
         <p class="sidebar-title">DANS CE CHAPITRE</p>
         <nav class="slide-list" aria-label="Sommaire des slides">
               <a class="slide-link" href="#slide-1" data-slide-link="1" aria-current="step"><small>01</small><span>Piloter les livraisons de colis à Genève</span></a>
-              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Démarrer et comprendre les sources</span></a>
+              <a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Démarrer avec l’API ou les fichiers fournis</span></a>
               <a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Exercice 1 — Explorer les fichiers et les référentiels</span></a>
               <a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Exercice 2 — Nettoyer et documenter les rejets</span></a>
               <a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Exercice 3 — Reconstruire le suivi et le tester</span></a>
@@ -98,18 +98,67 @@
           <article class="slide-card theory" id="slide-2" aria-labelledby="slide-label-2" hidden>
             <p class="question-kicker" id="slide-label-2">Cours <span class="pill">2 / 9</span></p>
             <div class="prose">
-<h2 id="d%C3%A9marrer-et-comprendre-les-sources">Démarrer et comprendre les sources</h2>
-<p>Le bilan est établi au <strong>10 décembre 2026 à 12 h, heure de Genève</strong>. Utilisez <code>OBSERVED_AT</code> comme instant de référence et <code>BATCH_ID</code> comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.</p>
-<p>Le dossier <code>sandbox-livraison</code> contient le <code>compose.yaml</code> du TP, les sources dans <code>data</code> et le serveur Node.js dans <code>api</code>. Depuis la racine du dépôt, ouvrez ce dossier et lancez son JupyterLab, son PostgreSQL et l’API. L’encadré <strong>Continuer avec les fichiers fournis</strong>, dans l’exercice 1, permet de démarrer avec les deux référentiels JSON locaux.</p>
+<h2 id="d%C3%A9marrer-avec-lapi-ou-les-fichiers-fournis">Démarrer avec l’API ou les fichiers fournis</h2>
+<p>L’API fournit les référentiels des zones (<code>GET /zones</code>) et des tournées (<code>GET /routes</code>). Les fichiers CSV des livraisons et du suivi sont déjà fournis. Choisissez une des deux méthodes pour récupérer les référentiels. Dans les deux cas, JupyterLab est accessible à l’adresse <code>http://127.0.0.1:8886/lab</code>.</p>
+<h3 id="avec-lapi">Avec l’API</h3>
+<p>Depuis la racine du dépôt, lancez l’atelier avec le profil <code>api</code>. Ce profil démarre le service <code>api-geneve</code> avec JupyterLab et PostgreSQL.</p>
 <pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> sandbox-livraison
 docker compose --profile api up -d --build --<span class="hljs-built_in">wait</span>
 </code></pre>
-<p>Ouvrez JupyterLab à l’adresse <code>http://127.0.0.1:8886/lab</code>. L’atelier utilise les dépendances Python du cours, dont SQLAlchemy, psycopg, pandas, DuckDB, Matplotlib et Pytest. La base du TP est publiée sur le port local <code>5441</code> et <code>DATABASE_URL</code> la rend accessible depuis JupyterLab. Le dossier <code>sandbox-livraison</code> y est monté sous <code>/atelier</code>.</p>
+<p>Dans le terminal de JupyterLab, lancez l’extraction. Le script interroge <code>http://api-geneve:3000</code> depuis le réseau Docker de l’atelier.</p>
 <pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier
 python extract_api.py
-python pipeline.py
+</code></pre>
+<details><summary>Voir le script Python fourni pour interroger l’API</summary>
+<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+<span class="hljs-keyword">from</span> urllib.request <span class="hljs-keyword">import</span> urlopen
+
+
+API_URL = <span class="hljs-string">&quot;http://api-geneve:3000&quot;</span>
+EXTRACTS_DIR = Path(<span class="hljs-string">&quot;/atelier/data/extraits&quot;</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fetch_references</span>() -&gt; <span class="hljs-literal">None</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Récupère les réponses de l’API avant de les enregistrer telles quelles.&quot;&quot;&quot;</span>
+    responses = {}
+    <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;zones&quot;</span>, <span class="hljs-string">&quot;routes&quot;</span>):
+        <span class="hljs-keyword">with</span> urlopen(<span class="hljs-string">f&quot;<span class="hljs-subst">{API_URL}</span>/<span class="hljs-subst">{name}</span>&quot;</span>, timeout=<span class="hljs-number">10</span>) <span class="hljs-keyword">as</span> response:
+            responses[name] = response.read()
+
+    EXTRACTS_DIR.mkdir(exist_ok=<span class="hljs-literal">True</span>)
+    <span class="hljs-keyword">for</span> name, content <span class="hljs-keyword">in</span> responses.items():
+        destination = EXTRACTS_DIR / <span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>.json&quot;</span>
+        destination.write_bytes(content)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Extrait enregistré dans <span class="hljs-subst">{destination}</span>&quot;</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    fetch_references()
+</code></pre>
+<p>Vous pouvez aussi exécuter ce code dans une cellule JupyterLab. Les réponses sont enregistrées dans <code>/atelier/data/extraits</code>.</p>
+</details>
+<h3 id="avec-les-fichiers-fournis">Avec les fichiers fournis</h3>
+<p><code>data/zones.json</code> et <code>data/routes.json</code> contiennent les mêmes référentiels que l’API. Si l’atelier est déjà lancé, passez directement à la copie. Pour le démarrer, lancez ces commandes depuis la racine du dépôt.</p>
+<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> sandbox-livraison
+docker compose up -d --build --<span class="hljs-built_in">wait</span> postgres atelier
+</code></pre>
+<p>Copiez les deux fichiers dans le terminal de JupyterLab.</p>
+<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier
+<span class="hljs-built_in">mkdir</span> -p data/extraits
+<span class="hljs-built_in">cp</span> data/zones.json data/routes.json data/extraits/
+</code></pre>
+<p>Les deux méthodes placent les référentiels dans <code>data/extraits</code>. Depuis <code>/atelier</code>, vérifiez la lecture des quatre sources et lancez les tests.</p>
+<pre tabindex="0"><code class="language-bash">python pipeline.py
 python -m pytest -q
 </code></pre>
+<p><code>DATABASE_URL</code> est configurée dans JupyterLab. Si vous accédez à PostgreSQL depuis votre machine, utilisez le port <code>5441</code>.</p>
+            </div>
+          </article>
+          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
+            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 9</span></p>
+            <div class="prose">
+<h2 id="exercice-1--explorer-les-fichiers-et-les-r%C3%A9f%C3%A9rentiels">Exercice 1 — Explorer les fichiers et les référentiels</h2>
+<p>Explorez les quatre sources dans DuckDB. Qu’est-ce que chacune permet de connaître sur une livraison ? Quelles données pourraient fausser le suivi ou les indicateurs métier ?</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -146,58 +195,9 @@ python -m pytest -q
 E0209968,L069453,2026-10-24T13:48:00+02:00,PICKED_UP
 </code></pre>
 <p>Le scan <code>E0209968</code> indique que le colis <code>L069453</code> a été pris en charge (<code>PICKED_UP</code>) le 24 octobre 2026 à 13 h 48.</p>
-<p><code>extract_api.py</code> enregistre <code>zones.json</code> et <code>routes.json</code> dans <code>data/extraits</code>. Le script de départ <code>pipeline.py</code> ouvre les quatre entrées dans DuckDB, affiche quelques lignes des CSV et vérifie l’accès à PostgreSQL. Vous y ajouterez les traitements. Le test fourni vérifie que les valeurs sont lues en texte brut.</p>
-            </div>
-          </article>
-          <article class="slide-card exercise" id="slide-3" aria-labelledby="slide-label-3" hidden>
-            <p class="question-kicker" id="slide-label-3">Exercice <span class="pill">3 / 9</span></p>
-            <div class="prose">
-<h2 id="exercice-1--explorer-les-fichiers-et-les-r%C3%A9f%C3%A9rentiels">Exercice 1 — Explorer les fichiers et les référentiels</h2>
-<p>Récupérez les deux référentiels avec l’API ou les fichiers fournis. Explorez les quatre sources dans DuckDB. Qu’est-ce que chacune permet de connaître sur une livraison ? Quelles données pourraient fausser le suivi ou les indicateurs métier ?</p>
+<p>Le bilan est établi au <strong>10 décembre 2026 à 12 h, heure de Genève</strong>. Utilisez <code>OBSERVED_AT</code> comme instant de référence et <code>BATCH_ID</code> comme identifiant du lot. Vous pourrez ainsi rejouer les mêmes fichiers et comparer les résultats.</p>
+<p>Le script de départ <code>pipeline.py</code> ouvre les quatre entrées dans DuckDB, affiche quelques lignes des CSV et vérifie l’accès à PostgreSQL. Vous y ajouterez les traitements. Le test fourni vérifie que les valeurs sont lues en texte brut.</p>
 <p><strong>À produire.</strong> Un inventaire des sources avec leur grain, leurs volumes, les clés candidates et les rapprochements possibles. Illustrez les problèmes de qualité repérés dans chaque CSV avec des exemples tirés du lot.</p>
-<details><summary>Voir le script Python fourni pour interroger l’API</summary>
-<pre tabindex="0"><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
-<span class="hljs-keyword">from</span> urllib.request <span class="hljs-keyword">import</span> urlopen
-
-
-API_URL = <span class="hljs-string">&quot;http://api-geneve:3000&quot;</span>
-EXTRACTS_DIR = Path(<span class="hljs-string">&quot;/atelier/data/extraits&quot;</span>)
-
-
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">fetch_references</span>() -&gt; <span class="hljs-literal">None</span>:
-    <span class="hljs-string">&quot;&quot;&quot;Récupère les réponses de l’API avant de les enregistrer telles quelles.&quot;&quot;&quot;</span>
-    responses = {}
-    <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;zones&quot;</span>, <span class="hljs-string">&quot;routes&quot;</span>):
-        <span class="hljs-keyword">with</span> urlopen(<span class="hljs-string">f&quot;<span class="hljs-subst">{API_URL}</span>/<span class="hljs-subst">{name}</span>&quot;</span>, timeout=<span class="hljs-number">10</span>) <span class="hljs-keyword">as</span> response:
-            responses[name] = response.read()
-
-    EXTRACTS_DIR.mkdir(exist_ok=<span class="hljs-literal">True</span>)
-    <span class="hljs-keyword">for</span> name, content <span class="hljs-keyword">in</span> responses.items():
-        destination = EXTRACTS_DIR / <span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>.json&quot;</span>
-        destination.write_bytes(content)
-        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Extrait enregistré dans <span class="hljs-subst">{destination}</span>&quot;</span>)
-
-
-<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
-    fetch_references()
-</code></pre>
-<p>Vous pouvez aussi exécuter ce code dans une cellule JupyterLab. Le chemin <code>/atelier/data/extraits</code> désigne le dossier de sortie dans les deux cas. <code>urlopen</code> effectue une requête HTTP avec un délai maximal. Le script lit les deux réponses avant de les enregistrer. L’adresse <code>api-geneve</code> correspond au nom du service Docker accessible depuis JupyterLab.</p>
-<p>Après une mise à jour du serveur de l’API, exécutez <code>docker compose --profile api restart api-geneve</code> depuis <code>sandbox-livraison</code>, puis relancez l’extraction.</p>
-</details>
-<details><summary>Continuer avec les fichiers fournis</summary>
-<p>Les fichiers <code>data/zones.json</code> et <code>data/routes.json</code> contiennent les mêmes référentiels que l’API. Depuis la racine du dépôt, entrez dans <code>sandbox-livraison</code> et démarrez JupyterLab et PostgreSQL.</p>
-<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> sandbox-livraison
-docker compose up -d --build --<span class="hljs-built_in">wait</span>
-</code></pre>
-<p>Ouvrez <code>http://127.0.0.1:8886/lab</code>, puis lancez ces commandes dans le terminal de JupyterLab.</p>
-<pre tabindex="0"><code class="language-bash"><span class="hljs-built_in">cd</span> /atelier
-<span class="hljs-built_in">mkdir</span> -p data/extraits
-<span class="hljs-built_in">cp</span> data/zones.json data/routes.json data/extraits/
-python pipeline.py
-python -m pytest -q
-</code></pre>
-<p>Les deux méthodes déposent <code>zones.json</code> et <code>routes.json</code> dans <code>data/extraits</code>. Procédez de même si vous mettez à jour une copie existante du TP, afin de charger les référentiels du lot fourni.</p>
-</details>
             </div>
           </article>
           <article class="slide-card exercise" id="slide-4" aria-labelledby="slide-label-4" hidden>
