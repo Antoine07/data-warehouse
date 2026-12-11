@@ -43,7 +43,7 @@ python -m pytest -q
 | Source | Contenu | Colonnes utiles |
 | --- | --- | --- |
 | `data/deliveries.csv` | Registre des colis prévus. Environ 80 000 lignes. | `delivery_id`, `customer_id`, `zone_id`, `route_id`, `shipped_at`, `promised_at`, `cost_chf`, `distance_km`. Le coût et la distance sont imputés au colis. |
-| `data/tracking_events.csv` | Scans horodatés. Environ 240 000 lignes. | `event_id`, `delivery_id`, `event_at`, `status`. |
+| `data/tracking_events.csv` | Événements de suivi des colis (scans). Environ 240 000 lignes. | `event_id`, `delivery_id`, `event_at`, `status`. |
 | API `GET /zones` | Référentiel des zones de livraison. | `zone_id`, `municipality`. |
 | API `GET /routes` | Référentiel des tournées réutilisées d’un jour à l’autre. | `route_id`, `depot`, `vehicle`. |
 
@@ -94,7 +94,9 @@ Les deux méthodes déposent `zones.json` et `routes.json` dans `data/extraits`.
 
 ## Exercice 2 — Nettoyer et documenter les rejets
 
-Partez de vos observations pour définir ce qui rend une livraison ou un scan exploitable par les équipes. Décidez quelles données conserver, corriger ou écarter. Justifiez vos règles avec des exemples et mettez-les en œuvre dans le pipeline.
+Un **scan** est un événement de suivi horodaté, par exemple la prise en charge d’un colis ou sa remise au destinataire. Une ligne de `data/tracking_events.csv` décrit un événement. Le script de départ expose ce fichier dans la vue DuckDB `tracking_raw`. Le champ `delivery_id` indique le colis concerné, qui peut avoir plusieurs scans.
+
+Partez de vos observations de l’exercice 1 pour définir ce qui rend une livraison ou un scan exploitable par les équipes. Décidez quelles données conserver, corriger ou écarter. Justifiez vos règles avec des exemples et mettez-les en œuvre dans le pipeline.
 
 **À produire.** `valid_deliveries` contient une ligne par livraison retenue et `valid_tracking_events` une ligne par scan retenu, rattaché à une livraison valide. Dans `rejected_deliveries` et `rejected_tracking_events`, conservez les valeurs brutes, le lot et le motif du rejet.
 

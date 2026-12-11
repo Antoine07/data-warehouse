@@ -126,7 +126,7 @@ python -m pytest -q
 </tr>
 <tr>
 <td><code>data/tracking_events.csv</code></td>
-<td>Scans horodatés. Environ 240 000 lignes.</td>
+<td>Événements de suivi des colis (scans). Environ 240 000 lignes.</td>
 <td><code>event_id</code>, <code>delivery_id</code>, <code>event_at</code>, <code>status</code>.</td>
 </tr>
 <tr>
@@ -199,7 +199,8 @@ python -m pytest -q
             <p class="question-kicker" id="slide-label-4">Exercice <span class="pill">4 / 9</span></p>
             <div class="prose">
 <h2 id="exercice-2--nettoyer-et-documenter-les-rejets">Exercice 2 — Nettoyer et documenter les rejets</h2>
-<p>Partez de vos observations pour définir ce qui rend une livraison ou un scan exploitable par les équipes. Décidez quelles données conserver, corriger ou écarter. Justifiez vos règles avec des exemples et mettez-les en œuvre dans le pipeline.</p>
+<p>Un <strong>scan</strong> est un événement de suivi horodaté, par exemple la prise en charge d’un colis ou sa remise au destinataire. Une ligne de <code>data/tracking_events.csv</code> décrit un événement. Le script de départ expose ce fichier dans la vue DuckDB <code>tracking_raw</code>. Le champ <code>delivery_id</code> indique le colis concerné, qui peut avoir plusieurs scans.</p>
+<p>Partez de vos observations de l’exercice 1 pour définir ce qui rend une livraison ou un scan exploitable par les équipes. Décidez quelles données conserver, corriger ou écarter. Justifiez vos règles avec des exemples et mettez-les en œuvre dans le pipeline.</p>
 <p><strong>À produire.</strong> <code>valid_deliveries</code> contient une ligne par livraison retenue et <code>valid_tracking_events</code> une ligne par scan retenu, rattaché à une livraison valide. Dans <code>rejected_deliveries</code> et <code>rejected_tracking_events</code>, conservez les valeurs brutes, le lot et le motif du rejet.</p>
 <p><strong>Contrôle.</strong> Produisez <code>batch_report</code> pour expliquer, sur chacun des deux CSV, l’écart entre le volume reçu et le volume conservé. Les totaux doivent rendre compte de toutes les lignes reçues.</p>
             </div>
