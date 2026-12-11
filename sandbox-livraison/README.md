@@ -47,6 +47,15 @@ python -m pytest -q
 | API `GET /zones` | Référentiel des zones de livraison. | `zone_id`, `municipality`. |
 | API `GET /routes` | Référentiel des tournées réutilisées d’un jour à l’autre. | `route_id`, `depot`, `vehicle`. |
 
+Un **scan** enregistre une étape du suivi d’un colis à une heure donnée. Par exemple, le transporteur peut lire son code-barres au moment de la prise en charge. Le fichier `data/tracking_events.csv` contient cette ligne.
+
+```csv
+event_id,delivery_id,event_at,status
+E0209968,L069453,2026-10-24T13:48:00+02:00,PICKED_UP
+```
+
+Le scan `E0209968` indique que le colis `L069453` a été pris en charge (`PICKED_UP`) le 24 octobre 2026 à 13 h 48.
+
 `extract_api.py` enregistre `zones.json` et `routes.json` dans `data/extraits`. Le script de départ `pipeline.py` ouvre les quatre entrées dans DuckDB, affiche quelques lignes des CSV et vérifie l’accès à PostgreSQL. Vous y ajouterez les traitements. Le test fourni vérifie que les valeurs sont lues en texte brut.
 
 ---

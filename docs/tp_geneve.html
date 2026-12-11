@@ -141,6 +141,11 @@ python -m pytest -q
 </tr>
 </tbody>
 </table></div>
+<p>Un <strong>scan</strong> enregistre une étape du suivi d’un colis à une heure donnée. Par exemple, le transporteur peut lire son code-barres au moment de la prise en charge. Le fichier <code>data/tracking_events.csv</code> contient cette ligne.</p>
+<pre tabindex="0"><code class="language-csv">event_id,delivery_id,event_at,status
+E0209968,L069453,2026-10-24T13:48:00+02:00,PICKED_UP
+</code></pre>
+<p>Le scan <code>E0209968</code> indique que le colis <code>L069453</code> a été pris en charge (<code>PICKED_UP</code>) le 24 octobre 2026 à 13 h 48.</p>
 <p><code>extract_api.py</code> enregistre <code>zones.json</code> et <code>routes.json</code> dans <code>data/extraits</code>. Le script de départ <code>pipeline.py</code> ouvre les quatre entrées dans DuckDB, affiche quelques lignes des CSV et vérifie l’accès à PostgreSQL. Vous y ajouterez les traitements. Le test fourni vérifie que les valeurs sont lues en texte brut.</p>
             </div>
           </article>
